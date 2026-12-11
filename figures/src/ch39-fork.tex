@@ -1,0 +1,49 @@
+% Figure 39.1: the two choices as two branches over a common trunk.
+% Bottom: ZF + DC with what it already proves. Left branch: add the axiom of
+% choice (ZFC): general theorems, and the pathological sets. Right branch:
+% add "every set of reals has the regularity properties" or determinacy:
+% well-behaved sets of reals, some general theorems fail. A gray line between
+% the two tops marks that the branches contradict each other. Ink and gray
+% only: the figure states facts, not selections.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  box/.style={setbox, align=left, inner xsep=7pt, inner ysep=6pt, text width=5.6cm, font=\small},
+  trunk/.style={graybox, align=left, inner xsep=7pt, inner ysep=6pt, text width=7.2cm, font=\small},
+  head/.style={font=\small\bfseries},
+  up/.style={->, draw=acink, line width=0.8pt},
+  lbl/.style={note, align=center},
+]
+  % ---------- trunk ----------
+  \node[trunk] (base) at (0,0) {%
+    {\bfseries 共同的出发点：ZF 加依赖选择公理}\\[2pt]
+    可分空间上的分析（第 22 章）\\
+    Borel 集与解析集的正则性质（第 25 章）\\
+    可数的环和域：极大理想、代数闭包（第 8 章）};
+  % ---------- left branch ----------
+  \node[box] (left) at (-3.75,4.1) {%
+    {\bfseries 第一种取舍：ZFC}\\[2pt]
+    关于任意结构的一般定理：\\
+    每个向量空间都有基，每个含单位元、\\
+    $1\neq0$ 的交换环都有极大理想，\\
+    Tychonoff 定理，Hahn--Banach 定理，\\
+    非主超滤子\\[3pt]
+    {\color{acmute}代价：不可测集，没有 Baire 性质\\
+    的集合，球的悖论分解}};
+  % ---------- right branch ----------
+  \node[box] (right) at (3.75,4.1) {%
+    {\bfseries 第二种取舍}\\[2pt]
+    每个实数集都可测，都有 Baire 性质\\
+    和完全集性质；形式 (b) 中以自然数\\
+    为招的每个无穷博弈都有一方必胜；\\
+    可加函数都是线性的\\[3pt]
+    {\color{acmute}代价：选择公理、超滤子引理、\\
+    Hahn--Banach 定理都不成立}};
+  % ---------- arrows ----------
+  \draw[up] (base.north) ++(-1.6,0) -- node[lbl, left=4pt, pos=0.45] {加选择公理} ($(left.south)+(0.9,0)$);
+  \draw[up] (base.north) ++(1.6,0) -- node[lbl, right=10pt, pos=0.42] {加上实数集都有\\正则性质的假设\\或决定性公理} ($(right.south)+(-0.9,0)$);
+  % ---------- contradiction ----------
+  \draw[draw=acmute, line width=1.4pt] (left.east) -- (right.west);
+  \node[lbl, fill=white, inner sep=2pt] at ($(left.east)!0.5!(right.west)$) {互相\\矛盾};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,61 @@
+\input{preamble.tex}
+% Example 5.7: X = {a, b, c}. Middle: four of the sixteen well-orders on
+% subsets of X, each read from left to right. Right: their order types
+% 0, 1, 2, 3, which form the ordinal 4. Bottom: there is no injection from 4
+% into X, since X has only three elements.
+\begin{document}
+\begin{tikzpicture}[
+  el/.style={pt},
+  ellab/.style={above=2pt, inner sep=1pt},
+  ordarr/.style={draw=acink, ->, line width=0.6pt},
+  typ/.style={rule, ->, line width=0.8pt},
+  hook/.style={{Hooks[right,length=4pt]}->, draw=acmute, line width=0.8pt},
+]
+  % ---------- the set X ----------
+  \draw[setbox] (-0.9,-0.4) rectangle (0.9,2.9);
+  \node[anchor=south west] at (-0.9,2.9) {$X$};
+  \foreach \p/\l in {(0,2.2)/a, (0,1.25)/b, (0,0.3)/c} {
+    \node[el] at \p {};
+    \node[anchor=west] at \p {\ $\l$};
+  }
+  % ---------- four well-ordered subsets ----------
+  \def\mx{3.0}
+  \node[anchor=south] at (\mx+0.7,3.25) {$X$ 的子集上的良序};
+  % row 0: the empty set
+  \node (r0) at (\mx+0.7,2.6) {$\varnothing$};
+  % row 1: {b}
+  \node[el] (b1) at (\mx+0.7,1.85) {};
+  \node[ellab] at (b1) {$b$};
+  % row 2: c before a
+  \node[el] (c2) at (\mx+0.2,1.0) {};
+  \node[el] (a2) at (\mx+1.2,1.0) {};
+  \node[ellab] at (c2) {$c$};
+  \node[ellab] at (a2) {$a$};
+  \draw[ordarr] (c2) -- (a2);
+  % row 3: c before a before b
+  \node[el] (c3) at (\mx-0.2,0.15) {};
+  \node[el] (a3) at (\mx+0.7,0.15) {};
+  \node[el] (b3) at (\mx+1.6,0.15) {};
+  \node[ellab] at (c3) {$c$};
+  \node[ellab] at (a3) {$a$};
+  \node[ellab] at (b3) {$b$};
+  \draw[ordarr] (c3) -- (a3);
+  \draw[ordarr] (a3) -- (b3);
+  \node[note, anchor=north] at (\mx+0.7,-0.25) {共 16 个，这里画出 4 个};
+  % ---------- the order types ----------
+  \def\ox{7.2}
+  \draw[tealbox] (\ox-0.45,-0.2) rectangle (\ox+0.45,2.95);
+  \foreach \y/\n in {2.6/0, 1.85/1, 1.0/2, 0.15/3}
+    \node[tealtext] (o\n) at (\ox,\y) {$\n$};
+  \node[anchor=south, tealtext] at (\ox,2.95) {$4=\{0,1,2,3\}$};
+  \draw[typ] (r0) -- (o0);
+  \draw[typ] (b1) ++(0.25,0) -- (o1);
+  \draw[typ] (a2) ++(0.25,0) -- (o2);
+  \draw[typ] (b3) ++(0.25,0) -- (o3);
+  \node[note, anchor=south] at (5.4,2.7) {序型};
+  % ---------- no injection from 4 into X ----------
+  \draw[hook] (\ox,-0.3) |- (0,-1.3) -- (0,-0.5);
+  \draw[draw=acink, line width=1.2pt] (3.45,-1.5) -- (3.75,-1.1);
+  \node[note, anchor=north] at (3.6,-1.45) {没有从 4 到 $X$ 的单射};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,48 @@
+% Figure for chapter 17: the Jech-Sochor embedding theorem. Left: the
+% permutation model U, with the set of atoms A at the bottom; the part from A
+% up to level gamma (P^gamma(A) cap U) is shaded. Right: a model N of ZF with
+% only the empty set at the bottom; the set A-hat of new sets replaces the
+% atoms; P^gamma(A-hat) in N is shaded. The map x -> x-hat is a bijection
+% between the shaded parts that preserves membership. Above, the models may differ.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  idx/.style={font=\footnotesize},
+]
+  % ---- left: U
+  \def\h{2.2}  % height of the shaded part
+  \fill[actealsoft] (-0.9,0) -- (0.9,0) -- (0.9+0.45*\h,\h) -- (-0.9-0.45*\h,\h) -- cycle;
+  \draw[acink] (-0.9,0) -- (-0.9-0.45*4.2,4.2);
+  \draw[acink] (0.9,0) -- (0.9+0.45*4.2,4.2);
+  \draw[acteal, line width=0.9pt] (-0.9-0.45*\h,\h) -- (0.9+0.45*\h,\h);
+  \draw[acink, line width=0.9pt] (-0.9,0) -- (0.9,0);
+  \foreach \x in {-0.7,-0.35,0,0.35,0.7}
+    \node[pt] at (\x, 0) {};
+  \node[idx, below=2pt] at (0,0) {原子组成的集合 $A$};
+  \node[tealtext, idx] at (0, 1.15) {$U\cap\mathcal{P}^\gamma(A)$};
+  \node[idx, anchor=east] at (-0.9-0.45*\h-0.1, \h) {第 $\gamma$ 层};
+  \node at (0, 4.55) {置换模型 $U$（$\mathrm{ZFA}$）};
+  \node[note, align=center] at (0, 3.25) {这以上\\可以不同};
+
+  % ---- right: N
+  \def\xo{7.6}   % x of the apex
+  \def\ya{1.0}   % height of A-hat
+  \draw[acink] (\xo,0) -- (\xo-0.6*4.2,4.2);
+  \draw[acink] (\xo,0) -- (\xo+0.6*4.2,4.2);
+  \node[pt] at (\xo, 0) {};
+  \node[idx, below=2pt] at (\xo, 0) {$\varnothing$};
+  \fill[actealsoft] (\xo-0.45,\ya) -- (\xo+0.45,\ya) -- (\xo+0.45+0.32*\h,\ya+\h) -- (\xo-0.45-0.32*\h,\ya+\h) -- cycle;
+  \draw[acteal, line width=0.9pt] (\xo-0.45-0.32*\h,\ya+\h) -- (\xo+0.45+0.32*\h,\ya+\h);
+  \draw[acink, line width=0.9pt] (\xo-0.45,\ya) -- (\xo+0.45,\ya);
+  \foreach \x in {-0.35,-0.175,0,0.175,0.35}
+    \node[pt, inner sep=1pt] at (\xo+\x, \ya) {};
+  \node[idx] at (\xo, \ya+0.32) {$\hat A$};
+  \node[tealtext, idx] at (\xo, \ya+1.45) {$\mathcal{P}^\gamma(\hat A)$};
+  \node at (\xo, 4.55) {ZF 的模型 $N$};
+  \node[note, align=center] at (\xo, 3.95) {这以上可以不同};
+
+  % ---- the map
+  \draw[->, line width=0.9pt] (1.9, 1.3) to[out=20, in=200] (\xo-0.7, 2.1);
+  \node[idx, align=center] at (4.3, 2.5) {$x\mapsto\hat x$\\双射，保持属于关系};
+\end{tikzpicture}
+\end{document}

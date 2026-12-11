@@ -1,0 +1,50 @@
+% The hierarchy of statements by complexity, simple at the bottom. Left column:
+% the level; right: an example from the chapter. The gray band (decidable up to
+% the second level of the analytical hierarchy) is where ZF proves whatever
+% ZFC + GCH proves: arithmetic by Theorem 27.3, the first two analytical levels
+% by Theorem 27.5. At the third level the axiom of constructibility starts to
+% matter. The top row speaks of arbitrary sets of reals or uncountable objects:
+% the dashed vermilion box needs the axiom of choice (a non-measurable set);
+% the ink box holds questions that ZFC itself does not decide.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  lvl/.style={draw=acink, rounded corners=3pt, minimum width=2.4cm, minimum height=0.62cm, inner sep=2pt, fill=white},
+  ex/.style={anchor=west, inner sep=1pt, align=left},
+]
+  \def\d{0.95}  % distance between rows
+  \def\R{9.35}  % right edge of the band
+  % gray band: where ZF proves what ZFC + GCH proves
+  \fill[acgraysoft, rounded corners=6pt] (-0.2,-0.5) rectangle (\R,4*\d+0.5);
+  \draw[acmute, rounded corners=6pt] (-0.2,-0.5) rectangle (\R,4*\d+0.5);
+  \node[note, anchor=north east] at (\R,-0.58) {灰色范围：ZFC 加 GCH 证明的，ZF 都能证明};
+  % rows
+  \node[lvl] at (1.2,0)    {可判定的命题};
+  \node[lvl] at (1.2,\d)   {$\Sigma^0_1$，$\Pi^0_1$};
+  \node[lvl] at (1.2,2*\d) {$\Sigma^0_n$，$\Pi^0_n$};
+  \node[lvl] at (1.2,3*\d) {$\Sigma^1_1$，$\Pi^1_1$};
+  \node[lvl] at (1.2,4*\d) {$\Sigma^1_2$，$\Pi^1_2$};
+  \node[lvl] at (1.2,5*\d+0.3) {$\Sigma^1_3$，$\Pi^1_3$};
+  \node at (1.2,6*\d+0.25) {$\vdots$};
+  \node[ex] at (2.65,0)    {$2^{61}-1$ 是素数};
+  \node[ex] at (2.65,\d)   {程序停机（$\Sigma^0_1$），Goldbach 猜想（$\Pi^0_1$）};
+  \node[ex] at (2.65,2*\d) {孪生素数猜想（$\Pi^0_2$）};
+  \node[ex] at (2.65,3*\d) {例 27.2 的树 $D$ 没有无穷枝（$\Pi^1_1$）};
+  \node[ex] at (2.65,4*\d) {每个可数交换环有极大理想（$\Pi^1_2$）};
+  \node[ex] at (2.65,5*\d+0.42) {每个实数都可构造（$\Pi^1_3$）};
+  \node[ex, note] at (2.65,5*\d+0.0) {可构造性公理证明它，ZF 不能（ZF 相容时）};
+  \node[ex, note] at (2.65,6*\d+0.25) {解析层级的更高层};
+  % braces: arithmetical statements (Theorem 27.3), first two levels (Theorem 27.5)
+  \draw[decorate, decoration={brace, amplitude=5pt, mirror}, acink]
+    (-0.4,2*\d+0.3) -- (-0.4,-0.3) node[midway, left=7pt, align=right, font=\footnotesize] {算术命题\\定理 27.3};
+  \draw[decorate, decoration={brace, amplitude=5pt, mirror}, acink]
+    (-0.4,4*\d+0.3) -- (-0.4,3*\d-0.3) node[midway, left=7pt, align=right, font=\footnotesize] {前两层\\定理 27.5};
+  % beyond the analytical hierarchy
+  \draw[acmute, dashed] (-0.2,6*\d+0.7) -- (\R,6*\d+0.7);
+  \node[note, anchor=south west] at (-0.15,6*\d+2.75) {解析层级之外：谈论任意实数集或不可数对象的命题};
+  \node[redbox, minimum width=3.3cm, minimum height=1.6cm, align=center, text=acink]
+    at (1.45,6*\d+1.95) {存在不可测集\\{\footnotesize 要用选择公理}};
+  \node[setbox, minimum width=5.6cm, minimum height=1.6cm, align=center]
+    at (6.5,6*\d+1.95) {连续统假设，Whitehead 问题，\\Calkin 代数的自同构\\{\footnotesize ZFC 相容时，ZFC 判定不了}};
+\end{tikzpicture}
+\end{document}

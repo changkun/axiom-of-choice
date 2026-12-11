@@ -1,0 +1,55 @@
+\input{preamble.tex}
+% Structure of the proof of Zorn's lemma from the well-ordering theorem, on
+% the proper subsets of {1,2,3}. (1) well-order P; (2) define C by recursion
+% along the well-order; (3) an upper bound u of C is maximal. Nothing is chosen
+% without a rule, so the figure has no vermilion.
+\begin{document}
+\begin{tikzpicture}[
+  cnum/.style={circle, draw=acink, inner sep=0pt, minimum size=12pt, font=\footnotesize},
+  stp/.style={anchor=west, font=\small},
+  taken/.style={circle, fill=acteal, draw=acteal, inner sep=0pt, minimum size=8pt},
+  skipped/.style={circle, fill=white, draw=acmute, line width=0.9pt, inner sep=0pt, minimum size=8pt},
+  el/.style={draw=acmute, text=acmute, rounded corners=3pt, fill=white, inner sep=3pt,
+    minimum height=17pt, minimum width=28pt},
+  inC/.style={draw=acteal, text=acink, fill=actealsoft, line width=1.4pt},
+]
+  % ---------- (1) and (2): the well-order and the recursion ----------
+  \node[cnum] (s1) at (-0.4,2.35) {1};
+  \node[stp] at ([xshift=2pt]s1.east) {把 $P$ 良序化：$p_0\prec p_1\prec\cdots\prec p_6$};
+  \node[cnum] (s2) at (-0.4,1.65) {2};
+  \node[stp] at ([xshift=2pt]s2.east) {沿良序递归定义 $C$：};
+  \node[stp, tealtext] at (-0.15,1.05)
+    {$p\in C$ 当且仅当 $p$ 大于 $C$ 中所有排在 $p$ 之前的元素};
+  \foreach \i/\s/\t in {0/{\{2\}}/taken, 1/{\varnothing}/skipped, 2/{\{1\}}/skipped,
+                        3/{\{2,3\}}/taken, 4/{\{1,2\}}/skipped, 5/{\{3\}}/skipped,
+                        6/{\{1,3\}}/skipped} {
+    \node (p\i) at (1.5*\i,0.3) {$p_{\i}$};
+    \node at (1.5*\i,-0.25) {$\s$};
+    \node[\t] (m\i) at (1.5*\i,-0.85) {};
+  }
+  \foreach \i [evaluate=\i as \j using int(\i+1)] in {0,...,5}
+    \node at ($(p\i)!0.5!(p\j)$) {$\prec$};
+  \node[note, anchor=north west] at (-0.6,-1.2)
+    {实心：取进 $C$；空心：跳过。结果 $C=\{\{2\},\{2,3\}\}$};
+  % ---------- (3): the chain C in the order <= ----------
+  \node[cnum] (s3) at (-0.4,-2.15) {3};
+  \node[stp] at ([xshift=2pt]s3.east) {$C$ 的上界是极大元};
+  \begin{scope}[xshift=2.2cm, yshift=-6.1cm]
+    \node[el]      (e)  at (0,0)     {$\varnothing$};
+    \node[el]      (1)  at (-1.9,1.5) {$\{1\}$};
+    \node[el, inC] (2)  at (0,1.5)    {$\{2\}$};
+    \node[el]      (3)  at (1.9,1.5)  {$\{3\}$};
+    \node[el]      (12) at (-1.9,3.0) {$\{1,2\}$};
+    \node[el]      (13) at (0,3.0)    {$\{1,3\}$};
+    \node[el, inC] (23) at (1.9,3.0)  {$\{2,3\}$};
+    \begin{scope}[on background layer]
+      \foreach \a/\b in {e/1, e/2, e/3, 1/12, 1/13, 2/12, 3/13, 3/23}
+        \draw[mute] (\a) -- (\b);
+      \draw[rule, hl] (2) -- (23);
+    \end{scope}
+    \node[tealtext, anchor=west] at ([xshift=6pt]23.east) {上界 $u=\{2,3\}$};
+  \end{scope}
+  \node[note, anchor=north west] at (4.85,-3.5)
+    {若 $v>u$，则 $v$ 大于 $C$ 的\\每个元素，$v$ 会被取进 $C$，\\矛盾};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,63 @@
+% The free group on the letters a and b, drawn as a tree out to reduced words
+% of length 2. The centre is the empty word. A step to the right writes a at
+% the end of the word, to the left a^{-1}, up b, down b^{-1}; a path never
+% turns back, so every node carries a reduced word, and the seventeen words
+% are all different. The second steps are shorter than the first, so the
+% branches do not meet. Every word is determined by its path: teal, solid.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  edge/.style={rule, line width=0.9pt},
+  w/.style={font=\footnotesize, inner sep=1.5pt},
+  stepl/.style={font=\footnotesize, text=acmute, inner sep=1pt},
+]
+  \def\L{2.6}  % length of a first step
+  \def\M{1.15} % length of a second step
+  % ---------- nodes ----------
+  \node[rulept] (e) at (0,0) {};
+  \node[rulept] (a)  at (\L,0) {};
+  \node[rulept] (A)  at (-\L,0) {};
+  \node[rulept] (b)  at (0,\L) {};
+  \node[rulept] (B)  at (0,-\L) {};
+  % second level: one letter more, never undoing the first
+  \node[rulept] (aa) at (\L+\M,0) {};
+  \node[rulept] (ab) at (\L,\M) {};
+  \node[rulept] (aB) at (\L,-\M) {};
+  \node[rulept] (AA) at (-\L-\M,0) {};
+  \node[rulept] (Ab) at (-\L,\M) {};
+  \node[rulept] (AB) at (-\L,-\M) {};
+  \node[rulept] (ba) at (\M,\L) {};
+  \node[rulept] (bA) at (-\M,\L) {};
+  \node[rulept] (bb) at (0,\L+\M) {};
+  \node[rulept] (Ba) at (\M,-\L) {};
+  \node[rulept] (BA) at (-\M,-\L) {};
+  \node[rulept] (BB) at (0,-\L-\M) {};
+  % ---------- edges ----------
+  \foreach \u/\v in {e/a,e/A,e/b,e/B,a/aa,a/ab,a/aB,A/AA,A/Ab,A/AB,b/ba,b/bA,b/bb,B/Ba,B/BA,B/BB}
+    \draw[edge] (\u) -- (\v);
+  % ---------- words, set off from their dots ----------
+  \def\o{0.16}
+  \node[w, anchor=north east] at ($(e)+(-0.06,-0.06)$) {空字};
+  \node[w, anchor=north west] at ($(a)+(0.06,-0.08)$) {$a$};
+  \node[w, anchor=north east] at ($(A)+(-0.06,-0.08)$) {$a^{-1}$};
+  \node[w, anchor=south west] at ($(b)+(0.08,0.06)$) {$b$};
+  \node[w, anchor=north west] at ($(B)+(0.08,-0.06)$) {$b^{-1}$};
+  \node[w, anchor=west] at ($(aa)+(\o,0)$) {$aa$};
+  \node[w, anchor=west] at ($(ab)+(\o,0)$) {$ab$};
+  \node[w, anchor=west] at ($(aB)+(\o,0)$) {$ab^{-1}$};
+  \node[w, anchor=east] at ($(AA)+(-\o,0)$) {$a^{-1}a^{-1}$};
+  \node[w, anchor=east] at ($(Ab)+(-\o,0)$) {$a^{-1}b$};
+  \node[w, anchor=east] at ($(AB)+(-\o,0)$) {$a^{-1}b^{-1}$};
+  \node[w, anchor=south] at ($(ba)+(0,\o)$) {$ba$};
+  \node[w, anchor=south] at ($(bA)+(0,\o)$) {$ba^{-1}$};
+  \node[w, anchor=south] at ($(bb)+(0,\o)$) {$bb$};
+  \node[w, anchor=north] at ($(Ba)+(0,-\o)$) {$b^{-1}a$};
+  \node[w, anchor=north] at ($(BA)+(0,-\o)$) {$b^{-1}a^{-1}$};
+  \node[w, anchor=north] at ($(BB)+(0,-\o)$) {$b^{-1}b^{-1}$};
+  % ---------- the letter written by each first step ----------
+  \node[stepl, above] at ($(e)!0.5!(a)$) {写 $a$};
+  \node[stepl, above] at ($(e)!0.5!(A)$) {写 $a^{-1}$};
+  \node[stepl, left]  at ($(e)!0.5!(b)$) {写 $b$};
+  \node[stepl, left]  at ($(e)!0.5!(B)$) {写 $b^{-1}$};
+\end{tikzpicture}
+\end{document}

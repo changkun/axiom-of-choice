@@ -1,0 +1,43 @@
+% The construction tree of phi(x): forall y (y in x -> exists z (z in y)).
+% Thin teal curves bind each occurrence of y and z to its quantifier; the one
+% occurrence of x has no quantifier and is underlined in gray as free.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  sym/.style={inner sep=0pt, anchor=base west},
+  inner/.style={inner sep=3pt},
+  leaf/.style={inner sep=3pt},
+  edge/.style={draw=acink, shorten <=1pt, shorten >=1pt},
+  bind/.style={draw=acteal, line width=0.45pt, shorten <=1.5pt, shorten >=1pt},
+]
+  % the formula
+  \node at (0,1.05) {$\varphi(x)\colon\ \forall y\,(y\in x\to\exists z\,(z\in y))$};
+  % inner nodes
+  \node[inner] (all) at (0,0)      {$\forall y$};
+  \node[inner] (imp) at (0,-1.4)   {$\to$};
+  \node[inner] (ex)  at (3.05,-2.8) {$\exists z$};
+  % leaf y in x, one node per symbol, centred on the symbol in
+  \node[inner sep=0pt, anchor=base] (lin) at (-3.05,-2.87) {${}\in{}$};
+  \node[inner sep=0pt, anchor=base east] (ly) at (lin.base west) {$y$};
+  \node[sym] (lx)  at (lin.base east) {$x$};
+  \node[leaf, fit=(ly) (lin) (lx)] (L) {};
+  % leaf z in y
+  \node[inner sep=0pt, anchor=base] (rin) at (3.05,-4.2) {${}\in{}$};
+  \node[inner sep=0pt, anchor=base east] (rz) at (rin.base west) {$z$};
+  \node[sym] (ry)  at (rin.base east) {$y$};
+  \node[leaf, fit=(rz) (rin) (ry)] (R) {};
+  % tree edges
+  \draw[edge] (all) -- (imp);
+  \draw[edge] (imp) -- (L);
+  \draw[edge] (imp) -- (ex);
+  \draw[edge] (ex) -- (R);
+  % binding links
+  \draw[bind] (ly.north) .. controls (-3.45,-0.85) and (-1.75,0) .. (all.west)
+    node[pos=0.33, left, tealtext, font=\footnotesize, inner sep=5pt] {约束};
+  \draw[bind] (ry.north) .. controls (3.8,-2.95) and (3.7,0) .. (all.east);
+  \draw[bind] (rz.north) .. controls (2.6,-3.4) and (2.3,-2.8) .. (ex.west);
+  % the free occurrence of x
+  \draw[draw=acmute, line width=0.8pt] ([yshift=-2.2pt]lx.base west) -- ([yshift=-2.2pt]lx.base east);
+  \node[note, anchor=north, inner sep=1pt] at ([yshift=-4pt]lx.base) {自由};
+\end{tikzpicture}
+\end{document}

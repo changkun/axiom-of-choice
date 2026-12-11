@@ -1,0 +1,35 @@
+% Figure for chapter 13: the proof of theorem 13.3 (Ramsey's theorem on the
+% natural numbers). Row n is the infinite set S_n, drawn on the numbers 0 to
+% 15; its least element a_n is teal (fixed by the rule "take the least").
+% S_{n+1} keeps those x > a_n whose pair {a_n, x} has the colour rho_n, the
+% least colour for which this set is infinite. The concrete sets are only an
+% illustration; the colouring itself is not drawn.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  lab/.style={inner sep=1.5pt},
+]
+  \def\s{0.48}   % distance between two consecutive numbers
+  \def\dy{0.9}   % distance between two rows
+  % the numbers under the first row
+  \foreach \k in {0,...,15}
+    \node[font=\footnotesize, text=acmute] at ({\k*\s}, 0.42) {$\k$};
+  % rows: index / least element / other elements / colour
+  \foreach \n/\a/\rest/\c in {
+      0/0/{1,2,3,4,5,6,7,8,9,10,11,12,13,14,15}/1,
+      1/2/{3,5,7,8,11,12,14}/2,
+      2/5/{7,11,14}/1,
+      3/7/{14}/1} {
+    \node[anchor=east] at (-0.35, {-\n*\dy}) {$S_{\n}$};
+    \foreach \k in \rest \node[pt] at ({\k*\s}, {-\n*\dy}) {};
+    \node[rulept] (a\n) at ({\a*\s}, {-\n*\dy}) {};
+    \node[lab, anchor=north, tealtext] at (a\n.south) {$a_{\n}$};
+    \node[anchor=west] at ({15.6*\s}, {-\n*\dy}) {$\cdots$};
+    \node[anchor=west] at ({17.3*\s}, {-\n*\dy}) {$\rho_{\n}=\c$};
+  }
+  \node at ({7*\s}, {-3.78*\dy}) {$\vdots$};
+  % what the rows say
+  \node[anchor=west, note] at (-0.9, {-4.35*\dy}) {$S_{n+1}$：$S_n$ 中大于 $a_n$、并且与 $a_n$ 配对的颜色是 $\rho_n$ 的数};
+  \node[anchor=west, tealtext, font=\footnotesize] at (-0.9, {-4.95*\dy}) {$n<m$ 时 $\{a_n,a_m\}$ 的颜色是 $\rho_n$；$H$ 由 $\rho_n$ 取同一个值的 $a_n$ 组成};
+\end{tikzpicture}
+\end{document}

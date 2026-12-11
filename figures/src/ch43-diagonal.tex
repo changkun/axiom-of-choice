@@ -1,0 +1,51 @@
+% The diagonal family of Example 43.1: A_e = {0,1} minus the output of
+% program e on input e. One row per e; the left cell is 0, the right cell 1.
+% A cell removed because program e outputs that number on input e is gray
+% and crossed. The least remaining number in each row is a teal dot: the
+% choice function c given by a formula. The outputs shown are an
+% illustration. Bottom row: if a program f picked a remaining cell in every
+% row, f is program e0, and in row e0 the crossed cell is f's own pick.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  cell/.style={draw=acink, minimum width=0.9cm, minimum height=0.62cm, inner sep=0pt},
+  gone/.style={cell, fill=acgraysoft, draw=acmute},
+  lab/.style={font=\footnotesize, anchor=east},
+  outtxt/.style={note, anchor=west},
+]
+  \def\xa{1.0}\def\xb{2.0}
+  % header
+  \node[font=\footnotesize] at (\xa,0.75) {$0$};
+  \node[font=\footnotesize] at (\xb,0.75) {$1$};
+  \node[note, anchor=west] at (2.75,0.75) {第 $e$ 个程序在输入 $e$ 上};
+  % rows: e / removed cell (0, 1 or none) / teal dot column / text
+  \foreach \e/\rm/\dot/\txt in {0/1/a/输出 $1$, 1/n/a/不停机, 2/0/b/输出 $0$, 3/n/a/输出 $7$, 4/0/b/输出 $0$, 5/1/a/输出 $1$} {
+    \pgfmathsetmacro{\y}{-0.75*\e}
+    \node[lab] at (0.35,\y) {$e=\e$};
+    \node[cell] (a\e) at (\xa,\y) {};
+    \node[cell] (b\e) at (\xb,\y) {};
+    \if\rm0
+      \node[gone] at (\xa,\y) {};
+      \draw[acmute] (\xa-0.45,\y-0.31) -- (\xa+0.45,\y+0.31) (\xa-0.45,\y+0.31) -- (\xa+0.45,\y-0.31);
+    \fi
+    \if\rm1
+      \node[gone] at (\xb,\y) {};
+      \draw[acmute] (\xb-0.45,\y-0.31) -- (\xb+0.45,\y+0.31) (\xb-0.45,\y+0.31) -- (\xb+0.45,\y-0.31);
+    \fi
+    \if\dot a \node[rulept] at (\xa,\y) {}; \fi
+    \if\dot b \node[rulept] at (\xb,\y) {}; \fi
+    \node[outtxt] at (2.75,\y) {\txt};
+  }
+  \node at (1.5,-4.42) {$\vdots$};
+  % the row of a hypothetical program f
+  \pgfmathsetmacro{\y}{-5.65}
+  \node[lab] at (0.35,\y) {$e=e_0$};
+  \node[cell] at (\xa,\y) {};
+  \node[gone] at (\xb,\y) {};
+  \draw[acmute] (\xb-0.45,\y-0.31) -- (\xb+0.45,\y+0.31) (\xb-0.45,\y+0.31) -- (\xb+0.45,\y-0.31);
+  \node[instpt] at (\xb,\y) {};
+  \node[outtxt] at (2.75,\y+0.12) {假如 $f$ 是第 $e_0$ 个程序，};
+  \node[outtxt] at (2.75,\y-0.3) {它在这一行取的 $f(e_0)$ 恰被划去};
+  \draw[mute] (-0.6,-4.95) -- (6.6,-4.95);
+\end{tikzpicture}
+\end{document}

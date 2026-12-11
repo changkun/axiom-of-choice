@@ -1,0 +1,42 @@
+\input{preamble.tex}
+% Partial choice functions for A_1 = {a,b}, A_2 = {c,d}, ordered by
+% extension. Rows by the size of the domain; the top row holds the maximal
+% elements, the choice functions defined on all of I. One chain is heavy.
+\begin{document}
+\begin{tikzpicture}[
+  el/.style={draw=acink, rounded corners=3pt, fill=white, inner sep=2.6pt,
+    minimum height=17pt, minimum width=28pt},
+  inchain/.style={line width=1.5pt},
+  maxel/.style={double=white, double distance=1.5pt, line width=0.7pt},
+  maxinchain/.style={double=white, double distance=1.5pt, line width=1.2pt},
+  edge/.style={draw=acink},
+  rowlabel/.style={font=\small, text=acmute},
+]
+  \def\dx{2.62}
+  \node[el, inchain]    (e)  at (0,0)          {$\varnothing$};
+  \node[el, inchain]    (a)  at (-1.5*\dx,2.1) {$\{1\mapsto a\}$};
+  \node[el]             (c)  at (-0.5*\dx,2.1) {$\{2\mapsto c\}$};
+  \node[el]             (d)  at (0.5*\dx,2.1)  {$\{2\mapsto d\}$};
+  \node[el]             (b)  at (1.5*\dx,2.1)  {$\{1\mapsto b\}$};
+  \node[el, maxinchain] (ac) at (-1.5*\dx,4.2) {$\{1\mapsto a,2\mapsto c\}$};
+  \node[el, maxel]      (ad) at (-0.5*\dx,4.2) {$\{1\mapsto a,2\mapsto d\}$};
+  \node[el, maxel]      (bc) at (0.5*\dx,4.2)  {$\{1\mapsto b,2\mapsto c\}$};
+  \node[el, maxel]      (bd) at (1.5*\dx,4.2)  {$\{1\mapsto b,2\mapsto d\}$};
+  \begin{scope}[on background layer]
+    \foreach \x in {c,d,b} \draw[edge] (e) -- (\x);
+    \foreach \x/\y in {a/ad, c/ac, c/bc, d/ad, d/bd, b/bc, b/bd}
+      \draw[edge] (\x) -- (\y);
+    \draw[edge, inchain] (e) -- (a);
+    \draw[edge, inchain] (a) -- (ac);
+  \end{scope}
+  % domain sizes in the left margin
+  \node[rowlabel, align=center, anchor=south] at (-5.65,4.75) {定义域\\的大小};
+  \foreach \y/\n in {0/0, 2.1/1, 4.2/2}
+    \node[rowlabel] at (-5.65,\y) {$\n$};
+  % notes
+  \node[anchor=south] at (0,4.85) {极大元：定义在整个 $I$ 上的选择函数};
+  \node[note, anchor=north, align=center] at (0,-0.55)
+    {粗线：一条链 $\varnothing\subset\{1\mapsto a\}\subset\{1\mapsto a,2\mapsto c\}$\\
+     $I=\{1,2\}$，$A_1=\{a,b\}$，$A_2=\{c,d\}$};
+\end{tikzpicture}
+\end{document}

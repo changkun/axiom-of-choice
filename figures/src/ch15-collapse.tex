@@ -1,0 +1,51 @@
+% The Mostowski collapse of a small structure (Theorem 15.6). Left: four
+% elements a, b, c, d; an arrow from x to y means x E y: a E b, a E c, b E c,
+% b E d. The relation is well-founded and different elements have different
+% sets of elements. Right: the collapse, a transitive set whose arrows are
+% true membership; a, b, c, d go to the empty set, {empty}, {empty,{empty}}
+% and {{empty}}. pi is determined by the recursion pi(x) = {pi(y) : y E x}
+% (teal).
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  karr/.style={->, draw=acink, shorten <=2.5pt, shorten >=3pt},
+  tarr/.style={->, rule, shorten <=2.5pt, shorten >=3pt},
+  lab/.style={inner sep=2pt},
+  frame/.style={rounded corners=6pt, line width=0.9pt},
+]
+  % ---------- left: (M,E) ----------
+  \draw[frame, draw=acink] (0,0) rectangle (3.6,3.9);
+  \node[anchor=south west] at (0,3.95) {结构 $(M,E)$};
+  \node[pt] (a) at (1.8,0.6) {};
+  \node[pt] (b) at (0.9,1.9) {};
+  \node[pt] (c) at (1.8,3.2) {};
+  \node[pt] (d) at (0.6,3.2) {};
+  \node[lab, right=2pt] at (a) {$a$};
+  \node[lab, left=2pt] at (b) {$b$};
+  \node[lab, right=2pt] at (c) {$c$};
+  \node[lab, left=2pt] at (d) {$d$};
+  \draw[karr] (a) -- (b);
+  \draw[karr] (a) to[bend right=20] (c);
+  \draw[karr] (b) -- (c);
+  \draw[karr] (b) -- (d);
+  % ---------- the map ----------
+  \draw[->, rule, line width=1pt] (4.0,1.95) -- (5.2,1.95) node[midway, above, tealtext] {$\pi$};
+  % ---------- right: the transitive set ----------
+  \begin{scope}[xshift=5.6cm]
+    \draw[frame, draw=acteal, fill=actealsoft] (0,0) rectangle (4.6,3.9);
+    \node[anchor=south west, tealtext] at (0,3.95) {传递集 $N$};
+    \node[rulept] (A) at (2.0,0.6) {};
+    \node[rulept] (B) at (1.1,1.9) {};
+    \node[rulept] (C) at (2.0,3.2) {};
+    \node[rulept] (D) at (0.8,3.2) {};
+    \node[lab, right=2pt] at (A) {$\varnothing$};
+    \node[lab, left=2pt] at (B) {$\{\varnothing\}$};
+    \node[lab, right=2pt] at (C) {$\{\varnothing,\{\varnothing\}\}$};
+    \node[lab, above=2pt] at (D) {$\{\{\varnothing\}\}$};
+    \draw[tarr] (A) -- (B);
+    \draw[tarr] (A) to[bend right=20] (C);
+    \draw[tarr] (B) -- (C);
+    \draw[tarr] (B) -- (D);
+  \end{scope}
+\end{tikzpicture}
+\end{document}

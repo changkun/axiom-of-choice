@@ -1,0 +1,42 @@
+% Sentences of set theory sorted by the level of the cumulative hierarchy they
+% speak about (Koellner's picture): V_omega (natural numbers, arithmetic),
+% V_{omega+1} (reals), V_{omega+2} (sets of reals). On the right, one example
+% per level and what is known about it; the axiom of choice speaks about all
+% sets and is written at the top of the cone. Ink and gray only: nothing here
+% is a choice made without a rule.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  ex/.style={anchor=west, align=left, inner sep=1pt},
+  lev/.style={anchor=east, align=right, inner sep=1pt, font=\small},
+]
+  \def\H{6.2}   % height of the cone
+  \def\W{2.5}   % half-width at the top
+  \def\ya{1.3}  % V_omega
+  \def\yb{2.75} % V_{omega+1}
+  \def\yc{4.2}  % V_{omega+2}
+  \def\xr{3.5}  % x of the examples
+  \def\xl{-3.0} % x of the level names
+  % ---------- the cone ----------
+  \fill[acgraysoft] (0,0) -- (-\W,\H) -- (\W,\H) -- cycle;
+  \draw[line width=1pt] (-\W,\H) -- (0,0) -- (\W,\H);
+  \draw[mute] (-\W,\H) -- (\W,\H);
+  % ---------- the three levels ----------
+  \foreach \y in {\ya,\yb,\yc} {
+    \pgfmathsetmacro{\w}{\W*\y/\H}
+    \draw[line width=0.9pt] (-\w,\y) -- (\w,\y);
+    \draw[mute] (\w,\y) -- (\xr-0.1,\y);
+    \draw[mute] (-\w,\y) -- (\xl+0.1,\y);
+  }
+  \node[lev] at (\xl,\ya) {第 $\omega$ 层\\ 自然数};
+  \node[lev] at (\xl,\yb) {第 $\omega+1$ 层\\ 实数};
+  \node[lev] at (\xl,\yc) {第 $\omega+2$ 层\\ 实数集};
+  % ---------- the examples ----------
+  \node[ex] at (\xr,\ya) {$\mathrm{Con}(\mathrm{ZFC})$，算术命题\\ {\footnotesize\color{acmute}选择公理和力迫法都不改变它的真假}};
+  \node[ex] at (\xr,\yb) {每个射影集都 Lebesgue 可测\\ {\footnotesize\color{acmute}ZFC 不能判定（假设不可达基数相容）；大基数公理判定它成立}};
+  \node[ex] at (\xr,\yc) {$\mathrm{CH}$\\ {\footnotesize\color{acmute}ZFC 不能判定；大基数公理也不能判定（假设它们相容）}};
+  % ---------- the top ----------
+  \node[align=center] at (0,\H-0.75) {选择公理\\ {\footnotesize\color{acmute}谈论全体集合}};
+  \node[note, anchor=north] at (0,-0.08) {$V_0=\varnothing$};
+\end{tikzpicture}
+\end{document}

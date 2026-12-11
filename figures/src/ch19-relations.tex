@@ -1,0 +1,39 @@
+% Chapter 19, section 19.7: the models of the chapter arranged by the
+% consistency assumption they need. Bottom layer (consistency of ZF): the basic
+% Cohen model, the Shelah model with the Baire property, the Feferman-Levy
+% model. Middle layer (an inaccessible cardinal): the Solovay model. Top layer
+% (a proper class of strongly compact cardinals): the Gitik model. Gray lines
+% with notes say what two models share or how they differ. Ink and gray only.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  model/.style={draw=acink, rounded corners=3pt, align=center, font=\small, inner sep=4pt, minimum width=2.4cm, minimum height=0.95cm, fill=white},
+  layer/.style={note, align=right, anchor=east},
+  rel/.style={draw=acmute},
+  rnote/.style={note, align=center, inner sep=1.5pt},
+]
+  \def\ya{0}
+  \def\yb{2.6}
+  \def\yc{5.2}
+  \def\xa{1.5}
+  \def\xb{4.75}
+  \def\xc{8.0}
+  % ---------- layers ----------
+  \foreach \y in {1.3,3.9}
+    \draw[mute, dashed, line width=0.5pt] (-1.95,\y) -- (9.25,\y);
+  \node[layer] at (-0.1,\ya) {ZF 相容};
+  \node[layer] at (-0.1,\yb) {ZFC 加一个\\不可达基数相容};
+  \node[layer] at (-0.1,\yc) {ZFC 加一真类\\强紧基数相容};
+  % ---------- models ----------
+  \node[model] (C) at (\xa,\ya) {基本 Cohen 模型};
+  \node[model] (B) at (\xb,\ya) {Shelah 的\\Baire 性质模型};
+  \node[model] (F) at (\xc,\ya) {Feferman–Lévy\\模型};
+  \node[model] (S) at (\xb,\yb) {Solovay 模型};
+  \node[model] (G) at (\xc,\yc) {Gitik 模型};
+  % ---------- relations ----------
+  \draw[rel] (B) -- node[rnote, fill=white, pos=0.52] {都满足依赖选择公理\\每个实数集都有 Baire 性质} (S);
+  \node[rnote, anchor=east] at ([xshift=-0.2cm]S.west) {再要每个实数集都可测\\就需要不可达基数\\（Shelah）};
+  \draw[rel] (F) -- node[rnote, fill=white, pos=0.5] {$\omega_1$ 奇异\\推广为所有\\不可数阿列夫\\都奇异} (G);
+  \draw[rel] (C.south) to[bend right=30] node[rnote, below=1pt, pos=0.5] {前者满足超滤子引理而可数选择公理不成立，后者相反} (B.south);
+\end{tikzpicture}
+\end{document}

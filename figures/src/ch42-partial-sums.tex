@@ -1,0 +1,40 @@
+% Bostrom's Example 8 compared by a non-principal ultrafilter. World w is all
+% 0 (teal line at height 0). World w' has values 1,-2,1,1,-2,1,...; its partial
+% sums 1,-1,0,1,-1,0,... are teal dots. The indices with remainder 0, 1, 2 mod 3
+% lie at heights 1, -1, 0; each class is boxed in vermilion dashes: exactly one
+% class belongs to the ultrafilter, and no rule says which.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  num/.style={font=\footnotesize, text=acmute},
+]
+  \def\dx{0.62}
+  \def\sy{1.1}
+  % axes: n along the bottom, partial sums upward
+  \draw[acmute, ->] (-0.4, -1.55*\sy) -- (11.8*\dx, -1.55*\sy) node[right, num] {$n$};
+  \draw[acmute, ->] (-0.4, -1.55*\sy) -- (-0.4, 1.6*\sy) node[above, num] {部分和};
+  \foreach \v/\t in {1/1, 0/0, -1/-1}
+    \node[num, anchor=east] at (-0.45, \v*\sy) {$\t$};
+  \foreach \n in {0,...,11}
+    \node[num] at (\n*\dx, -1.8*\sy) {$\n$};
+  % world w: all partial sums 0
+  \draw[rule, line width=1.1pt] (0, 0) -- (11.3*\dx, 0);
+  \node[tealtext, font=\footnotesize, anchor=west] at (-0.2, -0.47*\sy) {第一个世界：部分和都是 0};
+  % world w': partial sums 1, -1, 0 repeating
+  \foreach \n in {0,...,11} {
+    \pgfmathtruncatemacro{\r}{mod(\n,3)}
+    \ifnum\r=0 \def\h{1}\fi
+    \ifnum\r=1 \def\h{-1}\fi
+    \ifnum\r=2 \def\h{0}\fi
+    \node[rulept] at (\n*\dx, \h*\sy) {};
+  }
+  % the three classes
+  \draw[redbox, fill=none] (-0.25, 0.75*\sy) rectangle (11.3*\dx, 1.25*\sy);
+  \draw[redbox, fill=none] (0.35, -1.25*\sy) rectangle (11.3*\dx, -0.75*\sy);
+  \draw[redbox, fill=none] (0.95, -0.22*\sy) rectangle (11.3*\dx, 0.22*\sy);
+  \node[redtext, font=\footnotesize, anchor=west] at (11.6*\dx, 1*\sy) {余 0：大于 0};
+  \node[redtext, font=\footnotesize, anchor=west] at (11.6*\dx, 0) {余 2：等于 0};
+  \node[redtext, font=\footnotesize, anchor=west] at (11.6*\dx, -1*\sy) {余 1：小于 0};
+  \node[redtext, font=\footnotesize, anchor=north] at (5.5*\dx, -2.05*\sy) {三类下标恰有一类属于超滤子，是哪一类没有规则可依};
+\end{tikzpicture}
+\end{document}

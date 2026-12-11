@@ -1,0 +1,8 @@
+node_modules/
+_site/
+.cache/
+.DS_Store
+__pycache__/
+figures/en/src/
+figures/en/data/
+figures/en/gen/

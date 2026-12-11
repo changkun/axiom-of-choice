@@ -1,0 +1,118 @@
+# The consequences of the ultrafilter lemma registered in
+# book/implications.toml, with the box of app01-main they hang from. A solid
+# arrow is left out when solid arrows already connect its ends, a dashed one
+# when any arrows do. A one-headed arrow says nothing about its converse;
+# book/app01.md lists the converses the chapters refute.
+# Strings holding TeX are literal strings ('...').
+kind = "relgraph"
+
+[graph]
+nodesep = 0.15   # cm between neighbouring nodes of a rank
+ranksep = 0.7    # cm between ranks
+
+[legend]
+full = '书中给出完整证明'
+idea = '书中没有给出完整证明'
+
+[[node]]
+id = "UL"
+label = '超滤子引理\\布尔素理想定理\\紧致性定理等'
+rank = 0
+
+[[node]]
+id = "HALL"
+label = 'Hall 婚姻定理\\有限集组成的族'
+theorem = "定理 13.10"
+rank = 1
+
+[[node]]
+id = "ACL"
+label = '代数闭包的\\存在与唯一'
+theorem = "定理 7.15"
+rank = 1
+
+[[node]]
+id = "ULS"
+label = '向上的\\Löwenheim–Skolem\\定理'
+theorem = "定理 12.6"
+rank = 1
+
+[[node]]
+id = "HB"
+label = 'Hahn–Banach\\定理'
+theorem = "定理 7.14"
+rank = 1
+
+[[node]]
+id = "SC"
+label = 'Stone–Čech\\紧化的存在'
+theorem = "定理 9.2"
+rank = 2
+
+[[node]]
+id = "NPU"
+label = '$\mathbb{N}$ 上存在\\非主超滤子'
+theorem = "定理 12.2"
+rank = 2
+
+[[node]]
+id = "BL"
+label = '存在\\Banach 极限'
+theorem = "定理 9.4"
+rank = 2
+
+[[node]]
+id = "FAPN"
+label = '$\mathbb{N}$ 上存在在有限集上\\取 0 的有限可加概率测度'
+theorem = "定义 41.2"
+rank = 3
+
+[[edge]]
+from = "UL"
+to = "HALL"
+proof = "idea"
+
+[[edge]]
+from = "UL"
+to = "ACL"
+proof = "idea"
+
+[[edge]]
+from = "UL"
+to = "SC"
+proof = "full"
+
+[[edge]]
+from = "UL"
+to = "HB"
+proof = "idea"
+
+[[edge]]
+from = "UL"
+to = "ULS"
+proof = "idea"
+
+[[edge]]
+from = "HB"
+to = "BL"
+proof = "full"
+
+[[edge]]
+from = "ULS"
+to = "NPU"
+proof = "full"
+
+[[edge]]
+from = "BL"
+to = "FAPN"
+proof = "full"
+
+[[edge]]
+from = "NPU"
+to = "FAPN"
+proof = "full"
+
+[[edge]]
+from = "UL"
+to = "NPU"
+proof = "full"

@@ -1,0 +1,53 @@
+% Figure for chapter 26 (图 26.2): the successive approximation in the proof of
+% the Kuratowski–Ryll-Nardzewski theorem (定理 26.7), for one fixed t.
+% F(t) is a closed set in the plane, here the union of two closed disks
+% (centres (2.73,1.56) and (3.19,1.61), radii 0.36 and 0.30), drawn gray.
+% The dense sequence lists the points of the grids of mesh 1, 1/2, 1/4, ...
+% level by level, each level row by row from (0,0); only the points with
+% integer coordinates are drawn, as small gray dots. Running the rule of the
+% proof on this data gives x_0 = (2,1) (index 7, radius 1), x_1 = (3,1)
+% (index 8, radius 1/2) and x_2 = (2.5,1) (index 37, radius 1/4); the limit
+% f(t) lies at about (2.547,1.25), on the edge of F(t). These were computed
+% with a short script; every centre and circle is determined by the rule
+% "least index", so they are teal and solid.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[x=2.6cm, y=2.6cm,
+  ring/.style={rule, line width=0.9pt},
+  radius/.style={font=\footnotesize, text=acteal, inner sep=1pt},
+  grid/.style={circle, fill=acmute, draw=acmute, inner sep=0.9pt},
+]
+  % F(t): two overlapping closed disks; fill both, then draw only the outer arcs
+  \fill[acgraysoft] (2.73,1.56) circle (0.36);
+  \fill[acgraysoft] (3.19,1.61) circle (0.30);
+  \begin{scope}[even odd rule]
+    \clip (2.3,1.1) rectangle (3.6,2.0) (3.19,1.61) circle (0.30);
+    \draw[acink] (2.73,1.56) circle (0.36);
+  \end{scope}
+  \begin{scope}[even odd rule]
+    \clip (2.3,1.1) rectangle (3.6,2.0) (2.73,1.56) circle (0.36);
+    \draw[acink] (3.19,1.61) circle (0.30);
+  \end{scope}
+  \node at (3.33,2.06) {$F(t)$};
+
+  % the terms of the dense sequence with integer coordinates
+  \foreach \a in {1,2,3,4} \foreach \b in {0,1,2}
+    \node[grid] at (\a,\b) {};
+
+  % the three balls chosen by the rule
+  \draw[ring] (2,1) circle (1);
+  \draw[ring] (3,1) circle (0.5);
+  \draw[ring] (2.5,1) circle (0.25);
+  \node[radius, anchor=south east] at ({2-0.72},{1+0.72}) {半径 $1$};
+  \node[radius, anchor=west] at (3.52,0.78) {半径 $1/2$};
+  \node[radius, anchor=north east] at (2.33,0.81) {半径 $1/4$};
+
+  % their centres and the limit
+  \node[rulept, label={[tealtext, inner sep=1pt]above left:$x_0$}] at (2,1) {};
+  \node[rulept, label={[tealtext, inner sep=1pt]below right:$x_1$}] at (3,1) {};
+  \node[rulept, label={[tealtext, inner sep=1pt]left:$x_2$}] at (2.5,1) {};
+  \node[rulept, inner sep=2.4pt] (lim) at (2.547,1.25) {};
+  \node[tealtext, anchor=south east, inner sep=1pt] (limlabel) at (2.27,1.52) {$f(t)$};
+  \draw[rule, line width=0.5pt] (limlabel.south east) -- (lim);
+\end{tikzpicture}
+\end{document}

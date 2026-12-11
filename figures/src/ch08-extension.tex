@@ -1,0 +1,39 @@
+\input{preamble.tex}
+% Left: the extension problem behind injectivity (Definition 8.5). A is a
+% subgroup of B, f: A -> D is given, g: B -> D is sought (vermilion dashed:
+% in general found only by choices). Right: Example 8.6. Q/Z as a circle of
+% circumference 1; the given value f(2) = 1/2 (teal) and the two solutions
+% e = 1/4, 3/4 of 2e = 1/2 (vermilion squares), one of which g(1) must be.
+\begin{document}
+\begin{tikzpicture}[
+  obj/.style={font=\normalsize, inner sep=3pt},
+]
+  % ---------- left: the diagram ----------
+  \node[obj] (A) at (0,2.2) {$A$};
+  \node[obj] (B) at (2.8,2.2) {$B$};
+  \node[obj] (D) at (0,0) {$D$};
+  \draw[{Hooks[right]}->, draw=acink] (A) -- node[above, font=\footnotesize] {包含} (B);
+  \draw[->, draw=acink] (A) -- node[left, font=\small] {$f$} (D);
+  \draw[->, draw=acred, dashed, line width=1.1pt] (B) -- node[below right, text=acred, font=\small] {$g$} (D);
+  \node[note, anchor=north, align=center] at (1.4,-0.45) {要求 $g$ 在 $A$ 上等于 $f$};
+  % ---------- right: Q/Z as a circle ----------
+  \begin{scope}[xshift=6.6cm, yshift=1.1cm]
+    \def\r{1.35}
+    \draw[draw=acink] (0,0) circle (\r);
+    % positions: t in Q/Z at angle 90 - 360 t (0 at the top, clockwise)
+    \foreach \t/\l in {0/0} {
+      \fill[acink] ({90-360*\t}:\r) circle (1.6pt);
+      \node[font=\footnotesize, anchor=south] at ({90-360*\t}:{\r+0.08}) {$0$};
+    }
+    \node[rulept] (h) at (-90:\r) {};
+    \node[tealtext, font=\footnotesize, anchor=north] at ([yshift=-3pt]h.south) {$f(2)=\tfrac12$};
+    \node[pickpt] (q1) at (0:\r) {};
+    \node[pickpt] (q3) at (180:\r) {};
+    \node[redtext, font=\footnotesize, anchor=west] at ([xshift=4pt]q1.east) {$\tfrac14$};
+    \node[redtext, font=\footnotesize, anchor=east] at ([xshift=-4pt]q3.west) {$\tfrac34$};
+    \draw[->, mute, densely dotted, line width=0.8pt] (q1) to[bend left=18] node[pos=0.5, left, font=\scriptsize, text=acmute] {$\times2$} (h);
+    \draw[->, mute, densely dotted, line width=0.8pt] (q3) to[bend right=18] node[pos=0.5, right, font=\scriptsize, text=acmute] {$\times2$} (h);
+    \node[font=\small, anchor=south] at (0,{\r+0.5}) {$\mathbb{Q}/\mathbb{Z}$：$2e=\tfrac12$ 有两个解};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

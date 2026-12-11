@@ -1,0 +1,82 @@
+% The tree of positions of an infinite game on the natural numbers, moves 0
+% and 1 drawn. A strategy sigma for I keeps one edge at each position where I
+% moves (teal); at positions where II moves every edge is kept (ink). The
+% positions consistent with sigma are ink, the others gray; one play following
+% sigma is drawn heavy.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  nd/.style={circle, fill=acink, draw=acink, inner sep=1.4pt},
+  gnd/.style={circle, fill=acmute, draw=acmute, inner sep=1.1pt},
+  lab/.style={font=\footnotesize, inner sep=1pt},
+  glab/.style={font=\footnotesize, inner sep=1pt, text=acmute},
+  lev/.style={anchor=east, font=\small},
+]
+  \def\h{1.25}
+  % ---------- positions ----------
+  \node[nd]  (r)    at (0,0) {};
+  \node[nd]  (a)    at (-2.2,-\h) {};
+  \node[gnd] (b)    at (3.0,-\h) {};
+  \node[nd]  (a0)   at (-3.6,-2*\h) {};
+  \node[nd]  (a1)   at (-0.8,-2*\h) {};
+  \node[gnd] (b0)   at (2.4,-2*\h) {};
+  \node[gnd] (b1)   at (3.6,-2*\h) {};
+  \node[gnd] (a00)  at (-4.5,-3*\h) {};
+  \node[nd]  (a01)  at (-3.1,-3*\h) {};
+  \node[nd]  (a10)  at (-1.4,-3*\h) {};
+  \node[gnd] (a11)  at (-0.1,-3*\h) {};
+  \node[gnd] (b00)  at (2.1,-3*\h) {};
+  \node[gnd] (b01)  at (2.7,-3*\h) {};
+  \node[gnd] (b10)  at (3.3,-3*\h) {};
+  \node[gnd] (b11)  at (3.9,-3*\h) {};
+  \node[nd]  (a010) at (-3.6,-4*\h) {};
+  \node[nd]  (a011) at (-2.6,-4*\h) {};
+  \node[nd]  (a100) at (-1.9,-4*\h) {};
+  \node[nd]  (a101) at (-0.9,-4*\h) {};
+  % ---------- edges outside sigma: gray ----------
+  \begin{scope}[mute]
+    \draw (r) -- (b);
+    \draw (b) -- (b0); \draw (b) -- (b1);
+    \draw (b0) -- (b00); \draw (b0) -- (b01);
+    \draw (b1) -- (b10); \draw (b1) -- (b11);
+    \draw (a0) -- (a00);
+    \draw (a1) -- (a11);
+  \end{scope}
+  % ---------- II's moves: every edge kept ----------
+  \draw (a) -- (a0);
+  \draw[hl] (a) -- (a1);
+  \draw (a01) -- (a010); \draw (a01) -- (a011);
+  \draw[hl] (a10) -- (a100); \draw (a10) -- (a101);
+  % ---------- sigma's moves: one edge, teal ----------
+  \draw[rule, hl] (r) -- (a);
+  \draw[rule] (a0) -- (a01);
+  \draw[rule, hl] (a1) -- (a10);
+  \foreach \p in {a010,a011,a101}
+    \draw[rule] (\p) -- ++(0,-0.55) node[below, inner sep=1pt, text=acink] {$\vdots$};
+  \draw[rule, hl] (a100) -- ++(0,-0.55) node[below, inner sep=1pt, text=acink] {$\vdots$};
+  % ---------- move labels ----------
+  \node[lab, above left]  at ($(r)!0.5!(a)$) {$0$};
+  \node[glab, above right] at ($(r)!0.5!(b)$) {$1$};
+  \node[tealtext, below right, inner sep=1pt] at ($(r)!0.42!(a)$) {$\sigma$};
+  \node[lab, left]  at ($(a)!0.5!(a0)$) {$0$};
+  \node[lab, right] at ($(a)!0.5!(a1)$) {$1$};
+  \node[glab, left]  at ($(a0)!0.5!(a00)$) {$0$};
+  \node[lab, right] at ($(a0)!0.5!(a01)$) {$1$};
+  \node[lab, left]  at ($(a1)!0.5!(a10)$) {$0$};
+  \node[glab, right] at ($(a1)!0.5!(a11)$) {$1$};
+  \node[lab, left]  at ($(a01)!0.5!(a010)$) {$0$};
+  \node[lab, right] at ($(a01)!0.5!(a011)$) {$1$};
+  \node[lab, left]  at ($(a10)!0.5!(a100)$) {$0$};
+  \node[lab, right] at ($(a10)!0.5!(a101)$) {$1$};
+  % ---------- who moves ----------
+  \node[lev] at (-4.75,0)    {I 出招};
+  \node[lev] at (-4.75,-\h)  {II 出招};
+  \node[lev] at (-4.75,-2*\h) {I 出招};
+  \node[lev] at (-4.75,-3*\h) {II 出招};
+  \node[lev] at (-4.75,-4*\h) {I 出招};
+  % ---------- notes ----------
+  \node[note, anchor=west] at (0.35,0.05) {其余的招 $2,3,\dots$ 未画出};
+  \node[note, anchor=north] at (-2.25,-4*\h-1.5) {粗线：服从 $\sigma$ 的一个对局};
+  \node[note, anchor=west] at (1.9,-3*\h-0.55) {灰色：服从 $\sigma$ 的对局不经过};
+\end{tikzpicture}
+\end{document}

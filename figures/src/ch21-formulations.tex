@@ -1,0 +1,43 @@
+% The implications among the three formulations of the continuum hypothesis
+% proved in chapter 21 (over ZF). R equinumerous with omega_1 implies Cantor's
+% formulation and the well-orderability of R; Cantor's formulation and CH are
+% equivalent (theorem 21.1); a well-order of R gives an injection of omega_1
+% into R; CH together with that injection gives back R equinumerous with
+% omega_1 (theorem 21.2). A crossed gray dashed arrow: CH alone does not
+% imply R equinumerous with omega_1. Ink and gray only, as in every relation
+% graph of the book.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  box/.style={relnode, minimum width=3.3cm, minimum height=0.95cm},
+  imp/.style={relfull, ->},
+  both/.style={relfull, <->},
+  lab/.style={note, inner sep=2pt},
+]
+  % ---------- nodes ----------
+  \node[box, align=center] (A) at (0,3.4) {$\mathbb{R}\approx\omega_1$\\[1pt]即 $2^{\aleph_0}=\aleph_1$};
+  \node[box] (W) at (-3.2,1.3) {$\mathbb{R}$ 可以良序化};
+  \node[box] (I) at (-3.2,-0.9) {$\omega_1$ 单射进 $\mathbb{R}$};
+  \node[box] (C) at (3.2,1.3) {Cantor 的说法};
+  \node[box] (D) at (3.2,-0.9) {$\mathrm{CH}$（定义 0.5.4）};
+  % ---------- proved implications ----------
+  \draw[imp] (A.south west) ++(0.35,0) -- (W.north)
+    node[lab, pos=0.45, above left=-1pt] {定理 21.2};
+  \draw[imp] (A.south east) ++(-0.35,0) -- (C.north)
+    node[lab, pos=0.45, above right=-1pt] {定理 21.2};
+  \draw[imp] (W) -- (I) node[lab, midway, left=2pt] {定理 21.2};
+  \draw[both] (C) -- (D) node[lab, midway, left=2pt] {定理 21.1};
+  % CH together with the injection gives back R = omega_1
+  \coordinate (J) at (0,-2.35);
+  \draw[relfull] (I.south) |- (J);
+  \draw[relfull] (D.south) |- (J);
+  \fill[acink] (J) circle (1.6pt);
+  \node[lab, below=3pt] at (J) {两者同时成立};
+  \draw[imp] (J) -- (A.south) node[lab, pos=0.42, right=2pt, align=left] {定理 21.2};
+  % ---------- CH alone does not suffice ----------
+  \draw[relidea, ->] (D.east) -- ++(0.75,0) |- (A.east);
+  \draw[draw=acmute, line width=1.1pt] (5.33,1.03) -- (5.67,1.57);
+  \draw[draw=acmute, line width=1.1pt] (5.33,1.57) -- (5.67,1.03);
+  \node[relnote, anchor=west, align=left] at (5.75,1.3) {单独\\推不出};
+\end{tikzpicture}
+\end{document}

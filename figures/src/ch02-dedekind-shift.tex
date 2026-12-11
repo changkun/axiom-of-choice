@@ -1,0 +1,34 @@
+% Figure for chapter 2: a Dedekind-infinite set. Inside the set X lies a row
+% of distinct points e(0), e(1), e(2), ...; the map h sends e(k) to e(k+1)
+% (teal arrows: h is given by a formula from e) and leaves every other point of
+% X where it is (small teal loops). Nothing is sent to e(0), so h is an
+% injection from X to X that is not a surjection.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  hmap/.style={rule, ->, line width=0.8pt},
+  lab/.style={inner sep=2pt},
+]
+  % the set X
+  \draw[setbox] (-0.7,-2.35) rectangle (9.3,1.35);
+  \node[anchor=north west] at (-0.6,1.3) {$X$};
+  % the row e(0), e(1), ...
+  \foreach \k in {0,...,4} {
+    \node[pt] (e\k) at (\k*1.7+0.4,0) {};
+    \node[lab, below=2pt] at (e\k) {$e(\k)$};
+  }
+  \node (more) at (5*1.7+0.15,0) {$\cdots$};
+  \foreach \k [evaluate=\k as \j using int(\k+1)] in {0,...,3}
+    \draw[hmap] (e\k) to[bend left=40] node[above, lab, tealtext] {$h$} (e\j);
+  \draw[hmap] (e4) to[bend left=40] (more.north west);
+  % e(0) is not a value of h
+  \node[note, anchor=north] at (0.4,-0.55) {不是 $h$ 的值};
+  % the other points of X stay where they are
+  \foreach \x/\y in {1.6/-1.7, 3.6/-1.55, 5.7/-1.75, 7.6/-1.6} {
+    \node[pt] (o) at (\x,\y) {};
+    \draw[rule, ->, line width=0.7pt] (o.north east) .. controls +(0.55,0.45) and +(0.55,-0.45) .. (o.south east);
+  }
+  \node[note, anchor=west] at (-0.55,-1.65) {其余的点};
+  \node[note, anchor=west] at (-0.55,-2.05) {不动};
+\end{tikzpicture}
+\end{document}

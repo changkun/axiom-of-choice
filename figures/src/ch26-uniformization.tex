@@ -1,0 +1,57 @@
+% Figure for chapter 26 (图 26.1): a closed set P in the plane, made of an upper
+% band over the whole drawn range and a lower band over the middle, both gray.
+% Three vertical lines (x = 1, 3, 5) meet P; their intersections with P are
+% heavy gray strokes, the middle one in two pieces. The rule of 命题 26.1 takes
+% in each vertical line the point of P nearest to the horizontal axis; the three
+% points it takes are teal dots and the graph of the resulting function f is a
+% heavy teal line. Over the lower band the top edge of that band is nearer to
+% the axis than the bottom edge of the upper band, so f jumps down where the
+% lower band begins and back up where it ends. Everything follows the rule, so
+% there is no vermilion.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[x=1.55cm, y=1.55cm,
+  declare function={
+    alo(\x) = 0.95 + 0.25*sin(1.1*\x r);            % bottom edge of the upper band
+    ahi(\x) = alo(\x) + 1.2 + 0.15*sin(0.8*\x r);   % top edge of the upper band
+    bhi(\x) = -0.45 - 0.1*sin(2.6*(\x-2) r);        % top edge of the lower band
+    blo(\x) = -1.5 + 0.1*cos(1.5*\x r);             % bottom edge of the lower band
+  },
+  section/.style={draw=acmute, line width=2.6pt},
+  vline/.style={draw=acmute, line width=0.4pt},
+]
+  \def\xa{0.4}  \def\xb{6.2}   % the upper band
+  \def\xc{2.0}  \def\xd{4.4}   % the lower band
+
+  % the set P
+  \filldraw[fill=acgraysoft, draw=acink]
+    plot[domain=\xa:\xb, samples=80, smooth] (\x,{alo(\x)})
+    -- plot[domain=\xb:\xa, samples=80, smooth] (\x,{ahi(\x)}) -- cycle;
+  \filldraw[fill=acgraysoft, draw=acink]
+    plot[domain=\xc:\xd, samples=50, smooth] (\x,{bhi(\x)})
+    -- plot[domain=\xd:\xc, samples=50, smooth] (\x,{blo(\x)}) -- cycle;
+  \node at (1.75,{ahi(1.75)-0.42}) {$P$};
+
+  % axes
+  \draw[->] (-0.25,0) -- (6.65,0) node[right] {$x$};
+  \draw[->] (0,-1.95) -- (0,2.95) node[above] {$y$};
+
+  % three vertical lines and their intersections with P
+  \foreach \v in {1,3,5} {
+    \draw[vline] (\v,-1.85) -- (\v,2.8);
+    \draw[section] (\v,{alo(\v)}) -- (\v,{ahi(\v)});
+  }
+  \draw[section] (3,{blo(3)}) -- (3,{bhi(3)});
+
+  % the graph of f, given by the rule
+  \draw[rule, hl] plot[domain=\xa:\xc, samples=40, smooth] (\x,{alo(\x)});
+  \draw[rule, hl] plot[domain=\xc:\xd, samples=40, smooth] (\x,{bhi(\x)});
+  \draw[rule, hl] plot[domain=\xd:\xb, samples=40, smooth] (\x,{alo(\x)});
+  \node[tealtext, below] at (5.75,{alo(5.75)}) {$f$};
+
+  % the points the rule takes on the three vertical lines
+  \node[rulept] at (1,{alo(1)}) {};
+  \node[rulept] at (3,{bhi(3)}) {};
+  \node[rulept] at (5,{alo(5)}) {};
+\end{tikzpicture}
+\end{document}

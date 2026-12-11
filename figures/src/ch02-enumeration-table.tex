@@ -1,0 +1,60 @@
+% Figure for chapter 2: the table of a countable union. Row n lists the
+% elements e_n(0), e_n(1), ... of A_n given by an enumeration e_n. Which
+% enumeration each row uses is fixed in advance without a rule: a vermilion
+% dashed box with a square at the left of every row. Once the table is filled,
+% the cells are counted diagonal after diagonal (teal lines and teal numbers),
+% which a formula determines.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  entry/.style={inner sep=1.5pt},
+  order/.style={font=\footnotesize, text=acteal, inner sep=0.5pt},
+  more/.style={text=acmute, inner sep=0pt},
+  rulegray/.style={draw=acmute, line width=0.5pt},
+  counted/.style={draw=acteal, fill=actealsoft, rounded corners=3pt, line width=0.7pt},
+  diagstep/.style={draw=acteal, ->, line width=0.9pt},
+]
+  \def\cw{1.5}   % width of a column
+  \def\rh{0.95}  % height of a row
+  \def\bw{0.55}  % half width of a counted box
+  \def\bh{0.26}  % half height of a counted box
+  % ---------- header ----------
+  \foreach \m in {0,...,4}
+    \node at (\m*\cw+\cw/2,0.34) {$m=\m$};
+  \node[more] at (5*\cw+0.45,0.34) {$\cdots$};
+  \draw[rulegray] (-2.9,0.04) -- (5*\cw+0.8,0.04);
+  \draw[rulegray] (0,0.62) -- (0,-4*\rh-0.45);
+  \node[redtext, font=\footnotesize] at (-1.05,0.34) {取定的枚举};
+  % ---------- counted cells: teal boxes and their counting positions ----------
+  \foreach \n/\m/\k in {0/0/0, 1/0/1, 0/1/2, 2/0/3, 1/1/4, 0/2/5, 3/0/6, 2/1/7, 1/2/8, 0/3/9} {
+    \pgfmathsetmacro{\x}{\m*\cw+\cw/2}
+    \pgfmathsetmacro{\y}{-\n*\rh-\rh/2}
+    \draw[counted] (\x-\bw,\y-\bh) rectangle (\x+\bw,\y+\bh);
+    \node[order, anchor=south east] at (\x-\bw+0.02,\y+\bh-0.02) {\k};
+  }
+  % steps along each diagonal, from lower left to upper right
+  \foreach \n/\m in {1/0, 2/0, 1/1, 3/0, 2/1, 1/2} {
+    \pgfmathsetmacro{\x}{\m*\cw+\cw/2}
+    \pgfmathsetmacro{\y}{-\n*\rh-\rh/2}
+    \draw[diagstep] (\x+\bw-0.05,\y+\bh+0.03) -- (\x+\cw-\bw+0.05,\y+\rh-\bh-0.03);
+  }
+  % ---------- rows ----------
+  \foreach \n in {0,...,3} {
+    \pgfmathsetmacro{\y}{-\n*\rh-\rh/2}
+    \node[anchor=east] at (-2.15,\y) {$A_{\n}$};
+    \draw[redbox, rounded corners=3pt] (-1.95,\y-0.27) rectangle (-0.2,\y+0.27);
+    \node[pickpt] at (-1.7,\y) {};
+    \node[redtext, anchor=west] at (-1.5,\y) {$e_{\n}$};
+    \foreach \m in {0,...,4}
+      \node[entry] at (\m*\cw+\cw/2,\y) {$e_{\n}(\m)$};
+    \node[more] at (5*\cw+0.45,\y) {$\cdots$};
+  }
+  % ---------- the table goes on downward ----------
+  \foreach \m in {0,...,4}
+    \node[more, anchor=north, yshift=6pt] at (\m*\cw+\cw/2,-4*\rh-0.05) {$\vdots$}; % \vdots starts with a 6pt kern
+  \node[more, anchor=north, yshift=6pt] at (-2.45,-4*\rh-0.05) {$\vdots$};
+  % ---------- legend ----------
+  \node[anchor=west, redtext] at (-2.9,-4*\rh-0.95) {朱红：每一行用哪个枚举，预先取定，没有规则};
+  \node[anchor=west, tealtext] at (-2.9,-4*\rh-1.5) {青色：沿斜线依次计数，小数字是计数的先后，由公式确定};
+\end{tikzpicture}
+\end{document}

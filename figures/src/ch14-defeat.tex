@@ -1,0 +1,49 @@
+% Figure for chapter 14: the recursion in the proof of theorem 14.1. The only
+% use of choice is the well-order of {0,1}^N fixed at the start (vermilion).
+% Stage alpha handles the strategy rho_alpha: the triangle stands for the plays
+% that follow it, gray crosses are plays taken at earlier stages, and the teal
+% point z_alpha is the least remaining play. z_alpha goes into A when rho_alpha
+% is a strategy of II and stays outside A when it is a strategy of I.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  used/.style={cross out, draw=acmute, line width=0.8pt, minimum size=5pt, inner sep=0pt},
+  fan/.style={draw=acink, line width=0.6pt},
+]
+% The one use of choice.
+\node[redbox, inner sep=5pt, text=acink] (wo) at (5.4,0.4)
+  {唯一需要选择的地方：取定 $\{0,1\}^{\mathbb{N}}$ 的一个良序 $\prec$};
+\node[note] at (5.4,-0.45) {此后第 $\alpha$ 步取服从 $\rho_\alpha$ 的对局中尚未取过的、在 $\prec$ 下最小的一个};
+% Four stages: centre x, label, kind, positions of earlier plays on the base,
+% position of z on the base.
+\def\top{-1.75}
+\def\base{-3.55}
+\def\hw{1.0}
+\foreach \cx/\name/\id/\kind/\z in {1.1/0/a/I/0.1, 3.75/1/b/I/-0.35, 6.75/2/c/II/0.45, 10.0/\alpha/d/II/-0.15} {
+  \draw[fan] (\cx,\top) -- (\cx-\hw,\base) -- (\cx+\hw,\base) -- cycle;
+  \node[anchor=south] at (\cx,\top+0.05) {$\rho_{\name}$};
+  \node[anchor=south, font=\footnotesize, text=acmute] at (\cx,\top+0.5) {\kind\ 的策略};
+  \node[rulept] (z\id) at (\cx+\z,\base) {};
+  \node[tealtext, anchor=north] at ($(z\id)+(0,-0.12)$) {$z_{\name}$};
+}
+\node at (8.4,-2.7) {$\cdots$};
+% Plays taken at earlier stages that happen to follow the strategy.
+\foreach \x in {3.75+0.5} \node[used] at (\x,\base) {};
+\foreach \x in {6.75-0.6, 6.75-0.1} \node[used] at (\x,\base) {};
+\foreach \x in {10.0-0.75, 10.0-0.4, 10.0+0.3, 10.0+0.7} \node[used] at (\x,\base) {};
+% Where the chosen plays go.
+\node[setbox, minimum width=5.0cm, minimum height=0.9cm] (out) at (2.45,-5.4) {};
+\node[anchor=west] at (out.west) {\ $A$ 之外：击败 I 的策略};
+\node[setbox, minimum width=5.0cm, minimum height=0.9cm] (in) at (8.4,-5.4) {};
+\node[anchor=west] at (in.west) {\ $A$ 之中：击败 II 的策略};
+\draw[rule, ->] ($(za)+(0,-0.55)$) -- (1.2,-4.95);
+\draw[rule, ->] ($(zb)+(0,-0.55)$) -- (3.4,-4.95);
+\draw[rule, ->] ($(zc)+(0,-0.55)$) -- (7.2,-4.95);
+\draw[rule, ->] ($(zd)+(0,-0.55)$) -- (9.85,-4.95);
+% Legend.
+\node[used] at (0.15,-6.35) {};
+\node[anchor=west, note] at (0.35,-6.35) {此前各步取走的对局：它们能单射进 $\alpha$，比 $\{0,1\}^{\mathbb{N}}$ 少};
+\draw[fan] (0.15,-6.75) -- (0.0,-7.0) -- (0.3,-7.0) -- cycle;
+\node[anchor=west, note] at (0.35,-6.9) {服从 $\rho_\alpha$ 的全体对局：与 $\{0,1\}^{\mathbb{N}}$ 等势};
+\end{tikzpicture}
+\end{document}

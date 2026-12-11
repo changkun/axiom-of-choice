@@ -1,0 +1,49 @@
+% The rational translates V+q of a Vitali set V, for q between -1 and 1.
+% V is drawn by its three points from the figure ch10-classes (1/3,
+% sqrt2-1/2, sqrt3-3/2), vermilion squares, schematic only. Four translates
+% are drawn, q = 1/2, -1/2, 1/4, -3/4; the rows are pairwise disjoint and all
+% lie in [-1,2). The black point x = sqrt2-1 of [0,1) lies in V-1/2: the
+% point of V in its class is sqrt2-1/2, and x minus it is -1/2.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  row/.style={draw=acmute, line width=0.5pt},
+  lab/.style={anchor=east, inner sep=2pt},
+  num/.style={anchor=north, inner sep=2pt},
+  guide/.style={draw=acink, dotted, line width=0.7pt},
+]
+  \def\U{2.9}    % cm per unit
+  \def\L{-1}     % left end
+  \def\R{2}      % right end
+  % rows: V+q with q = 0, 1/2, -1/2, 1/4, -3/4
+  \foreach \q/\y/\l in {0/0/{$V$}, 0.5/-0.8/{$V+\tfrac12$}, -0.5/-1.6/{$V-\tfrac12$},
+                        0.25/-2.4/{$V+\tfrac14$}, -0.75/-3.2/{$V-\tfrac34$}} {
+    \draw[row] (\L*\U,\y) -- (\R*\U,\y);
+    \node[lab] at (\L*\U-0.1,\y) {\l};
+    \foreach \v in {0.3333, 0.9142, 0.2321}
+      \node[pickpt] at ({(\v+\q)*\U},\y) {};
+  }
+  \node at (\L*\U-0.55,-3.75) {$\vdots$};
+  \node[note, anchor=west, align=left] at (0.52*\U,-3.85) {$q$ 取遍 $-1$ 与 $1$ 之间的有理数\\各行两两不相交};
+  % the axis
+  \def\yX{-5.0}
+  \draw[draw=acink, line width=0.7pt] (\L*\U,\yX) -- (\R*\U,\yX);
+  \draw[draw=acink, line width=2.2pt] (0,\yX) -- (\U,\yX);
+  \foreach \v/\t in {-1/{-1}, 0/0, 1/1, 2/2} {
+    \draw[draw=acink] (\v*\U,\yX-0.1) -- (\v*\U,\yX+0.1);
+    \node[num] at (\v*\U,\yX-0.12) {$\t$};
+  }
+  \node[anchor=south, inner sep=3pt] at (0.85*\U,\yX) {$[0,1)$};
+  % the point x = sqrt2 - 1 lies in V - 1/2
+  \def\x{0.4142}
+  \draw[guide] (\x*\U,\yX) -- (\x*\U,-1.6);
+  \node[pt, inner sep=1.8pt] at (\x*\U,\yX) {};
+  \node[num] at (\x*\U,\yX-0.12) {$x$};
+  \node[note, anchor=north, align=center] at (0.5*\U,\yX-0.6)
+    {$x=\sqrt2-1$ 与 $V$ 中的点 $\sqrt2-\tfrac12$ 同类，所以 $x$ 落在 $V-\tfrac12$ 这一行};
+  % [-1,2)
+  \draw[decorate, decoration={brace, amplitude=5pt}, draw=acmute]
+    (\L*\U,0.35) -- (\R*\U,0.35)
+    node[midway, above=5pt, note] {所有行都在 $[-1,2)$ 中};
+\end{tikzpicture}
+\end{document}

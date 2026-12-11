@@ -1,0 +1,39 @@
+% The same set seen from inside and from outside a model (Theorem 15.5).
+% The frame is a model M with countable domain. Inside: w and p, which M
+% takes for the set of natural numbers and its power set (teal: defined by a
+% formula in M); the points q_0, q_1, ... are the elements of p in the model,
+% with arrows into p. No element of M is a one-to-one pairing of w with p, so
+% in M the set p is uncountable. Outside: the pairing g of the natural
+% numbers 0, 1, 2, ... with q_0, q_1, q_2, ...; it exists, but not in M.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  karr/.style={->, draw=acink, shorten <=2.5pt, shorten >=3pt},
+  garr/.style={->, draw=acink, line width=0.8pt, shorten <=3pt, shorten >=3pt},
+  lab/.style={inner sep=1.5pt},
+]
+  % ---------- the model ----------
+  \draw[setbox, line width=0.9pt] (0,0) rectangle (6.6,4.4);
+  \node[anchor=north west] at (0.1,4.35) {论域可数的模型 $M$};
+  \node[rulept] (w) at (0.5,3.3) {};
+  \node[lab, right=3pt, tealtext] at (w) {$w$：在 $M$ 看来是 $\omega$};
+  \node[rulept] (p) at (3.6,2.35) {};
+  \node[lab, left=3pt, tealtext] at (p) {$p$：在 $M$ 看来是 $\mathcal{P}(\omega)$};
+  \foreach \k/\y in {0/3.55, 1/2.75, 2/1.95, 3/1.15} {
+    \node[pt] (q\k) at (5.4,\y) {};
+    \node[lab, above right=0pt and 1pt] at (q\k) {$q_{\k}$};
+    \draw[karr] (q\k) -- (p);
+  }
+  \node at (5.4,0.65) {$\vdots$};
+  \node[note, align=left, anchor=south west] at (0.1,0.1) {$M$ 中没有把 $w$ 与 $p$ 的元素\\一一配对的元素};
+  % ---------- outside ----------
+  \node[anchor=south] at (8.3,4.45) {外面};
+  \foreach \k/\y in {0/3.55, 1/2.75, 2/1.95, 3/1.15} {
+    \node[pt] (n\k) at (8.3,\y) {};
+    \node[lab, right=3pt] at (n\k) {$\k$};
+    \draw[garr] (n\k) -- (q\k);
+  }
+  \node at (8.3,0.65) {$\vdots$};
+  \node[anchor=west, align=left] at (8.95,2.35) {$g$：把自然数与\\$p$ 的元素\\一一配对\\在 $M$ 中找不到};
+\end{tikzpicture}
+\end{document}

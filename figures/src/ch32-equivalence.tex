@@ -1,0 +1,43 @@
+% Figure for chapter 32, figure 32.2: building a quasi-inverse G of a full,
+% faithful, essentially surjective functor F (theorem 32.3). For each object
+% b of D one chooses an object G(b) of C and an isomorphism
+% eps_b: F(G(b)) -> b: a selection without a rule (vermilion, dashed,
+% squares). Then G(h) is the unique morphism with
+% F(G(h)) = eps_{b'}^{-1} o h o eps_b (teal, solid).
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  lab/.style={font=\small, inner sep=1.5pt},
+]
+% category C
+\node[graybox, minimum width=2.4cm, minimum height=4.6cm] (C) at (0.6,1.5) {};
+\node[anchor=south] at (C.north) {$\mathcal{C}$};
+\node[pickpt] (Gb) at (0.6,3.0) {};
+\node[pickpt] (Gb2) at (0.6,0.0) {};
+\node[anchor=east, redtext] at ([xshift=-3pt]Gb.west) {$G(b)$};
+\node[anchor=east, redtext] at ([xshift=-3pt]Gb2.west) {$G(b')$};
+\draw[->, rule] (Gb) -- (Gb2) node[lab, midway, right] {$G(h)$};
+% category D
+\node[graybox, minimum width=5.2cm, minimum height=4.6cm] (D) at (6.6,1.5) {};
+\node[anchor=south] at (D.north) {$\mathcal{D}$};
+\node[pt] (FGb) at (5.0,3.0) {};
+\node[pt] (FGb2) at (5.0,0.0) {};
+\node[pt] (b) at (8.3,3.0) {};
+\node[pt] (b2) at (8.3,0.0) {};
+\node[anchor=south] at ([yshift=2pt]FGb.north) {$F(G(b))$};
+\node[anchor=north] at ([yshift=-2pt]FGb2.south) {$F(G(b'))$};
+\node[anchor=south] at ([yshift=2pt]b.north) {$b$};
+\node[anchor=north] at ([yshift=-2pt]b2.south) {$b'$};
+\draw[->, pick] (FGb) -- (b) node[lab, midway, above] {$\varepsilon_b$};
+\draw[->, pick] (FGb2) -- (b2) node[lab, midway, below] {$\varepsilon_{b'}$};
+\draw[->] (b) -- (b2) node[lab, midway, right] {$h$};
+\draw[->, rule] (FGb) -- (FGb2) node[lab, midway, right] {$F(G(h))$};
+% the functor F
+\draw[->, mute, dashed, shorten >=4pt, shorten <=4pt] (Gb) -- (FGb) node[lab, midway, above] {$F$};
+\draw[->, mute, dashed, shorten >=4pt, shorten <=4pt] (Gb2) -- (FGb2) node[lab, midway, below] {$F$};
+% the rule
+\node[note, anchor=north, align=center] at (4.0,-0.95)
+  {$F(G(h))=\varepsilon_{b'}^{-1}\circ h\circ\varepsilon_b$，\\
+   $F$ 完全而且忠实，所以 $G(h)$ 存在而且唯一};
+\end{tikzpicture}
+\end{document}

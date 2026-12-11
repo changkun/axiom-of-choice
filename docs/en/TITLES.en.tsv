@@ -1,0 +1,80 @@
+# The English title of every unit: the file in book/, the Chinese title as book/units.toml
+# has it, the English title. The number in front of a title is not written here: the page's
+# first line writes "Part 0: ", "Section 0.1: ", "Chapter 6: " or "Appendix 8: " before it,
+# with the number its Chinese first line has (an appendix is renumbered when one is added).
+# Titles are in title case. tools/en/titles.py writes en/README.md from this file and reports
+# a unit whose Chinese title has changed; tools/en/parity.py holds each page's first line to it.
+# A row is keyed by file and Chinese title, never by an appendix's number.
+part0	预备知识	Preliminaries
+sec01	一阶逻辑	First-Order Logic
+sec02	ZF 公理	The Axioms of ZF
+sec03	关系、函数与序	Relations, Functions, and Orders
+sec04	数系的构造	The Construction of the Number Systems
+sec05	集合的大小	The Size of Sets
+sec06	后面各章用到的其他学科背景	Background from Other Fields Used in Later Chapters
+part1	选择公理的陈述与历史	The Statement and History of the Axiom of Choice
+ch01	选择公理的陈述	The Statement of the Axiom of Choice
+ch02	选择公理的隐含使用（1874 至 1902）	Implicit Uses of the Axiom of Choice (1874 to 1902)
+ch03	良序定理	The Well-Ordering Theorem
+ch04	Zermelo–Fraenkel 公理系统	The Zermelo–Fraenkel Axiom System
+part2	等价命题与弱选择原理	Equivalents and Weak Choice Principles
+ch05	序数、基数与超限递归	Ordinals, Cardinals, and Transfinite Recursion
+ch06	选择公理的等价命题	Equivalents of the Axiom of Choice
+ch07	弱选择原理	Weak Choice Principles
+part3	选择公理的推论	Consequences of the Axiom of Choice
+ch08	代数中的推论	Consequences in Algebra
+ch09	拓扑与泛函分析中的推论	Consequences in Topology and Functional Analysis
+ch10	不可测集	Nonmeasurable Sets
+ch11	悖论分解与 Banach–Tarski 定理	Paradoxical Decompositions and the Banach–Tarski Theorem
+ch12	超滤子、超积与非标准分析	Ultrafilters, Ultraproducts, and Nonstandard Analysis
+ch13	组合学与图论中的推论	Consequences in Combinatorics and Graph Theory
+ch14	超限递归构造与代表元的选取	Constructions by Transfinite Recursion and the Choice of Representatives
+part4	相容性与独立性	Consistency and Independence
+ch15	集合论的模型与相对相容性	Models of Set Theory and Relative Consistency
+ch16	可构造宇宙	The Constructible Universe
+ch17	置换模型	Permutation Models
+ch18	力迫法与对称扩张	Forcing and Symmetric Extensions
+ch19	选择公理不成立的模型	Models in Which the Axiom of Choice Fails
+part5	不含选择公理的集合论与分析	Set Theory and Analysis without the Axiom of Choice
+ch20	ZF 中的基数理论	Cardinal Theory in ZF
+ch21	连续统假设与选择公理	The Continuum Hypothesis and the Axiom of Choice
+ch22	依赖选择公理下的分析	Analysis under the Axiom of Dependent Choice
+ch23	大基数与选择公理	Large Cardinals and the Axiom of Choice
+ch24	决定性公理	The Axiom of Determinacy
+ch25	描述集合论	Descriptive Set Theory
+ch26	一致化与可测选择定理	Uniformization and Measurable Selection Theorems
+part6	绝对性、保守性与反推数学	Absoluteness, Conservativity, and Reverse Mathematics
+ch27	绝对性定理与保守性	Absoluteness Theorems and Conservativity
+ch28	反推数学	Reverse Mathematics
+ch29	黎曼猜想在 ZFC 中的形式陈述	The Formal Statement of the Riemann Hypothesis in ZFC
+part7	其他基础理论中的选择公理	The Axiom of Choice in Other Foundations
+ch30	构造性数学	Constructive Mathematics
+ch31	类型论	Type Theory
+ch32	范畴论与 topos 理论	Category Theory and Topos Theory
+ch33	无点拓扑与不依赖选择公理的表述	Point-Free Topology and Formulations Independent of the Axiom of Choice
+ch34	新基础系统与正集合论	New Foundations and Positive Set Theory
+part8	数学哲学问题	Questions in the Philosophy of Mathematics
+ch35	非构造性存在证明	Nonconstructive Existence Proofs
+ch36	公理的辩护	The Justification of Axioms
+ch37	集合论多宇宙观与实在论	The Set-Theoretic Multiverse View and Realism
+ch38	不可数集合与正则性质	Uncountable Sets and Regularity Properties
+ch39	选择原理的比较	Comparing Choice Principles
+part9	与其他学科的联系	Connections with Other Disciplines
+ch40	物理学	Physics
+ch41	概率论与统计学	Probability Theory and Statistics
+ch42	经济学与社会选择理论	Economics and Social Choice Theory
+ch43	计算机科学	Computer Science
+ch44	人工智能与机器学习	Artificial Intelligence and Machine Learning
+ch45	语言学与语言哲学	Linguistics and the Philosophy of Language
+ch46	科学中的不可或缺性论证	Indispensability Arguments in Science
+app01	蕴含关系图	Implication Diagrams
+app02	模型对照表	Table of Models
+app03	常用定理所需选择原理一览表	Choice Principles Needed by Common Theorems
+app04	常见误解	Common Misconceptions
+app05	未解决的问题	Open Problems
+app06	年表	Chronology
+app07	中英文术语对照表	Glossary of Terms
+app08	记号表	Table of Notation
+app09	Lean 说明	Notes on Lean
+app10	章节依赖图	Chapter Dependency Diagram
+app11	阅读书目	Reading List

@@ -1,0 +1,80 @@
+% Chapter 18: a dense set and a filter in Fn(omega,2). The conditions whose
+% domain is {0,...,k-1} are drawn as a binary tree of 0-1 strings, four levels
+% high, growing upward so that stronger conditions stand higher, as in the
+% text: the root at the bottom is the empty function, the left child appends
+% 0, the right child appends 1. Teal filled circles are the dense set E of
+% strings with at least one 1; the ink dots on the left edge (empty, 0, 00,
+% 000, 0000) are the beginnings of the sequence x = 000... and are not in E.
+% The heavy line is a branch 0, 01, 010, 0101; it meets E at 01.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  lab/.style={font=\footnotesize, inner sep=1.5pt},
+]
+  \def\W{9.6}
+  \def\dy{1.15}
+  % node coordinates: level k, index i (binary digits of i = the string)
+  \foreach \k in {0,...,4} {
+    \pgfmathtruncatemacro{\N}{2^\k}
+    \pgfmathtruncatemacro{\last}{\N-1}
+    \foreach \i in {0,...,\last} {
+      \pgfmathsetmacro{\x}{(\i+0.5)*\W/\N}
+      \coordinate (n-\k-\i) at (\x, \k*\dy);
+    }
+  }
+  % edges
+  \foreach \k in {0,...,3} {
+    \pgfmathtruncatemacro{\N}{2^\k}
+    \pgfmathtruncatemacro{\last}{\N-1}
+    \pgfmathtruncatemacro{\kk}{\k+1}
+    \foreach \i in {0,...,\last} {
+      \pgfmathtruncatemacro{\a}{2*\i}
+      \pgfmathtruncatemacro{\b}{2*\i+1}
+      \draw[mute] (n-\k-\i) -- (n-\kk-\a);
+      \draw[mute] (n-\k-\i) -- (n-\kk-\b);
+    }
+  }
+  % the branch 0, 01, 010, 0101
+  \draw[hl] (n-0-0) -- (n-1-0) -- (n-2-1) -- (n-3-2) -- (n-4-5);
+  % nodes: index 0 is the all-zero string, not in E
+  \foreach \k in {0,...,4} {
+    \pgfmathtruncatemacro{\N}{2^\k}
+    \pgfmathtruncatemacro{\last}{\N-1}
+    \foreach \i in {0,...,\last} {
+      \ifnum\i=0
+        \node[pt] at (n-\k-\i) {};
+      \else
+        \node[rulept] at (n-\k-\i) {};
+      \fi
+    }
+  }
+  % labels
+  \node[lab, below=2pt] at (n-0-0) {$\varnothing$};
+  \node[lab, below left=0pt and 1pt] at (n-1-0) {$0$};
+  \node[lab, below right=0pt and 1pt, tealtext] at (n-1-1) {$1$};
+  \node[lab, left=3pt] at (n-2-0) {$00$};
+  \node[lab, below right=0pt and 1pt, tealtext] at (n-2-1) {$01$};
+  \node[lab, left=3pt] at (n-3-0) {$000$};
+  \node[lab, right=3pt, tealtext] at (n-3-2) {$010$};
+  \node[lab, above=3pt] at (n-4-0) {$0000$};
+  \node[lab, above=3pt, tealtext] at (n-4-5) {$0101$};
+  % continuation and names
+  \node[inner sep=0pt] at ($(n-4-0)+(0,0.85)$) {$\vdots$};
+  \node[lab, anchor=west] at ($(n-4-0)+(0.15,0.85)$) {$x=000\cdots$};
+  \node[inner sep=0pt] at ($(n-4-5)+(0,0.85)$) {$\vdots$};
+  \node[font=\small, anchor=east] at ($(n-2-1)!0.5!(n-1-0)+(-0.12,-0.05)$) {$G$};
+  % the direction of the order
+  \draw[->, mute] (\W+0.35,0) -- (\W+0.35,4*\dy);
+  \node[note, anchor=west, align=left] at (\W+0.45,4*\dy) {更强};
+  % legend
+  \begin{scope}[yshift=-1.0cm]
+    \node[rulept] at (0.2,0) {};
+    \node[anchor=west, font=\footnotesize, tealtext] at (0.35,0) {$E$：至少有一位是 $1$ 的条件};
+    \node[pt] at (5.2,0) {};
+    \node[anchor=west, font=\footnotesize] at (5.35,0) {不在 $E$ 中};
+    \draw[hl] (0.0,-0.55) -- (0.45,-0.55);
+    \node[anchor=west, font=\footnotesize] at (0.55,-0.55) {一条枝，它确定滤子 $G$};
+    \node[note, anchor=west] at (5.2,-0.55) {从任何一点补一位 $1$ 就进入 $E$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

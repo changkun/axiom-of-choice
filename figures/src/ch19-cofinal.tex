@@ -1,0 +1,52 @@
+% Chapter 19, example 19.1: two ordinals with a cofinal subset of order type
+% omega. Top line: omega*2; gray ticks 0,1,2,... approach omega, teal points
+% omega, omega+1, omega+2, ... approach the right end, which is not a point of
+% the line. Bottom line: omega_omega with teal points omega_0, omega_1, ...
+% Both cofinal subsets are given by a rule, so they are teal and solid.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  lab/.style={font=\footnotesize, inner sep=1.5pt},
+]
+  \def\L{9.4}
+  % ---------------- omega * 2 ----------------
+  \def\ya{1.9}
+  \draw (0,\ya) -- (\L,\ya);
+  \draw (0,\ya-0.12) -- (0,\ya+0.12);
+  \node[lab, below=2pt] at (0,\ya) {$0$};
+  % natural numbers, gray, approaching omega at x = L/2
+  \foreach \k in {1,2,3,4,5,6} {
+    \pgfmathsetmacro{\x}{(\L/2)*(1-0.5^\k)}
+    \draw[mute] (\x,\ya-0.08) -- (\x,\ya+0.08);
+  }
+  \node[lab, text=acmute, below=2pt] at ({(\L/2)*0.5},\ya) {$1$};
+  \node[lab, text=acmute, below=2pt] at ({(\L/2)*0.75},\ya) {$2$};
+  % omega + n, teal
+  \foreach \k in {0,1,2,3,4,5} {
+    \pgfmathsetmacro{\x}{\L/2+(\L/2)*(1-0.5^\k)}
+    \node[rulept, inner sep=1.5pt] at (\x,\ya) {};
+  }
+  \node[lab, tealtext, above=3pt] at ({\L/2},\ya) {$\omega$};
+  \node[lab, tealtext, above=3pt] at ({\L/2+(\L/2)*0.5},\ya) {$\omega+1$};
+  \node[lab, tealtext, above=3pt] at ({\L/2+(\L/2)*0.75},\ya) {$\omega+2$};
+  \draw[mute] (\L,\ya-0.2) -- (\L,\ya+0.2);
+  \node[lab, anchor=west] at (\L+0.1,\ya) {$\omega\cdot 2$};
+  % ---------------- omega_omega ----------------
+  \def\yb{0}
+  \draw (0,\yb) -- (\L,\yb);
+  \draw (0,\yb-0.12) -- (0,\yb+0.12);
+  \node[lab, below=2pt] at (0,\yb) {$0$};
+  \foreach \k in {0,1,2,3,4,5} {
+    \pgfmathsetmacro{\x}{\L*(1-0.82*0.5^\k)}
+    \node[rulept, inner sep=1.5pt] at (\x,\yb) {};
+  }
+  \node[lab, tealtext, above=3pt] at ({\L*(1-0.82)},\yb) {$\omega_0$};
+  \node[lab, tealtext, above=3pt] at ({\L*(1-0.82*0.5)},\yb) {$\omega_1$};
+  \node[lab, tealtext, above=3pt] at ({\L*(1-0.82*0.25)},\yb) {$\omega_2$};
+  \node[lab, tealtext, above=3pt] at ({\L*(1-0.82*0.125)},\yb) {$\omega_3$};
+  \draw[mute] (\L,\yb-0.2) -- (\L,\yb+0.2);
+  \node[lab, anchor=west] at (\L+0.1,\yb) {$\omega_\omega$};
+  % note
+  \node[note, anchor=north west, text width=9.2cm] at (0,\yb-0.45) {青色圆点排成序型 $\omega$，每一点的右边都还有青色圆点；右端不在线上。};
+\end{tikzpicture}
+\end{document}

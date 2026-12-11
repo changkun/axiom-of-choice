@@ -1,0 +1,66 @@
+% Figure for chapter 4: the input and the output of each set-forming axiom,
+% on small examples. The outputs of pairing, union, power set, separation,
+% replacement and infinity (the least inductive set) are determined by the
+% input (teal). The axiom of choice has three sets as input and four choice
+% functions; it only says that one exists (vermilion, dashed, square), the
+% others are gray.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  ax/.style={anchor=west, inner sep=1pt},
+  colin/.style={anchor=west, inner sep=1pt},
+  colout/.style={anchor=west, inner sep=1pt},
+  head/.style={anchor=west, inner sep=1pt, text=acmute},
+]
+\def\xin{1.55}   % input column
+\def\xa{5.0}    % arrow start
+\def\xb{5.75}    % arrow end
+\def\xout{6.05}  % output column
+% Header.
+\node[head] at (0,0.75) {公理};
+\node[head] at (\xin,0.75) {输入};
+\node[head] at (\xout,0.75) {输出};
+\draw[mute] (0,0.42) -- (11.1,0.42);
+% The determined rows.
+\foreach \y/\name/\inp/\outp in {
+  0/配对/{$a$，$b$}/{$\{a,b\}$},
+  -0.8/并集/{$\{\{a,b\},\{b,c\}\}$}/{$\{a,b,c\}$},
+  -1.6/幂集/{$\{a,b\}$}/{$\{\varnothing,\{a\},\{b\},\{a,b\}\}$},
+  -2.4/分离/{$\{1,2,3,4\}$，$x$ 是偶数}/{$\{2,4\}$},
+  -3.2/替换/{$\{1,2,3\}$，$x\mapsto\{x\}$}/{$\{\{1\},\{2\},\{3\}\}$},
+  -4.0/无穷/{无}/{$\mathbb{N}=\{0,1,2,\dots\}$}
+} {
+  \node[ax] at (0,\y) {\name};
+  \node[colin] at (\xin,\y) {\inp};
+  \draw[rule, ->] (\xa,\y) -- (\xb,\y);
+  \node[rulept] at (\xout+0.12,\y) {};
+  \node[colout] at (\xout+0.32,\y) {\outp};
+}
+\node[note, anchor=west] at (\xout+0.32,-4.45) {最小的归纳集};
+% The axiom of choice.
+\draw[mute] (0,-4.85) -- (11.1,-4.85);
+\def\yc{-5.75}
+\node[ax] at (0,\yc) {选择};
+\node[colin] at (\xin,\yc+0.45) {$A_1=\{a,b\}$};
+\node[colin] at (\xin,\yc) {$A_2=\{c\}$};
+\node[colin] at (\xin,\yc-0.45) {$A_3=\{d,e\}$};
+% The four choice functions, written (f(1), f(2), f(3)); the one the arrow
+% points to stands first, the other three are gray.
+\draw[pick, rounded corners=3pt] (\xout-0.05,\yc+0.13) rectangle (\xout+1.75,\yc+0.77);
+\node[pickpt] at (\xout+0.17,\yc+0.45) {};
+\node[colout, text=acred] at (\xout+0.37,\yc+0.45) {$(a,c,e)$};
+\node[colout, text=acmute] at (\xout+2.1,\yc+0.45) {$(a,c,d)$};
+\node[colout, text=acmute] at (\xout+0.37,\yc-0.2) {$(b,c,d)$};
+\node[colout, text=acmute] at (\xout+2.1,\yc-0.2) {$(b,c,e)$};
+\draw[pick, ->] (\xa,\yc) -- (\xb-0.15,\yc+0.4);
+\node[note, anchor=west] at (\xout+0.05,\yc-0.72) {四个选择函数，写成 $(f(1),f(2),f(3))$};
+\node[note, anchor=west] at (\xout+0.05,\yc-1.12) {公理只说至少有一个，不说是哪一个};
+% Legend.
+\draw[rule, ->] (0,-7.65) -- (0.75,-7.65);
+\node[rulept] at (0.95,-7.65) {};
+\node[anchor=west] at (1.15,-7.65) {输出由输入唯一确定};
+\draw[pick, ->] (5.6,-7.65) -- (6.35,-7.65);
+\node[pickpt] at (6.55,-7.65) {};
+\node[anchor=west] at (6.75,-7.65) {输出没有规则，不由输入确定};
+\end{tikzpicture}
+\end{document}

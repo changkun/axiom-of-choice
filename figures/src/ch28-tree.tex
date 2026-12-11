@@ -1,0 +1,51 @@
+% Figure 28.2: the tree of the proof of Theorem 28.3 for the injection
+% f(0)=2, f(1)=0, f(2)=4, f(3)=1 (3 is not a value of f). A vertex of level
+% i+1 answers whether i is a value of f: 0 means no, m+1 means f(m)=i.
+% Gray vertices gave a wrong answer and die once f takes that value. The teal
+% branch is the unique branch; it is determined by f, so it is drawn as a rule.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  dead/.style={circle, fill=acmute, draw=acmute, inner sep=1.6pt},
+  deadedge/.style={draw=acmute},
+  elab/.style={font=\footnotesize, inner sep=1pt},
+  why/.style={font=\footnotesize, text=acmute, align=left, inner sep=1pt},
+]
+  \def\dy{1.0}
+  % level labels: level i+1 answers about i
+  \node[anchor=east, font=\footnotesize, text=acmute] at (-0.3,0) {根};
+  \foreach \i in {0,...,3}
+    \node[anchor=east, font=\footnotesize, text=acmute] at (-0.3,{-(\i+1)*\dy}) {回答 $\i$ 是否为值};
+  % coordinates
+  \coordinate (r)    at (3.3,0);
+  \coordinate (a0)   at (2.0,-\dy);
+  \coordinate (a2)   at (4.3,-\dy);
+  \coordinate (b0)   at (3.2,{-2*\dy});
+  \coordinate (b4)   at (5.4,{-2*\dy});
+  \coordinate (c01)  at (3.2,{-3*\dy});
+  \coordinate (c41)  at (5.4,{-3*\dy});
+  \coordinate (d0)   at (5.4,{-4*\dy});
+  % dead parts
+  \draw[deadedge] (r) -- (a0) node[elab, midway, above left] {$0$};
+  \draw[deadedge] (a2) -- (b0) node[elab, midway, above left] {$0$};
+  \draw[deadedge] (b0) -- (c01) node[elab, midway, left] {$1$};
+  % the unique branch
+  \draw[rule, hl] (r) -- (a2) node[elab, midway, above right, tealtext] {$2$};
+  \draw[rule, hl] (a2) -- (b4) node[elab, midway, above right, tealtext] {$4$};
+  \draw[rule, hl] (b4) -- (c41) node[elab, midway, right, tealtext] {$1$};
+  \draw[rule, hl] (c41) -- (d0) node[elab, midway, right, tealtext] {$0$};
+  \draw[rule, hl] (d0) -- (5.4,{-4.45*\dy});
+  \node[tealtext, inner sep=0pt] at (5.4,{-4.75*\dy}) {$\vdots$};
+  % vertices
+  \foreach \v in {a0, b0, c01} \node[dead] at (\v) {};
+  \foreach \v in {r, a2, b4, c41, d0} \node[rulept] at (\v) {};
+  % why the gray vertices die
+  \node[why, anchor=north] at ($(a0)+(0,-0.22)$) {说 $0$ 不是值，\\$f(1)=0$，无子顶点};
+  \node[why, anchor=north] at ($(c01)+(0,-0.22)$) {说 $1$ 不是值，\\$f(3)=1$，无子顶点};
+  % the injection
+  \node[setbox, anchor=north west, align=left, inner sep=5pt] at (6.9,0.3)
+    {$f(0)=2$，$f(1)=0$\\$f(2)=4$，$f(3)=1$\\$3$ 不是 $f$ 的值};
+  \node[why, anchor=north west] at (6.9,-1.35) {边上的数是新添的一项：\\$0$ 表示它不是值，\\$m+1$ 表示 $f(m)$ 等于它};
+  \node[why, anchor=north west, tealtext] at (6.9,-2.9) {唯一的枝：$2,4,1,0,\dots$};
+\end{tikzpicture}
+\end{document}

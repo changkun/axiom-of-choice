@@ -1,0 +1,53 @@
+\input{preamble.tex}
+% Three well-orders of the natural numbers (example 5.1), each row read from
+% left to right. Row 1: the usual order. Row 2: 0 moved to the end. Row 3: the
+% even numbers first, then the odd numbers. The elements with infinitely many
+% predecessors and no immediate predecessor (0 in row 2, 1 in row 3) are marked.
+\begin{document}
+\begin{tikzpicture}[
+  lab/.style={inner sep=1pt, below=3pt},
+  ord/.style={anchor=east, inner sep=1pt},
+]
+  \def\dx{0.62}
+  % ---------- row 1 ----------
+  \node[ord] at (-0.5,0) {$\prec_1$};
+  \draw[rule] (0,0) -- (6*\dx,0);
+  \foreach \n in {0,...,5} {
+    \node[rulept] at (\n*\dx,0) {};
+    \node[lab] at (\n*\dx,0) {$\n$};
+  }
+  \node at (6*\dx+0.35,0) {$\cdots$};
+  % ---------- row 2 ----------
+  \begin{scope}[yshift=-1.25cm]
+    \node[ord] at (-0.5,0) {$\prec_2$};
+    \draw[rule] (0,0) -- (5*\dx,0);
+    \foreach \n [evaluate=\n as \m using int(\n+1)] in {0,...,4} {
+      \node[rulept] at (\n*\dx,0) {};
+      \node[lab] at (\n*\dx,0) {$\m$};
+    }
+    \node at (5*\dx+0.35,0) {$\cdots$};
+    \node[rulept] (z) at (8.2,0) {};
+    \node[lab] at (8.2,0) {$0$};
+    \draw[acteal, line width=1.4pt] (8.2,0.1) -- (8.2,0.5);
+  \end{scope}
+  % ---------- row 3 ----------
+  \begin{scope}[yshift=-2.5cm]
+    \node[ord] at (-0.5,0) {$\prec_3$};
+    \draw[rule] (0,0) -- (4*\dx,0);
+    \foreach \n [evaluate=\n as \m using int(2*\n)] in {0,...,3} {
+      \node[rulept] at (\n*\dx,0) {};
+      \node[lab] at (\n*\dx,0) {$\m$};
+    }
+    \node at (4*\dx+0.35,0) {$\cdots$};
+    \draw[rule] (8.2,0) -- (8.2+3*\dx,0);
+    \foreach \n [evaluate=\n as \m using int(2*\n+1)] in {0,...,3} {
+      \node[rulept] at (8.2+\n*\dx,0) {};
+      \node[lab] at (8.2+\n*\dx,0) {$\m$};
+    }
+    \draw[acteal, line width=1.4pt] (8.2,0.1) -- (8.2,0.5);
+    \node at (8.2+3*\dx+0.5,0) {$\cdots$};
+  \end{scope}
+  \node[note, anchor=west] at (9.0,-1.05) {竖线：前面有无穷多个元素，};
+  \node[note, anchor=west] at (9.0,-1.4) {但没有紧挨着的一个};
+\end{tikzpicture}
+\end{document}

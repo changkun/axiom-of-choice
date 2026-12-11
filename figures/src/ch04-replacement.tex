@@ -1,0 +1,37 @@
+% Figure for chapter 4 (theorem 4.1): replacement turns each natural number n
+% into the n-th iterated power set of N. Every value is determined by the one
+% before it (teal), and the set X collected by replacement is the whole right
+% column (teal box).
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  arr/.style={->, rule, shorten <=3pt, shorten >=3pt},
+  powstep/.style={->, rule, shorten <=3pt, shorten >=3pt},
+]
+\def\xr{3.6}
+% The boxes: N on the left, X on the right.
+\draw[setbox] (-0.75,0.55) rectangle (0.45,-4.35);
+\node[above] at (-0.15,0.55) {$\mathbb{N}$};
+\draw[tealbox] (\xr-0.45,0.55) rectangle (\xr+3.3,-4.35);
+\node[above, tealtext] at (\xr+1.42,0.55) {替换模式给出的集合 $X$};
+% The rows.
+\foreach \n/\y/\v in {
+  0/0/{\mathbb{N}},
+  1/-1.1/{\mathcal{P}(\mathbb{N})},
+  2/-2.2/{\mathcal{P}(\mathcal{P}(\mathbb{N}))},
+  3/-3.3/{\mathcal{P}(\mathcal{P}(\mathcal{P}(\mathbb{N})))}
+} {
+  \node[pt] (l\n) at (0,\y) {};
+  \node[left=3pt] at (l\n) {$\n$};
+  \node[rulept] (r\n) at (\xr,\y) {};
+  \node[right=4pt, tealtext] at (r\n) {$\v$};
+  \draw[arr] (l\n) -- (r\n);
+}
+\node at (0,-3.95) {$\vdots$};
+\node at (\xr,-3.95) {$\vdots$};
+% Each value is the power set of the one before.
+\foreach \a/\b in {0/1, 1/2, 2/3}
+  \draw[powstep] (r\a) -- node[right=2pt, tealtext, font=\footnotesize] {取幂集} (r\b);
+\node[above, tealtext, font=\footnotesize] at (1.75,0) {$f$};
+\end{tikzpicture}
+\end{document}

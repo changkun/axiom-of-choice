@@ -1,0 +1,48 @@
+% Figure for chapter 2: from "for every n there is a point" to "there is a
+% sequence". Bottom: the real line with the point x and the points of a set A.
+% Above it, four levels n = 1, ..., 4, each the open interval (x-1/n, x+1/n)
+% with the points of A inside it; that each interval meets A is given. On
+% every level one point a_n is taken (vermilion square) and dropped to the
+% line by a dashed vermilion line. The points a_1, ..., a_4 come closer to x,
+% but nothing says which point of the interval is taken.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  apt/.style={circle, fill=acink, draw=acink, inner sep=0.9pt},
+  seg/.style={draw=acink, line width=0.6pt},
+  paren/.style={inner sep=0pt, font=\normalsize},
+]
+  \def\L{3.8}                 % half width of the interval for n = 1
+  % the points of A, as offsets from x in cm
+  \def\Apts{-3.5,-2.8,-1.55,-1.1,-0.6,-0.3,-0.1,0.17,0.42,0.75,1.15,1.6,2.35,3.0,3.55}
+  % ---------- the real line ----------
+  \draw[seg, ->] (-\L-0.6,0) -- (\L+0.7,0);
+  \foreach \p in \Apts \node[apt] at (\p,0) {};
+  \draw[line width=0.8pt] (0,-0.14) -- (0,0.14);
+  \node[below=3pt] at (0,-0.1) {$x$};
+  \node[anchor=west] at (\L+0.75,0) {$\mathbb{R}$};
+  
+  % ---------- the levels ----------
+  \foreach \n/\pick/\y in {1/3.0/4.4, 2/-1.55/3.4, 3/1.15/2.4, 4/-0.6/1.4} {
+    \pgfmathsetmacro{\h}{\L/\n}
+    \draw[seg] (-\h,\y) -- (\h,\y);
+    \node[paren] at (-\h,\y) {(};
+    \node[paren] at (\h,\y) {)};
+    \foreach \p in \Apts {
+      \pgfmathparse{abs(\p)<\h-0.05 ? 1 : 0}
+      \ifnum\pgfmathresult=1 \node[apt] at (\p,\y) {}; \fi
+    }
+    \node[anchor=east] at (-\L-0.35,\y) {$n=\n$};
+    % the point taken on this level
+    \draw[pick, line width=0.9pt] (\pick,\y) -- (\pick,0);
+    \node[pickpt] at (\pick,\y) {};
+    \node[pickpt] at (\pick,0) {};
+    \node[redtext, above=3pt] at (\pick,\y) {$a_{\n}$};
+    \node[redtext, below=3pt] at (\pick,-0.08) {$a_{\n}$};
+  }
+  \node[anchor=west, note] at (-\L-1.35,5.3) {第 $n$ 行是区间 $(x-1/n,\,x+1/n)$，每一行都有 $A$ 的点（黑点）};
+  % ---------- what the figure says ----------
+  \node[anchor=west, redtext] at (-\L-1.35,-1.15) {每一行取一个点 $a_n$，引到数轴上：没有规则};
+  \node[anchor=west, note] at (-\L-1.35,-1.7) {$a_1,a_2,a_3,a_4,\dots$ 越来越靠近 $x$，组成收敛到 $x$ 的序列};
+\end{tikzpicture}
+\end{document}

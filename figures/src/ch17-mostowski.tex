@@ -1,0 +1,45 @@
+% Figure for chapter 17: the ordered Mostowski model. The atoms lie on a line in
+% the order of the rationals. Three teal points form E = {e_1, e_2, e_3}; they
+% cut the other atoms into four pieces I_0, ..., I_3. An order-preserving
+% permutation fixing E can move any point of a piece to any point of the same
+% piece (the arc from s to t in I_1). Second line: a set with support E, the
+% union of I_0, e_2 and I_2 (thick teal).
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  idx/.style={font=\footnotesize},
+  tick/.style={draw=acmute, line width=0.6pt},
+]
+  \def\L{0}      \def\R{10.4}
+  \def\ea{2.6}   \def\eb{5.2}   \def\ec{7.8}
+  \def\ya{0}     \def\yb{-1.55}
+
+  % --- line 1: the atoms, E and the pieces
+  \draw[acink, line width=0.8pt] (\L, \ya) -- (\R, \ya);
+  \node[idx] at (\L-0.35, \ya) {$\cdots$};
+  \node[idx] at (\R+0.35, \ya) {$\cdots$};
+  \foreach \x/\i in {\ea/1, \eb/2, \ec/3} {
+    \node[rulept] at (\x, \ya) {};
+    \node[idx, tealtext] at (\x, \ya-0.38) {$e_{\i}$};
+  }
+  \foreach \x/\i in {1.3/0, 3.9/1, 6.5/2, 9.1/3}
+    \node[idx] at (\x, \ya-0.38) {$I_{\i}$};
+  % an order-preserving permutation fixing E moves s to t inside I_1
+  \node[pt] (s) at (3.25, \ya) {};
+  \node[pt] (t) at (4.55, \ya) {};
+  \node[idx, above left=1pt and -2pt of s] {$s$};
+  \node[idx, above right=1pt and -2pt of t] {$t$};
+  \draw[->] (3.32, \ya+0.16) to[out=60, in=120] (4.48, \ya+0.16);
+  \node[note] at (3.9, \ya+0.82) {保持顺序、不动 $E$ 的置换把 $s$ 移到 $t$};
+
+  % --- line 2: the set I_0 together with e_2 and I_2
+  \draw[acgraysoft, line width=0.8pt] (\L, \yb) -- (\R, \yb);
+  \draw[rule, line width=2.4pt] (\L, \yb) -- (\ea-0.14, \yb);
+  \draw[rule, line width=2.4pt] (\eb+0.14, \yb) -- (\ec-0.14, \yb);
+  \node[rulept] at (\eb, \yb) {};
+  \foreach \x in {\ea, \ec}
+    \draw[tick] (\x, \yb-0.13) -- (\x, \yb+0.13);
+  \node[idx, tealtext] at (\L-0.35, \yb) {$\cdots$};
+  \node[idx, tealtext, anchor=north] at (5.2, \yb-0.25) {$I_0$、$e_2$ 与 $I_2$ 的并，以 $E$ 为支撑};
+\end{tikzpicture}
+\end{document}

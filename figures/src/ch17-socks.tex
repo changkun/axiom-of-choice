@@ -1,0 +1,51 @@
+% Figure for chapter 17: the socks in the second Fraenkel model.
+% Each column is a pair P_n = {a_n, b_n} (a_n on top). A supposed choice
+% function g picks one sock from each pair (vermilion squares: a pick without
+% a rule). Its finite support E meets only P_0, P_1, P_2 (teal frame). The
+% permutation tau swaps a_3 and b_3 only; it fixes E, so it should fix g; but
+% tau g picks b_3 where g picks a_3 (right panel).
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  sock/.style={circle, draw=acink, fill=acgraysoft, minimum size=0.36cm, inner sep=0pt},
+  idx/.style={font=\footnotesize},
+]
+  \def\dx{0.95}
+  \def\yt{0.75}   % a_n
+  \def\yu{0}      % b_n
+  % choices of g in the pairs 0..5: 1 = a_n (top), 0 = b_n (bottom)
+  \def\panel#1#2#3{% #1 x-offset, #2 title, #3 pick in P_3 (1 top, 0 bottom)
+    \foreach \n in {0,...,5} {
+      \draw[setbox, rounded corners=4pt] (#1+\n*\dx-0.3, \yu-0.3) rectangle (#1+\n*\dx+0.3, \yt+0.3);
+      \node[sock] at (#1+\n*\dx, \yt) {};
+      \node[sock] at (#1+\n*\dx, \yu) {};
+      \node[idx] at (#1+\n*\dx, \yu-0.58) {$P_{\n}$};
+    }
+    \node at (#1+6*\dx, 0.5*\yt) {$\cdots$};
+    \node at (#1+2.5*\dx, \yt+0.95) {#2};
+    \foreach \n/\top in {0/1, 1/0, 2/1, 4/0, 5/1}
+      \node[pickpt] at (#1+\n*\dx, {\top*\yt+(1-\top)*\yu}) {};
+    \node[pickpt] at (#1+3*\dx, {#3*\yt+(1-#3)*\yu}) {};
+  }
+
+  % left panel: g
+  \panel{0}{$g$}{1}
+  \node[anchor=east, idx] at (-0.4, \yt) {$a_n$};
+  \node[anchor=east, idx] at (-0.4, \yu) {$b_n$};
+  % the support E meets only P_0, P_1, P_2
+  \draw[rule, rounded corners=6pt] (-0.42, \yu-0.88) rectangle (2*\dx+0.42, \yt+0.42);
+  \node[tealtext, idx] at (1*\dx, \yu-1.12) {支撑 $E$ 只涉及这三双};
+  % tau swaps the two socks of P_3
+  \draw[<->, line width=0.9pt] (3*\dx+0.36, \yt) to[out=-35, in=35] (3*\dx+0.36, \yu);
+  \node[idx] at (3*\dx+0.47, \yt+0.42) {$\tau$};
+
+  % right panel: tau g
+  \def\xr{7.4}
+  \panel{\xr}{$\tau g$}{0}
+  \draw[mute, rounded corners=5pt, dashed, line width=0.5pt] (\xr+3*\dx-0.38, \yu-0.37) rectangle (\xr+3*\dx+0.38, \yt+0.37);
+  \node[text=acmute, idx] at (\xr+3*\dx, \yu-1.12) {只有这一双不同};
+
+  % arrow from g to tau g
+  \draw[->] (6*\dx+0.45, 0.5*\yt) -- (\xr-0.55, 0.5*\yt);
+\end{tikzpicture}
+\end{document}

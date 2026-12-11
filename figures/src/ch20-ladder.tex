@@ -1,0 +1,83 @@
+% Two order diagrams of cardinals, larger ones higher up, ink segments for
+% "the lower is smaller". Left: with the axiom of choice, the finite
+% cardinals and the alephs form one ladder, and every set has its cardinal on
+% it. Right: in the basic Cohen model. The same ladder, with aleph(R) marked
+% on it above aleph_0. Beside it |D| for the Dedekind-finite infinite set D of
+% reals: joined only to the finite part, at the height of aleph_0, so the two
+% are incomparable. Higher up |R|: joined to |D| and to the alephs below
+% aleph(R), drawn at the height of aleph(R) and not joined to it.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  seg/.style={draw=acink, line width=0.6pt},
+  lab/.style={inner sep=2pt},
+  dots/.style={inner sep=0pt},
+  head/.style={font=\small, anchor=south},
+]
+  % heights of the rungs
+  \def\yz{0}      % 0
+  \def\yo{0.7}    % 1
+  \def\yt{1.4}    % 2
+  \def\yd{2.15}   % vertical dots of the finite part
+  \def\ya{2.95}   % aleph_0
+  \def\yb{3.75}   % aleph_1, or the dots on the right
+  \def\yc{4.55}   % aleph_2, or aleph(R) on the right
+  \def\ye{5.3}    % the dots at the top
+
+  % \ladder{x}: the finite part 0, 1, 2 and the dots above it
+  \newcommand{\ladder}[1]{%
+    \node[pt] (z#1) at (#1,\yz) {};
+    \node[pt] (o#1) at (#1,\yo) {};
+    \node[pt] (t#1) at (#1,\yt) {};
+    \node[lab, left=3pt] at (z#1) {$0$};
+    \node[lab, left=3pt] at (o#1) {$1$};
+    \node[lab, left=3pt] at (t#1) {$2$};
+    \draw[seg] (z#1) -- (o#1);
+    \draw[seg] (o#1) -- (t#1);
+    \draw[seg] (t#1) -- (#1,\yd-0.3);
+    \node[dots] at (#1,\yd) {$\vdots$};
+    \node[pt] (a#1) at (#1,\ya) {};
+    \node[lab, left=3pt] at (a#1) {$\aleph_0$};
+    \draw[seg] (#1,\yd+0.28) -- (a#1);
+  }
+
+  % ================= left: with the axiom of choice =================
+  \begin{scope}
+    \ladder{0}
+    \node[pt] (b0) at (0,\yb) {};
+    \node[pt] (c0) at (0,\yc) {};
+    \node[lab, left=3pt] at (b0) {$\aleph_1$};
+    \node[lab, left=3pt] at (c0) {$\aleph_2$};
+    \draw[seg] (a0) -- (b0);
+    \draw[seg] (b0) -- (c0);
+    \draw[seg] (c0) -- (0,\ye-0.3);
+    \node[dots] at (0,\ye) {$\vdots$};
+    \node[head] at (0.4,\ye+0.45) {选择公理成立};
+    \node[note, anchor=west, align=left] at (0.45,\yb) {每个集合的基数\\都在这条阶梯上};
+  \end{scope}
+
+  % ================= right: the basic Cohen model =================
+  \begin{scope}[xshift=4.6cm]
+    \ladder{0}
+    \draw[seg] (a0) -- (0,\yb-0.3);
+    \node[dots] at (0,\yb) {$\vdots$};
+    \node[pt] (c0) at (0,\yc) {};
+    \node[lab, left=3pt] at (c0) {$\aleph(\mathbb{R})$};
+    \draw[seg] (0,\yb+0.28) -- (c0);
+    \draw[seg] (c0) -- (0,\ye-0.3);
+    \node[dots] at (0,\ye) {$\vdots$};
+    \node[head] at (1.3,\ye+0.45) {基本 Cohen 模型中};
+    % |D|: above every n, at the height of aleph_0, not joined to it
+    \node[pt] (D) at (1.7,\ya) {};
+    \node[lab, right=3pt] at (D) {$|D|$};
+    \draw[seg] (0.06,\yd+0.12) -- (D);
+    \node[note, anchor=north west] at (1.55,\ya-0.22) {与 $\aleph_0$ 不可比较};
+    % |R|: above |D| and the alephs below aleph(R), not joined to aleph(R)
+    \node[pt] (R) at (2.3,\yc) {};
+    \node[lab, right=3pt] at (R) {$|\mathbb{R}|$};
+    \draw[seg] (D) -- (R);
+    \draw[seg] (0.06,\yb+0.12) -- (R);
+    \node[note, anchor=south west] at (1.25,\yc+0.25) {与 $\aleph(\mathbb{R})$ 不可比较};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

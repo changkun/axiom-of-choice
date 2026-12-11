@@ -1,0 +1,60 @@
+% Zermelo's construction drawn as a staircase of shrinking sets. A vermilion
+% dashed box on top fixes the choice function f (the single appeal to choice).
+% Every ink box below holds the elements still left; its leftmost point, in
+% teal, is f applied to that box, and the following box omits it. Past all
+% finite rows, the box left over is the intersection of the boxes above, and
+% the staircase continues from it (row omega) until nothing is left. The teal
+% header names the points by the step that removes them.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  rowbox/.style={draw=acink, rounded corners=4pt, line width=0.6pt},
+  hd/.style={tealtext, font=\small, inner sep=1pt},
+  rl/.style={font=\small, anchor=east, inner sep=1pt},
+  rn/.style={note, anchor=west},
+  small/.style={pt, inner sep=1.1pt},
+]
+  % horizontal positions of the points, by the step that removes them
+  \def\cA{0}\def\cB{0.9}\def\cC{1.8}\def\cD{2.7}
+  \def\gA{3.6}
+  \def\cW{4.5}\def\cV{5.4}
+  \def\gB{6.3}
+  \def\R{6.85}   % right end of every box
+  \def\h{0.24}  % half height of a box
+
+  % ---------- the one use of choice ----------
+  \node[redbox, inner sep=5pt, text=acink, anchor=south west] at (-1.6,0.55)
+    {取定 $f$：对 $X$ 的每个非空子集 $A$，$f(A)\in A$};
+  \node[note, redtext, anchor=west] at (5.95,0.92) {只在这里用选择公理};
+
+  % ---------- header: names of the points ----------
+  \node[note, anchor=east] at (-0.45,0) {取出的先后};
+  \foreach \x/\l in {\cA/x_0, \cB/x_1, \cC/x_2, \cD/x_3, \cW/x_\omega, \cV/x_{\omega+1}}
+    \node[hd] at (\x,0) {$\l$};
+  \node[hd] at (\gA,0) {$\cdots$};
+  \node[hd] at (\gB,0) {$\cdots$};
+  \node[note, anchor=east] at (-0.45,-0.45) {步};
+
+  % \row{y}{label}{first column}{remaining columns}{gaps}{note}
+  \newcommand{\row}[6]{%
+    \draw[rowbox] (#3-0.32,#1-\h) rectangle (\R,#1+\h);
+    \node[rulept] at (#3,#1) {};
+    \foreach \x in {#4} \node[small] at (\x,#1) {};
+    \foreach \x in {#5} \node[font=\small] at (\x,#1) {$\cdots$};
+    \node[rl] at (-0.45,#1) {$#2$};
+    \node[rn] at (\R+0.15,#1) {#6};
+  }
+  \row{-0.95}{0}{\cA}{\cB,\cC,\cD,\cW,\cV}{\gA,\gB}{$X$ 本身}
+  \row{-1.65}{1}{\cB}{\cC,\cD,\cW,\cV}{\gA,\gB}{去掉 $x_0$}
+  \row{-2.35}{2}{\cC}{\cD,\cW,\cV}{\gA,\gB}{去掉 $x_1$}
+  \row{-3.05}{3}{\cD}{\cW,\cV}{\gA,\gB}{去掉 $x_2$}
+  \node[font=\small] at (-0.7,-3.6) {$\vdots$};
+  \node[font=\small] at (\gA,-3.6) {$\vdots$};
+  \row{-4.15}{\omega}{\cW}{\cV}{\gB}{上面各行的交}
+  \row{-4.85}{\omega+1}{\cV}{}{\gB}{去掉 $x_\omega$}
+  \node[font=\small] at (-0.7,-5.4) {$\vdots$};
+  \node[font=\small] at (\gB,-5.4) {$\vdots$};
+  \node[rn] at (\R+0.15,-5.95) {$X$ 被取尽};
+  \node[note, anchor=west] at (-0.1,-5.95) {每一行的青色圆点是 $f$ 在这一行的方框上的值};
+\end{tikzpicture}
+\end{document}

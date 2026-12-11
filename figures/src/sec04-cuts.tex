@@ -1,0 +1,91 @@
+% Two left parts of the rational line, each a heavy teal line coming in from
+% the left; the rest of the line is thin gray. Upper: the rationals below 1;
+% it stops at 1, marked by a short ink stroke, and 1 itself belongs to the
+% gray part. Lower: the negative rationals and those with square below 2; it
+% stops at a gap with no rational in it. Below the lower line, three
+% magnifications of the gap, each ten times the one before and drawn to
+% scale: [1.4,1.5], [1.41,1.42], [1.414,1.415]. In each the left end (1.4,
+% 1.41, 1.414) is a teal dot inside the teal part, the right end (1.5, 1.42,
+% 1.415) an ink dot in the gray part. The gap has the same drawn width in
+% every row, centred where the square root of 2 lies.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  part/.style={rule, line width=1.8pt},        % a left part on a main line
+  zpart/.style={rule, line width=1.2pt},       % the same in a magnified row
+  rest/.style={draw=acmute, line width=0.6pt}, % the other rationals
+  sctick/.style={draw=acmute, line width=0.5pt},
+  num/.style={font=\footnotesize, text=acmute, inner sep=1pt, anchor=north},
+  znum/.style={font=\footnotesize, inner sep=1pt, anchor=north},
+  zoom/.style={draw=acmute, line width=0.4pt},
+]
+  \def\U{2.0}          % cm per unit on the two main lines
+  \def\lo{-1.3}        % left end of the main lines
+  \def\hi{2.5}         % right end
+  \def\g{0.18}         % drawn width of the gap, the same in every row
+  \def\rt{1.41421356}  % where the gap lies
+  \def\yA{0}           % upper line
+  \def\yB{-1.6}        % lower line
+  \def\W{6}            % width of a magnified row
+  \def\zx{0.4}         % its left end
+  \def\yI{-3.45}       % the magnified rows
+  \def\yII{-4.85}
+  \def\yIII{-6.25}
+
+  % ---------- upper line: the rationals below 1 ----------
+  \draw[rest, ->] (\lo*\U,\yA) -- (\hi*\U,\yA);
+  \draw[part] (\lo*\U,\yA) -- (1*\U,\yA);
+  \draw[acink, line width=0.9pt] (1*\U,\yA-0.2) -- (1*\U,\yA+0.2);
+  \node[anchor=west, inner sep=2pt] at (\hi*\U,\yA) {$\mathbb{Q}$};
+  \node[tealtext, anchor=east] at (\lo*\U-0.05,\yA) {$\cdots$};
+  \node[tealtext, anchor=south west] at (\lo*\U,\yA+0.12) {小于 $1$ 的有理数};
+  \node[note, anchor=south] at (1*\U,\yA+0.22) {$1$ 不在其中};
+  \foreach \v in {-1,0,2}
+    \draw[sctick] (\v*\U,\yA-0.05) -- (\v*\U,\yA-0.13);
+  \foreach \v in {-1,0,1,2}
+    \node[num] at (\v*\U,\yA-0.2) {$\v$};
+
+  % ---------- lower line: the negative rationals and those with square below 2 ----------
+  \draw[rest] (\lo*\U,\yB) -- (\rt*\U-\g/2,\yB);
+  \draw[rest, ->] (\rt*\U+\g/2,\yB) -- (\hi*\U,\yB);
+  \draw[part] (\lo*\U,\yB) -- (\rt*\U-\g/2,\yB);
+  \node[anchor=west, inner sep=2pt] at (\hi*\U,\yB) {$\mathbb{Q}$};
+  \node[tealtext, anchor=east] at (\lo*\U-0.05,\yB) {$\cdots$};
+  \node[tealtext, anchor=south west] at (\lo*\U,\yB+0.12) {负数和平方小于 $2$ 的有理数};
+  % the note stands a little to the right of the gap, clear of the name of the line
+  \node[note, anchor=south] at (\rt*\U+0.55,\yB+0.22) {切口处没有有理数};
+  \foreach \v in {-1,0,1,2}
+    \draw[sctick] (\v*\U,\yB-0.05) -- (\v*\U,\yB-0.13);
+  \foreach \v in {-1,0,1,2}
+    \node[num] at (\v*\U,\yB-0.2) {$\v$};
+
+  % ---------- the magnified rows ----------
+  % \zrow{y}{left end}{length}{label of the left end}{label of the right end}:
+  % the stretch [left end, left end + length] drawn over the width \W
+  \newcommand{\zrow}[5]{%
+    \pgfmathsetmacro{\gx}{\zx+(\rt-#2)/#3*\W}
+    \draw[rest] (\zx,#1) -- (\gx-\g/2,#1);
+    \draw[rest] (\gx+\g/2,#1) -- (\zx+\W,#1);
+    \draw[zpart] (\zx,#1) -- (\gx-\g/2,#1);
+    \node[rulept] at (\zx,#1) {};
+    \node[pt] at (\zx+\W,#1) {};
+    \node[znum] at (\zx,#1-0.16) {$#4$};
+    \node[znum] at (\zx+\W,#1-0.16) {$#5$};
+  }
+  % \window{x of a}{x of b}{y of the row}{y of the row below}: a bracket under
+  % the stretch [a,b] and the two lines that open it out to the row below
+  \newcommand{\window}[4]{%
+    \draw[zoom] (#1,#3-0.08) -- (#1,#3-0.17) -- (#2,#3-0.17) -- (#2,#3-0.08);
+    \draw[zoom] (#1,#3-0.17) -- (\zx,#4+0.2);
+    \draw[zoom] (#2,#3-0.17) -- (\zx+\W,#4+0.2);
+  }
+  % on the lower line the stretch [1.4,1.5] is narrower than the drawn gap, so
+  % no bracket there: the two lines open out from a point under the gap
+  \draw[zoom] (\zx,\yI+0.2) -- (\rt*\U,\yB-0.12) -- (\zx+\W,\yI+0.2);
+  \zrow{\yI}{1.4}{0.1}{1.4}{1.5}
+  \window{\zx+0.1*\W}{\zx+0.2*\W}{\yI}{\yII}
+  \zrow{\yII}{1.41}{0.01}{1.41}{1.42}
+  \window{\zx+0.4*\W}{\zx+0.5*\W}{\yII}{\yIII}
+  \zrow{\yIII}{1.414}{0.001}{1.414}{1.415}
+\end{tikzpicture}
+\end{document}

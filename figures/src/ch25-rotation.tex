@@ -1,0 +1,36 @@
+% Figure for chapter 25 (图 25.5): part of one connected component of the
+% irrational rotation graph G_alpha of 例 25.4. The interval [0,1) is drawn as a
+% circle of circumference 1; alpha is about 0.382, and the point x (+) k alpha
+% sits at angle 90 - 360 * frac(k alpha) degrees. Consecutive points of the
+% walk are joined by straight segments (the edges). The number in parentheses
+% after a label is the colour given by the parity of k. The starting point x is
+% a vermilion square: it is taken from the component without a rule (a
+% transversal of the components, as for a Vitali set).
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}
+  \def\R{2.0}
+  \pgfmathsetmacro{\al}{0.381966}
+  \draw[acmute, line width=0.6pt] (0,0) circle (\R);
+  \foreach \k in {-1,...,7} {
+    \pgfmathsetmacro{\fr}{\k*\al-floor(\k*\al)}
+    \pgfmathsetmacro{\ang}{90-360*\fr}
+    \coordinate (p\k) at (\ang:\R);
+  }
+  % edges between consecutive points
+  \foreach \k [evaluate=\k as \j using int(\k+1)] in {-1,...,6}
+    \draw (p\k) -- (p\j);
+  % points
+  \foreach \k in {-1,1,2,...,7} \node[pt] at (p\k) {};
+  \node[pickpt] at (p0) {};
+  % labels, each with its colour; anchored away from the centre
+  \foreach \k/\lab in {1/{x\oplus\alpha},2/{x\oplus 2\alpha},3/{x\oplus 3\alpha},4/{x\oplus 4\alpha},5/{x\oplus 5\alpha},6/{x\oplus 6\alpha},7/{x\oplus 7\alpha},-1/{x\oplus(-\alpha)}} {
+    \pgfmathsetmacro{\fr}{\k*\al-floor(\k*\al)}
+    \pgfmathsetmacro{\ang}{90-360*\fr}
+    \pgfmathtruncatemacro{\col}{mod(\k+2,2)==0 ? 1 : 2}
+    \pgfmathsetmacro{\rr}{\R+0.24+0.22*(\k==3)+0.08*(\k==5)}
+    \node[anchor=\ang+180, inner sep=2pt] at (\ang:\rr) {$\lab$\,（$\col$）};
+  }
+  \node[anchor=south west, inner sep=2pt, xshift=-3pt, redtext] at (90:{\R+0.18}) {$x$\,{\color{acink}（$1$）}};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,84 @@
+% Chapter 19, section 19.7: five models against twelve statements. A check
+% mark: the statement holds in the model; a cross: it fails; an empty cell:
+% neither the cited sources nor the results of earlier chapters give an answer. The row under the header
+% gives the consistency assumption each model needs. Ink and gray only: the
+% cells state facts, not selections.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  head/.style={font=\footnotesize, align=center, inner sep=1pt},
+  rowl/.style={font=\footnotesize, anchor=west, inner sep=1pt},
+  cmark/.style={font=\small, inner sep=0pt},
+  assum/.style={font=\footnotesize, align=center, text=acmute, inner sep=1pt},
+]
+  \def\lw{4.15}   % width of the label column
+  \def\cw{1.48}   % width of a model column
+  \def\rh{0.46}   % row height
+  \def\nr{12}     % number of statement rows
+  \pgfmathsetmacro{\W}{\lw+5*\cw}
+  % ---------- header ----------
+  \def\yh{1.35}   % header height above the first rule
+  \def\ya{0.86}   % height of the assumption row
+  \foreach \j/\t in {1/{基本\\Cohen\\模型},2/{Feferman–\\Lévy\\模型},3/{Solovay\\模型},4/{Shelah 的\\Baire 性质\\模型},5/{Gitik\\模型}}
+    \node[head] at ({\lw+(\j-0.5)*\cw}, {\ya+\yh/2}) {\t};
+  % assumption row
+  \node[rowl, text=acmute] at (0.05, {\ya/2}) {所需的相容性假设};
+  \foreach \j/\t in {1/{ZF},2/{ZF},3/{不可达\\基数},4/{ZF},5/{一真类\\强紧基数}}
+    \node[assum] at ({\lw+(\j-0.5)*\cw}, {\ya/2}) {\t};
+  % ---------- stripes ----------
+  \foreach \i in {2,4,...,\nr}
+    \fill[acgraysoft] (0, {-(\i-1)*\rh}) rectangle (\W, {-\i*\rh});
+  % ---------- rules ----------
+  \draw[line width=0.9pt] (0, {\ya+\yh}) -- (\W, {\ya+\yh});
+  \draw (0, \ya) -- (\W, \ya);
+  \draw (0, 0) -- (\W, 0);
+  \draw[line width=0.9pt] (0, {-\nr*\rh}) -- (\W, {-\nr*\rh});
+  \foreach \j in {0,...,4}
+    \draw[mute, line width=0.4pt] ({\lw+\j*\cw}, {\ya+\yh}) -- ({\lw+\j*\cw}, {-\nr*\rh});
+  % ---------- row labels ----------
+  \foreach \i/\t in {
+      1/{依赖选择公理},
+      2/{超滤子引理},
+      3/{$\mathbb{R}$ 可以良序化},
+      4/{$\mathbb{R}$ 是可数多个可数集的并},
+      5/{$\omega_1$ 是正则基数},
+      6/{有不可数的正则阿列夫},
+      7/{$\omega_1$ 单射进 $\mathbb{R}$},
+      8/{有无穷的 Dedekind 有限实数集},
+      9/{每个实数集都 Lebesgue 可测},
+      10/{每个实数集都有 Baire 性质},
+      11/{存在 Vitali 集},
+      12/{Lebesgue 测度可数可加}}
+    \node[rowl] at (0.05, {-(\i-0.5)*\rh}) {\t};
+  % ---------- marks: Y holds, N fails, - no answer ----------
+  \newcommand{\Y}[2]{\node[cmark] at ({\lw+(#2-0.5)*\cw}, {-(#1-0.5)*\rh}) {$\checkmark$};}
+  \newcommand{\N}[2]{\node[cmark] at ({\lw+(#2-0.5)*\cw}, {-(#1-0.5)*\rh}) {$\times$};}
+  % row 1: dependent choice
+  \N{1}{1} \N{1}{2} \Y{1}{3} \Y{1}{4} \N{1}{5}
+  % row 2: ultrafilter lemma
+  \Y{2}{1} \N{2}{3} \N{2}{4}
+  % row 3: R well-orderable
+  \N{3}{1} \N{3}{2} \N{3}{3} \N{3}{4} \N{3}{5}
+  % row 4: R a countable union of countable sets
+  \N{4}{1} \Y{4}{2} \N{4}{3} \N{4}{4}
+  % row 5: omega_1 regular
+  \Y{5}{1} \N{5}{2} \Y{5}{3} \Y{5}{4} \N{5}{5}
+  % row 6: an uncountable regular aleph
+  \Y{6}{1} \Y{6}{3} \Y{6}{4} \N{6}{5}
+  % row 7: omega_1 injects into R
+  \Y{7}{1} \N{7}{2} \N{7}{3} \Y{7}{4}
+  % row 8: an infinite Dedekind-finite set of reals
+  \Y{8}{1} \N{8}{2} \N{8}{3} \N{8}{4}
+  % row 9: every set of reals Lebesgue measurable
+  \N{9}{1} \Y{9}{3} \N{9}{4}
+  % row 10: every set of reals has the Baire property
+  \N{10}{1} \Y{10}{3} \Y{10}{4}
+  % row 11: a Vitali set exists
+  \Y{11}{1} \N{11}{3} \N{11}{4}
+  % row 12: Lebesgue measure countably additive
+  \N{12}{2} \Y{12}{3} \Y{12}{4}
+  % ---------- legend ----------
+  \node[note, anchor=north west, text width=\W cm] at (0, {-\nr*\rh-0.12})
+    {$\checkmark$ 成立，$\times$ 不成立，空白表示本章所引的来源和前面各章的结论都没有给出答案。第二行的 ZF 指只需假设 ZF 相容。};
+\end{tikzpicture}
+\end{document}

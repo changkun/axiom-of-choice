@@ -1,0 +1,31 @@
+% Figure for chapter 1: the product of A_1 = {a,b}, A_2 = {c}, A_3 = {d,e}.
+% An element of the product picks one point in each column: a path through
+% the columns, that is, a choice function. Finite, so no vermilion.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}
+\foreach \i/\x in {1/0, 2/2.3, 3/4.6} {
+  \draw[setbox] (\x-0.6, -1.3) rectangle (\x+0.6, 1.3);
+  \node[above] at (\x, 1.3) {$A_{\i}$};
+}
+\coordinate (a) at (0, 0.75);   \coordinate (b) at (0, -0.75);
+\coordinate (c) at (2.3, 0);
+\coordinate (d) at (4.6, 0.75); \coordinate (e) at (4.6, -0.75);
+% The four elements of the product as paths; (a,c,e) drawn heavy.
+\foreach \p/\q in {a/d, b/d, b/e}
+  \draw[mute] plot[smooth, tension=1] coordinates {(\p) (c) (\q)};
+\draw[line width=1.6pt] plot[smooth, tension=1] coordinates {(a) (c) (e)};
+\foreach \p in {a, b, c, d, e} \node[pt] at (\p) {};
+\node[left=2pt] at (a) {$a$};
+\node[left=2pt] at (b) {$b$};
+\node[above=3pt] at (c) {$c$};
+\node[right=2pt] at (d) {$d$};
+\node[right=2pt] at (e) {$e$};
+% The same four elements as tuples.
+\foreach \t/\y in {{(a,c,d)}/0.75, {(a,c,e)}/0.25, {(b,c,d)}/-0.25, {(b,c,e)}/-0.75}
+  \node[anchor=west] at (6.0, \y) {$\t$};
+\draw[setbox, line width=1pt, rounded corners=3pt] (5.95, 0.02) rectangle (7.45, 0.48);
+\node[anchor=west] at (-0.6, -1.85) {$\prod_{i\in I}A_i$ 的元素就是选择函数};
+\node[anchor=west, note] at (-0.6, -2.4) {粗线是 $f(1)=a,\ f(2)=c,\ f(3)=e$，其中 $I=\{1,2,3\}$};
+\end{tikzpicture}
+\end{document}

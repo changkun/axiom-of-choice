@@ -1,0 +1,49 @@
+% The two cases at the end of the proof of theorem 10.2. The union U of the
+% translates V_n must have measure between 1 and 3 (gray band). Its measure is
+% the sum a + a + a + ... with a = mu(V). If a = 0, every partial sum is 0 and
+% the total is 0, left of the band. If a > 0 (drawn with a = 0.7), the partial
+% sums a, 2a, 3a, ... pass the band and grow without bound: the total is
+% infinite, right of the band. The partial sums are determined by a, teal.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  hop/.style={rule, ->, line width=0.6pt, shorten >=2.5pt, shorten <=2.5pt},
+  num/.style={anchor=north, inner sep=2pt},
+  rowlab/.style={anchor=east, inner sep=2pt, align=right},
+]
+  \def\U{1.6}    % cm per unit of measure
+  \def\yA{0.9}   % case a = 0
+  \def\yB{-0.4}  % case a > 0
+  \def\yX{-1.3}  % the axis
+  % the band [1,3]
+  \fill[acgraysoft] (1*\U,\yX) rectangle (3*\U,\yA+0.6);
+  \draw[draw=acmute] (1*\U,\yX) -- (1*\U,\yA+0.6);
+  \draw[draw=acmute] (3*\U,\yX) -- (3*\U,\yA+0.6);
+  \node[note, anchor=south, align=center] at (2*\U,\yA+0.6)
+    {$1\le\mu(U)\le 3$\\并集的测度必须落在这里};
+  % the axis
+  \draw[draw=acink, ->] (0,\yX) -- (4.75*\U,\yX);
+  \foreach \v in {0,1,2,3,4} {
+    \draw[draw=acink] (\v*\U,\yX-0.08) -- (\v*\U,\yX+0.08);
+    \node[num] at (\v*\U,\yX-0.1) {$\v$};
+  }
+  \node[anchor=west, inner sep=2pt] at (4.75*\U,\yX) {$\infty$};
+  % case a = 0
+  \node[rowlab] at (-0.3,\yA) {$a=0$\\{\footnotesize 部分和都是 $0$}};
+  \node[rulept] at (0,\yA) {};
+  \node[anchor=north, note] at (0.42*\U,\yA-0.15) {总和 $0<1$};
+  % case a > 0, a = 0.7
+  \node[rowlab] at (-0.3,\yB) {$a>0$\\{\footnotesize 部分和不断增大}};
+  \foreach \k in {1,...,6} {
+    \node[rulept] (p\k) at (0.7*\k*\U,\yB) {};
+  }
+  \node[inner sep=0pt] (p0) at (0,\yB) {};
+  \foreach \i/\j in {0/1,1/2,2/3,3/4,4/5,5/6}
+    \draw[hop] (p\i) to[bend left=50] (p\j);
+  \draw[hop] (p6) -- (4.75*\U,\yB);
+  \foreach \k/\t in {1/a, 2/2a, 3/3a} {
+    \node[anchor=north, tealtext, inner sep=3pt] at (0.7*\k*\U,\yB) {$\t$};
+  }
+  \node[anchor=west, note] at (4.75*\U+0.05,\yB) {总和 $\infty>3$};
+\end{tikzpicture}
+\end{document}

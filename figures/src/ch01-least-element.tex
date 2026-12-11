@@ -1,0 +1,28 @@
+% Figure for chapter 1: choice by a rule. Three nonempty sets of natural
+% numbers; the least element of each (teal) is determined, so f(i) = min A_i
+% is a choice function given by a formula.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}
+\def\u{0.72} % one unit on the number lines
+\foreach \y/\name/\members/\least/\more in {
+    0/{A_1=\{3,5,8\}}/{5,8}/3/0,
+    -1.45/{A_2=\{0,2,4,\dots\}}/{2,4,6,8}/0/1,
+    -2.9/{A_3=\{n\in\mathbb{N}: n\ge 6\}}/{7,8,9}/6/1} {
+  \draw (-0.2, \y) -- (9.45*\u, \y);
+  \foreach \k in {0,...,9} {
+    \draw (\k*\u, \y-0.07) -- (\k*\u, \y+0.07);
+    \node[below, font=\footnotesize, inner sep=2pt] at (\k*\u, \y-0.08) {$\k$};
+  }
+  \ifnum\more=1 \node at (10.1*\u, \y) {$\cdots$}; \fi
+  \node[anchor=east] at (-0.4, \y) {$\name$};
+  \foreach \k in \members \node[pt] at (\k*\u, \y) {};
+  \node[rulept] (m) at (\least*\u, \y) {};
+}
+% The labels of the least elements, above each teal point.
+\node[tealtext, above=3pt] at (3*\u, 0) {$\min A_1$};
+\node[tealtext, above=3pt] at (0, -1.45) {$\min A_2$};
+\node[tealtext, above=3pt] at (6*\u, -2.9) {$\min A_3$};
+\node[tealbox, tealtext, inner xsep=8pt, inner ysep=4pt] at (3.2, -4.05) {$f(i)=\min A_i$};
+\end{tikzpicture}
+\end{document}

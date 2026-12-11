@@ -1,0 +1,32 @@
+% Countable choice from determinacy (Theorem 24.4). A winning strategy tau for
+% II, taken once by existential instantiation (open ring), answers every first
+% move n of I (followed by zeros); the sequence of II's answers lies in X_n.
+% Once tau is fixed, every f(n) is determined by tau (teal); no vermilion.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  row/.style={anchor=west, inner sep=2pt},
+]
+  \node[instpt] (tau) at (0,0) {};
+  \node[anchor=west] at (0.2,0) {$\tau$：II 的必胜策略};
+  \node[note, anchor=west] at (0.2,-0.45) {由决定性公理得到，用一次存在量词消去取定};
+  \draw[mute] (tau) -- (0,-4.95);
+  \foreach \n in {0,1,2} {
+    \pgfmathsetmacro{\y}{-1.35*(\n+1)-0.15}
+    \draw[mute] (0,\y) -- (0.2,\y);
+    \node[row] (u\n) at (0.2,\y) {I 出 $(\n,0,0,\dots)$};
+    \node[row, tealtext] (f\n) at (3.85,\y) {II 服从 $\tau$，得到 $f(\n)$};
+    \draw[rule, ->] (u\n.east) -- (f\n.west);
+    \node[setbox, minimum width=2.0cm, minimum height=0.95cm] (X\n) at (9.2,\y) {};
+    \node[anchor=west, inner sep=3pt] at (X\n.east) {$X_{\n}$};
+    \node[pt] at (8.55,\y+0.2) {};
+    \node[pt] at (8.75,\y-0.22) {};
+    \node[pt] at (9.85,\y+0.25) {};
+    \node[rulept] (p\n) at (9.45,\y-0.12) {};
+    \draw[rule, ->, shorten >=2pt] (f\n.east) to[out=0, in=180] (p\n);
+  }
+  \node at (1.3,-5.3) {$\vdots$};
+  \node at (9.2,-5.3) {$\vdots$};
+  \node[note, anchor=west] at (3.85,-5.3) {青色实心点 $f(n)\in X_n$ 由 $\tau$ 确定};
+\end{tikzpicture}
+\end{document}

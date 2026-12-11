@@ -1,0 +1,41 @@
+% The proof of Theorems 27.2 and 27.3. Outer box: a model M of ZF. Inner teal
+% box: its constructible universe L^M, defined by a formula, a model of ZFC + GCH.
+% The natural numbers of M (teal points) lie inside L^M; the other elements of M
+% (ink points) may lie outside. Right: the chain of the proof, from a ZFC proof
+% of an arithmetical sentence to its truth in M.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  lab/.style={inner sep=1pt},
+  stepbox/.style={draw=acink, rounded corners=3pt, align=center, inner xsep=5pt, inner ysep=4pt, minimum width=3.3cm},
+  why/.style={font=\footnotesize, text=acmute, align=left, inner sep=1pt},
+]
+  % ---------- the model M ----------
+  \draw[setbox] (0,0) rectangle (6.4,4.6);
+  \node[lab, anchor=north west] at (0.15,4.5) {ZF 的模型 $\mathcal{M}$};
+  % elements of M outside L^M
+  \node[pt] at (5.55,3.7) {};
+  \node[pt] at (5.9,2.9) {};
+  \node[pt] at (5.45,2.1) {};
+  \node[note, anchor=north, align=center] at (5.65,1.75) {其余\\元素};
+  % ---------- L^M ----------
+  \draw[tealbox] (0.35,0.35) rectangle (4.85,3.75);
+  \node[lab, anchor=north west, tealtext] at (0.5,3.65) {$\mathbf{L}^{\mathcal{M}}$：ZFC 加 GCH 的模型};
+  % the natural numbers of M, all inside L^M
+  \foreach \k in {0,...,4} {
+    \node[rulept] (n\k) at ({0.95+0.72*\k},2.15) {};
+    \node[lab, below=3pt] at (n\k) {$\k$};
+  }
+  \node[lab] at (4.4,2.15) {$\cdots$};
+  \node[lab, anchor=south west] at (0.6,2.45) {$\mathcal{M}$ 的自然数};
+  \node[note, anchor=north west] at (0.6,1.35) {加法和乘法也是同样的元素};
+  % ---------- the chain of the proof ----------
+  \begin{scope}[xshift=7.1cm]
+    \node[stepbox] (s1) at (1.75,3.9) {ZFC 证明 $\sigma$};
+    \node[stepbox, draw=acteal, text=acteal] (s2) at (1.75,2.3) {$\sigma$ 在 $\mathbf{L}^{\mathcal{M}}$ 中成立};
+    \node[stepbox] (s3) at (1.75,0.7) {$\sigma$ 在 $\mathcal{M}$ 中成立};
+    \draw[->] (s1) -- (s2) node[why, midway, right=3pt] {可靠性定理};
+    \draw[->] (s2) -- (s3) node[why, midway, right=3pt] {定理 27.2};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

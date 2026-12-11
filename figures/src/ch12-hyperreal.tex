@@ -1,0 +1,67 @@
+% The hyperreal line. The middle row is the real line with ticks at -1, 0, 1,
+% 2. Above 0 and above 1 a magnifying circle shows the hyperreals infinitely
+% close to that real: around 0 the infinitesimals -eta, eta^2 (very close to
+% 0), eta, 2 eta; around 1 the number 1 + eta. Far right, beyond a break in the
+% line, the infinite H is larger than every real.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  axis/.style={draw=acink, line width=0.8pt},
+  zoom/.style={draw=acmute, line width=0.45pt},
+  lens/.style={draw=acmute, line width=0.8pt, fill=white},
+  tick/.style={draw=acink, line width=0.8pt},
+  lab/.style={font=\footnotesize, inner sep=1pt},
+]
+  \def\U{1.9}     % cm per unit on the real line
+  \def\R{1.25}    % radius of a magnifying circle
+  \def\ca{-0.55}  % x of the centre of the circle over 0
+  \def\cb{2.45}   % x of the centre of the circle over 1
+  \def\yc{2.55}   % height of the circles' centres
+
+  % ---------- the real line ----------
+  \draw[axis] (-1.6*\U,0) -- (2.55*\U,0);
+  % a break, then the part beyond every real
+  \draw[axis] (2.75*\U,0) -- (3.55*\U,0);
+  \draw[acink, line width=0.7pt] (2.55*\U+0.05,-0.15) -- (2.55*\U+0.17,0.15);
+  \draw[acink, line width=0.7pt] (2.75*\U-0.17,-0.15) -- (2.75*\U-0.05,0.15);
+  \foreach \v in {-1,0,1,2} {
+    \draw[tick] (\v*\U,-0.1) -- (\v*\U,0.1);
+    \node[lab, anchor=north] at (\v*\U,-0.15) {$\v$};
+  }
+  \node[pt] at (3.3*\U,0) {};
+  \node[lab, anchor=north] at (3.3*\U,-0.15) {$H$};
+  \node[note, anchor=north, align=center] at (3.3*\U,-0.55) {比每个实数\\都大};
+  \node[note, anchor=east] at (-1.6*\U-0.1,0) {实数轴};
+
+  % ---------- magnifier at 0 ----------
+  \draw[zoom] (0,0) circle (0.13);
+  \draw[zoom] (-0.12,0.06) -- (\ca-\R*0.93,\yc-\R*0.37);
+  \draw[zoom] (0.12,0.06) -- (\ca+\R*0.93,\yc-\R*0.37);
+  \draw[lens] (\ca,\yc) circle (\R);
+  \begin{scope}[shift={(\ca,0)}]
+    \draw[axis] (-\R+0.15,\yc) -- (\R-0.15,\yc);
+    \node[pt] at (0,\yc) {};
+    \node[lab, anchor=north] at (0,\yc-0.08) {$0$};
+    \foreach \x in {-0.62,0.62,0.98}
+      \node[pt] at (\x,\yc) {};
+    \node[lab, anchor=north] at (-0.62,\yc-0.08) {$-\eta$};
+    \node[lab, anchor=north] at (0.62,\yc-0.08) {$\eta$};
+    \node[lab, anchor=south] at (0.98,\yc+0.08) {$2\eta$};
+    \node[pt] at (0.2,\yc) {};
+    \node[lab, anchor=south] at (0.24,\yc+0.08) {$\eta^2$};
+    \node[note, anchor=south] at (0,\yc+\R+0.05) {与 $0$ 无穷接近：无穷小};
+  \end{scope}
+
+  % ---------- magnifier at 1 ----------
+  \draw[zoom] (\U,0) circle (0.13);
+  \draw[zoom] (\U-0.12,0.06) -- (\cb-\R*0.93,\yc-\R*0.37);
+  \draw[zoom] (\U+0.12,0.06) -- (\cb+\R*0.93,\yc-\R*0.37);
+  \draw[lens] (\cb,\yc) circle (\R);
+  \draw[axis] (\cb-\R+0.15,\yc) -- (\cb+\R-0.15,\yc);
+  \node[pt] at (\cb,\yc) {};
+  \node[lab, anchor=north] at (\cb,\yc-0.08) {$1$};
+  \node[pt] at (\cb+0.62,\yc) {};
+  \node[lab, anchor=north] at (\cb+0.62,\yc-0.08) {$1+\eta$};
+  \node[note, anchor=south] at (\cb,\yc+\R+0.05) {与 $1$ 无穷接近};
+\end{tikzpicture}
+\end{document}

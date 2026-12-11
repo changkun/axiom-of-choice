@@ -1,0 +1,62 @@
+\input{preamble.tex}
+% Tarski: X x X ~ X for infinite sets gives a well-order. With aleph =
+% aleph(X), an injection phi: X x aleph -> X + aleph. Row x of the grid
+% shows where phi(x, alpha) lands: a gray cross in X, a teal dot outside X
+% (hence in aleph). The first teal cell of each row is alpha_x, and
+% x -> phi(x, alpha_x) is injective. Crosses, not open rings: an open ring
+% means existential instantiation in this book.
+\begin{document}
+\begin{tikzpicture}[
+  inX/.style={cross out, draw=acmute, line width=1pt, inner sep=0pt, minimum size=6pt},
+  inA/.style={circle, fill=acteal, draw=acteal, inner sep=0pt, minimum size=8pt},
+  ring/.style={circle, draw=acteal, line width=1.1pt, inner sep=0pt, minimum size=14pt},
+  grid/.style={draw=acmute, line width=0.4pt},
+  alab/.style={font=\footnotesize, text=acteal, inner sep=1pt},
+]
+  \def\w{1.05}  % cell width
+  \def\h{1.2}   % cell height
+  % header: the injection
+  \node[anchor=south west] at (-0.95,0.75)
+    {$\varphi\colon X\times\aleph\to X\cup\aleph$ 是单射，$\aleph=\aleph(X)$};
+  % column labels: ordinals
+  \foreach \c in {0,...,6}
+    \node at (\c*\w+0.5*\w,0.3) {$\c$};
+  \node at (7*\w+0.35,0.3) {$\cdots$};
+  \node[note, anchor=east] at (-0.15,0.3) {$\alpha\in\aleph$};
+  % grid
+  \draw[grid] (0,0) rectangle (7*\w,-3*\h);
+  \foreach \c in {1,...,6} \draw[grid] (\c*\w,0) -- (\c*\w,-3*\h);
+  \foreach \r in {1,2} \draw[grid] (0,-\r*\h) -- (7*\w,-\r*\h);
+  % rows: x, x', x''. pattern: 0 = in X, 1 = in aleph
+  \foreach \r/\name/\pat/\first/\alab in {
+      0/x/{0,0,1,0,1,1,0}/2/{\alpha_x},
+      1/x'/{1,0,0,1,0,1,1}/0/{\alpha_{x'}},
+      2/x''/{0,0,0,0,1,0,1}/4/{\alpha_{x''}}} {
+    \node[anchor=east] at (-0.15,-\r*\h-0.62*\h) {$\name$};
+    \foreach \v [count=\c from 0] in \pat {
+      \ifnum\v=1
+        \node[inA] at (\c*\w+0.5*\w,-\r*\h-0.62*\h) {};
+      \else
+        \node[inX] at (\c*\w+0.5*\w,-\r*\h-0.62*\h) {};
+      \fi
+    }
+    \node[ring] at (\first*\w+0.5*\w,-\r*\h-0.62*\h) {};
+    \node[alab, anchor=south] at (\first*\w+0.5*\w,-\r*\h-0.62*\h+0.27) {$\alab$};
+    \node at (7*\w+0.35,-\r*\h-0.62*\h) {$\cdots$};
+  }
+  \node at (-0.45,-3*\h-0.3) {$\vdots$};
+  % legend and notes
+  \def\ly{-3*\h-0.95}
+  \node[inX] (lx) at (0.15,\ly) {};
+  \node[note, anchor=west] at (lx.east) {$\;\varphi(x,\alpha)\in X$};
+  \node[inA] (la) at (3.0,\ly) {};
+  \node[note, anchor=west] at (la.east) {$\;\varphi(x,\alpha)\notin X$，所以 $\varphi(x,\alpha)\in\aleph$};
+  \node[ring] (lr) at (0.15,\ly-0.6) {};
+  \node[note, anchor=west] at (lr.east)
+    {$\;\alpha_x$：使 $\varphi(x,\alpha)\notin X$ 的最小的 $\alpha$};
+  \node[anchor=north west] at (-0.95,\ly-1.05)
+    {每一行不能全落在 $X$ 中，否则 $\aleph\hookrightarrow X$};
+  \node[tealtext, anchor=north west] at (-0.95,\ly-1.65)
+    {$x\mapsto\varphi(x,\alpha_x)\in\aleph$ 是单射};
+\end{tikzpicture}
+\end{document}

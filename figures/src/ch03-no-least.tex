@@ -1,0 +1,53 @@
+% The open interval (0,1) has no least element in the usual order. Upper row:
+% the interval, its ends marked by round brackets (0 and 1 are not in it); an
+% arbitrary x is an ink dot, and the rule "take one half" gives the teal dots
+% x/2, x/4, x/8, each smaller than the one before and still in the interval.
+% Lower row: the half-open interval [0,1), whose least element 0 is a teal dot.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  line/.style={draw=acink, line width=0.9pt},
+  half/.style={rule, ->, line width=0.6pt, bend right=50},
+  num/.style={font=\footnotesize, text=acmute, inner sep=1pt, anchor=north},
+  lab/.style={font=\small, inner sep=1.5pt},
+]
+  \def\U{8.8}   % cm for the unit length
+  \def\yA{0}    % upper row
+  \def\yB{-2.3} % lower row
+
+  % ---------- upper row: the interval (0,1) ----------
+  \node[anchor=east] at (-0.55,\yA) {区间 $(0,1)$};
+  \draw[line] (0,\yA) -- (\U,\yA);
+  \node[font=\Large, inner sep=0pt] at (0,\yA) {$($};
+  \node[font=\Large, inner sep=0pt] at (\U,\yA) {$)$};
+  \node[num] at (0,\yA-0.3) {$0$};
+  \node[num] at (\U,\yA-0.3) {$1$};
+  % x and its halves
+  \coordinate (x0) at (0.8*\U,\yA);
+  \coordinate (x1) at (0.4*\U,\yA);
+  \coordinate (x2) at (0.2*\U,\yA);
+  \coordinate (x3) at (0.1*\U,\yA);
+  \coordinate (x4) at (0.05*\U,\yA);
+  \draw[half] (x0) to (x1);
+  \draw[half] (x1) to (x2);
+  \draw[half] (x2) to (x3);
+  \draw[half] (x3) to (x4);
+  \node[pt, inner sep=1.9pt] at (x0) {};
+  \foreach \p in {x1,x2,x3,x4} \node[rulept] at (\p) {};
+  \node[lab, below=3pt] at (x0) {$x$};
+  \node[lab, tealtext, below=3pt] at (x1) {$x/2$};
+  \node[lab, tealtext, below=3pt] at (x2) {$x/4$};
+  \node[lab, tealtext, below=3pt] at (x3) {$x/8$};
+  \node[note, tealtext, anchor=south] at ($(x0)!0.5!(x1)+(0,0.95)$) {取一半};
+  \node[note, anchor=north west] at (0.47*\U,\yA-0.75) {每个数的一半更小，仍在区间中};
+
+  % ---------- lower row: the half-open interval [0,1) ----------
+  \node[anchor=east] at (-0.55,\yB) {区间 $[0,1)$};
+  \draw[line] (0,\yB) -- (\U,\yB);
+  \node[font=\Large, inner sep=0pt] at (\U,\yB) {$)$};
+  \node[rulept] at (0,\yB) {};
+  \node[num] at (0,\yB-0.3) {$0$};
+  \node[num] at (\U,\yB-0.3) {$1$};
+  \node[note, tealtext, anchor=west] at (0.25,\yB+0.32) {$0$ 是最小元};
+\end{tikzpicture}
+\end{document}

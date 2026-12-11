@@ -1,0 +1,59 @@
+% Shared preamble of every figure. A figure source starts with
+%   \input{preamble.tex}
+% and is compiled from this directory (see figures/README.md).
+%
+% Color convention of the whole book (AGENTS.md, section 图):
+%   acred  (vermilion)  a selection made without a rule: the place where the
+%                       axiom of choice is used. Always drawn dashed, points as squares.
+%   acteal (teal)       an object determined by a rule or a formula.
+%                       Always drawn solid, points as filled circles.
+%   acink               everything else. A selection made finitely often by
+%                       existential instantiation (no axiom of choice) is an open ring.
+% Color is never the only cue: line style and point shape repeat it, so a
+% figure still reads in black and white.
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage[fontset=fandol,scheme=plain]{ctex}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,shapes.geometric,shapes.misc,decorations.pathreplacing,backgrounds}
+
+% The palette. figures/build.sh maps exactly these colors to their dark
+% counterparts in the SVG, so a figure uses no other color.
+\definecolor{acink}{HTML}{1F2328}
+\definecolor{acmute}{HTML}{6E7781}
+\definecolor{acred}{HTML}{D9412B}
+\definecolor{acteal}{HTML}{0E8C95}
+\definecolor{acredsoft}{HTML}{FBE9E5}
+\definecolor{actealsoft}{HTML}{E3F3F4}
+\definecolor{acgraysoft}{HTML}{F0F2F4}
+
+\tikzset{
+  every picture/.style={line width=0.7pt, >={Stealth[length=5pt]}, font=\small, color=acink},
+  % lines
+  rule/.style={draw=acteal, text=acteal, solid},
+  pick/.style={draw=acred, text=acred, dashed},
+  mute/.style={draw=acmute, text=acmute},
+  hl/.style={line width=1.6pt},
+  % points
+  pt/.style={circle, fill=acink, draw=acink, inner sep=1.3pt},
+  rulept/.style={circle, fill=acteal, draw=acteal, inner sep=1.9pt},
+  pickpt/.style={rectangle, fill=acred, draw=acred, inner sep=2.3pt},
+  instpt/.style={circle, fill=white, draw=acink, line width=1pt, inner sep=1.9pt},
+  % containers
+  setbox/.style={draw=acink, rounded corners=6pt},
+  tealbox/.style={draw=acteal, fill=actealsoft, rounded corners=6pt},
+  redbox/.style={draw=acred, fill=acredsoft, rounded corners=6pt, dashed},
+  graybox/.style={draw=acmute, fill=acgraysoft, rounded corners=6pt},
+  % text
+  note/.style={font=\footnotesize, text=acmute, align=left},
+  tealtext/.style={text=acteal},
+  redtext/.style={text=acred},
+  % relation graphs (tools/relgraph.py). Ink and gray only: in a relation
+  % graph vermilion and teal would claim a meaning they do not have.
+  relnode/.style={draw=acink, rounded corners=3pt, align=center, inner xsep=5pt, inner ysep=3pt, font=\small},
+  relnote/.style={font=\footnotesize, text=acmute, align=center, inner sep=1pt},
+  relmain/.style={draw=acink, line width=1.5pt, >={Stealth[length=7pt, width=6pt]}},
+  relfull/.style={draw=acink},
+  relidea/.style={draw=acmute, dashed},
+  % timelines (tools/timeline.py)
+  tlaxis/.style={draw=acmute, line width=0.8pt},
+}

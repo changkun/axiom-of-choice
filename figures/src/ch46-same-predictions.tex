@@ -1,0 +1,28 @@
+% Figure 46.2: Theorem 46.1. Left: ZF plus laws and observation records Phi.
+% Right: the same plus the axiom of choice (vermilion dashed). Both point down
+% to the same row of sentences (arithmetical sentences and sentences of the
+% first two levels of the analytical hierarchy): what the right box proves
+% there, the left box proves. A note under the row: a contradiction with
+% observation on the right is already one on the left.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  part/.style={draw=acink, rounded corners=3pt, minimum width=3.6cm, minimum height=0.7cm, align=center, fill=white},
+]
+  % left theory
+  \node[part] (lzf) at (0,2.6) {ZF};
+  \node[part] (lphi) at (0,1.75) {定律和观测记录 $\Phi$};
+  \node[draw=acink, rounded corners=7pt, fit=(lzf)(lphi), inner sep=7pt, label={[font=\small]above:$\mathrm{ZF}+\Phi$}] (L) {};
+  % right theory
+  \node[part] (rzf) at (6.0,2.6) {ZF};
+  \node[part] (rphi) at (6.0,1.75) {定律和观测记录 $\Phi$};
+  \node[part, draw=acred, dashed, text=acred, fill=acredsoft] (rac) at (6.0,3.45) {选择公理};
+  \node[draw=acink, rounded corners=7pt, fit=(rac)(rzf)(rphi), inner sep=7pt, label={[font=\small]above:$\mathrm{ZFC}+\Phi$}] (R) {};
+  % the row of sentences
+  \node[draw=acink, fill=acgraysoft, rounded corners=4pt, minimum width=9.6cm, minimum height=0.8cm, align=center] (row) at (3.0,-1.0) {算术句子，解析层级前两层的句子};
+  \draw[->, line width=1.0pt] (L.south) -- (L.south |- row.north) node[pos=0.45, left, font=\footnotesize] {证明};
+  \draw[->, line width=1.0pt] (R.south) -- (R.south |- row.north) node[pos=0.45, right, font=\footnotesize] {证明};
+  \node[font=\footnotesize, align=center] at (3.0,0.35) {两边证明的这类句子\\完全相同（定理 46.1）};
+  \node[note, align=center, anchor=north] at (3.0,-1.55) {右边与观测矛盾时，左边已经与观测矛盾};
+\end{tikzpicture}
+\end{document}

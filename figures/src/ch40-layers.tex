@@ -1,0 +1,21 @@
+% Figure 40.4: layers of the mathematics used in physics, by the set-theoretic
+% assumptions they need. Bottom: records of experiments; then arithmetical
+% statements and computations in separable spaces (teal, ZF or DC); general
+% theory of non-separable spaces (vermilion dashed, AC); Pitowsky's spin
+% functions (gray, CH-type axioms). A brace marks the three bottom layers
+% through which physical predictions pass.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  layer/.style={minimum width=9.6cm, minimum height=0.95cm, align=center, font=\small},
+]
+  \node[layer, setbox] (rec) at (0,0) {实验记录：有限多次测量，有限位小数};
+  \node[layer, tealbox] (ari) at (0,1.3) {算术命题：ZFC 证明的，ZF 都能证明（第 27 章）};
+  \node[layer, tealbox] (sep) at (0,2.6) {可分空间中的计算：ZF，至多依赖选择公理（40.1 节、40.2 节）};
+  \node[layer, redbox] (non) at (0,3.9) {不可分空间的一般理论：全部扇区、一般的基、一般的表示\\ 需要选择公理（40.3 节）};
+  \node[layer, graybox] (pit) at (0,5.2) {Pitowsky 的自旋 1/2 函数：还需要 CH 一类的公理（40.4 节）};
+  \draw[decorate, decoration={brace, amplitude=6pt, mirror}, line width=0.8pt]
+    ([xshift=-8pt]sep.north west) -- ([xshift=-8pt]rec.south west)
+    node[midway, anchor=east, xshift=-8pt, align=right] {物理预测\\经过的层};
+\end{tikzpicture}
+\end{document}

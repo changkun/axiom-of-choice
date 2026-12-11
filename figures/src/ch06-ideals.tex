@@ -1,0 +1,44 @@
+\input{preamble.tex}
+% The ideals of Z/12 under inclusion. The whole ring (1) is muted: it is
+% not a proper ideal. The maximal ideals (2) and (3) carry a double ring;
+% the chain (0) < (4) < (2) is heavy teal.
+\begin{document}
+\begin{tikzpicture}[
+  el/.style={draw=acink, rounded corners=3pt, fill=white, inner sep=3pt,
+    minimum height=17pt, minimum width=26pt},
+  inC/.style={draw=acteal, fill=actealsoft, line width=1.4pt},
+  maxel/.style={double=white, double distance=1.5pt, line width=0.7pt},
+  maxinC/.style={draw=acteal, double=actealsoft, double distance=1.5pt, line width=1.1pt},
+  whole/.style={draw=acmute, text=acmute},
+  edge/.style={draw=acink},
+  elems/.style={font=\footnotesize, text=acmute},
+]
+  \node[el, inC]    (0) at (0,0)       {$(0)$};
+  \node[el]         (6) at (-1.6,1.6)  {$(6)$};
+  \node[el, inC]    (4) at (1.6,1.6)   {$(4)$};
+  \node[el, maxel]  (3) at (-3.2,3.2)  {$(3)$};
+  \node[el, maxinC] (2) at (0,3.2)     {$(2)$};
+  \node[el, whole]  (1) at (-1.6,4.8)  {$(1)$};
+  \begin{scope}[on background layer]
+    \draw[edge] (0) -- (6);
+    \draw[edge] (6) -- (3);
+    \draw[edge] (6) -- (2);
+    \draw[mute] (3) -- (1);
+    \draw[mute] (2) -- (1);
+    \draw[rule, hl] (0) -- (4);
+    \draw[rule, hl] (4) -- (2);
+  \end{scope}
+  % elements of each ideal
+  \node[elems, anchor=west] at ([xshift=4pt]0.east) {$=\{0\}$};
+  \node[elems, anchor=east] at ([xshift=-4pt]6.west) {$\{0,6\}=$};
+  \node[elems, anchor=west] at ([xshift=4pt]4.east) {$=\{0,4,8\}$};
+  \node[elems, anchor=east] at ([xshift=-4pt]3.west) {$\{0,3,6,9\}=$};
+  \node[elems, anchor=west] at ([xshift=4pt]2.east) {$=\{0,2,4,6,8,10\}$};
+  \node[elems, anchor=west] at ([xshift=4pt]1.east) {$=\mathbb{Z}/12$，不是真理想};
+  % notes
+  \node[note, anchor=east, align=right] at ([xshift=-12pt]1.west)
+    {双框：极大理想\\$(2)$ 和 $(3)$};
+  \node[tealtext, anchor=north west, align=left] at ([xshift=2pt,yshift=-6pt]4.south)
+    {链 $(0)\subset(4)\subset(2)$};
+\end{tikzpicture}
+\end{document}

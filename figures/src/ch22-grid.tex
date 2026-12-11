@@ -1,0 +1,59 @@
+% Figure 22.2: for each statement, whether it holds under dependent choice on
+% separable spaces and on arbitrary spaces. A teal filled circle with a word
+% names the choice principle the proof uses; a vermilion square marks a
+% statement that dependent choice does not prove (it fails in the Solovay
+% model); a gray bar marks a cell that does not apply.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  stmt/.style={anchor=west, align=left, text width=5.5cm, font=\small},
+  head/.style={font=\small\bfseries},
+  ok/.style={rulept},
+  no/.style={pickpt},
+  okt/.style={anchor=west, tealtext, font=\small},
+  not/.style={anchor=west, redtext, font=\small},
+]
+  \def\cA{6.55} % centre of the first column of marks
+  \def\cB{9.05} % centre of the second column of marks
+  \def\h{0.9}   % row height
+  % header
+  \node[head, anchor=west] at (0,0) {命题};
+  \node[head, anchor=west] at (\cA-0.6,0) {可分的空间};
+  \node[head, anchor=west] at (\cB-0.6,0) {任意的空间};
+  \draw[acmute] (0,-0.42) -- (\cB+1.55,-0.42);
+  % one row: #1 = row number, #2 = statement
+  \newcommand{\stmt}[2]{\node[stmt] at (0,{-#1*\h}) {#2};}
+  \newcommand{\yes}[3]{% #1 row, #2 column centre, #3 principle
+    \node[ok] at ({#2-0.45},{-#1*\h}) {};
+    \node[okt] at ({#2-0.25},{-#1*\h}) {#3};}
+  \newcommand{\nope}[2]{% #1 row, #2 column centre
+    \node[no] at ({#2-0.45},{-#1*\h}) {};
+    \node[not] at ({#2-0.25},{-#1*\h}) {推不出};}
+  \newcommand{\na}[2]{% #1 row, #2 column centre
+    \draw[acmute, line width=1.2pt] ({#2-0.55},{-#1*\h}) -- ({#2-0.05},{-#1*\h});}
+  \stmt{1}{Baire 纲定理}
+  \yes{1}{\cA}{ZF}           \yes{1}{\cB}{依赖选择}
+  \stmt{2}{一致有界原理}
+  \yes{2}{\cA}{ZF}           \yes{2}{\cB}{可数选择}
+  \stmt{3}{Hilbert 空间中的最近点与 Riesz 表示}
+  \yes{3}{\cA}{ZF}           \yes{3}{\cB}{可数选择}
+  \stmt{4}{Hahn–Banach 定理}
+  \yes{4}{\cA}{ZF}           \nope{4}{\cB}
+  \stmt{5}{非零的赋范空间上\\有非零的有界线性泛函}
+  \yes{5}{\cA}{ZF}           \nope{5}{\cB}
+  \stmt{6}{$\ell^\infty$ 上有 Banach 极限}
+  \na{6}{\cA}                \nope{6}{\cB}
+  \stmt{7}{无穷维 Banach 空间上\\有不连续的线性泛函}
+  \nope{7}{\cA}              \nope{7}{\cB}
+  \draw[acmute] (0,{-7.65*\h}) -- (\cB+1.55,{-7.65*\h});
+  % legend
+  \begin{scope}[yshift={-7.65*\h cm-0.45cm}]
+    \node[ok] at (0.15,0) {};
+    \node[note, anchor=west] at (0.35,0) {依赖选择公理下成立，文字是证明所用的选择原理};
+    \node[no] at (0.15,-0.48) {};
+    \node[note, anchor=west] at (0.35,-0.48) {依赖选择公理推不出，在 Solovay 模型中不成立};
+    \draw[acmute, line width=1.2pt] (0.0,-0.96) -- (0.3,-0.96);
+    \node[note, anchor=west] at (0.35,-0.96) {不适用：Banach 极限只涉及不可分的 $\ell^\infty$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

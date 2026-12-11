@@ -1,0 +1,51 @@
+% Figure for chapter 32, example 32.4: the topos of sets observed at two
+% stages. Top row: now; bottom row: later; vertical arrows say what each
+% present thing becomes later. Left: the terminal object 1 and its subobject
+% U, empty now and everything later (teal box). Right: the subobject
+% classifier, with values 1, 1/2, 0 now and 1, 0 later. The characteristic
+% morphism of U (teal) takes the value 1/2 now and 1 later.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  lab/.style={font=\small, inner sep=1.5pt},
+  stage/.style={font=\small, text=acmute, anchor=east},
+]
+\def\top{2.6}
+% stage labels
+\node[stage] at (-0.6,\top) {现在};
+\node[stage] at (-0.6,0) {以后};
+% left: terminal object and U
+\node[font=\small] at (0.6,4.05) {终对象 $1$};
+\node[pt] (a0) at (0.6,\top) {};
+\node[pt] (a1) at (0.6,0) {};
+\node[anchor=east, font=\footnotesize] at ([xshift=-3pt]a0.west) {$0$};
+\node[anchor=east, font=\footnotesize] at ([xshift=-13pt]a1.west) {$0$};
+\draw[->] (a0) -- (a1);
+\node[tealbox, fill=none, minimum width=0.55cm, minimum height=0.55cm] (U1) at (0.6,0) {};
+\node[tealtext, anchor=north, font=\footnotesize] at (U1.south) {$U_1=\{0\}$};
+\node[tealtext, anchor=south, font=\footnotesize] at ([yshift=6pt]a0.north) {$U_0=\varnothing$};
+% right: Omega
+\node[font=\small] at (5.6,4.05) {子对象分类子 $\Omega$};
+\node[pt] (w1) at (4.5,\top) {};
+\node[rulept] (wh) at (5.6,\top) {};
+\node[pt] (w0) at (6.7,\top) {};
+\node[pt] (v1) at (5.05,0) {};
+\node[pt] (v0) at (6.7,0) {};
+\node[anchor=south, font=\small] at ([yshift=2pt]w1.north) {$1$};
+\node[anchor=south, font=\small, tealtext] at ([yshift=2pt]wh.north) {$\frac12$};
+\node[anchor=south, font=\small] at ([yshift=2pt]w0.north) {$0$};
+\node[anchor=north, font=\small] at ([yshift=-2pt]v1.south) {$1$};
+\node[anchor=north, font=\small] at ([yshift=-2pt]v0.south) {$0$};
+\draw[->, shorten >=2pt] (w1) -- (v1);
+\draw[->, shorten >=2pt] (wh) -- (v1);
+\draw[->, shorten >=2pt] (w0) -- (v0);
+% characteristic morphism of U
+\draw[->, rule, shorten <=3pt, shorten >=3pt] (a0) .. controls (2.2,3.7) and (4.6,3.7) .. (wh)
+  node[lab, pos=0.35, above] {$\chi_U$};
+\draw[->, rule, shorten <=10pt, shorten >=3pt] (a1) -- (v1)
+  node[lab, pos=0.45, above] {$\chi_U$};
+% notes
+\node[note, anchor=north west, align=left] at (3.6,-0.75)
+  {$1$：现在已成立\\$\tfrac12$：现在不成立，以后成立\\$0$：以后也不成立};
+\end{tikzpicture}
+\end{document}

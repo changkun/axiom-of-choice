@@ -1,0 +1,35 @@
+% The two readings of "if a relative of mine dies, I will inherit a house"
+% (example 45.5) in the choice-function analysis. In both panels the
+% indefinite is translated as f(Q), which stays inside the gray box, the
+% if-clause (a scope island). Left: existential closure inside the island
+% (narrow reading). Right: existential closure in front of the whole sentence
+% (wide reading). A teal solid line joins the closure to the f it binds.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  lab/.style={font=\small},
+  cl/.style={font=\small, text=acteal, inner sep=2pt},
+]
+  % ---------------- left: narrow ----------------
+  \node[lab, anchor=south] at (3.1,3.75) {窄辖域：存在封闭在岛内};
+  \draw[setbox] (0,0) rectangle (6.2,3.55);
+  \draw[graybox] (0.3,0.75) rectangle (3.8,2.85);
+  \node[note] at (2.05,0.4) {如果从句（辖域岛）};
+  \node[cl] (eL) at (2.05,2.3) {$\exists f\in\mathrm{CF}(E)$};
+  \node[lab] (fL) at (2.05,1.3) {$f(Q)$ 去世};
+  \draw[rule, line width=1pt] (eL.south) -- ($(fL.north west)!0.18!(fL.north east)$);
+  \node[lab, align=center] at (5.0,1.8) {我就会继承\\一座房子};
+
+  % ---------------- right: wide ----------------
+  \begin{scope}[xshift=7.2cm]
+    \node[lab, anchor=south] at (3.1,3.75) {宽辖域：存在封闭在整句话前面};
+    \draw[setbox] (0,0) rectangle (6.2,3.55);
+    \draw[graybox] (0.3,0.75) rectangle (3.8,2.35);
+    \node[note] at (2.05,0.4) {如果从句（辖域岛）};
+    \node[cl] (eR) at (2.05,3.0) {$\exists f\in\mathrm{CF}(E)$};
+    \node[lab] (fR) at (2.05,1.3) {$f(Q)$ 去世};
+    \draw[rule, line width=1pt] (eR.south) -- ($(fR.north west)!0.18!(fR.north east)$);
+    \node[lab, align=center] at (5.0,1.8) {我就会继承\\一座房子};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

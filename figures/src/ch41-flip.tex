@@ -1,0 +1,34 @@
+% Changing the colour of prisoner n's hat. Two rows of cells, one cell per
+% prisoner, holding the colour 0 or 1; the rows differ only in cell n (framed
+% teal). Prisoner n does not see cell n; what he sees (grey cells) is the same
+% in both rows, so his guess is the same, 1, in both. He is right in the upper
+% row and wrong in the lower one. So the map that changes entry n sends the
+% set of hat assignments where he is right onto its complement.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  cell/.style={draw=acmute, fill=acgraysoft, minimum width=0.62cm, minimum height=0.62cm, inner sep=0pt},
+  hid/.style={draw=acteal, fill=white, line width=1.1pt, minimum width=0.62cm, minimum height=0.62cm, inner sep=0pt},
+]
+  \def\w{0.7}
+  \newcommand{\hatrow}[3]{% y, list of colours, label
+    \foreach \c [count=\k from 0] in {#2} {
+      \ifnum\k=4
+        \node[hid] at ({\k*\w},#1) {\c};
+      \else
+        \node[cell] at ({\k*\w},#1) {\c};
+      \fi
+    }
+    \node at ({10*\w+0.15},#1) {$\cdots$};
+    \node[anchor=east] at (-0.5,#1) {#3};
+  }
+  \hatrow{1.0}{1,0,0,1,1,0,1,0,1,1}{戴法 $x$}
+  \hatrow{0.0}{1,0,0,1,0,0,1,0,1,1}{第 $n$ 项改掉}
+  \node[tealtext, anchor=south] at ({4*\w},1.4) {第 $n$ 格};
+  % the guess
+  \node[anchor=west] at ({10*\w+0.6},1.0) {第 $n$ 号猜 $1$，\ 猜对};
+  \node[anchor=west] at ({10*\w+0.6},0.0) {第 $n$ 号猜 $1$，\ 猜错};
+  \node[note, anchor=north, align=center] at ({4.5*\w},-0.55)
+    {灰色的格子是第 $n$ 号看得见的部分，两行完全相同，所以他两次猜的颜色相同};
+\end{tikzpicture}
+\end{document}

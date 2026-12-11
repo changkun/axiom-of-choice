@@ -1,0 +1,59 @@
+% Maximal elements, each in a double frame as in ch06-chain-bound. Left: 1, 2,
+% 3, 6 under divisibility, the same drawing as the left of sec03-orders; 6 is
+% the greatest element and the only maximal one. Middle: 1, 2, 3 under
+% divisibility; 2 and 3 are both maximal and there is no greatest element.
+% Right: the natural numbers going on upward, and beside them a point m joined
+% to nothing; m is the only maximal element but not the greatest.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  seg/.style={rule, line width=0.6pt},
+  lab/.style={inner sep=2pt},
+  more/.style={inner sep=0pt},
+  maxel/.style={rectangle, rounded corners=2.5pt, draw=acink, double=white,
+    double distance=1.3pt, line width=0.6pt, inner sep=0pt, minimum size=14pt},
+]
+  \def\s{0.75} % height of one step in the column
+  % ---------- left: {1,2,3,6} under divisibility ----------
+  \node[rulept] (d1) at (0,-1.2)    {};
+  \node[rulept] (d2) at (-0.95,0.25) {};
+  \node[rulept] (d3) at (0.95,0.25)  {};
+  \node[rulept] (d6) at (0,1.7)     {};
+  \node[maxel]  (f6) at (d6) {};
+  \node[lab, below=2pt] at (d1) {$1$};
+  \node[lab, left=2pt]  at (d2) {$2$};
+  \node[lab, right=2pt] at (d3) {$3$};
+  \node[lab, above=1pt of f6] {$6$};
+  \draw[seg] (d1) -- (d2);
+  \draw[seg] (d1) -- (d3);
+  \draw[seg] (d2) -- (f6);
+  \draw[seg] (d3) -- (f6);
+  % ---------- middle: {1,2,3} under divisibility ----------
+  \begin{scope}[xshift=3.5cm]
+    \node[rulept] (e1) at (0,-1.2)    {};
+    \node[rulept] (e2) at (-0.95,0.25) {};
+    \node[rulept] (e3) at (0.95,0.25)  {};
+    \node[maxel]  (g2) at (e2) {};
+    \node[maxel]  (g3) at (e3) {};
+    \node[lab, below=2pt] at (e1) {$1$};
+    \node[lab, left=1pt of g2]  {$2$};
+    \node[lab, right=1pt of g3] {$3$};
+    \draw[seg] (e1) -- (g2);
+    \draw[seg] (e1) -- (g3);
+  \end{scope}
+  % ---------- right: the natural numbers and a point m ----------
+  \begin{scope}[xshift=6.3cm]
+    \foreach \n [evaluate=\n as \y using -1.2+\n*\s] in {0,...,2} {
+      \node[rulept] (n\n) at (0,\y) {};
+      \node[lab, left=3pt] at (n\n) {$\n$};
+    }
+    \draw[seg] (n0) -- (n1);
+    \draw[seg] (n1) -- (n2);
+    \draw[seg] (n2) -- ++(0,0.45*\s);
+    \node[more, anchor=south] at ($(n2)+(0,0.5*\s)$) {$\vdots$};
+    \node[rulept] (m) at (1.0,-1.2+1.5*\s) {};
+    \node[maxel]  (fm) at (m) {};
+    \node[lab, right=1pt of fm] {$m$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

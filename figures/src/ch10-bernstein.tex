@@ -1,0 +1,76 @@
+% The recursion of theorem 10.4. The axiom of choice is used once, to fix a
+% well-ordering of R (vermilion dashed box). The pairs (P_alpha, i_alpha) list
+% every nonempty perfect set twice, once with i = 0 and once with i = 1. Rows
+% 0 to 3 show [0,1] and the Cantor set (drawn at its third stage), each twice.
+% Gray crosses are points taken at earlier steps that lie in P_alpha; the teal
+% dot z_alpha is the least remaining point in the well-ordering. It goes into
+% B when i_alpha = 0 and stays outside B when i_alpha = 1. The positions are
+% schematic: z_0 = 0.30 and z_1 = 0.75 lie in the Cantor set, z_2 = 0.52 does
+% not, z_3 = 0.02 does.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  pset/.style={draw=acink, line width=1.5pt},
+  lab/.style={anchor=east, inner sep=2pt},
+  outl/.style={anchor=west, inner sep=2pt, font=\small},
+  zlab/.style={anchor=south, inner sep=3pt, tealtext},
+]
+  \def\U{5.0}    % cm for the unit interval
+  \newcommand{\used}[2]{% a gray cross just above the point #1 of the row at height #2
+    \draw[draw=acmute, line width=1pt] ({#1*\U-0.09},{#2+0.13}) -- ({#1*\U+0.09},{#2+0.31});
+    \draw[draw=acmute, line width=1pt] ({#1*\U-0.09},{#2+0.31}) -- ({#1*\U+0.09},{#2+0.13});
+    \draw[draw=acmute, line width=0.4pt] ({#1*\U},{#2+0.13}) -- ({#1*\U},{#2+0.03});}
+  \newcommand{\cantor}[1]{% the third stage of the Cantor set in the row at height #1
+    \foreach \a in {0,2,6,8,18,20,24,26}
+      \draw[pset] ({\a/27*\U},#1) -- ({(\a+1)/27*\U},#1);}
+  % ---------- the one use of choice ----------
+  \node[redbox, inner sep=5pt, text=acink, align=center] at (0.5*\U,1.25)
+    {只在这里用选择公理：取定 $\mathbb{R}$ 的良序 $\prec$\\此后每一步取剩下的点里 $\prec$ 最小的一个};
+  % ---------- row 0: [0,1], i = 0 ----------
+  \def\y{0}
+  \node[lab] at (-0.2,\y) {$P_0=[0,1]$};
+  \draw[pset] (0,\y) -- (\U,\y);
+  \node[rulept] at (0.30*\U,\y) {};
+  \node[zlab] at (0.30*\U,\y+0.05) {$z_0$};
+  \node[outl] at (\U+0.25,\y) {$i_0=0$：$z_0$ 放进 $B$};
+  % ---------- row 1: Cantor set, i = 1 ----------
+  \def\y{-1.0}
+  \node[lab] at (-0.2,\y) {$P_1=$ Cantor 集};
+  \cantor{\y}
+  \used{0.30}{\y}
+  \node[rulept] at (0.75*\U,\y) {};
+  \node[zlab] at (0.75*\U,\y+0.05) {$z_1$};
+  \node[outl] at (\U+0.25,\y) {$i_1=1$：$z_1$ 留在 $B$ 外};
+  % ---------- row 2: [0,1] again, i = 1 ----------
+  \def\y{-2.0}
+  \node[lab] at (-0.2,\y) {$P_2=[0,1]$};
+  \draw[pset] (0,\y) -- (\U,\y);
+  \used{0.30}{\y}
+  \used{0.75}{\y}
+  \node[rulept] at (0.52*\U,\y) {};
+  \node[zlab] at (0.52*\U,\y+0.05) {$z_2$};
+  \node[outl] at (\U+0.25,\y) {$i_2=1$：$z_2$ 留在 $B$ 外};
+  % ---------- row 3: Cantor set again, i = 0 ----------
+  \def\y{-3.0}
+  \node[lab] at (-0.2,\y) {$P_3=$ Cantor 集};
+  \cantor{\y}
+  \used{0.30}{\y}
+  \used{0.75}{\y}
+  \node[rulept] at (0.02*\U,\y) {};
+  \node[zlab] at (0.02*\U,\y+0.05) {$z_3$};
+  \node[outl] at (\U+0.25,\y) {$i_3=0$：$z_3$ 放进 $B$};
+  % ---------- the general step ----------
+  \node at (0.5*\U,-3.65) {$\vdots$};
+  \def\y{-4.45}
+  \node[lab] at (-0.2,\y) {$P_\alpha$};
+  \draw[pset] (0.05*\U,\y) -- (0.38*\U,\y);
+  \draw[pset] (0.55*\U,\y) -- (0.95*\U,\y);
+  \foreach \v in {0.1, 0.19, 0.34, 0.62, 0.75, 0.88}
+    \used{\v}{\y}
+  \node[rulept] at (0.27*\U,\y) {};
+  \node[zlab] at (0.27*\U,\y+0.05) {$z_\alpha$};
+  \node[outl, align=left] at (\U+0.25,\y) {$i_\alpha=0$ 时放进 $B$\\$i_\alpha=1$ 时留在 $B$ 外};
+  \node[note, anchor=north, align=center] at (0.5*\U,\y-0.35)
+    {灰色叉：此前各步取走的点，比 $\mathbb{R}$ 的点少\\盖不住与 $\mathbb{R}$ 等势的 $P_\alpha$};
+\end{tikzpicture}
+\end{document}

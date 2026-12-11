@@ -1,0 +1,49 @@
+\input{preamble.tex}
+% The ordinals in increasing order from left to right: the natural numbers,
+% omega, omega+1, omega+2, ..., omega*2, ..., omega_1. Limit ordinals are long
+% vertical bars, other ordinals short ticks. A brace marks the countable
+% ordinals, which all come before omega_1.
+\begin{document}
+\begin{tikzpicture}[
+  lab/.style={below=4pt, inner sep=1pt},
+  tick/.style={draw=acteal, line width=0.9pt},
+  lim/.style={draw=acteal, line width=1.6pt},
+]
+  \def\h{0.13}
+  \def\H{0.42}
+  \draw[rule] (0,0) -- (2.65,0);
+  \draw[rule] (3.2,0) -- (7.15,0);
+  \draw[rule] (7.85,0) -- (8.8,0);
+  \draw[rule, dotted, line width=0.9pt] (8.8,0) -- (10.6,0);
+  \draw[rule] (10.6,0) -- (11.2,0);
+  \draw[rule, dotted, line width=0.9pt] (11.2,0) -- (12.0,0);
+  % natural numbers
+  \foreach \n in {0,...,4} {
+    \draw[tick] (\n*0.6,-\h) -- (\n*0.6,\h);
+    \node[lab] at (\n*0.6,-\h) {$\n$};
+  }
+  \node at (2.92,0) {$\cdots$};
+  % omega and its successors
+  \draw[lim] (3.5,-\H) -- (3.5,\H);
+  \node[lab] at (3.5,-\H) {$\omega$};
+  \foreach \k/\x in {1/4.6, 2/5.7, 3/6.8} {
+    \draw[tick] (\x,-\h) -- (\x,\h);
+    \node[lab] at (\x,-\h) {$\omega+\k$};
+  }
+  \node at (7.5,0) {$\cdots$};
+  % omega times 2
+  \draw[lim] (8.2,-\H) -- (8.2,\H);
+  \node[lab] at (8.2,-\H) {$\omega\cdot 2$};
+  \draw[tick] (8.8,-\h) -- (8.8,\h);
+  % omega_1
+  \draw[lim] (10.6,-\H) -- (10.6,\H);
+  \node[lab] (w1) at (10.6,-\H) {$\omega_1$};
+  \node[note, anchor=north] at (w1.south) {第一个不可数序数};
+  \draw[tick] (11.2,-\h) -- (11.2,\h);
+  % brace over the countable ordinals
+  \draw[decorate, decoration={brace, amplitude=6pt}, draw=acink]
+    (0,0.65) -- (10.3,0.65) node[midway, above=7pt] {可数序数};
+  % legend
+  \node[note, anchor=west] at (0,-1.35) {长竖线：极限序数；短竖线：0 和后继序数};
+\end{tikzpicture}
+\end{document}

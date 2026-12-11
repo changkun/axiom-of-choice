@@ -1,0 +1,35 @@
+\input{preamble.tex}
+% The cumulative hierarchy as the usual V. Levels V_0 (the empty set, at the
+% apex), V_1, V_2, V_3 with 0, 1, 2, 4 elements; V_omega the union of the
+% finite levels; V_{omega+1} its power set. Each level contains the lower
+% ones; the whole V is the class of all sets.
+\begin{document}
+\begin{tikzpicture}[
+  lev/.style={draw=acteal, line width=0.9pt},
+  limlev/.style={draw=acteal, line width=1.6pt},
+  lab/.style={anchor=east, inner sep=2pt},
+  cnt/.style={anchor=west, inner sep=2pt, font=\footnotesize},
+]
+  \def\s{0.62} % half-width per unit of height
+  \fill[actealsoft] (0,0) -- (-5.4*\s,5.4) -- (5.4*\s,5.4) -- cycle;
+  \draw[acink] (0,0) -- (-5.4*\s,5.4);
+  \draw[acink] (0,0) -- (5.4*\s,5.4);
+  \node[rulept] at (0,0) {};
+  \node[lab] at (-0.25,0) {$V_0$};
+  \node[cnt] at (0.25,0) {$\varnothing$，0 个元素};
+  \foreach \y/\n/\c in {0.7/1/{$\{\varnothing\}$，1 个元素}, 1.4/2/{$\{\varnothing,\{\varnothing\}\}$，2 个元素}, 2.1/3/{4 个元素}} {
+    \draw[lev] (-\y*\s,\y) -- (\y*\s,\y);
+    \node[lab] at (-\y*\s-0.1,\y) {$V_{\n}$};
+    \node[cnt] at (\y*\s+0.1,\y) {\c};
+  }
+  \node at (0,2.75) {$\vdots$};
+  \draw[limlev] (-3.6*\s,3.6) -- (3.6*\s,3.6);
+  \node[lab] at (-3.6*\s-0.1,3.6) {$V_\omega$};
+  \node[cnt] at (3.6*\s+0.1,3.6) {各有限层的并集};
+  \draw[lev] (-4.3*\s,4.3) -- (4.3*\s,4.3);
+  \node[lab] at (-4.3*\s-0.1,4.3) {$V_{\omega+1}$};
+  \node[cnt] at (4.3*\s+0.1,4.3) {$V_\omega$ 的全部子集};
+  \node at (0,4.9) {$\vdots$};
+  \node[anchor=south] at (0,5.45) {$\mathbf{V}$：全体集合};
+\end{tikzpicture}
+\end{document}

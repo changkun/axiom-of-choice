@@ -1,0 +1,61 @@
+% Subsets of N under a non-principal ultrafilter U. A row of numbers 0..11 on
+% top; one row per subset below. The finite set {0,1,2} (gray) is in no
+% non-principal ultrafilter; the cofinite set {3,4,5,...} (teal) is in every
+% one; both facts follow from Theorem 12.1. The even and the odd numbers are
+% boxed together in vermilion dashes: exactly one of them is in U, and no rule
+% says which.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  lab/.style={anchor=east, align=right, inner sep=1pt},
+  num/.style={font=\footnotesize, text=acmute},
+  slot/.style={circle, fill=acgraysoft, draw=acgraysoft, inner sep=1.1pt},
+  grayin/.style={circle, fill=acmute, draw=acmute, inner sep=1.9pt},
+]
+  \def\dx{0.62}   % distance between two numbers
+  \def\x0{0}      % x of the number 0
+  \def\ya{-0.75}  % finite set
+  \def\yb{-1.75}  % cofinite set
+  \def\yc{-2.95}  % even numbers
+  \def\yd{-3.75}  % odd numbers
+
+  % numbers on top
+  \foreach \n in {0,...,11}
+    \node[num] at (\x0+\n*\dx, 0) {$\n$};
+  \node[num] at (\x0+12*\dx+0.1, 0) {$\cdots$};
+  \node[num, anchor=east] at (-0.55, 0) {$n\in\mathbb{N}$};
+
+  % faint slots on every row, so that the columns line up
+  \foreach \y in {\ya,\yb,\yc,\yd}
+    \foreach \n in {0,...,11}
+      \node[slot] at (\x0+\n*\dx, \y) {};
+
+  % the finite set {0,1,2}
+  \foreach \n in {0,1,2}
+    \node[grayin] at (\x0+\n*\dx, \ya) {};
+  \node[lab] at (-0.55, \ya) {$\{0,1,2\}$\\[-1pt]{\footnotesize\color{acmute}有限集，不属于 $\mathcal{U}$}};
+
+  % the cofinite set {3,4,5,...}
+  \draw[rule, line width=1.2pt] (\x0+3*\dx, \yb) -- (\x0+11*\dx, \yb);
+  \foreach \n in {3,...,11}
+    \node[rulept] at (\x0+\n*\dx, \yb) {};
+  \node[tealtext] at (\x0+12*\dx+0.1, \yb) {$\cdots$};
+  \node[lab] at (-0.55, \yb) {$\{3,4,5,\dots\}$\\[-1pt]{\footnotesize\color{acteal}余有限集，属于 $\mathcal{U}$}};
+
+  % even and odd numbers
+  \foreach \n in {0,2,...,10}
+    \node[pt] at (\x0+\n*\dx, \yc) {};
+  \node at (\x0+12*\dx+0.1, \yc) {$\cdots$};
+  \node[lab] at (-0.55, \yc) {偶数集 $E$};
+  \foreach \n in {1,3,...,11}
+    \node[pt] at (\x0+\n*\dx, \yd) {};
+  \node at (\x0+12*\dx+0.1, \yd) {$\cdots$};
+  \node[lab] at (-0.55, \yd) {奇数集 $O$};
+
+  % the vermilion box around E and O
+  \draw[redbox, fill=none, line width=0.9pt]
+    (-2.35, \yd-0.4) rectangle (\x0+12*\dx+0.45, \yc+0.4);
+  \node[redtext, anchor=north, font=\footnotesize] at (\x0+5.5*\dx-0.9, \yd-0.5)
+    {$E$ 与 $O$ 恰有一个属于 $\mathcal{U}$，是哪一个没有规则决定};
+\end{tikzpicture}
+\end{document}

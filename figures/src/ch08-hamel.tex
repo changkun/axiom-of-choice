@@ -1,0 +1,53 @@
+\input{preamble.tex}
+% Hamel's construction along a well-order of R (Theorem 8.2). The well-order
+% itself is the step that needs the axiom of choice: a vermilion dashed frame,
+% of which only the first six terms are written; the rest is not drawn. Each
+% term is kept (teal, filled) when it is not a rational combination of the
+% terms kept before it, and skipped (gray, open) otherwise. The basis B is
+% drawn only as far as the written terms determine it.
+\begin{document}
+\begin{tikzpicture}[
+  term/.style={font=\small, minimum width=40pt, minimum height=20pt, inner sep=1pt},
+  taken/.style={circle, fill=acteal, draw=acteal, inner sep=0pt, minimum size=8pt},
+  skipped/.style={circle, fill=white, draw=acmute, line width=0.9pt, inner sep=0pt, minimum size=8pt},
+  why/.style={font=\footnotesize, text=acmute, align=center},
+]
+  % the first six terms of the well-order
+  \foreach \i/\x/\v in {0/0/{1}, 1/1.6/{\tfrac12}, 2/3.2/{\sqrt2}, 3/5.0/{3-\sqrt2}, 4/6.8/{\sqrt3}, 5/8.75/{\sqrt2+\sqrt3}} {
+    \node[note] at (\x,0.62) {$x_{\i}$};
+    \node[term] (t\i) at (\x,0) {$\v$};
+    \coordinate (c\i) at (\x,-1.0);
+  }
+  \foreach \a/\b in {0/1, 1/2, 2/3, 3/4, 4/5}
+    \node at ($(t\a)!0.5!(t\b)$) {$\prec$};
+  \node at ($(t5)+(1.25,0)$) {$\prec$};
+  \node[redtext] (dots) at ($(t5)+(1.95,0)$) {$\cdots$};
+  % the frame of the well-order: chosen, not given by a rule
+  \coordinate (top) at ($(t0)+(0,0.85)$);
+  \node[draw=acred, dashed, rounded corners=6pt, line width=0.9pt, inner xsep=8pt, inner ysep=4pt,
+        fit=(t0) (dots) (top)] (frame) {};
+  \node[redtext, anchor=south west, font=\footnotesize] at (frame.north west)
+    {$\mathbb{R}$ 的一个良序，由选择公理取定，图中只写出前六项};
+  % kept or skipped
+  \foreach \i/\s in {0/taken, 1/skipped, 2/taken, 3/skipped, 4/taken, 5/skipped}
+    \node[\s] (m\i) at (c\i) {};
+  \node[why, anchor=north] at ($(m1)+(0,-0.15)$) {$=\tfrac12\cdot 1$};
+  \node[why, anchor=north] at ($(m3)+(0,-0.15)$) {$=3\cdot1-\sqrt2$};
+  \node[why, anchor=north] at ($(m5)+(0,-0.15)$) {$=\sqrt2+\sqrt3$};
+  \foreach \i in {0,2,4}
+    \node[font=\footnotesize, tealtext, anchor=north] at ($(m\i)+(0,-0.15)$) {取进};
+  % the basis
+  \node[anchor=west] (B) at (-0.55,-2.35) {$B_\prec=\{$};
+  \node[tealtext, anchor=west] (b) at (B.east) {$1,\ \sqrt2,\ \sqrt3,$};
+  \node[anchor=west, draw=acred, dashed, rounded corners=3pt, text=acred, inner sep=2pt]
+    (rest) at ([xshift=3pt]b.east) {$\ \cdots\ $};
+  \node[anchor=west] at ([xshift=1pt]rest.east) {$\}$};
+  \node[note, anchor=west] at ([xshift=14pt]rest.east)
+    {其余的基元素取决于良序的其余部分，没有画出};
+  % legend
+  \node[taken] (lt) at (0,-3.25) {};
+  \node[note, anchor=west] at ([xshift=3pt]lt.east) {不是前面取进的数的有理组合：取进};
+  \node[skipped] (ls) at (6.0,-3.25) {};
+  \node[note, anchor=west] at ([xshift=3pt]ls.east) {是它们的有理组合：跳过};
+\end{tikzpicture}
+\end{document}

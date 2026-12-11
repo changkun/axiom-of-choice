@@ -1,0 +1,71 @@
+% Figure for chapter 13: two rooted trees. Left, the umbrella tree of example
+% 13.3: the root has infinitely many children, the n-th rib stops at level n,
+% so there is no branch. Right, a finitely branching tree. Gray vertices have
+% only finitely many descendants (dead ends). The teal branch is the one the
+% proof of theorem 13.1 picks: at each step the least (here: leftmost) child
+% that has infinitely many descendants.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  dead/.style={circle, fill=acmute, draw=acmute, inner sep=1.3pt},
+  deadedge/.style={draw=acmute},
+  lab/.style={inner sep=2pt},
+]
+  \def\dy{0.78}
+  % level labels
+  \foreach \n in {0,...,4}
+    \node[anchor=east, font=\footnotesize, text=acmute] at (-0.45, {-\n*\dy}) {第 $\n$ 层};
+  % ---------- left: the umbrella tree ----------
+  \coordinate (r) at (1.5, 0);
+  \foreach \k/\x in {1/0, 2/0.9, 3/1.8, 4/2.7} {
+    \draw (r) -- (\x, -\dy);
+    \ifnum\k>1 \draw (\x, -\dy) -- (\x, {-\k*\dy}); \fi
+    \foreach \j in {1,...,\k}
+      \node[pt] at (\x, {-\j*\dy}) {};
+  }
+  \draw (r) -- (3.35, {-0.55*\dy});
+  \node[anchor=west, inner sep=1pt] at (3.4, {-0.7*\dy}) {$\cdots$};
+  \node[pt] at (r) {};
+  \node[lab, above left=0pt and 1pt] at (r) {$r$};
+  \node[font=\small] at (1.5, -4.35) {伞形的树：没有枝};
+  % ---------- right: a finitely branching tree ----------
+  \begin{scope}[xshift=5.0cm]
+    \coordinate (R)  at (2.6, 0);
+    \coordinate (g1) at (0.5, -\dy);
+    \coordinate (b1) at (2.6, -\dy);
+    \coordinate (c1) at (4.7, -\dy);
+    \coordinate (g2) at (0.5, {-2*\dy});
+    \coordinate (b2) at (2.0, {-2*\dy});
+    \coordinate (d2) at (3.3, {-2*\dy});
+    \coordinate (c2) at (4.7, {-2*\dy});
+    \coordinate (e3) at (1.3, {-3*\dy});
+    \coordinate (b3) at (2.4, {-3*\dy});
+    \coordinate (d3) at (3.3, {-3*\dy});
+    \coordinate (c3) at (4.7, {-3*\dy});
+    \coordinate (b4) at (2.0, {-4*\dy});
+    \coordinate (f4) at (3.0, {-4*\dy});
+    \coordinate (c4) at (4.7, {-4*\dy});
+    % dead ends
+    \draw[deadedge] (R) -- (g1) -- (g2);
+    \draw[deadedge] (b1) -- (d2) -- (d3);
+    \draw[deadedge] (b2) -- (e3);
+    \draw[deadedge] (b3) -- (f4);
+    % other vertices with infinitely many descendants
+    \draw (R) -- (c1) -- (c2) -- (c3) -- (c4) -- (4.7, {-4.55*\dy});
+    \node[inner sep=0pt] at (4.7, {-4.85*\dy}) {$\vdots$};
+    % the branch picked by the rule
+    \draw[rule, hl] (R) -- (b1) -- (b2) -- (b3) -- (b4) -- (2.0, {-4.55*\dy});
+    \node[inner sep=0pt, tealtext] at (2.0, {-4.85*\dy}) {$\vdots$};
+    \foreach \v in {g1, g2, d2, d3, e3, f4} \node[dead] at (\v) {};
+    \foreach \v in {c1, c2, c3, c4} \node[pt] at (\v) {};
+    \foreach \v in {R, b1, b2, b3, b4} \node[rulept] at (\v) {};
+    \node[lab, above left=0pt and 1pt] at (R) {$r$};
+    \node[font=\small] at (2.6, -4.35) {有限分支的树};
+    % legend
+    \node[dead] at (0.2, -4.95) {};
+    \node[anchor=west, font=\footnotesize, text=acmute] at (0.35, -4.95) {只有有限多个后代};
+    \draw[rule, hl] (2.95, -4.95) -- (3.45, -4.95);
+    \node[anchor=west, font=\footnotesize, tealtext] at (3.5, -4.95) {按规则选出的枝};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

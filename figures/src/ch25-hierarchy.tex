@@ -1,0 +1,54 @@
+% Figure for chapter 25 (图 25.3): the Borel hierarchy (left box, omega_1 levels)
+% and the first two levels of the projective hierarchy (right). Sigma classes on
+% the upper row, Pi classes on the lower row; each class is contained in the classes
+% joined to it on its right. The Borel sets are the sets in both Sigma^1_1 and Pi^1_1
+% (Suslin's theorem), so the box sits to the left of both. Gray notes are the
+% examples of the chapter: U, C, E, I, D of 例 25.1, Q and W of 命题 25.3, the
+% well-ordering of the reals in L (定理 25.6) and 例 25.3. A hierarchy figure:
+% ink and gray only.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  cls/.style={inner sep=2pt, minimum width=0.95cm, minimum height=0.6cm},
+  inc/.style={draw=acmute, line width=0.5pt},
+  ex/.style={note, align=center, inner sep=1pt},
+]
+  \def\h{1.05}
+  % ---------- Borel hierarchy ----------
+  \node[cls] (s1) at (0,\h)   {$\boldsymbol{\Sigma}^0_1$};
+  \node[cls] (p1) at (0,-\h)  {$\boldsymbol{\Pi}^0_1$};
+  \node[cls] (s2) at (1.5,\h)  {$\boldsymbol{\Sigma}^0_2$};
+  \node[cls] (p2) at (1.5,-\h) {$\boldsymbol{\Pi}^0_2$};
+  \node[cls] (s3) at (3.0,\h)  {$\boldsymbol{\Sigma}^0_3$};
+  \node[cls] (p3) at (3.0,-\h) {$\boldsymbol{\Pi}^0_3$};
+  \node[cls] (sd) at (4.3,\h)  {$\cdots$};
+  \node[cls] (pd) at (4.3,-\h) {$\cdots$};
+  \foreach \a/\b in {s1/s2,s1/p2,p1/s2,p1/p2,s2/s3,s2/p3,p2/s3,p2/p3,s3/sd,s3/pd,p3/sd,p3/pd}
+    \draw[inc] (\a) -- (\b);
+  \draw[rounded corners=6pt] (-0.65,-1.75) rectangle (4.95,1.75);
+  \node[note, anchor=north] at (2.15,-1.8) {Borel 层级，共 $\omega_1$ 层；框内是全体 Borel 集};
+  % examples of 例 25.1
+  \node[ex, above=1pt] at (s1.north) {$U$};
+  \node[ex, below=1pt] at (p1.south) {$C$};
+  \node[ex, above=1pt] at (s2.north) {$E$};
+  \node[ex, below=1pt] at (p2.south) {$I$};
+  \node[ex, below=1pt] at (p3.south) {$D$};
+  % ---------- projective hierarchy ----------
+  \node[cls] (S1) at (6.4,\h)  {$\boldsymbol{\Sigma}^1_1$};
+  \node[cls] (P1) at (6.4,-\h) {$\boldsymbol{\Pi}^1_1$};
+  \node[cls] (D2) at (7.75,0)  {$\boldsymbol{\Delta}^1_2$};
+  \node[cls] (S2) at (9.1,\h)  {$\boldsymbol{\Sigma}^1_2$};
+  \node[cls] (P2) at (9.1,-\h) {$\boldsymbol{\Pi}^1_2$};
+  \node[cls] (dd) at (10.3,0)  {$\cdots$};
+  \draw[inc] (4.95,0.6) -- (S1);
+  \draw[inc] (4.95,-0.6) -- (P1);
+  \foreach \a/\b in {S1/D2,P1/D2,D2/S2,D2/P2,S2/dd,P2/dd}
+    \draw[inc] (\a) -- (\b);
+  % examples
+  \node[ex, above=1pt] at (S1.north) {$Q$：有枝的树};
+  \node[ex, below=1pt] at (P1.south) {$W$：没有枝的树};
+  \node[ex, below=1pt] at (P2.south) {一个解析集\\是整个空间};
+  \node[ex, anchor=south] (lw) at (8.15,1.95) {$\mathbf{V}=\mathbf{L}$ 时实数的良序};
+  \draw[draw=acmute, line width=0.4pt] (lw.south) -- (D2.north);
+\end{tikzpicture}
+\end{document}

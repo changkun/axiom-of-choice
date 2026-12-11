@@ -1,0 +1,48 @@
+% The first steps of the Cantor set. Row C0 is the closed interval [0,1];
+% each row below cuts every closed interval of the row above into three equal
+% parts and removes the open middle third, giving C1, C2, C3. The kept
+% intervals are heavy teal lines with short end strokes (they are closed); the
+% removed thirds are left empty. Under C1 and C2 each interval carries the
+% 0-1 string that marks it: 0 for the left third, 1 for the right third at
+% each step. C3 has eight intervals of total length 8/27, written at the right.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  seg/.style={rule, line width=2.2pt},
+  endtick/.style={draw=acteal, line width=0.8pt},
+  lab/.style={font=\footnotesize, inner sep=1pt, anchor=north},
+  num/.style={font=\footnotesize, text=acmute, inner sep=1pt, anchor=north},
+  row/.style={anchor=east, inner sep=2pt},
+]
+  \def\W{12.15} % drawn length of [0,1]
+  \def\dy{1.15} % distance between rows
+  % one closed interval [l, l+len] in row r (coordinates in units of [0,1])
+  \newcommand{\iv}[3]{%
+    \draw[seg] (#1*\W,-#3*\dy) -- ({(#1+#2)*\W},-#3*\dy);
+    \draw[endtick] (#1*\W,-#3*\dy-0.13) -- (#1*\W,-#3*\dy+0.13);
+    \draw[endtick] ({(#1+#2)*\W},-#3*\dy-0.13) -- ({(#1+#2)*\W},-#3*\dy+0.13);}
+  % ---------- row names ----------
+  \foreach \r in {0,...,3}
+    \node[row] at (-0.25,-\r*\dy) {$C_{\r}$};
+  % ---------- C0 ----------
+  \iv{0}{1}{0}
+  \node[num] at (0,-0.2) {$0$};
+  \node[num] at (\W,-0.2) {$1$};
+  % ---------- C1 ----------
+  \iv{0}{1/3}{1}
+  \iv{2/3}{1/3}{1}
+  \node[lab] at ({\W/6},-\dy-0.2) {$0$};
+  \node[lab] at ({5*\W/6},-\dy-0.2) {$1$};
+  \node[num] at ({\W/3},-\dy-0.2) {$\tfrac13$};
+  \node[num] at ({2*\W/3},-\dy-0.2) {$\tfrac23$};
+  % ---------- C2 ----------
+  \foreach \l/\s in {0/00, 2/01, 6/10, 8/11} {
+    \iv{\l/9}{1/9}{2}
+    \node[lab] at ({(\l+0.5)*\W/9},-2*\dy-0.2) {$\s$};
+  }
+  % ---------- C3 ----------
+  \foreach \l in {0,2,6,8,18,20,24,26}
+    \iv{\l/27}{1/27}{3}
+  \node[anchor=west, font=\footnotesize, text=acmute] at (\W+0.3,-3*\dy) {总长 $8/27$};
+\end{tikzpicture}
+\end{document}

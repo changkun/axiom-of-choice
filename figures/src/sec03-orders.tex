@@ -1,0 +1,53 @@
+% Three partially ordered sets, larger elements higher up, the order shown by
+% segments. Left: 1, 2, 3, 6 under divisibility; 2 and 3 are not comparable,
+% so the order is not linear. Middle: the integers -2 to 2 in a column that
+% goes on at both ends; it is linear but has no least element. Right: the
+% natural numbers 0 to 3, going on only upward; 0 is the lowest point. Equal
+% numbers of the two columns stand at the same height.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  seg/.style={rule, line width=0.6pt},
+  lab/.style={inner sep=2pt},
+  more/.style={inner sep=0pt},
+]
+  \def\s{0.75} % height of one step in the two columns
+  % ---------- left: {1,2,3,6} under divisibility ----------
+  \node[rulept] (d1) at (0,-1.2)    {};
+  \node[rulept] (d2) at (-0.95,0.25) {};
+  \node[rulept] (d3) at (0.95,0.25)  {};
+  \node[rulept] (d6) at (0,1.7)     {};
+  \node[lab, below=2pt] at (d1) {$1$};
+  \node[lab, left=2pt]  at (d2) {$2$};
+  \node[lab, right=2pt] at (d3) {$3$};
+  \node[lab, above=2pt] at (d6) {$6$};
+  \draw[seg] (d1) -- (d2);
+  \draw[seg] (d1) -- (d3);
+  \draw[seg] (d2) -- (d6);
+  \draw[seg] (d3) -- (d6);
+  % ---------- middle: the integers ----------
+  \begin{scope}[xshift=3.6cm]
+    \foreach \n in {-2,...,2} {
+      \node[rulept] (z\n) at (0,\n*\s) {};
+      \node[lab, right=3pt] at (z\n) {$\n$};
+    }
+    \foreach \n [evaluate=\n as \m using int(\n+1)] in {-2,...,1}
+      \draw[seg] (z\n) -- (z\m);
+    \draw[seg] (z2) -- (0,2.45*\s);
+    \draw[seg] (z-2) -- (0,-2.45*\s);
+    \node[more, anchor=south] at (0,2.5*\s) {$\vdots$};
+    \node[more, anchor=north, yshift=6pt] at (0,-2.5*\s) {$\vdots$}; % \vdots starts with a 6pt kern
+  \end{scope}
+  % ---------- right: the natural numbers ----------
+  \begin{scope}[xshift=6.2cm]
+    \foreach \n in {0,...,3} {
+      \node[rulept] (n\n) at (0,\n*\s) {};
+      \node[lab, right=3pt] at (n\n) {$\n$};
+    }
+    \foreach \n [evaluate=\n as \m using int(\n+1)] in {0,...,2}
+      \draw[seg] (n\n) -- (n\m);
+    \draw[seg] (n3) -- (0,3.45*\s);
+    \node[more, anchor=south] at (0,3.5*\s) {$\vdots$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

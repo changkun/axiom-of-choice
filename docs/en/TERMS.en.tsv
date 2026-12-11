@@ -1,0 +1,11 @@
+# Decisions of the English edition about registered terms (book/terms.toml): the Chinese term,
+# the form the English prose uses where it differs from the register's English, and a note.
+# tools/en/glossary.py puts them beside the register's row. One row per term, tab-separated.
+# The register's English stays the term's name (appendix 7 lists it); a row here only says how
+# a sentence carries it. A row records a case once it is settled.
+满足	satisfies (verb); the bold word of definition 0.1.7 is "satisfies"	the register's "satisfaction" names the relation
+论域	domain	the register's "domain of a structure" says which domain is meant; the prose writes "the domain of $\mathcal{M}$"
+独立于	independent of	"σ is **independent of** T"
+相容	consistent	the adjective; "consistency" for the noun 相容性 where the text has it
+可证	provable	"φ is **provable** in T"
+0-1 序列	binary sequence	the register's English, in titles too; 0-1 串 is "binary string"; never "0-1 sequence"

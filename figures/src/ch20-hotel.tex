@@ -1,0 +1,68 @@
+% Hilbert's hotel. Top: the rooms 0, 1, 2, ... of the natural numbers as a
+% row of boxes, each with its guest (an ink dot). Teal arrows above the row
+% move the guest of room n to room n+1, and the new guest p, standing to the
+% left, goes into room 0. Bottom: a Dedekind-finite infinite set D drawn as a
+% gray region with unnumbered rooms scattered in it. A supposed arrangement h
+% sends p to a room d0, the guest of d0 to d1, the guest of d1 to d2, and so
+% on; these rooms are teal, the arrows between them teal, since they follow
+% from h by a rule. A note says they would form a countably infinite subset
+% of D, which D does not have. The drawing of D is schematic.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  room/.style={draw=acink, line width=0.6pt, minimum width=0.62cm, minimum height=0.62cm, inner sep=0pt},
+  mv/.style={->, rule, line width=0.9pt, shorten >=1.5pt, shorten <=1.5pt},
+  num/.style={font=\footnotesize, inner sep=1pt},
+  lab/.style={inner sep=2pt},
+]
+  % ================= top: the natural numbers =================
+  \def\w{1.0}   % distance between rooms
+  \foreach \n in {0,...,5} {
+    \node[room] (r\n) at (\n*\w,0) {};
+    \node[pt] at (r\n) {};
+    \node[num, below=2pt] at (r\n.south) {$\n$};
+  }
+  \node at (6*\w-0.1,0) {$\cdots$};
+  \foreach \n [evaluate=\n as \m using int(\n+1)] in {0,...,4}
+    \draw[mv] (r\n.north) to[bend left=50] (r\m.north);
+  \draw[mv] (r5.north) to[bend left=50] (6*\w-0.25,0.33);
+  % the new guest
+  \node[pt] (p) at (-1.35,0) {};
+  \node[lab, below=3pt] at (p) {$p$};
+  \draw[mv] (p) -- (r0.west);
+  \node[note, anchor=south] at (-1.35,0.25) {新客人};
+  \node[anchor=west, note] at (-1.8,1.15) {房间是自然数，$n$ 号房的客人搬到 $n+1$ 号房};
+
+  % ================= bottom: a Dedekind-finite set D =================
+  \begin{scope}[yshift=-3.6cm]
+    \draw[graybox] (2.6,0) ellipse (3.35cm and 1.55cm);
+    \node[anchor=north east] at (5.55,1.4) {$D$};
+    % rooms not on the chain
+    \foreach \x/\y in {0.1/0.55, 0.6/-0.75, 1.2/0.95, 1.9/-1.15, 3.05/1.15, 3.6/-0.95,
+                       4.5/0.65, 4.9/-0.45, 5.4/0.05, 0.05/-0.2, 2.75/-1.25, 4.15/1.0}
+      \node[pt] at (\x,\y) {};
+    % the chain d0, d1, d2 forced by h
+    \node[rulept] (d0) at (0.9,0.1) {};
+    \node[rulept] (d1) at (2.0,0.45) {};
+    \node[rulept] (d2) at (3.05,-0.15) {};
+    \node[rulept] (d3) at (3.95,0.3) {};
+    \node[tealtext, lab, below=2pt] at (d0) {$d_0$};
+    \node[tealtext, lab, below=2pt] at (d1) {$d_1$};
+    \node[tealtext, lab, below=2pt] at (d2) {$d_2$};
+    \node[tealtext, lab, below=2pt] at (d3) {$d_3$};
+    \draw[mv] (d0) -- (d1);
+    \draw[mv] (d1) -- (d2);
+    \draw[mv] (d2) -- (d3);
+    \draw[mv] (d3) -- (4.65,0.0);
+    \node[tealtext] at (4.8,-0.06) {$\cdots$};
+    % the new guest
+    \node[pt] (q) at (-1.35,0.1) {};
+    \node[lab, below=3pt] at (q) {$p$};
+    \draw[mv] (q) -- (d0);
+    \node[tealtext, lab, above=1pt] at ($(q)!0.5!(d0)$) {$h$};
+    \node[note, anchor=north, align=center] at (2.6,-1.75)
+      {假设的安排 $h$ 依次确定 $d_0,d_1,d_2,\dots$，它们两两不同；\\
+       $D$ 没有可数无穷子集，所以这样的 $h$ 不存在};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

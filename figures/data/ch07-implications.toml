@@ -1,0 +1,168 @@
+# The implications among the weak choice principles of chapter 7.
+# tools/relgraph.py lays it out with Graphviz and writes gen/ch07-implications.tex.
+# Every one-headed arrow is one whose converse the Howard-Rubin data mark as
+# failing in ZF (codes 3 or 4); the caption in book/ch07.md says so.
+# Strings holding TeX are literal strings ('...').
+kind = "relgraph"
+
+[graph]
+nodesep = 0.45   # cm between neighbouring nodes of a rank
+ranksep = 0.7    # cm between ranks
+
+[[node]]
+id = "AC"
+label = '选择公理'
+rank = 0
+
+[[node]]
+id = "KMUL"
+label = 'Krein–Milman 定理\\与超滤子引理'
+theorem = "7.16"
+rank = 0
+
+[[node]]
+id = "WOR"
+label = '实数集\\可良序化'
+rank = 1
+
+[[node]]
+id = "DC"
+label = '依赖选择公理'
+rank = 1
+
+[[node]]
+id = "ULX"
+label = '超滤子引理\\布尔素理想定理\\紧致性定理'
+theorem = "7.9–7.12"
+rank = 1
+
+[[node]]
+id = "BCT"
+label = 'Baire 纲定理'
+theorem = "7.6"
+rank = 2
+
+[[node]]
+id = "ACW"
+label = '可数选择公理'
+rank = 2
+
+[[node]]
+id = "HB"
+label = 'Hahn–Banach\\定理'
+theorem = "7.14"
+rank = 2
+
+[[node]]
+id = "OP"
+label = '线序原理'
+theorem = "7.17"
+rank = 2
+
+[[node]]
+id = "ACWR"
+label = '$\mathrm{AC}_\omega(\mathbb{R})$'
+rank = 3
+
+[[node]]
+id = "INF"
+label = '无穷集有可数\\无穷子集'
+theorem = "7.1"
+rank = 3
+
+[[node]]
+id = "CUC"
+label = '可数个可数集\\的并集可数'
+theorem = "7.2"
+rank = 3
+
+[[node]]
+id = "ACF"
+label = '有限集的\\选择公理'
+theorem = "7.18"
+rank = 3
+
+[[node]]
+id = "C2"
+label = '二元集的\\选择公理'
+rank = 4
+
+[[edge]]
+from = "AC"
+to = "KMUL"
+proof = "idea"
+
+[[edge]]
+from = "KMUL"
+to = "AC"
+proof = "idea"
+
+[[edge]]
+from = "AC"
+to = "WOR"
+proof = "full"
+
+[[edge]]
+from = "AC"
+to = "DC"
+proof = "full"
+
+[[edge]]
+from = "AC"
+to = "ULX"
+proof = "full"
+
+[[edge]]
+from = "DC"
+to = "BCT"
+proof = "full"
+
+[[edge]]
+from = "BCT"
+to = "DC"
+proof = "full"
+
+[[edge]]
+from = "DC"
+to = "ACW"
+proof = "full"
+
+[[edge]]
+from = "WOR"
+to = "ACWR"
+proof = "full"
+
+[[edge]]
+from = "ACW"
+to = "ACWR"
+proof = "full"
+
+[[edge]]
+from = "ACW"
+to = "INF"
+proof = "full"
+
+[[edge]]
+from = "ACW"
+to = "CUC"
+proof = "full"
+
+[[edge]]
+from = "ULX"
+to = "HB"
+proof = "idea"
+
+[[edge]]
+from = "ULX"
+to = "OP"
+proof = "full"
+
+[[edge]]
+from = "OP"
+to = "ACF"
+proof = "full"
+
+[[edge]]
+from = "ACF"
+to = "C2"
+proof = "full"

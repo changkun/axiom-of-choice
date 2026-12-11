@@ -1,0 +1,135 @@
+% Appendix 2: eight models of ZF against twenty-eight statements. A check mark:
+% the statement holds in the model; a cross: it fails; an empty cell: the
+% chapters give no answer. The marks agree with the tables of book/app02.md,
+% which give the source of every mark. Ink and gray only: the cells state
+% facts, not selections.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  head/.style={font=\footnotesize, align=center, inner sep=1pt},
+  grouphead/.style={font=\footnotesize, align=center, inner sep=1pt},
+  rowl/.style={font=\footnotesize, anchor=west, inner sep=1pt},
+  groupl/.style={font=\footnotesize\bfseries, anchor=west, inner sep=1pt, text=acmute},
+  cmark/.style={font=\small, inner sep=0pt},
+  assum/.style={font=\footnotesize, align=center, text=acmute, inner sep=1pt},
+]
+  \def\lw{4.35}   % width of the label column
+  \def\cw{1.42}   % width of a model column
+  \def\rh{0.44}   % row height
+  \def\nr{31}
+  \pgfmathsetmacro{\W}{\lw+8*\cw}
+  \def\yg{0.50}   % height of the row naming the two groups of models
+  \def\yh{1.70}   % height of the row of model names
+  \def\ya{0.50}   % height of the row of assumptions
+  \pgfmathsetmacro{\ytop}{\ya+\yh+\yg}
+  \fill[acgraysoft] (0,-0.880) rectangle (\W,-1.320);
+  \fill[acgraysoft] (0,-1.760) rectangle (\W,-2.200);
+  \fill[acgraysoft] (0,-2.640) rectangle (\W,-3.080);
+  \fill[acgraysoft] (0,-3.520) rectangle (\W,-3.960);
+  \fill[acgraysoft] (0,-4.840) rectangle (\W,-5.280);
+  \fill[acgraysoft] (0,-5.720) rectangle (\W,-6.160);
+  \fill[acgraysoft] (0,-6.600) rectangle (\W,-7.040);
+  \fill[acgraysoft] (0,-7.480) rectangle (\W,-7.920);
+  \fill[acgraysoft] (0,-8.360) rectangle (\W,-8.800);
+  \fill[acgraysoft] (0,-9.680) rectangle (\W,-10.120);
+  \fill[acgraysoft] (0,-10.560) rectangle (\W,-11.000);
+  \fill[acgraysoft] (0,-11.440) rectangle (\W,-11.880);
+  \fill[acgraysoft] (0,-12.320) rectangle (\W,-12.760);
+  \fill[acgraysoft] (0,-13.200) rectangle (\W,-13.640);
+  % rules
+  \draw[line width=0.9pt] (0,\ytop) -- (\W,\ytop);
+  \draw[mute, line width=0.4pt] ({\lw},{\ya+\yh}) -- ({\lw+2*\cw-0.08},{\ya+\yh});
+  \draw[mute, line width=0.4pt] ({\lw+2*\cw+0.08},{\ya+\yh}) -- (\W,{\ya+\yh});
+  \draw (0,\ya) -- (\W,\ya);
+  \draw (0,0) -- (\W,0);
+  \draw[line width=0.9pt] (0,{-\nr*\rh}) -- (\W,{-\nr*\rh});
+  \foreach \j in {0,1,3,4,5,6,7}
+    \draw[mute, line width=0.4pt] ({\lw+\j*\cw},{\ya+\yh}) -- ({\lw+\j*\cw},{-\nr*\rh});
+  \draw[line width=0.9pt] ({\lw+2*\cw},\ytop) -- ({\lw+2*\cw},{-\nr*\rh});
+  % the two groups of models
+  \node[grouphead] at ({\lw+\cw},{\ya+\yh+\yg/2}) {选择公理成立};
+  \node[grouphead] at ({\lw+5*\cw},{\ya+\yh+\yg/2}) {选择公理不成立};
+  \node[head] at ({\lw+0.5*\cw},{\ya+\yh/2}) {可构造\\宇宙 $\mathbf{L}$};
+  \node[head] at ({\lw+1.5*\cw},{\ya+\yh/2}) {加入\\$\aleph_2$ 个\\Cohen\\实数};
+  \node[head] at ({\lw+2.5*\cw},{\ya+\yh/2}) {基本\\Cohen\\模型};
+  \node[head] at ({\lw+3.5*\cw},{\ya+\yh/2}) {Feferman–\\Lévy\\模型};
+  \node[head] at ({\lw+4.5*\cw},{\ya+\yh/2}) {Shelah\\的 Baire\\性质模型};
+  \node[head] at ({\lw+5.5*\cw},{\ya+\yh/2}) {Solovay\\模型};
+  \node[head] at ({\lw+6.5*\cw},{\ya+\yh/2}) {Gitik\\模型};
+  \node[head] at ({\lw+7.5*\cw},{\ya+\yh/2}) {$\mathbf{L}(\mathbb{R})$};
+  \node[rowl, text=acmute] at (0.05,{\ya/2}) {所需的假设};
+  \node[assum] at ({\lw+0.5*\cw},{\ya/2}) {ZF};
+  \node[assum] at ({\lw+1.5*\cw},{\ya/2}) {ZF};
+  \node[assum] at ({\lw+2.5*\cw},{\ya/2}) {ZF};
+  \node[assum] at ({\lw+3.5*\cw},{\ya/2}) {ZF};
+  \node[assum] at ({\lw+4.5*\cw},{\ya/2}) {ZF};
+  \node[assum] at ({\lw+5.5*\cw},{\ya/2}) {不可达};
+  \node[assum] at ({\lw+6.5*\cw},{\ya/2}) {强紧};
+  \node[assum] at ({\lw+7.5*\cw},{\ya/2}) {Woodin};
+  % statement rows and group rows
+  \node[groupl] at (0.05,-0.220) {选择原理};
+  \node[rowl] at (0.05,-0.660) {选择公理};
+  \node[cmark] at ({\lw+0.5*\cw},-0.660) {$\checkmark$}; \node[cmark] at ({\lw+1.5*\cw},-0.660) {$\checkmark$}; \node[cmark] at ({\lw+2.5*\cw},-0.660) {$\times$}; \node[cmark] at ({\lw+3.5*\cw},-0.660) {$\times$}; \node[cmark] at ({\lw+4.5*\cw},-0.660) {$\times$}; \node[cmark] at ({\lw+5.5*\cw},-0.660) {$\times$}; \node[cmark] at ({\lw+6.5*\cw},-0.660) {$\times$}; \node[cmark] at ({\lw+7.5*\cw},-0.660) {$\times$};
+  \node[rowl] at (0.05,-1.100) {依赖选择公理};
+  \node[cmark] at ({\lw+0.5*\cw},-1.100) {$\checkmark$}; \node[cmark] at ({\lw+1.5*\cw},-1.100) {$\checkmark$}; \node[cmark] at ({\lw+2.5*\cw},-1.100) {$\times$}; \node[cmark] at ({\lw+3.5*\cw},-1.100) {$\times$}; \node[cmark] at ({\lw+4.5*\cw},-1.100) {$\checkmark$}; \node[cmark] at ({\lw+5.5*\cw},-1.100) {$\checkmark$}; \node[cmark] at ({\lw+6.5*\cw},-1.100) {$\times$}; \node[cmark] at ({\lw+7.5*\cw},-1.100) {$\checkmark$};
+  \node[rowl] at (0.05,-1.540) {可数选择公理};
+  \node[cmark] at ({\lw+0.5*\cw},-1.540) {$\checkmark$}; \node[cmark] at ({\lw+1.5*\cw},-1.540) {$\checkmark$}; \node[cmark] at ({\lw+2.5*\cw},-1.540) {$\times$}; \node[cmark] at ({\lw+3.5*\cw},-1.540) {$\times$}; \node[cmark] at ({\lw+4.5*\cw},-1.540) {$\checkmark$}; \node[cmark] at ({\lw+5.5*\cw},-1.540) {$\checkmark$}; \node[cmark] at ({\lw+6.5*\cw},-1.540) {$\times$}; \node[cmark] at ({\lw+7.5*\cw},-1.540) {$\checkmark$};
+  \node[rowl] at (0.05,-1.980) {$\mathrm{AC}_\omega(\mathbb{R})$};
+  \node[cmark] at ({\lw+0.5*\cw},-1.980) {$\checkmark$}; \node[cmark] at ({\lw+1.5*\cw},-1.980) {$\checkmark$}; \node[cmark] at ({\lw+2.5*\cw},-1.980) {$\times$}; \node[cmark] at ({\lw+3.5*\cw},-1.980) {$\times$}; \node[cmark] at ({\lw+4.5*\cw},-1.980) {$\checkmark$}; \node[cmark] at ({\lw+5.5*\cw},-1.980) {$\checkmark$}; \node[cmark] at ({\lw+6.5*\cw},-1.980) {$\times$}; \node[cmark] at ({\lw+7.5*\cw},-1.980) {$\checkmark$};
+  \node[rowl] at (0.05,-2.420) {超滤子引理};
+  \node[cmark] at ({\lw+0.5*\cw},-2.420) {$\checkmark$}; \node[cmark] at ({\lw+1.5*\cw},-2.420) {$\checkmark$}; \node[cmark] at ({\lw+2.5*\cw},-2.420) {$\checkmark$}; \node[cmark] at ({\lw+4.5*\cw},-2.420) {$\times$}; \node[cmark] at ({\lw+5.5*\cw},-2.420) {$\times$}; \node[cmark] at ({\lw+7.5*\cw},-2.420) {$\times$};
+  \node[rowl] at (0.05,-2.860) {线序原理};
+  \node[cmark] at ({\lw+0.5*\cw},-2.860) {$\checkmark$}; \node[cmark] at ({\lw+1.5*\cw},-2.860) {$\checkmark$}; \node[cmark] at ({\lw+2.5*\cw},-2.860) {$\checkmark$}; \node[cmark] at ({\lw+5.5*\cw},-2.860) {$\times$};
+  \node[rowl] at (0.05,-3.300) {二元集的选择公理};
+  \node[cmark] at ({\lw+0.5*\cw},-3.300) {$\checkmark$}; \node[cmark] at ({\lw+1.5*\cw},-3.300) {$\checkmark$}; \node[cmark] at ({\lw+2.5*\cw},-3.300) {$\checkmark$}; \node[cmark] at ({\lw+5.5*\cw},-3.300) {$\times$};
+  \node[rowl] at (0.05,-3.740) {可数多个可数集的并集可数};
+  \node[cmark] at ({\lw+0.5*\cw},-3.740) {$\checkmark$}; \node[cmark] at ({\lw+1.5*\cw},-3.740) {$\checkmark$}; \node[cmark] at ({\lw+2.5*\cw},-3.740) {$\checkmark$}; \node[cmark] at ({\lw+3.5*\cw},-3.740) {$\times$}; \node[cmark] at ({\lw+4.5*\cw},-3.740) {$\checkmark$}; \node[cmark] at ({\lw+5.5*\cw},-3.740) {$\checkmark$}; \node[cmark] at ({\lw+6.5*\cw},-3.740) {$\times$}; \node[cmark] at ({\lw+7.5*\cw},-3.740) {$\checkmark$};
+  \node[groupl] at (0.05,-4.180) {实数与基数};
+  \draw[mute, line width=0.4pt] (0,-3.960) -- (\W,-3.960);
+  \node[rowl] at (0.05,-4.620) {$\mathbb{R}$ 可以良序化};
+  \node[cmark] at ({\lw+0.5*\cw},-4.620) {$\checkmark$}; \node[cmark] at ({\lw+1.5*\cw},-4.620) {$\checkmark$}; \node[cmark] at ({\lw+2.5*\cw},-4.620) {$\times$}; \node[cmark] at ({\lw+3.5*\cw},-4.620) {$\times$}; \node[cmark] at ({\lw+4.5*\cw},-4.620) {$\times$}; \node[cmark] at ({\lw+5.5*\cw},-4.620) {$\times$}; \node[cmark] at ({\lw+6.5*\cw},-4.620) {$\times$}; \node[cmark] at ({\lw+7.5*\cw},-4.620) {$\times$};
+  \node[rowl] at (0.05,-5.060) {$\mathbb{R}$ 是可数多个可数集的并集};
+  \node[cmark] at ({\lw+0.5*\cw},-5.060) {$\times$}; \node[cmark] at ({\lw+1.5*\cw},-5.060) {$\times$}; \node[cmark] at ({\lw+2.5*\cw},-5.060) {$\times$}; \node[cmark] at ({\lw+3.5*\cw},-5.060) {$\checkmark$}; \node[cmark] at ({\lw+4.5*\cw},-5.060) {$\times$}; \node[cmark] at ({\lw+5.5*\cw},-5.060) {$\times$}; \node[cmark] at ({\lw+7.5*\cw},-5.060) {$\times$};
+  \node[rowl] at (0.05,-5.500) {有无穷的 Dedekind 有限实数集};
+  \node[cmark] at ({\lw+0.5*\cw},-5.500) {$\times$}; \node[cmark] at ({\lw+1.5*\cw},-5.500) {$\times$}; \node[cmark] at ({\lw+2.5*\cw},-5.500) {$\checkmark$}; \node[cmark] at ({\lw+3.5*\cw},-5.500) {$\times$}; \node[cmark] at ({\lw+4.5*\cw},-5.500) {$\times$}; \node[cmark] at ({\lw+5.5*\cw},-5.500) {$\times$}; \node[cmark] at ({\lw+7.5*\cw},-5.500) {$\times$};
+  \node[rowl] at (0.05,-5.940) {$\omega_1$ 单射进 $\mathbb{R}$};
+  \node[cmark] at ({\lw+0.5*\cw},-5.940) {$\checkmark$}; \node[cmark] at ({\lw+1.5*\cw},-5.940) {$\checkmark$}; \node[cmark] at ({\lw+2.5*\cw},-5.940) {$\checkmark$}; \node[cmark] at ({\lw+3.5*\cw},-5.940) {$\times$}; \node[cmark] at ({\lw+4.5*\cw},-5.940) {$\checkmark$}; \node[cmark] at ({\lw+5.5*\cw},-5.940) {$\times$}; \node[cmark] at ({\lw+7.5*\cw},-5.940) {$\times$};
+  \node[rowl] at (0.05,-6.380) {$\omega_1$ 是正则基数};
+  \node[cmark] at ({\lw+0.5*\cw},-6.380) {$\checkmark$}; \node[cmark] at ({\lw+1.5*\cw},-6.380) {$\checkmark$}; \node[cmark] at ({\lw+2.5*\cw},-6.380) {$\checkmark$}; \node[cmark] at ({\lw+3.5*\cw},-6.380) {$\times$}; \node[cmark] at ({\lw+4.5*\cw},-6.380) {$\checkmark$}; \node[cmark] at ({\lw+5.5*\cw},-6.380) {$\checkmark$}; \node[cmark] at ({\lw+6.5*\cw},-6.380) {$\times$}; \node[cmark] at ({\lw+7.5*\cw},-6.380) {$\checkmark$};
+  \node[rowl] at (0.05,-6.820) {每个不可数的阿列夫都奇异};
+  \node[cmark] at ({\lw+0.5*\cw},-6.820) {$\times$}; \node[cmark] at ({\lw+1.5*\cw},-6.820) {$\times$}; \node[cmark] at ({\lw+2.5*\cw},-6.820) {$\times$}; \node[cmark] at ({\lw+4.5*\cw},-6.820) {$\times$}; \node[cmark] at ({\lw+5.5*\cw},-6.820) {$\times$}; \node[cmark] at ({\lw+6.5*\cw},-6.820) {$\checkmark$}; \node[cmark] at ({\lw+7.5*\cw},-6.820) {$\times$};
+  \node[rowl] at (0.05,-7.260) {$\mathrm{CH}$};
+  \node[cmark] at ({\lw+0.5*\cw},-7.260) {$\checkmark$}; \node[cmark] at ({\lw+1.5*\cw},-7.260) {$\times$}; \node[cmark] at ({\lw+2.5*\cw},-7.260) {$\times$}; \node[cmark] at ({\lw+4.5*\cw},-7.260) {$\times$}; \node[cmark] at ({\lw+5.5*\cw},-7.260) {$\checkmark$}; \node[cmark] at ({\lw+7.5*\cw},-7.260) {$\checkmark$};
+  \node[rowl] at (0.05,-7.700) {$2^{\aleph_0}=\aleph_1$};
+  \node[cmark] at ({\lw+0.5*\cw},-7.700) {$\checkmark$}; \node[cmark] at ({\lw+1.5*\cw},-7.700) {$\times$}; \node[cmark] at ({\lw+2.5*\cw},-7.700) {$\times$}; \node[cmark] at ({\lw+3.5*\cw},-7.700) {$\times$}; \node[cmark] at ({\lw+4.5*\cw},-7.700) {$\times$}; \node[cmark] at ({\lw+5.5*\cw},-7.700) {$\times$}; \node[cmark] at ({\lw+6.5*\cw},-7.700) {$\times$}; \node[cmark] at ({\lw+7.5*\cw},-7.700) {$\times$};
+  \node[rowl] at (0.05,-8.140) {$\mathrm{GCH}$};
+  \node[cmark] at ({\lw+0.5*\cw},-8.140) {$\checkmark$}; \node[cmark] at ({\lw+1.5*\cw},-8.140) {$\times$}; \node[cmark] at ({\lw+2.5*\cw},-8.140) {$\times$}; \node[cmark] at ({\lw+3.5*\cw},-8.140) {$\times$}; \node[cmark] at ({\lw+4.5*\cw},-8.140) {$\times$}; \node[cmark] at ({\lw+5.5*\cw},-8.140) {$\times$}; \node[cmark] at ({\lw+6.5*\cw},-8.140) {$\times$}; \node[cmark] at ({\lw+7.5*\cw},-8.140) {$\times$};
+  \node[rowl] at (0.05,-8.580) {划分原理};
+  \node[cmark] at ({\lw+0.5*\cw},-8.580) {$\checkmark$}; \node[cmark] at ({\lw+1.5*\cw},-8.580) {$\checkmark$}; \node[cmark] at ({\lw+2.5*\cw},-8.580) {$\times$}; \node[cmark] at ({\lw+3.5*\cw},-8.580) {$\times$}; \node[cmark] at ({\lw+5.5*\cw},-8.580) {$\times$}; \node[cmark] at ({\lw+6.5*\cw},-8.580) {$\times$}; \node[cmark] at ({\lw+7.5*\cw},-8.580) {$\times$};
+  \node[groupl] at (0.05,-9.020) {实数集与分析};
+  \draw[mute, line width=0.4pt] (0,-8.800) -- (\W,-8.800);
+  \node[rowl] at (0.05,-9.460) {每个实数集都 Lebesgue 可测};
+  \node[cmark] at ({\lw+0.5*\cw},-9.460) {$\times$}; \node[cmark] at ({\lw+1.5*\cw},-9.460) {$\times$}; \node[cmark] at ({\lw+2.5*\cw},-9.460) {$\times$}; \node[cmark] at ({\lw+4.5*\cw},-9.460) {$\times$}; \node[cmark] at ({\lw+5.5*\cw},-9.460) {$\checkmark$}; \node[cmark] at ({\lw+7.5*\cw},-9.460) {$\checkmark$};
+  \node[rowl] at (0.05,-9.900) {每个实数集都有 Baire 性质};
+  \node[cmark] at ({\lw+0.5*\cw},-9.900) {$\times$}; \node[cmark] at ({\lw+1.5*\cw},-9.900) {$\times$}; \node[cmark] at ({\lw+2.5*\cw},-9.900) {$\times$}; \node[cmark] at ({\lw+4.5*\cw},-9.900) {$\checkmark$}; \node[cmark] at ({\lw+5.5*\cw},-9.900) {$\checkmark$}; \node[cmark] at ({\lw+7.5*\cw},-9.900) {$\checkmark$};
+  \node[rowl] at (0.05,-10.340) {每个实数集都有完全集性质};
+  \node[cmark] at ({\lw+0.5*\cw},-10.340) {$\times$}; \node[cmark] at ({\lw+1.5*\cw},-10.340) {$\times$}; \node[cmark] at ({\lw+2.5*\cw},-10.340) {$\times$}; \node[cmark] at ({\lw+4.5*\cw},-10.340) {$\times$}; \node[cmark] at ({\lw+5.5*\cw},-10.340) {$\checkmark$}; \node[cmark] at ({\lw+7.5*\cw},-10.340) {$\checkmark$};
+  \node[rowl] at (0.05,-10.780) {存在 Vitali 集};
+  \node[cmark] at ({\lw+0.5*\cw},-10.780) {$\checkmark$}; \node[cmark] at ({\lw+1.5*\cw},-10.780) {$\checkmark$}; \node[cmark] at ({\lw+2.5*\cw},-10.780) {$\checkmark$}; \node[cmark] at ({\lw+4.5*\cw},-10.780) {$\times$}; \node[cmark] at ({\lw+5.5*\cw},-10.780) {$\times$}; \node[cmark] at ({\lw+7.5*\cw},-10.780) {$\times$};
+  \node[rowl] at (0.05,-11.220) {每个实数集都是 Borel 集};
+  \node[cmark] at ({\lw+0.5*\cw},-11.220) {$\times$}; \node[cmark] at ({\lw+1.5*\cw},-11.220) {$\times$}; \node[cmark] at ({\lw+3.5*\cw},-11.220) {$\checkmark$}; \node[cmark] at ({\lw+4.5*\cw},-11.220) {$\times$}; \node[cmark] at ({\lw+5.5*\cw},-11.220) {$\times$}; \node[cmark] at ({\lw+7.5*\cw},-11.220) {$\times$};
+  \node[rowl] at (0.05,-11.660) {Lebesgue 测度可数可加};
+  \node[cmark] at ({\lw+0.5*\cw},-11.660) {$\checkmark$}; \node[cmark] at ({\lw+1.5*\cw},-11.660) {$\checkmark$}; \node[cmark] at ({\lw+3.5*\cw},-11.660) {$\times$}; \node[cmark] at ({\lw+4.5*\cw},-11.660) {$\checkmark$}; \node[cmark] at ({\lw+5.5*\cw},-11.660) {$\checkmark$}; \node[cmark] at ({\lw+7.5*\cw},-11.660) {$\checkmark$};
+  \node[rowl] at (0.05,-12.100) {Hahn–Banach 定理};
+  \node[cmark] at ({\lw+0.5*\cw},-12.100) {$\checkmark$}; \node[cmark] at ({\lw+1.5*\cw},-12.100) {$\checkmark$}; \node[cmark] at ({\lw+2.5*\cw},-12.100) {$\checkmark$}; \node[cmark] at ({\lw+4.5*\cw},-12.100) {$\times$}; \node[cmark] at ({\lw+5.5*\cw},-12.100) {$\times$}; \node[cmark] at ({\lw+7.5*\cw},-12.100) {$\times$};
+  \node[rowl] at (0.05,-12.540) {Banach–Tarski 定理};
+  \node[cmark] at ({\lw+0.5*\cw},-12.540) {$\checkmark$}; \node[cmark] at ({\lw+1.5*\cw},-12.540) {$\checkmark$}; \node[cmark] at ({\lw+2.5*\cw},-12.540) {$\checkmark$}; \node[cmark] at ({\lw+5.5*\cw},-12.540) {$\times$}; \node[cmark] at ({\lw+7.5*\cw},-12.540) {$\times$};
+  \node[rowl] at (0.05,-12.980) {$\mathbb{R}$ 有 Hamel 基};
+  \node[cmark] at ({\lw+0.5*\cw},-12.980) {$\checkmark$}; \node[cmark] at ({\lw+1.5*\cw},-12.980) {$\checkmark$}; \node[cmark] at ({\lw+2.5*\cw},-12.980) {$\checkmark$}; \node[cmark] at ({\lw+4.5*\cw},-12.980) {$\times$}; \node[cmark] at ({\lw+5.5*\cw},-12.980) {$\times$}; \node[cmark] at ({\lw+7.5*\cw},-12.980) {$\times$};
+  \node[rowl] at (0.05,-13.420) {决定性公理};
+  \node[cmark] at ({\lw+0.5*\cw},-13.420) {$\times$}; \node[cmark] at ({\lw+1.5*\cw},-13.420) {$\times$}; \node[cmark] at ({\lw+2.5*\cw},-13.420) {$\times$}; \node[cmark] at ({\lw+3.5*\cw},-13.420) {$\times$}; \node[cmark] at ({\lw+4.5*\cw},-13.420) {$\times$}; \node[cmark] at ({\lw+6.5*\cw},-13.420) {$\times$}; \node[cmark] at ({\lw+7.5*\cw},-13.420) {$\checkmark$};
+  % legend
+  \node[note, anchor=north west, text width=\W cm] at (0,{-\nr*\rh-0.12})
+    {$\checkmark$ 成立，$\times$ 不成立，空白表示本书各章没有给出答案。所需的假设：ZF 指只需假设 ZF 相容；不可达指假设 ZFC 加存在不可达基数相容；强紧指假设 ZFC 加对每个序数都有更大的强紧基数相容；Woodin 指假设存在 $\omega$ 个 Woodin 基数和一个大于它们全体的可测基数。};
+\end{tikzpicture}
+\end{document}

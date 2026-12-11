@@ -1,0 +1,54 @@
+% The minimum of a continuous function on a closed interval, two proofs.
+% The graph of f(x) = 0.8 + 0.09 (x-5.3)^2 + 0.35 (1 - cos(2.2 (x-5.3))) on
+% [0,8] (x scaled by 1.2), whose minimum m = 0.8 is taken at x* = 5.3; a thin
+% gray horizontal line marks the level m. Below: vermilion squares x_0..x_4 on
+% the axis, the points a textbook proof picks with f(x_n) < m + 1/(n+1), each
+% joined by a dashed vermilion line to the graph. Above: the teal intervals
+% I_0..I_5 of the proof of theorem 29.5, each the left half of the one before
+% unless f has infimum above m there: [0,8], [4,8], [4,6], [5,6], [5,5.5],
+% [5.25,5.5]. A teal line drops from them to the point of the graph at x*.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  lab/.style={font=\footnotesize, inner sep=1.5pt},
+  ax/.style={draw=acmute, line width=0.6pt},
+  iv/.style={rule, line width=1.4pt},
+]
+  \def\S{1.2}
+  \def\f(#1){0.8+0.09*((#1)-5.3)^2+0.35*(1-cos(deg(2.2*((#1)-5.3))))}
+
+  % axis and the interval [a,b]
+  \draw[ax, ->] (-0.3,0) -- (8*\S+0.5,0);
+  \draw[acink] (0,-0.08) -- (0,0.08) node[lab, below=5pt] {$a$};
+  \draw[acink] (8*\S,-0.08) -- (8*\S,0.08) node[lab, below=5pt] {$b$};
+
+  % the level m
+  \draw[mute, line width=0.4pt] (0,0.8) -- (8*\S,0.8);
+  \node[lab, text=acmute, anchor=east] at (-0.05,0.8) {$m$};
+
+  % the graph
+  \draw[acink, line width=1pt, domain=0:8, samples=160, smooth]
+    plot ({\x*\S},{\f(\x)});
+  \node[lab, anchor=south west] at (0.15*\S,{\f(0.15)}) {$f$};
+
+  % the textbook picks
+  \foreach \p/\n/\dy in {2.5/0/0, 4.7/1/0, 5.75/2/0, 5.1/3/-0.32, 5.42/4/0} {
+    \draw[pick, line width=0.6pt] (\p*\S,0) -- (\p*\S,{\f(\p)});
+    \node[pickpt] at (\p*\S,0) {};
+    \node[pickpt, inner sep=1.6pt] at (\p*\S,{\f(\p)}) {};
+    \node[lab, redtext, anchor=north] at (\p*\S,-0.12+\dy) {$x_{\n}$};
+  }
+
+  % the nested intervals
+  \foreach \l/\r/\k [count=\i from 0] in {0/8/0, 4/8/1, 4/6/2, 5/6/3, 5/5.5/4, 5.25/5.5/5} {
+    \pgfmathsetmacro{\yy}{5.4-0.36*\i}
+    \draw[iv] (\l*\S,\yy) -- (\r*\S,\yy);
+    \draw[rule, line width=0.6pt] (\l*\S,\yy-0.07) -- (\l*\S,\yy+0.07);
+    \draw[rule, line width=0.6pt] (\r*\S,\yy-0.07) -- (\r*\S,\yy+0.07);
+    \node[lab, tealtext, anchor=east] at (\l*\S-0.08,\yy) {$I_{\k}$};
+  }
+  \draw[rule, line width=0.6pt] (5.3*\S,5.4-0.36*5) -- (5.3*\S,0.8);
+  \node[rulept] at (5.3*\S,0.8) {};
+  \node[lab, tealtext, anchor=south west] at (5.3*\S+0.05,2.0) {$x^*$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,53 @@
+% Figure for chapter 2: Dedekind's splicing (lemma 2.1). Row n lists the values
+% g_n(0), ..., g_n(n) of an injection g_n from {0, ..., n} into X; the elements
+% of X are written a, b, c, d, e. Which injection each row uses is fixed in
+% advance without a rule (vermilion dashed box with a square). In every row the
+% first value from the left that was not ringed in an earlier row is ringed in
+% teal: it is h(n). Values skipped because they were already used are gray.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  val/.style={inner sep=1pt, minimum size=0.5cm},
+  used/.style={val, text=acmute},
+  chosen/.style={val, circle, draw=acteal, fill=actealsoft, text=acteal, line width=0.8pt},
+  more/.style={text=acmute, inner sep=0pt},
+  rulegray/.style={draw=acmute, line width=0.5pt},
+]
+  \def\cw{0.95}  % width of a column
+  \def\rh{0.78}  % height of a row
+  % ---------- header ----------
+  \foreach \k in {0,...,4}
+    \node at (\k*\cw+\cw/2,0.34) {$\k$};
+  \draw[rulegray] (-2.45,0.04) -- (5*\cw+2.4,0.04);
+  \draw[rulegray] (0,0.62) -- (0,-5*\rh-0.4);
+  \node[redtext, font=\footnotesize] at (-1.05,0.34) {取定的单射};
+  \node[tealtext, font=\footnotesize] at (5*\cw+1.25,0.34) {拼出的 $h$};
+  % ---------- rows: n / values / style of each value / h(n) ----------
+  \foreach \n/\vals/\kinds/\h in {
+      0/{c}/{chosen}/c,
+      1/{a,c}/{chosen,val}/a,
+      2/{c,a,d}/{used,used,chosen}/d,
+      3/{b,d,c,a}/{chosen,val,val,val}/b,
+      4/{a,b,c,d,e}/{used,used,used,used,chosen}/e} {
+    \pgfmathsetmacro{\y}{-\n*\rh-\rh/2}
+    \draw[redbox, rounded corners=3pt] (-1.95,\y-0.26) rectangle (-0.2,\y+0.26);
+    \node[pickpt] at (-1.7,\y) {};
+    \node[redtext, anchor=west] at (-1.5,\y) {$g_{\n}$};
+    \foreach \v [count=\i from 0] in \vals {
+      \pgfmathsetmacro{\x}{\i*\cw+\cw/2}
+      % the style of this entry is the i-th item of \kinds
+      \foreach \s [count=\j from 0] in \kinds {
+        \ifnum\i=\j \node[\s] at (\x,\y) {$\v$}; \fi
+      }
+    }
+    \node[tealtext, anchor=west] at (5*\cw+0.35,\y) {$h(\n)=\h$};
+  }
+  \node[more, anchor=north, yshift=6pt] at (-1.05,-5*\rh-0.05) {$\vdots$}; % \vdots starts with a 6pt kern
+  \node[more, anchor=north, yshift=6pt] at (2*\cw+\cw/2,-5*\rh-0.05) {$\vdots$};
+  \node[more, anchor=north, yshift=6pt] at (5*\cw+1.25,-5*\rh-0.05) {$\vdots$};
+  % ---------- legend ----------
+  \node[anchor=west, redtext] at (-2.45,-5*\rh-0.95) {朱红：每一行用哪个单射，预先取定，没有规则};
+  \node[anchor=west, tealtext] at (-2.45,-5*\rh-1.5) {青色：每行左起第一个还没用过的值，由规则确定};
+  \node[anchor=west, note] at (-2.45,-5*\rh-2.0) {灰色：前面各行已经圈出的值，跳过};
+\end{tikzpicture}
+\end{document}

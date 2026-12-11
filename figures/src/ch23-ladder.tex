@@ -1,0 +1,59 @@
+% The ladder of large cardinals used in the book, ZFC at the bottom. Each rung
+% implies the one below it (existence of a Woodin cardinal implies a measurable,
+% a measurable is inaccessible); from the inaccessible up to the Woodin cardinal
+% each rung also proves the consistency of ZFC with the rung below. Boxes on the
+% right mark the three uses: the Solovay model (chapter 19), V != L (Scott), and
+% the consistency of ZF plus the axiom of determinacy (chapter 24). Above a heavy gray
+% line: a nontrivial j: V -> V, refuted by Kunen under the axiom of choice.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  lab/.style={inner sep=2pt, anchor=west},
+  use/.style={draw=acmute, fill=acgraysoft, rounded corners=3pt, inner sep=4pt, align=left, font=\small, anchor=west},
+]
+  \def\ra{0}     % left rail
+  \def\rb{0.7}   % right rail
+  \def\xl{0.95}  % x of the rung labels
+  \def\xu{5.6}   % x of the boxes
+  % heights of the rungs
+  \def\yz{0}
+  \def\yi{1.25}
+  \def\ym{2.5}
+  \def\yw{3.75}
+  \def\yo{5.0}
+  \def\yd{5.85}  % dots
+  \def\yk{6.6}   % the heavy line
+  \def\yr{7.4}   % j : V -> V
+  % ---------- rails ----------
+  \draw[line width=1.1pt] (\ra,\yz-0.25) -- (\ra,\yo+0.3);
+  \draw[line width=1.1pt] (\rb,\yz-0.25) -- (\rb,\yo+0.3);
+  \draw[line width=1.1pt, densely dotted] (\ra,\yo+0.3) -- (\ra,\yk-0.15);
+  \draw[line width=1.1pt, densely dotted] (\rb,\yo+0.3) -- (\rb,\yk-0.15);
+  % ---------- rungs ----------
+  \foreach \y in {\yz,\yi,\ym,\yw,\yo}
+    \draw[line width=1.1pt] (\ra,\y) -- (\rb,\y);
+  \node[lab] at (\xl,\yz) {ZFC};
+  \node[lab] at (\xl,\yi) {存在不可达基数};
+  \node[lab] at (\xl,\ym) {存在可测基数};
+  \node[lab] at (\xl,\yw) {存在 Woodin 基数};
+  \node[lab] at (\xl,\yo) {存在无穷多个 Woodin 基数};
+  % ---------- the three uses ----------
+  \node[use] (u1) at (\xu,\yi) {Solovay 模型（第 19 章）};
+  \node[use] (u2) at (\xu,\ym) {$\mathbf{V}\neq\mathbf{L}$（Scott）};
+  \node[use] (u3) at (\xu,\yo) {ZF 加决定性公理的\\相容性（第 24 章）};
+  \draw[draw=acink, ->] (4.0,\yi) -- (u1.west);
+  \draw[draw=acink, ->] (3.7,\ym) -- (u2.west);
+  \draw[draw=acink, ->] (5.1,\yo) -- (u3.west);
+  % ---------- the line of Kunen's theorem ----------
+  \draw[draw=acmute, line width=2.2pt] (-0.4,\yk) -- (9.6,\yk);
+  \node[note, anchor=north west] at (\xl,\yk-0.08) {选择公理之下到此为止（Kunen）};
+  \draw[mute, line width=1.1pt] (\ra,\yk+0.15) -- (\ra,\yr+0.3);
+  \draw[mute, line width=1.1pt] (\rb,\yk+0.15) -- (\rb,\yr+0.3);
+  \draw[mute, line width=1.1pt] (\ra,\yr) -- (\rb,\yr);
+  \node[lab, text=acmute] at (\xl,\yr) {存在非平凡的 $j\colon\mathbf{V}\to\mathbf{V}$（Reinhardt 基数）};
+  \node[note, anchor=west] at (\xl,\yr-0.42) {不假设选择公理时是否相容，尚未解决};
+  % ---------- the direction ----------
+  \draw[mute, ->] (-0.75,\yz) -- (-0.75,\yo+0.4);
+  \node[note, anchor=south, rotate=90] at (-0.85,0.5*\yo) {越往上越强};
+\end{tikzpicture}
+\end{document}

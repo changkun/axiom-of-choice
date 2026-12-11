@@ -1,0 +1,49 @@
+% Figure for chapter 25 (图 25.4): which hypothesis decides the regularity
+% properties at each level. Columns: ZF + DC alone, adding V = L, adding
+% projective determinacy. Rows, bottom to top: Borel and analytic sets,
+% coanalytic sets, the second level and higher projective sets. Gray (a whole
+% cell, or the lower half of the coanalytic cell for the perfect set property):
+% the axioms of that column neither prove the properties for all sets of that
+% row nor refute them (assuming an inaccessible cardinal is consistent). On top, in a dashed vermilion box: all sets of reals, where the
+% axiom of choice gives non-measurable sets by a selection without a rule.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  cell/.style={draw=acink, minimum width=3.1cm, minimum height=1.05cm, align=center, inner sep=1pt, font=\small},
+  gcell/.style={cell, fill=acgraysoft, text=acmute},
+  head/.style={minimum width=3.1cm, minimum height=0.8cm, align=center, inner sep=1pt, font=\small},
+  rowlab/.style={anchor=east, align=right, font=\small, inner sep=2pt},
+]
+  \def\w{3.1}   % column width
+  \def\hh{1.05} % row height
+  % column centres 0, \w, 2\w; row centres 0, \hh, 2\hh
+  % ---------- row 1: Borel and analytic sets ----------
+  \node[cell] at (0,0)        {三条都成立};
+  \node[cell] at (\w,0)       {三条都成立};
+  \node[cell] at (2*\w,0)     {三条都成立};
+  % ---------- row 2: coanalytic sets ----------
+  \fill[acgraysoft] (-1.55,\hh-0.525) rectangle (1.55,\hh);
+  \node[cell] at (0,\hh)      {};
+  \draw[acmute, line width=0.4pt] (-1.55,\hh) -- (1.55,\hh);
+  \node[font=\small] at (0,\hh+0.26) {可测，有 Baire 性质};
+  \node[font=\footnotesize, text=acmute] at (0,\hh-0.26) {完全集性质不能判定};
+  \node[cell] at (\w,\hh)     {有不可数而不含\\完全集的集合};
+  \node[cell] at (2*\w,\hh)   {三条都成立};
+  % ---------- row 3: second level and higher ----------
+  \node[gcell] at (0,2*\hh)   {不能判定};
+  \node[cell] at (\w,2*\hh)   {有不可测、没有\\Baire 性质的 $\boldsymbol{\Delta}^1_2$ 集};
+  \node[cell] at (2*\w,2*\hh) {三条都成立};
+  % ---------- row labels ----------
+  \node[rowlab] at (-0.5*\w,0)    {Borel 集，解析集};
+  \node[rowlab] at (-0.5*\w,\hh)  {余解析集};
+  \node[rowlab] at (-0.5*\w,2*\hh) {第二层和更高层\\的射影集};
+  % ---------- column heads ----------
+  \node[head] at (0,2.5*\hh+0.42)      {只用 ZF 加\\依赖选择公理};
+  \node[head] at (\w,2.5*\hh+0.42)     {再加 $\mathbf{V}=\mathbf{L}$};
+  \node[head] at (2*\w,2.5*\hh+0.42)   {再加射影决定性};
+  % ---------- all sets of reals ----------
+  \node[redbox, minimum width=9.3cm, minimum height=0.9cm, align=center, text=acink, font=\small]
+    at (\w,2.5*\hh+1.55) {选择公理给出不可测集，所用的选取没有规则（第 10 章）};
+  \node[rowlab] at (-0.5*\w,2.5*\hh+1.55) {全体实数集};
+\end{tikzpicture}
+\end{document}

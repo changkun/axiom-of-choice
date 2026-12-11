@@ -1,0 +1,54 @@
+% Two structures in which every point has an arrow going out (an arrow from
+% x to y means R(x,y)). Left: the domain is the natural numbers (0 to 4 shown);
+% from each point the arrow to the least endpoint is taken: a Skolem function
+% given by a rule, teal and solid. Other arrows thin gray. Right: a domain with
+% no given order; taking one arrow from each point has no rule and needs
+% choice: vermilion, dashed, with a square on each chosen arrow.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  other/.style={draw=acmute, line width=0.45pt, ->},
+  chosen/.style={rule, line width=1.2pt, ->},
+  picked/.style={pick, line width=1.2pt, ->},
+  num/.style={font=\footnotesize, inner sep=1pt},
+]
+  % ---------------- left: domain N ----------------
+  \foreach \i in {0,...,4} \node[pt] (n\i) at (1.3*\i,0) {};
+  \foreach \i in {0,...,4} \node[num, below=5pt] at (1.3*\i,-0.05) {$\i$};
+  \node at (6.35,0) {$\cdots$};
+  % arrows to larger numbers bend up, to smaller numbers bend down
+  \draw[other] (n0) to[bend left=40] (n3);
+  \draw[other] (n1) to[bend left=40] (n3);
+  \draw[other] (n2) to[bend left=40] (n4);
+  \draw[other] (n3) to[bend left=40] (n2);
+  \draw[other] (n4) to[bend left=35] (n3);
+  \draw[chosen] (n0) to[bend left=40] (n2);
+  \draw[chosen] (n1) to[bend left=45] (n0);
+  \draw[chosen] (n2) to[bend left=45] (n1);
+  \draw[chosen] (n3) to[bend left=40] (n1);
+  \draw[chosen] (n4) to[bend left=40] (n0);
+  \node[font=\small] at (2.6,2.0) {论域是自然数};
+  \node[note, text=acteal, align=center] at (2.6,-2.05) {从每个点取终点最小的箭头：规则};
+
+  % ---------------- right: no given order ----------------
+  \begin{scope}[xshift=8.6cm]
+    \draw[acmute, rounded corners=14pt] (-0.5,-1.35) rectangle (4.9,1.45);
+    \node[pt] (p) at (0.3,0.6) {};
+    \node[pt] (q) at (1.7,-0.75) {};
+    \node[pt] (r) at (2.3,0.95) {};
+    \node[pt] (s) at (3.6,-0.35) {};
+    \node[pt] (t) at (4.3,0.85) {};
+    \draw[other] (p) to[bend right=10] (s);
+    \draw[other] (q) to[bend left=10] (r);
+    \draw[other] (r) to[bend left=10] (s);
+    \draw[other] (t) to[bend left=15] (s);
+    \draw[picked] (p) to[bend right=15] node[pickpt, solid, pos=0.5] {} (q);
+    \draw[picked] (q) to[bend right=15] node[pickpt, solid, pos=0.5] {} (s);
+    \draw[picked] (s) to[bend right=15] node[pickpt, solid, pos=0.5] {} (t);
+    \draw[picked] (t) to[bend right=15] node[pickpt, solid, pos=0.5] {} (r);
+    \draw[picked] (r) to[bend right=15] node[pickpt, solid, pos=0.5] {} (p);
+    \node[font=\small] at (2.2,2.0) {论域没有给定的顺序};
+    \node[note, text=acred, align=center] at (2.2,-2.05) {每个点各取一支箭头：要靠选择};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

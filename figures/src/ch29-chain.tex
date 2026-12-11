@@ -1,0 +1,53 @@
+% The chain of definitions of chapter 29, drawn as a U. The left column goes
+% down from the axioms of ZF through N, Z, Q, R to C (section 0.4); an arrow
+% along the bottom leads to sequences and partial sums; the middle column goes
+% up through sums of series, exp/log/powers, zeta on Re s > 1, the zeta
+% function on C minus {1}, to the Riemann hypothesis at the top. On the right,
+% eta on Re s > 0 comes from the powers and leads to the hypothesis
+% (proposition 29.1). Every box is ink; the gray labels on the arrows name the
+% construction or the result used.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  box/.style={draw=acink, rounded corners=3pt, align=center, inner xsep=5pt, inner ysep=3pt, font=\small},
+  arr/.style={draw=acink, ->},
+  lbl/.style={font=\footnotesize, text=acmute, inner sep=1.5pt},
+]
+  \def\d{1.35}
+  % left column: the number systems
+  \node[box] (A) at (0,0)        {ZF 的公理};
+  \node[box] (N) at (0,-1*\d)    {$\mathbb{N}$：最小的归纳集};
+  \node[box] (Z) at (0,-2*\d)    {$\mathbb{Z}$：自然数对的等价类};
+  \node[box] (Q) at (0,-3*\d)    {$\mathbb{Q}$：整数对的等价类};
+  \node[box] (R) at (0,-4*\d)    {$\mathbb{R}$：Dedekind 分割};
+  \node[box] (C) at (0,-5*\d)    {$\mathbb{C}=\mathbb{R}\times\mathbb{R}$};
+
+  % middle column: analysis, going up
+  \def\m{5.3}
+  \node[box] (S)  at (\m,-5*\d)  {序列与部分和};
+  \node[box] (L)  at (\m,-4*\d)  {级数的和};
+  \node[box] (E)  at (\m,-3*\d)  {$\exp$、$\log$、$x^{-s}$};
+  \node[box] (Z1) at (\m,-2*\d)  {$\zeta(s)$，$\operatorname{Re}s>1$};
+  \node[box] (ZF) at (\m,-1*\d)  {$\zeta$ 函数，$\mathbb{C}\setminus\{1\}$};
+  \node[box] (RH) at (\m,0)      {黎曼猜想};
+
+  % right: eta
+  \node[box] (H) at (\m+3.05,-2*\d) {$\eta(s)$\\$\operatorname{Re}s>0$};
+
+  \draw[arr] (A) -- node[lbl, right] {无穷公理、分离模式} (N);
+  \draw[arr] (N) -- node[lbl, right] {乘积与商集} (Z);
+  \draw[arr] (Z) -- node[lbl, right] {乘积与商集} (Q);
+  \draw[arr] (Q) -- node[lbl, right] {幂集与分离} (R);
+  \draw[arr] (R) -- node[lbl, right] {有序对} (C);
+  \draw[arr] (C) -- node[lbl, above] {递归定理} (S);
+  \draw[arr] (S) -- node[lbl, right] {极限，$\mathbb{C}$ 完备} (L);
+  \draw[arr] (L) -- node[lbl, right] {幂级数，上确界} (E);
+  \draw[arr] (E) -- node[lbl, right] {定理 29.1} (Z1);
+  \draw[arr] (Z1) -- node[lbl, right] {定理 29.3、29.4} (ZF);
+  \draw[arr] (ZF) -- node[lbl, right] {定义 29.5} (RH);
+  \draw[arr] (E.east) -| node[lbl, pos=0.25, below] {定理 29.2} (H.south);
+  \draw[arr] (H.north) |- node[lbl, pos=0.25, right] {命题 29.1} (RH.east);
+
+  \node[note, anchor=north] at ($(C.south)!0.5!(S.south)+(0,-0.25)$) {除公理和猜想外，每个方框都是由公式确定的集合；每一步都在 ZF 中完成};
+\end{tikzpicture}
+\end{document}

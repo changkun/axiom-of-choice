@@ -1,0 +1,148 @@
+# The principles registered in book/implications.toml that imply the axiom
+# of choice without being equivalent to it, and the consequences of the axiom
+# of choice that hang from neither the countable side nor the ultrafilter
+# lemma. A solid arrow is left out when solid arrows already connect its
+# ends, a dashed one when any arrows do. The arrow from the axiom of
+# constructibility to GCH is dashed: 定理 16.6 rests on 引理 16.4, which
+# chapter 16 proves only in outline. A one-headed arrow says nothing about
+# its converse; book/app01.md lists the converses the chapters refute and
+# those that are open. Strings holding TeX are literal strings ('...').
+kind = "relgraph"
+
+[graph]
+nodesep = 0.4    # cm between neighbouring nodes of a rank
+ranksep = 0.7    # cm between ranks
+
+[legend]
+full = '书中给出完整证明'
+idea = '书中没有给出完整证明'
+
+[[node]]
+id = "VL"
+label = '可构造性公理'
+theorem = "定义 16.3"
+rank = 0
+
+[[node]]
+id = "GCH"
+label = '广义连续统假设'
+theorem = "定义 16.4"
+rank = 1
+
+[[node]]
+id = "VHOD"
+label = '$\mathbf{V}=\mathrm{HOD}$'
+theorem = "定义 23.8"
+rank = 1
+
+[[node]]
+id = "AC"
+label = '选择公理\\良序定理\\Zorn 引理等'
+rank = 2
+
+[[node]]
+id = "KM"
+label = 'Krein–Milman\\定理'
+theorem = "定义 7.7"
+rank = 3
+
+[[node]]
+id = "LOS"
+label = 'Łoś 定理'
+theorem = "定理 12.3"
+rank = 3
+
+[[node]]
+id = "NS"
+label = 'Nielsen–Schreier\\定理'
+theorem = "定理 8.8"
+rank = 3
+
+[[node]]
+id = "PP"
+label = '划分原理'
+theorem = "定义 20.2"
+rank = 3
+
+[[node]]
+id = "LOSW"
+label = 'Łoś 定理\\指标集为 $\mathbb{N}$'
+theorem = "定理 12.4"
+rank = 4
+
+[[node]]
+id = "C2"
+label = '二元集、四元集\\的选择公理'
+rank = 4
+
+[[node]]
+id = "DCB"
+label = '对偶 Cantor–\\Bernstein 定理'
+theorem = "定义 20.2"
+rank = 4
+
+[[node]]
+id = "WPP"
+label = '没有划分的\\块多于点'
+theorem = "定理 20.9"
+rank = 5
+
+[[edge]]
+from = "VL"
+to = "GCH"
+proof = "idea"
+
+[[edge]]
+from = "GCH"
+to = "AC"
+proof = "full"
+
+[[edge]]
+from = "VHOD"
+to = "AC"
+proof = "full"
+
+[[edge]]
+from = "AC"
+to = "LOS"
+proof = "full"
+
+[[edge]]
+from = "LOS"
+to = "LOSW"
+proof = "full"
+
+[[edge]]
+from = "AC"
+to = "NS"
+proof = "idea"
+
+[[edge]]
+from = "NS"
+to = "C2"
+proof = "full"
+
+[[edge]]
+from = "AC"
+to = "PP"
+proof = "full"
+
+[[edge]]
+from = "PP"
+to = "DCB"
+proof = "full"
+
+[[edge]]
+from = "DCB"
+to = "WPP"
+proof = "full"
+
+[[edge]]
+from = "VL"
+to = "AC"
+proof = "full"
+
+[[edge]]
+from = "AC"
+to = "KM"
+proof = "idea"

@@ -1,0 +1,62 @@
+% Chapter 18: the key step of theorem 18.7. Left, a condition q of
+% Fn(omega x omega, 2) as a grid: the digit in row n, column m is q(n,m), an
+% empty cell means q is undefined there. Rows 0 and 1 form the support e and
+% are shaded gray. Row 4 of q is empty. The permutation pi swaps rows 2 and 4
+% and fixes the rows of the support. Right, the union of q and pi q: pi q
+% copies row 2 of q into row 4 (teal), the other rows agree with q, so the
+% two conditions agree where both are defined and are compatible.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  cell/.style={font=\footnotesize, inner sep=0pt},
+  lab/.style={font=\footnotesize, inner sep=1pt},
+]
+  \def\c{0.46}
+  % one grid: #1 = x offset
+  \newcommand{\grid}[1]{
+    \begin{scope}[xshift=#1 cm]
+      \fill[acgraysoft] (0,0) rectangle (7*\c,-2*\c);
+      \draw[mute, line width=0.4pt] (0,0) grid[step=\c] (7*\c,-6*\c);
+      \draw[line width=0.7pt] (0,0) rectangle (7*\c,-6*\c);
+      \foreach \m in {0,...,6}
+        \node[lab, text=acmute] at ({(\m+0.5)*\c}, 0.25) {$\m$};
+      \foreach \n in {0,...,5}
+        \node[lab, anchor=east] at (-0.08, {-(\n+0.5)*\c}) {$\n$};
+    \end{scope}
+  }
+  % entries: \entry{xoffset}{row}{col}{digit}
+  \newcommand{\entry}[4]{\node[cell] at ({#1+(#3+0.5)*\c}, {-(#2+0.5)*\c}) {$#4$};}
+  \newcommand{\tentry}[4]{\node[cell, tealtext] at ({#1+(#3+0.5)*\c}, {-(#2+0.5)*\c}) {$#4$};}
+  % ---------------- left: q ----------------
+  \grid{0}
+  \foreach \x in {0} {
+    \entry{\x}{0}{0}{1} \entry{\x}{0}{2}{0}
+    \entry{\x}{1}{1}{0} \entry{\x}{1}{4}{1}
+    \entry{\x}{2}{0}{1} \entry{\x}{2}{3}{1} \entry{\x}{2}{5}{0}
+    \entry{\x}{3}{2}{0}
+    \entry{\x}{5}{1}{1} \entry{\x}{5}{6}{0}
+  }
+  \node[lab, anchor=east, align=right] at (-0.45, {-1*\c}) {支撑\\$e$};
+  \node[lab, text=acmute] at ({3.5*\c}, 0.6) {列 $m$};
+  \node[font=\small] at ({3.5*\c}, {-6*\c-0.4}) {条件 $q$};
+  % the swap of rows 2 and 4
+  \draw[<->, rule, line width=0.9pt] ({7*\c+0.12}, {-2.5*\c}) to[bend left=60] node[right=1pt, tealtext] {$\pi$} ({7*\c+0.12}, {-4.5*\c});
+  \node[lab, anchor=west] at ({7*\c+0.75}, {-2.5*\c}) {$n=2$};
+  \node[lab, anchor=west] at ({7*\c+0.75}, {-4.5*\c}) {$n'=4$};
+  % arrow to the right grid
+  \draw[->] ({7*\c+0.75}, {-3.5*\c}) -- ({7*\c+1.85}, {-3.5*\c});
+  % ---------------- right: q union pi q ----------------
+  \def\R{5.6}
+  \grid{\R}
+  \foreach \x in {\R} {
+    \entry{\x}{0}{0}{1} \entry{\x}{0}{2}{0}
+    \entry{\x}{1}{1}{0} \entry{\x}{1}{4}{1}
+    \entry{\x}{2}{0}{1} \entry{\x}{2}{3}{1} \entry{\x}{2}{5}{0}
+    \entry{\x}{3}{2}{0}
+    \tentry{\x}{4}{0}{1} \tentry{\x}{4}{3}{1} \tentry{\x}{4}{5}{0}
+    \entry{\x}{5}{1}{1} \entry{\x}{5}{6}{0}
+  }
+  \node[font=\small] at ({\R+3.5*\c}, {-6*\c-0.4}) {$q\cup\pi q$};
+  \node[note, anchor=north, align=center] at ({\R+3.5*\c}, {-6*\c-0.7}) {青色是 $\pi q$ 从第 $2$ 行抄来的值};
+\end{tikzpicture}
+\end{document}

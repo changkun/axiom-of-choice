@@ -1,0 +1,60 @@
+% Figure for chapter 32, figure 32.4: the construction of theorem 32.4 in the
+% topos of example 32.4, for the subobject U of 1 that holds only later.
+% Columns: now and later; rows: the disjoint union 1+1 and the object P got
+% by gluing two copies of 1 along U. Gray arrows: what each present thing
+% becomes later. Ink arrows: the quotient morphism q. Now U is empty, so the
+% two points stay apart; later U holds, so they are glued. A right inverse s
+% would have to send the glued point to a and to b at once (vermilion,
+% dashed, crossed out).
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  lab/.style={font=\small, inner sep=1.5pt},
+  stagemap/.style={->, mute},
+  cell/.style={graybox, minimum width=1.9cm, minimum height=1.55cm},
+]
+% cells
+\node[cell] at (0.3,3.0) {};
+\node[cell] at (4.3,3.0) {};
+\node[cell] at (0.3,0.4) {};
+\node[cell] at (4.3,0.4) {};
+\node[font=\small, text=acmute] at (0.3,4.25) {现在};
+\node[font=\small, text=acmute] at (4.3,4.25) {以后};
+\node[anchor=east] at (-1.0,3.0) {$1+1$};
+\node[anchor=east] at (-1.0,0.4) {$P$};
+% 1+1 now and later
+\node[pt] (a0) at (0.0,3.4) {};
+\node[pt] (b0) at (0.6,2.6) {};
+\node[pt] (a1) at (4.0,3.4) {};
+\node[pt] (b1) at (4.6,2.6) {};
+\node[anchor=east, font=\footnotesize] at ([xshift=-2pt]a0.west) {$a$};
+\node[anchor=east, font=\footnotesize] at ([xshift=-2pt]b0.west) {$b$};
+\node[anchor=south west, font=\footnotesize] at ([xshift=1pt,yshift=-1pt]a1.north east) {$a$};
+\node[anchor=south east, font=\footnotesize] at ([xshift=-1pt,yshift=1pt]b1.north west) {$b$};
+\draw[stagemap, shorten <=3pt, shorten >=3pt] (a0) -- (a1);
+\draw[stagemap, shorten <=3pt, shorten >=3pt] (b0) -- (b1);
+% P now and later
+\node[pt] (p0) at (0.0,0.8) {};
+\node[pt] (r0) at (0.6,0.0) {};
+\node[pt] (g1) at (4.3,0.4) {};
+\node[anchor=east, font=\footnotesize] at ([xshift=-2pt]p0.west) {$a'$};
+\node[anchor=east, font=\footnotesize] at ([xshift=-2pt]r0.west) {$b'$};
+\node[anchor=west, font=\footnotesize] at ([xshift=2pt]g1.east) {$*$};
+\draw[stagemap, shorten <=3pt, shorten >=3pt] (p0) -- (g1);
+\draw[stagemap, shorten <=3pt, shorten >=3pt] (r0) -- (g1);
+% q
+\draw[->, shorten <=3pt, shorten >=3pt] (a0) -- (p0) node[lab, pos=0.25, left] {$q$};
+\draw[->, shorten <=3pt, shorten >=3pt] (b0) -- (r0) node[lab, pos=0.3, right] {$q$};
+\draw[->, shorten <=3pt, shorten >=3pt] (a1) -- (g1);
+\draw[->, shorten <=3pt, shorten >=3pt] (b1) -- (g1) node[lab, pos=0.5, right] {$q$};
+% the impossible right inverse
+\draw[->, pick] (g1.east) .. controls (5.9,1.0) and (6.1,3.1) .. (b1.east);
+\node[lab, redtext] at (5.95,1.15) {$s$};
+\node[redtext, font=\normalsize] at (5.63,1.91) {$\times$};
+% notes
+\node[note, anchor=north west, align=left] at (-1.6,-0.65)
+  {灰色箭头：现在的东西以后变成什么。\\
+   $U$ 现在不成立，$a'$ 与 $b'$ 不粘；以后成立，粘成一点 $*$。\\
+   $s$ 在现在必须是 $q$ 的逆，于是 $s(*)$ 既要是 $a$，又要是 $b$。};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,30 @@
+% Figure 46.1: the eclipse prediction as confirmational holism sees it.
+% Bottom: the observation. Above: one large frame, "the best scientific
+% theory", with three layers (equations of lunar motion, analysis, set theory);
+% the axiom of choice is a vermilion dashed box inside the set-theory layer.
+% The arrow from the observation ends on the frame, not on a layer. Right: the
+% two premises and the conclusion of the indispensability argument.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  layer/.style={draw=acink, rounded corners=3pt, minimum width=5.6cm, minimum height=0.8cm, align=center, fill=white},
+]
+  % the layers of the theory
+  \node[layer] (eq) at (0,1.6) {月球运动的方程};
+  \node[layer] (an) at (0,2.7) {分析：实数、函数、极限};
+  \node[layer, minimum height=1.0cm] (st) at (0,3.95) {};
+  \node[anchor=west] at ([xshift=6pt]st.west) {集合论 ZFC};
+  \node[draw=acred, dashed, text=acred, fill=acredsoft, rounded corners=3pt, inner sep=3pt, anchor=east] at ([xshift=-8pt]st.east) {选择公理};
+  % the frame: the whole theory
+  \node[draw=acink, line width=1.1pt, rounded corners=8pt, fit=(eq)(an)(st), inner xsep=10pt, inner ysep=10pt, label={[font=\small]above:最好的科学理论}] (th) {};
+  % the observation
+  \node[draw=acink, rounded corners=3pt, fill=acgraysoft, minimum width=5.6cm, minimum height=0.8cm] (obs) at (0,-0.4) {观测：日食在预报的时刻发生};
+  \draw[->, line width=1.1pt] (obs.north) -- (th.south) node[midway, right, font=\footnotesize] {确证整个理论};
+  % the argument, on the right
+  \node[anchor=north west, align=left, text width=5.4cm, font=\small] at (4.0,4.75) {%
+    (P1) 应当对恰好那些对最好的科学理论不可缺少的对象有本体论承诺\\[5pt]
+    (P2) 数学对象对最好的科学理论不可缺少\\[5pt]
+    (C) 所以应当对数学对象有本体论承诺};
+  \draw[acmute, line width=0.6pt] (3.75,4.75) -- (3.75,1.2);
+\end{tikzpicture}
+\end{document}

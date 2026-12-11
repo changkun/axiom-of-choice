@@ -1,0 +1,57 @@
+% The pairs of natural numbers with both components from 0 to 6 as lattice
+% points: first component across, second component up. The points with the
+% same difference (first minus second) from -3 to 3 lie on a teal line; the
+% line goes on past its upper-right point, where it carries the integer it
+% stands for. The remaining points are plain ink dots. (5,3) and (2,0) are
+% labelled on the line 2, (1,4) and (0,3) on the line -3 (example 0.4.4).
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  cls/.style={rule, line width=0.8pt},
+  axis/.style={draw=acmute, line width=0.5pt, ->},
+  tick/.style={font=\footnotesize, text=acmute, inner sep=1pt},
+  ilab/.style={tealtext, inner sep=1pt},
+  clab/.style={inner sep=0pt},
+]
+  \def\s{1.3}   % distance of neighbouring lattice points
+  \def\q{0.325} % a quarter of \s: a label centred at (-\q,\q) from a point
+                % lies midway between its line and the neighbouring one
+  \def\ext{0.42}  % how far a line goes on past its last drawn point
+  % axes
+  \draw[axis] (0,0) -- (6*\s+0.75,0);
+  \draw[axis] (0,0) -- (0,6*\s+0.75);
+  \node[anchor=north] at (3*\s,-0.55) {第一个分量};
+  \node[anchor=south] at (0,6*\s+0.8) {第二个分量};
+  \foreach \i in {0,...,6}
+    \node[tick, anchor=north] at (\i*\s,-0.12) {$\i$};
+  \foreach \j in {1,...,6}
+    \node[tick, anchor=east] at (-0.12,\j*\s) {$\j$};
+  % the lines of the differences -3 to 3, each going on past its last point
+  \foreach \dd in {-3,...,3} {
+    \pgfmathtruncatemacro{\xa}{max(\dd,0)}
+    \pgfmathtruncatemacro{\ya}{max(-\dd,0)}
+    \pgfmathtruncatemacro{\xb}{min(6,6+\dd)}
+    \pgfmathtruncatemacro{\yb}{min(6,6-\dd)}
+    \draw[cls] (\xa*\s,\ya*\s) -- ($(\xb*\s,\yb*\s)+(\ext,\ext)$);
+    \node[ilab, anchor=south west] at ($(\xb*\s,\yb*\s)+(\ext,\ext)$) {$\dd$};
+  }
+  % the points
+  \foreach \i in {0,...,6}
+    \foreach \j in {0,...,6} {
+      \pgfmathtruncatemacro{\dd}{\i-\j}
+      \ifnum\dd>3
+        \node[pt] at (\i*\s,\j*\s) {};
+      \else\ifnum\dd<-3
+        \node[pt] at (\i*\s,\j*\s) {};
+      \else
+        \node[rulept] at (\i*\s,\j*\s) {};
+      \fi\fi
+    }
+  % the labelled points of example 0.4.4
+  % (the label of (0,3) is moved along its strip to keep clear of the axis)
+  \node[clab] at ($(5*\s,3*\s)+(-\q,\q)$) {$(5,3)$};
+  \node[clab] at ($(2*\s,0)+(-\q,\q)$) {$(2,0)$};
+  \node[clab] at ($(1*\s,4*\s)+(\q,-\q)$) {$(1,4)$};
+  \node[clab] at ($(0,3*\s)+(\q+0.1,-\q+0.1)$) {$(0,3)$};
+\end{tikzpicture}
+\end{document}

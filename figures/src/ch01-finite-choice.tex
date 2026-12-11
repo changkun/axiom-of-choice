@@ -1,0 +1,30 @@
+% Figure for chapter 1: the induction step of finite choice (theorem 1.1),
+% from n = 3 to n = 4. The values of g and the element x are taken by
+% existential instantiation (open rings); f is then given by a formula (teal).
+% No vermilion: the proof uses no axiom of choice.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}
+\def\w{1.4}\def\h{1.6}
+\foreach \i/\x in {1/0, 2/1.65, 3/3.3, 4/6.5} {
+  \draw[setbox] (\x-\w/2, -\h/2) rectangle (\x+\w/2, \h/2);
+  \node[below] at (\x, -\h/2) {$A_{\i}$};
+}
+% Other elements of the sets.
+\foreach \p in {(0.3,-0.45), (1.45,-0.5), (3.6,0.45), (3.0,-0.45), (6.25,-0.45), (6.85,0.45)}
+  \node[pt] at \p {};
+% The values of g and the element x.
+\node[instpt, label={[inner sep=1pt]right:$g(1)$}] at (-0.4, 0.3) {};
+\node[instpt, label={[inner sep=1pt]right:$g(2)$}] at (1.25, 0.35) {};
+\node[instpt, label={[inner sep=1pt]right:$g(3)$}] at (2.9, 0.05) {};
+\node[instpt, label={[inner sep=1pt]right:$x$}] at (6.15, 0.15) {};
+% What each half is.
+\draw[decorate, decoration={brace, amplitude=4pt}] (-0.7, 0.95) -- (4.0, 0.95);
+\draw[decorate, decoration={brace, amplitude=4pt}] (5.8, 0.95) -- (7.2, 0.95);
+\node[anchor=south] at (1.65, 1.15) {归纳假设给出 $g$，$g(i)\in A_i\ (i\le 3)$};
+\node[anchor=south] at (6.5, 1.15) {$A_4\neq\varnothing$，取 $x\in A_4$};
+% The function for n = 4.
+\node[tealbox, tealtext, inner xsep=8pt, inner ysep=4pt] at (3.25, -1.95) {$f=g\cup\{(4,x)\}$};
+\node[note] at (3.25, -2.65) {归纳步用两次存在量词消去：取 $g$，取 $x$};
+\end{tikzpicture}
+\end{document}

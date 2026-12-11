@@ -1,0 +1,67 @@
+% Example 22.1: the closed disk C of radius 2 about the origin, a point u
+% outside it, the nearest point v (teal). The lens-shaped closed sets
+% C_n = {y in C : |u - y| <= gamma + r_n} are nested and shrink to v (r_n = 2^{-n}). Gray dots are grid points. The
+% teal points a_n are the grid points chosen by the rule "least index among
+% the grid points at distance < 2^{-n} from C_n"; they tend to v.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[scale=2.0,
+  grid/.style={circle, fill=acmute, draw=acmute, inner sep=0.55pt},
+  lens/.style={draw=acink, line width=0.8pt},
+]
+  \path[use as bounding box] (-0.4,-2.4) rectangle (3.95,2.05);
+  \coordinate (O) at (0,0);
+  \coordinate (u) at (3.6,1.2);
+  \coordinate (v) at (1.8974,0.6325);
+  \def\g{1.7947}
+  % the disk C, only its right part is shown
+  \begin{scope}
+    \clip (-0.35,-2.1) rectangle (2.3,2.1);
+    \fill[acgraysoft] (O) circle (2);
+    \draw[acmute] (O) circle (2);
+  \end{scope}
+  % grid points
+  \foreach \x in {0.75,1.0,...,2.5} {
+    \foreach \y in {-0.75,-0.5,...,1.75} {
+      \node[grid] at (\x,\y) {};
+    }
+  }
+  % the lenses C_n: arcs of the circles about u inside the disk, and the
+  % arcs of the boundary of the disk inside those circles
+  \foreach \r in {1,0.5,0.25} {
+    \begin{scope}
+      \clip (O) circle (2);
+      \draw[lens] (u) circle ({\g+\r});
+    \end{scope}
+    \begin{scope}
+      \clip (u) circle ({\g+\r});
+      \draw[lens] (O) circle (2);
+    \end{scope}
+  }
+  % the segment from 0 through v to u, and gamma
+  \draw[mute, line width=0.5pt] (O) -- (u);
+  \node[pt] at (O) {};
+  \node[anchor=north east, text=acmute] at (O) {$0$};
+  \node[pt] at (u) {};
+  \node[anchor=west] at (u) {$u$};
+  \node[anchor=south, text=acmute] at (2.8,0.93) {$\gamma$};
+  % labels of the sets
+  \node at (0.35,-1.35) {$C$};
+  \draw[acink, line width=0.4pt] (1.75,-0.45) -- (2.5,-0.95) node[anchor=west] {$C_0$};
+  \draw[acink, line width=0.4pt] (1.92,-0.10) -- (2.5,-0.50) node[anchor=west] {$C_1$};
+  \draw[acink, line width=0.4pt] (1.93,0.35) -- (2.5,-0.05) node[anchor=west] {$C_2$};
+  % the points a_n chosen by the rule, and v
+  \draw[rule, line width=0.6pt] (1.25,1.25) -- (1.5,0.75) -- (1.75,0.75) -- (v);
+  \node[rulept] at (1.25,1.25) {};
+  \node[rulept] at (1.5,0.75) {};
+  \node[rulept] at (1.75,0.75) {};
+  \node[rulept] at (v) {};
+  \node[tealtext, anchor=south east] at (1.25,1.25) {$a_0$};
+  \node[tealtext, anchor=north east, fill=acgraysoft, inner sep=0.8pt] at (1.46,0.71) {$a_1$};
+  \node[tealtext, anchor=south] at (1.72,0.79) {$a_2$};
+  \node[tealtext, anchor=north west, fill=white, inner sep=0.8pt] at (2.04,0.60) {$v$};
+  % note
+  \node[note, anchor=north west] at (-0.35,-2.08)
+    {$a_n$：与 $C_n$ 的距离小于 $2^{-n}$ 的格点中编号最小的一个};
+\end{tikzpicture}
+\end{document}

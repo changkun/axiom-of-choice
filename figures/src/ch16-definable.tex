@@ -1,0 +1,42 @@
+% Example 16.1. Left: the membership relation among 0, 1, 2 in the universe;
+% 2 = {0,1} has two elements. Right: the structure (A, in) with A = {0,2}: 1 is
+% not in A, so 2 has a single element there. The formula "v has exactly one
+% element" holds in (A, in) only of 2; the teal frame marks the subset {2}.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  arr/.style={->, draw=acink, shorten <=2.5pt, shorten >=3pt},
+  lab/.style={inner sep=2pt},
+  mutept/.style={circle, fill=acmute, draw=acmute, inner sep=1.3pt},
+]
+  % ---------- left: in the universe ----------
+  \node[pt] (p0) at (0,0)     {};
+  \node[pt] (p1) at (1.5,1.5) {};
+  \node[pt] (p2) at (3.0,0)   {};
+  \node[lab, left=2pt]  at (p0) {$0$};
+  \node[lab, above=2pt] at (p1) {$1$};
+  \node[lab, right=2pt] at (p2) {$2$};
+  \draw[arr] (p0) -- (p1);
+  \draw[arr] (p0) -- (p2);
+  \draw[arr] (p1) -- (p2);
+  \node[anchor=south] at (1.5,2.35) {全体集合中};
+  \node[note, anchor=north, align=center] at (1.5,-0.45) {$2$ 有两个元素 $0$、$1$};
+  % ---------- right: the structure (A, in), A = {0,2} ----------
+  \begin{scope}[xshift=5.6cm]
+    \draw[setbox] (-0.65,-0.75) rectangle (3.65,0.85);
+    \node[lab, anchor=south west] at (-0.65,0.85) {$A=\{0,2\}$};
+    \node[pt] (q0) at (0,0)   {};
+    \node[pt] (q2) at (3.0,0) {};
+    \node[lab, below=2pt] at (q0) {$0$};
+    \node[lab, below=2pt] at (q2) {$2$};
+    \draw[arr] (q0) -- (q2);
+    % 1 lies outside A
+    \node[mutept] (q1) at (1.5,1.6) {};
+    \node[lab, right=2pt, text=acmute] at (q1) {$1$，不属于 $A$};
+    % the subset defined by "v has exactly one element"
+    \draw[tealbox, fill=none, line width=1pt] (2.55,-0.5) rectangle (3.45,0.5);
+    \node[anchor=south, align=center] at (1.5,2.35) {结构 $(A,\in)$ 中};
+    \node[note, anchor=north, align=center, text=acteal] at (1.5,-0.95) {公式 $v$ 恰有一个元素\\定义的子集 $\{2\}$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

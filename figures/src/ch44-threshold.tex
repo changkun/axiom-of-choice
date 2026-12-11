@@ -1,0 +1,45 @@
+% Figure 44.1: learning a threshold on [0,1] (Proposition 44.1).
+% Ripe fruit (label 1) as filled dots, unripe (label 0) as crosses. The
+% teacher's threshold t is gray, the learner's threshold s (the hardest ripe
+% sample point) is teal; the band between them is the error region, which
+% contains no sample point.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[x=12cm, y=1cm,
+  cross/.style={draw=acink, line width=0.9pt},
+]
+  % error band between s and t
+  \fill[acgraysoft] (0.48,-0.35) rectangle (0.62,0.35);
+  \node[note, align=center] at (0.55,-0.75) {判断错的部分};
+  % axis
+  \draw[acink] (0,0) -- (1,0);
+  \foreach \x/\l in {0/0, 1/1} {
+    \draw[acink] (\x,-0.12) -- (\x,0.12);
+    \node[anchor=north, font=\footnotesize] at (\x,-0.15) {$\l$};
+  }
+  \node[anchor=west, font=\small] at (1.02,0) {硬度};
+  % teacher's threshold t (gray) and learner's threshold s (teal)
+  \draw[mute, line width=1.2pt] (0.62,-0.45) -- (0.62,1.05);
+  \node[anchor=south, text=acmute, font=\small] at (0.66,1.05) {师傅的界线 $t$};
+  \draw[rule, line width=1.2pt] (0.48,-0.45) -- (0.48,1.05);
+  \node[anchor=south, tealtext, font=\small] at (0.44,1.05) {徒弟的界线 $s$};
+  % the set [0,s] given by the rule
+  \draw[rule, line width=1.6pt] (0,0.55) -- (0.48,0.55);
+  \node[anchor=south, tealtext, font=\footnotesize] at (0.24,0.58) {规则给出的集合 $[0,s]$};
+  % ripe sample points (label 1)
+  \foreach \x in {0.08,0.21,0.33,0.48} {
+    \node[pt] at (\x,0) {};
+  }
+  % unripe sample points (label 0)
+  \foreach \x in {0.70,0.79,0.88,0.95} {
+    \draw[cross] (\x-0.008,-0.1) -- (\x+0.008,0.1);
+    \draw[cross] (\x-0.008,0.1) -- (\x+0.008,-0.1);
+  }
+  % legend
+  \node[pt] at (0.02,-1.45) {};
+  \node[anchor=west, font=\footnotesize] at (0.035,-1.45) {标为熟（标签 $1$）};
+  \draw[cross] (0.30-0.008,-1.55) -- (0.30+0.008,-1.35);
+  \draw[cross] (0.30-0.008,-1.35) -- (0.30+0.008,-1.55);
+  \node[anchor=west, font=\footnotesize] at (0.315,-1.45) {标为不熟（标签 $0$）};
+\end{tikzpicture}
+\end{document}

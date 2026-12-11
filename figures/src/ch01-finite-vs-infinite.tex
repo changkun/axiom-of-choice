@@ -1,0 +1,64 @@
+% Figure for chapter 1: the tree of choice functions for A_n = {a_n, b_n}.
+% A node at depth n is a choice function for A_1, ..., A_n. Every level is
+% nonempty (theorem 1.1, teal); a choice function for the whole family is an
+% infinite branch (vermilion), which finite choice does not give.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}
+\def\s{0.5}   % distance between two leaves
+\def\dy{0.95} % distance between two levels
+% (v\n-\k): the k-th node of level n.
+\foreach \n in {0,...,4} {
+  \pgfmathtruncatemacro\m{2^\n-1}
+  \foreach \k in {0,...,\m}
+    \coordinate (v\n-\k) at ({((\k+0.5)*2^(4-\n)-0.5)*\s}, {-\n*\dy});
+}
+% The branch drawn in vermilion: a_1, b_2, b_3, a_4, ...
+\def\branch{{0,0,1,3,6}}
+\foreach \n in {1,...,4} {
+  \pgfmathtruncatemacro\m{2^\n-1}
+  \pgfmathtruncatemacro\p{\n-1}
+  \pgfmathtruncatemacro\b{\branch[\n]}
+  \foreach \k in {0,...,\m} {
+    \pgfmathtruncatemacro\q{floor(\k/2)}
+    \ifnum\k=\b
+      \draw[pick, line width=1.1pt] (v\p-\q) -- (v\n-\k);
+    \else
+      \draw[line width=0.5pt] (v\p-\q) -- (v\n-\k);
+    \fi
+  }
+}
+% Edge labels where the edges are long enough.
+\foreach \n in {1,2,3} {
+  \pgfmathtruncatemacro\m{2^\n-1}
+  \pgfmathtruncatemacro\p{\n-1}
+  \foreach \k in {0,...,\m} {
+    \pgfmathtruncatemacro\q{floor(\k/2)}
+    \ifodd\k
+      \path (v\p-\q) -- node[auto, inner sep=1.5pt, pos=0.5] {$b_{\n}$} (v\n-\k);
+    \else
+      \path (v\p-\q) -- node[auto, swap, inner sep=1.5pt, pos=0.5] {$a_{\n}$} (v\n-\k);
+    \fi
+  }
+}
+% The nodes.
+\foreach \n in {0,...,4} {
+  \pgfmathtruncatemacro\m{2^\n-1}
+  \pgfmathtruncatemacro\b{\branch[\n]}
+  \foreach \k in {0,...,\m} {
+    \ifnum\n>0 \ifnum\k=\b \node[pickpt] at (v\n-\k) {}; \else \node[pt] at (v\n-\k) {}; \fi
+    \else \node[pt] at (v\n-\k) {}; \fi
+  }
+  \node[anchor=east] at (-0.55, {-\n*\dy}) {$n=\n$};
+  \node[anchor=west, tealtext] at (7.95, {-\n*\dy}) {非空};
+}
+% The branch goes on below the tree.
+\draw[pick, line width=1.1pt] (v4-6) -- (3.0, -4.75) -- (3.0, -5.25);
+\node[pickpt] at (3.0, -4.75) {};
+\node[redtext] at (3.0, -5.55) {$\vdots$};
+\node[anchor=west, redtext] at (3.3, -4.95) {选择函数是一整条无穷枝};
+% What the figure says.
+\node[anchor=west, tealtext] at (-1.55, -6.25) {第 $n$ 层非空：定理 1.1};
+\node[anchor=west, note] at (-1.55, -6.8) {每一层非空，不等于有一条贯穿各层的枝};
+\end{tikzpicture}
+\end{document}

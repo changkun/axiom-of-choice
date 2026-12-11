@@ -1,0 +1,37 @@
+% Figure 28.1: the ladder of the five subsystems of second-order arithmetic,
+% weakest at the bottom. Left: each system with its set existence axiom.
+% Right: representative theorems. On the four upper rungs the theorems are
+% equivalent over RCA0 to the system of that rung; on the bottom rung they are
+% provable in RCA0 itself (gray band). No choice is drawn: the figure is a
+% hierarchy, ink and gray only.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  sys/.style={draw=acink, rounded corners=3pt, minimum width=2.9cm, minimum height=1.0cm, align=center, inner sep=2pt, fill=white},
+  thm/.style={anchor=west, align=left, inner sep=1pt},
+]
+  \def\d{1.45}
+  % gray band: the bottom rung, theorems provable in RCA0
+  \fill[acgraysoft, rounded corners=6pt] (-1.75,-0.72) rectangle (11.3,0.72);
+  % the rails of the ladder
+  \draw[acmute, line width=1.2pt] (-1.2,-0.5) -- (-1.2,{4*\d+0.5});
+  \draw[acmute, line width=1.2pt] (1.2,-0.5) -- (1.2,{4*\d+0.5});
+  % rungs
+  \node[sys] (s0) at (0,0)      {$\mathrm{RCA}_0$\\{\footnotesize $\Delta^0_1$ 概括，$\Sigma^0_1$ 归纳}};
+  \node[sys] (s1) at (0,\d)     {$\mathrm{WKL}_0$\\{\footnotesize 加上弱 Kőnig 引理}};
+  \node[sys] (s2) at (0,2*\d)   {$\mathrm{ACA}_0$\\{\footnotesize 算术概括}};
+  \node[sys] (s3) at (0,3*\d)   {$\mathrm{ATR}_0$\\{\footnotesize 加上算术超限递归}};
+  \node[sys] (s4) at (0,4*\d)   {$\Pi^1_1\text{-}\mathrm{CA}_0$\\{\footnotesize $\Pi^1_1$ 概括}};
+  % stronger upward
+  \draw[->, acink] (-2.15,-0.3) -- (-2.15,{4*\d+0.3});
+  \node[rotate=90, font=\footnotesize, anchor=south] at (-2.2,{2*\d}) {越往上越强};
+  % theorems
+  \node[thm] at (1.75,0) {介值定理；可数域有代数闭包\\{\footnotesize\color{acmute}在 $\mathrm{RCA}_0$ 中可证}};
+  \node[thm] at (1.75,\d) {Heine–Borel 覆盖引理；可数交换环有素理想\\可分 Banach 空间上的 Hahn–Banach 定理};
+  \node[thm] at (1.75,2*\d) {Bolzano–Weierstrass 定理；Kőnig 引理\\可数交换环有极大理想；可数向量空间有基};
+  \node[thm] at (1.75,3*\d) {任意两个可数良序可以比较\\不可数的闭集有非空的完全子集};
+  \node[thm] at (1.75,4*\d) {Cantor–Bendixson 定理：\\每个闭集是可数集与完全集的并};
+  % legend for the upper rungs
+  \node[note, anchor=south west] at (1.75,{4*\d+0.62}) {右边的定理在 $\mathrm{RCA}_0$ 上与左边的系统等价};
+\end{tikzpicture}
+\end{document}

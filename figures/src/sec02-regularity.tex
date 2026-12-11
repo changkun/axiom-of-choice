@@ -1,0 +1,56 @@
+% The axiom of regularity tested on three small sets; an arrow from p to q
+% means that p belongs to q, as in sec02-successors. Each frame is the set
+% being tested, the points inside are its elements. Left: {0,{0}}, where no
+% arrow from inside the frame reaches 0, so 0 is the element the axiom asks
+% for. Middle: a with a in a (the structure M_2 of figure 0.1.2). Right: a
+% and b belonging to each other, tested set {a,b}. In the middle and on the
+% right every point is reached from inside the frame and the axiom fails.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  tarr/.style={->, rule, shorten <=2.5pt, shorten >=3pt},
+  karr/.style={->, draw=acink, shorten <=2.5pt, shorten >=3pt},
+  ring/.style={circle, draw=acteal, line width=1.1pt, inner sep=0pt, minimum size=13pt},
+  lab/.style={inner sep=2pt},
+  frame/.style={rounded corners=6pt, line width=0.9pt},
+]
+  \def\fw{1.45} % half width of a frame
+  \def\fh{0.95} % half height of a frame
+  % ---------- left: {0,{0}} ----------
+  \begin{scope}
+    \draw[frame, draw=acteal] (-\fw,-\fh) rectangle (\fw,\fh);
+    \node at (0,\fh+0.35) {$\{\varnothing,\{\varnothing\}\}$};
+    \node[rulept] (e0) at (-0.7,-0.15) {};
+    \node[rulept] (e1) at (0.7,-0.15)  {};
+    \node[ring] at (e0) {};
+    \node[lab, above=7pt] at (e0) {$\varnothing$};
+    \node[lab, above=7pt] at (e1) {$\{\varnothing\}$};
+    \draw[tarr, shorten <=4.5pt] (e0) -- (e1);
+    \node[note, text=acteal, align=center, anchor=north] at (0,-\fh-0.12)
+      {$\varnothing$ 没有从框内\\指来的箭头\\$\varnothing$ 是要求的元素};
+  \end{scope}
+  % ---------- middle: a, with a in a ----------
+  \begin{scope}[xshift=3.6cm]
+    \draw[frame, draw=acink] (-\fw,-\fh) rectangle (\fw,\fh);
+    \node at (0,\fh+0.35) {$a$};
+    \node[pt] (a) at (0,-0.45) {};
+    \node[lab, right=2pt] at (a) {$a$};
+    \draw[karr] (a) to[out=60, in=120, min distance=10mm] (a);
+    \node[note, align=center, anchor=north] at (0,-\fh-0.12)
+      {每个点都有从框内\\指来的箭头\\正则公理不成立};
+  \end{scope}
+  % ---------- right: a and b belonging to each other ----------
+  \begin{scope}[xshift=7.2cm]
+    \draw[frame, draw=acink] (-\fw,-\fh) rectangle (\fw,\fh);
+    \node at (0,\fh+0.35) {$\{a,b\}$};
+    \node[pt] (pa) at (-0.7,-0.15) {};
+    \node[pt] (pb) at (0.7,-0.15)  {};
+    \node[lab, left=2pt]  at (pa) {$a$};
+    \node[lab, right=2pt] at (pb) {$b$};
+    \draw[karr] (pa) to[bend left=35] (pb);
+    \draw[karr] (pb) to[bend left=35] (pa);
+    \node[note, align=center, anchor=north] at (0,-\fh-0.12)
+      {每个点都有从框内\\指来的箭头\\正则公理不成立};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

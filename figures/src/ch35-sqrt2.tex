@@ -1,0 +1,27 @@
+% Figure for chapter 35: the non-constructive proof that an irrational power
+% of an irrational number can be rational (example 35.2). A case split on
+% "is sqrt2^sqrt2 rational?" gives two branches; the argument shows that one
+% of them yields the pair, not which one, so both are gray. No choice is
+% used, so there is no vermilion.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  q/.style={draw=acink, rounded corners=4pt, inner xsep=8pt, inner ysep=6pt, align=center},
+  br/.style={graybox, inner xsep=10pt, inner ysep=7pt, align=center},
+  concl/.style={draw=acink, rounded corners=4pt, inner xsep=8pt, inner ysep=6pt, align=center},
+]
+\node[q] (Q) at (0,0) {$\sqrt2^{\sqrt2}$ 是有理数吗？};
+\node[br] (L) at (-3.0,-2.2) {
+  取 $a=b=\sqrt2$\\[2pt]
+  $a^b=\sqrt2^{\sqrt2}$ 是有理数};
+\node[br] (R) at (3.0,-2.2) {
+  取 $a=\sqrt2^{\sqrt2}$，$b=\sqrt2$\\[2pt]
+  $a^b=\sqrt2^{\,2}=2$};
+\draw[mute, ->] (Q.south west) ++(0.3,0) -- (L.north) node[midway, left=3pt, text=acmute] {是};
+\draw[mute, ->] (Q.south east) ++(-0.3,0) -- (R.north) node[midway, right=3pt, text=acmute] {否};
+\node[concl] (C) at (0,-4.6) {存在无理数 $a$、$b$，使 $a^b$ 是有理数};
+\draw[->] (L.south) -- ([xshift=-1.2cm]C.north);
+\draw[->] (R.south) -- ([xshift=1.2cm]C.north);
+\node[note, align=center] at (0,-5.55) {由排中律，两支中有一支成立；论证不说是哪一支};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,85 @@
+# Chapter 4: how Zermelo's axioms of 1908 became ZF and ZFC. tools/timeline.py
+# turns it into gen/ch04-timeline.tex. The year of a paper is the year it was
+# published; a lecture is marked as such. Strings holding TeX are literal
+# strings ('...').
+kind = "timeline"
+
+[[event]]
+year = 1897
+person = "Burali-Forti"
+label = '全体序数的悖论'
+
+[[event]]
+year = 1901
+person = "Russell"
+label = 'Russell 悖论'
+
+[[event]]
+year = 1904
+person = "Zermelo"
+label = '选择原理，良序定理'
+
+[[event]]
+year = 1905
+person = "Borel 等"
+label = '五封信'
+
+[[event]]
+year = 1908
+person = "Zermelo"
+label = '七条公理，为选择公理辩护'
+
+[[event]]
+year = 1910
+person = "Weyl"
+label = '确定的性质用公式表达'
+
+[[event]]
+year = 1918
+person = "Sierpiński"
+label = '整理选择公理的用处'
+
+[[event]]
+year = 1922
+person = "Fraenkel"
+label = '替换公理'
+
+[[event]]
+year = 1922
+person = "Skolem"
+label = '一阶的分离模式（报告）'
+
+[[event]]
+year = 1925
+person = "von Neumann"
+label = '禁止无穷下降的属于序列'
+
+[[event]]
+year = 1928
+person = "von Neumann"
+label = '“Zermelo–Fraenkel”这个名称'
+
+[[event]]
+year = 1929
+person = "von Neumann"
+label = '正则公理，相对相容性'
+
+[[event]]
+year = 1930
+person = "Zermelo"
+label = '二阶的系统，含替换公理和正则公理'
+
+[[event]]
+year = 1930
+person = "Skolem"
+label = '坚持一阶的写法'
+
+[[event]]
+year = 1938
+person = "Gödel"
+label = '选择公理与 ZF 相对相容'
+
+[[event]]
+year = 1963
+person = "Cohen"
+label = '选择公理不能由 ZF 推出'

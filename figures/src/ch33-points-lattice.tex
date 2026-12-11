@@ -1,0 +1,52 @@
+% Example 33.1. Left: the space X = {a, b, c} with its open sets {a}, {b},
+% {a,b} and X drawn as regions. Right: the five open sets ordered by
+% inclusion (Hasse diagram). Gray arrows go from each point to the least
+% open set containing it; the open sets containing the point are that node
+% and the nodes above it.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  op/.style={draw=acink, rounded corners=3pt, fill=white, inner sep=3pt,
+    minimum height=16pt, minimum width=24pt},
+  edge/.style={draw=acink},
+  arr/.style={mute, ->, line width=0.6pt},
+  reg/.style={draw=acmute, line width=0.6pt},
+  rlab/.style={font=\footnotesize, text=acmute, inner sep=1pt},
+]
+  % ---------------- left: the space ----------------
+  \node[anchor=south] at (0,2.15) {空间 $X$ 的点};
+  \draw[setbox] (-2.1,-1.75) rectangle (2.1,2.0);
+  \node[rlab, anchor=north west] at (-2.05,1.95) {$X$};
+  \draw[reg, rounded corners=10pt] (-1.85,-1.45) rectangle (1.85,0.25);
+  \node[rlab, anchor=north west] at (-1.8,0.2) {$\{a,b\}$};
+  \draw[reg] (-0.65,-0.75) circle (0.42);
+  \draw[reg] (0.65,-0.75) circle (0.42);
+  \node[rlab, anchor=east] at (-1.1,-0.75) {$\{a\}$};
+  \node[rlab, anchor=north west] at (0.95,-1.05) {$\{b\}$};
+  \node[pt] (a) at (-0.65,-0.75) {};
+  \node[pt] (b) at (0.65,-0.75) {};
+  \node[pt] (c) at (0.3,1.25) {};
+  \node[anchor=south, inner sep=3pt] at (a.north) {$a$};
+  \node[anchor=south, inner sep=3pt] at (b.north) {$b$};
+  \node[anchor=south, inner sep=3pt] at (c.north) {$c$};
+  % ---------------- right: the lattice of open sets ----------------
+  \begin{scope}[xshift=5.9cm]
+    \node[anchor=south] at (0,2.15) {开集按包含关系排列};
+    \node[op] (X)  at (0,1.25)      {$X$};
+    \node[op] (ab) at (0,0.2)       {$\{a,b\}$};
+    \node[op] (B)  at (-0.95,-0.75) {$\{b\}$};
+    \node[op] (A)  at (0.95,-0.75)  {$\{a\}$};
+    \node[op] (E)  at (0,-1.6)      {$\varnothing$};
+    \draw[edge] (E) -- (A);
+    \draw[edge] (E) -- (B);
+    \draw[edge] (A) -- (ab);
+    \draw[edge] (B) -- (ab);
+    \draw[edge] (ab) -- (X);
+  \end{scope}
+  % ---------------- arrows: point -> least open set containing it ----------------
+  \draw[arr] (c) -- (X.west);
+  \draw[arr] (b) -- (B.west);
+  \draw[arr] (a) to[out=-90, in=180] (0.6,-2.15) -- (6.2,-2.15)
+    to[out=0, in=-90] (A.south);
+\end{tikzpicture}
+\end{document}

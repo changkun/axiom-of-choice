@@ -1,0 +1,57 @@
+% Figure for chapter 14: the equivalence classes of E_0 with their chosen
+% representatives (vermilion squares: a selection without a rule), and below
+% the comparison of the actual hats x with the representative r(x) of its
+% class: they differ at finitely many places, here 0, 2 and 3, and every
+% prisoner guesses the value of r(x) at his own place.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}
+% ---------- upper panel: the classes ----------
+\def\w{1.55}
+\def\h{2.6}
+\foreach \i in {0,...,4}
+  \draw[setbox] ({\i*(\w+0.25)},0) rectangle ++(\w,\h);
+\node at ({5*(\w+0.25)+0.25},{\h/2}) {$\cdots$};
+% ordinary members of the classes (ink points) and one representative each.
+\foreach \x/\y in {0.35/0.5, 1.1/0.9, 0.6/1.7, 1.2/2.25,
+                   2.2/0.45, 2.95/1.2, 2.45/2.1,
+                   3.9/2.3, 4.85/2.25, 4.85/0.4,
+                   5.75/0.7, 6.5/1.5, 5.95/2.15,
+                   7.55/0.5, 8.3/1.1, 7.7/2.2}
+  \node[pt, inner sep=1.1pt] at (\x,\y) {};
+\foreach \x/\y in {0.75/1.25, 2.7/0.75, 6.0/1.25, 7.9/1.6}
+  \node[pickpt] at (\x,\y) {};
+% the class of x
+\node[pt, inner sep=1.4pt] (x) at (3.95,1.6) {};
+\node[anchor=west] at (x.east) {$x$};
+\node[pickpt] (r) at (3.95,0.95) {};
+\node[anchor=west, redtext] at (r.east) {$r(x)$};
+\node[anchor=north] at ({2*(\w+0.25)+\w/2},-0.05) {$[x]$};
+% legend of the upper panel
+\node[pickpt] at (0.1,-0.65) {};
+\node[anchor=west, note] at (0.25,-0.65) {每个类中事先约定的代表元，取法没有规则};
+% ---------- lower panel: x against r(x) ----------
+\def\y{-1.85}       % row of the numbers
+\def\cw{0.62}       % column width
+\def\cx{2.35}       % x of column 0
+\foreach \j in {0,2,3}
+  \fill[acgraysoft] ({\cx+\j*\cw-0.28},{\y-0.35}) rectangle ({\cx+\j*\cw+0.28},{\y-2.35});
+\node[anchor=west] at (-0.1,\y) {编号};
+\node[anchor=west] at (-0.1,\y-0.65) {帽子 $x$};
+\node[anchor=west, redtext] at (-0.1,\y-1.3) {猜测 $r(x)$};
+\node[anchor=west] at (-0.1,\y-1.95) {结果};
+\foreach \j/\a/\b in {0/1/0, 1/0/0, 2/1/0, 3/1/0, 4/0/0, 5/1/1, 6/1/1, 7/0/0, 8/0/0, 9/1/1, 10/0/0, 11/1/1} {
+  \node[text=acmute] at ({\cx+\j*\cw},\y) {$\j$};
+  \node at ({\cx+\j*\cw},\y-0.65) {$\a$};
+  \node[redtext] at ({\cx+\j*\cw},\y-1.3) {$\b$};
+}
+\foreach \j in {0,2,3}
+  \node at ({\cx+\j*\cw},\y-1.95) {错};
+\foreach \j in {1,4,5,6,7,8,9,10,11}
+  \node[text=acmute] at ({\cx+\j*\cw},\y-1.95) {对};
+\foreach \r in {0,0.65,1.3,1.95}
+  \node at ({\cx+12*\cw},\y-\r) {$\cdots$};
+\draw[pick] ({\cx-0.35},{\y-1.6}) rectangle ({\cx+12*\cw+0.3},{\y-1.0});
+\node[anchor=west, note] at ({\cx-0.35},{\y-2.75}) {$x$ 与 $r(x)$ 只在第 $0$、$2$、$3$ 项不同，此后各项全都相同};
+\end{tikzpicture}
+\end{document}

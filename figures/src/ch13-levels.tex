@@ -1,0 +1,43 @@
+% Figure for chapter 13: the choice in the general case of Kőnig's lemma
+% (theorem 13.2). Each level X_n of the tree is a finite set (gray box). The
+% one selection without a rule is a numbering h_n of every level, a bijection
+% onto a natural number k_n (vermilion, dashed frames, deliberately in no
+% left-to-right order). Once the numberings are fixed, the vertices form one
+% list and the rule of theorem 13.1 picks the branch (teal): at each step the
+% child with the least number (all vertices drawn are taken to be good).
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  num/.style={draw=acred, dash pattern=on 1.6pt off 1.1pt, line width=0.5pt, text=acred, font=\footnotesize, inner sep=1.9pt, rounded corners=1.5pt},
+  lvl/.style={graybox, minimum height=0.62cm, minimum width=6.6cm, anchor=west},
+]
+  \def\dy{1.15}
+  % level boxes
+  \foreach \n in {0,...,3} {
+    \node[lvl] at (-0.45, {-\n*\dy}) {};
+    \node[anchor=east] at (-0.55, {-\n*\dy}) {$X_{\n}$};
+  }
+  % vertices: name/x/level/number
+  \foreach \v/\x/\n/\h in {r/3.0/0/0,
+      u1/1.0/1/2, u2/3.0/1/0, u3/5.0/1/1,
+      v1/0.3/2/3, v2/1.5/2/1, v3/3.0/2/4, v4/4.5/2/0, v5/5.7/2/2,
+      w1/0.3/3/5, w2/1.5/3/2, w3/2.6/3/0, w4/3.5/3/4, w5/4.5/3/1, w6/5.7/3/3}
+    \coordinate (\v) at (\x, {-\n*\dy});
+  % edges
+  \foreach \a/\b in {r/u1, r/u3, u1/v1, u1/v2, u3/v4, u3/v5,
+      v1/w1, v2/w2, v3/w4, v4/w5, v5/w6}
+    \draw (\a) -- (\b);
+  \draw[rule, hl] (r) -- (u2) -- (v3) -- (w3) -- (2.6, {-3.55*\dy});
+  \node[tealtext, inner sep=0pt] at (2.6, {-3.85*\dy}) {$\vdots$};
+  \foreach \v in {u1, u3, v1, v2, v4, v5, w1, w2, w4, w5, w6} \node[pt] at (\v) {};
+  \foreach \v in {r, u2, v3, w3} \node[rulept] at (\v) {};
+  % the numberings h_n
+  \foreach \v/\h in {r/0, u1/2, u2/0, u3/1, v1/3, v2/1, v3/4, v4/0, v5/2,
+      w1/5, w2/2, w3/0, w4/4, w5/1, w6/3}
+    \node[num, right=2.5pt] at (\v) {$\h$};
+  \foreach \n/\k in {0/1, 1/3, 2/5, 3/6}
+    \node[anchor=west, redtext] at (6.35, {-\n*\dy}) {$h_{\n}\colon X_{\n}\to \k$};
+  \node[anchor=west, note, align=left, text=acred] at (6.35, {-3.75*\dy}) {每层的编号：\\唯一的选取};
+  \node[anchor=west, tealtext, font=\footnotesize] at (-0.45, {-4.45*\dy}) {编号取定以后：顶点排成一列，按定理 13.1 的规则选出枝};
+\end{tikzpicture}
+\end{document}

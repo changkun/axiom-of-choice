@@ -1,0 +1,102 @@
+% The back-and-forth maps of the Cantor-Bernstein theorem for X = [0,1] and
+% Y = [0,1), f(x) = x/2 from X to Y and g(y) = y from Y to X, drawn to scale.
+% In both panels the upper line is X, closed at 1, and the lower line is Y,
+% which ends at 1 with a round bracket: 1 is not in Y.
+% Left: thin ink arrows, f slanting down to the left from x to x/2, g going
+% straight up from y to y. The path from 1 (no g arrow comes into it) runs
+% through 1/2, 1/4, 1/8 in X; these four points are the teal dots C0 to C3.
+% The path from 3/4 in Y runs through 3/8 and 3/16 and never meets them.
+% Right: the bijection h as thick teal arrows, slanting from 1, 1/2, 1/4, 1/8
+% to their halves and straight down from 3/4 and 3/8 to the same values.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  axis/.style={draw=acink, line width=0.6pt},
+  thin/.style={->, draw=acink, line width=0.6pt, shorten >=0.8pt},
+  harrow/.style={->, draw=acteal, line width=1.6pt, shorten >=0.5pt,
+    >={Stealth[length=6.5pt, width=5.5pt]}},
+  num/.style={font=\footnotesize, inner sep=1pt},
+  lead/.style={draw=acmute, line width=0.4pt},
+  maplab/.style={inner sep=1.5pt},
+]
+  \def\W{4.7}   % length of [0,1]
+  \def\G{1.3}   % height of X above Y
+  \def\rA{-0.12} % rows of labels under Y
+  \def\rB{-0.5}
+  \def\rC{-0.88}
+
+  % \lines draws X and Y with their end points and the labels X, Y, 0, 1
+  \newcommand{\lines}{%
+    \draw[axis] (0,\G) -- (\W,\G);
+    \draw[axis] (0,0) -- (\W,0);
+    % the round bracket closing Y at 1; its apex lies at 1
+    \draw[axis, line width=0.8pt] (\W-0.07,0.14) .. controls (\W+0.023,0.08) and (\W+0.023,-0.08) .. (\W-0.07,-0.14);
+    \node[pt] at (0,\G) {};
+    \node[pt] at (0,0) {};
+    \node[anchor=east] at (-0.14,\G) {$X$};
+    \node[anchor=east] at (-0.14,0) {$Y$};
+    \node[num, anchor=south] at (0,\G+0.1) {$0$};
+    \node[num, anchor=north] at (0,\rA) {$0$};
+    \node[num, anchor=north] at (\W,\rA) {$1$};
+  }
+  % \tnum{value}{label} and \bnum{value}{label}{row}: a number above X, under Y
+  \newcommand{\tnum}[2]{\node[num, anchor=south] at (#1*\W,\G+0.1) {$#2$};}
+  \newcommand{\bnum}[3]{\node[num, anchor=north] at (#1*\W,#3) {$#2$};}
+
+  % ================= left: f and g =================
+  \begin{scope}
+    \lines
+    % points of X: the teal ones form C
+    \foreach \n/\v in {1/1, 12/0.5, 14/0.25, 18/0.125}
+      \node[rulept] (t\n) at (\v*\W,\G) {};
+    \foreach \n/\v in {34/0.75, 38/0.375}
+      \node[pt] (t\n) at (\v*\W,\G) {};
+    % points of Y
+    \foreach \n/\v in {34/0.75, 12/0.5, 38/0.375, 14/0.25, 316/0.1875, 18/0.125, 116/0.0625}
+      \node[pt] (b\n) at (\v*\W,0) {};
+    % f, from x down to x/2. An f arrow leaves its dot on the lower left and
+    % reaches the next dot on the upper right, and a g arrow meets both dots
+    % in the middle, so that near 1/8 and 1/4, where f is steep, the heads
+    % stay clear of the other arrow.
+    \draw[thin] (t1.205) -- (b12.30) node[maplab, pos=0.2, below right] {$f$};
+    \foreach \a/\b in {12/14, 14/18, 18/116, 34/38, 38/316}
+      \draw[thin] (t\a.205) -- (b\b.30);
+    % g, from y straight up to y
+    \draw[thin] (b34.north) -- (t34.south) node[maplab, pos=0.28, right] {$g$};
+    \foreach \n in {12, 38, 14, 18}
+      \draw[thin] (b\n.north) -- (t\n.south);
+    % numbers of X, and the names C0 to C3
+    \tnum{1}{1} \tnum{0.75}{3/4} \tnum{0.5}{1/2} \tnum{0.375}{3/8} \tnum{0.25}{1/4} \tnum{0.125}{1/8}
+    \foreach \v/\k in {1/0, 0.5/1, 0.25/2, 0.125/3}
+      \node[tealtext, inner sep=1pt, anchor=south] at (\v*\W,\G+0.47) {$C_{\k}$};
+    % numbers of Y; 1/16 and 3/16 hang lower, on leaders
+    \bnum{0.75}{3/4}{\rA} \bnum{0.5}{1/2}{\rA} \bnum{0.375}{3/8}{\rA} \bnum{0.25}{1/4}{\rA} \bnum{0.125}{1/8}{\rA}
+    \draw[lead] (0.0625*\W,-0.1) -- (0.0625*\W,\rB+0.02);
+    \bnum{0.0625}{1/16}{\rB}
+    \draw[lead] (0.1875*\W,-0.1) -- (0.1875*\W,\rC+0.02);
+    \bnum{0.1875}{3/16}{\rC}
+  \end{scope}
+
+  % ================= right: h =================
+  \begin{scope}[xshift=\W cm+1.3cm]
+    \lines
+    \foreach \n/\v in {1/1, 12/0.5, 14/0.25, 18/0.125}
+      \node[rulept] (t\n) at (\v*\W,\G) {};
+    \foreach \n/\v in {34/0.75, 38/0.375}
+      \node[pt] (t\n) at (\v*\W,\G) {};
+    \foreach \n/\v in {34/0.75, 12/0.5, 38/0.375, 14/0.25, 18/0.125, 116/0.0625}
+      \node[pt] (b\n) at (\v*\W,0) {};
+    % on C, h is f; off C, h goes straight down
+    \draw[harrow] (t1) -- (b12) node[maplab, pos=0.2, below right, tealtext] {$h$};
+    \draw[harrow] (t12) -- (b14);
+    \draw[harrow] (t14) -- (b18);
+    \draw[harrow] (t18) -- (b116);
+    \draw[harrow] (t34) -- (b34);
+    \draw[harrow] (t38) -- (b38);
+    \tnum{1}{1} \tnum{0.75}{3/4} \tnum{0.5}{1/2} \tnum{0.375}{3/8} \tnum{0.25}{1/4} \tnum{0.125}{1/8}
+    \bnum{0.75}{3/4}{\rA} \bnum{0.5}{1/2}{\rA} \bnum{0.375}{3/8}{\rA} \bnum{0.25}{1/4}{\rA} \bnum{0.125}{1/8}{\rA}
+    \draw[lead] (0.0625*\W,-0.1) -- (0.0625*\W,\rB+0.02);
+    \bnum{0.0625}{1/16}{\rB}
+  \end{scope}
+\end{tikzpicture}
+\end{document}

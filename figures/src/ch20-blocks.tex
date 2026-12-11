@@ -1,0 +1,75 @@
+% The partition of all binary relations on N in Example 20.3. One large ink
+% frame. Left half: relations that are not well-order relations, each an ink
+% point inside its own small teal circle (a block of one element); two are
+% named, the reverse order on N and a relation that is not antisymmetric.
+% Right half: well-order relations, grouped by order type into teal boxes for
+% the types 0, 1, 2, omega and omega+1, with dots between them; each box shows
+% one or two example relations as ink points with short labels. Below the
+% frame, two notes: there are as many one-element blocks as reals, and one
+% block for each countable ordinal.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  single/.style={circle, draw=acteal, line width=0.7pt, minimum size=0.42cm, inner sep=0pt},
+  wbox/.style={tealbox, minimum width=4.0cm, minimum height=0.62cm, inner sep=2pt},
+  ex/.style={font=\footnotesize, inner sep=1pt, anchor=west},
+  head/.style={font=\small, anchor=south},
+]
+  % the frame
+  \draw[setbox] (-0.2,-0.35) rectangle (9.75,6.35);
+  \node[anchor=south west, inner sep=2pt] at (-0.2,6.38) {$\mathcal{P}(\mathbb{N}\times\mathbb{N})$：$\mathbb{N}$ 上的全部二元关系};
+  \draw[acmute, line width=0.5pt] (4.6,-0.2) -- (4.6,6.2);
+
+  % ---------- left: not well-order relations, one block each ----------
+  \node[head] at (2.2,5.65) {不是良序关系};
+  \node[note, anchor=north] at (2.2,5.65) {每个单独成一块};
+  % two named ones
+  \node[single] (s1) at (0.45,4.45) {};
+  \node[pt] at (s1) {};
+  \node[ex] at (0.75,4.45) {$\{(m,n):m\ge n\}$};
+  \node[single] (s2) at (0.45,3.6) {};
+  \node[pt] at (s2) {};
+  \node[ex] at (0.75,3.6) {$\{(0,0),(1,1),(0,1),(1,0)\}$};
+  % anonymous ones
+  \foreach \x/\y in {0.45/2.55, 1.25/2.25, 2.05/2.6, 2.85/2.3, 3.65/2.6,
+                     0.85/1.45, 1.65/1.2, 2.45/1.5, 3.25/1.2,
+                     0.45/0.4, 1.25/0.65, 2.05/0.35, 2.85/0.65, 3.65/0.4} {
+    \node[single] at (\x,\y) {};
+    \node[pt] at (\x,\y) {};
+  }
+
+  % ---------- right: well-order relations, one block per order type ----------
+  \node[head] at (7.35,5.65) {良序关系};
+  \node[note, anchor=north] at (7.35,5.65) {按序型分块};
+  \def\bx{7.62}
+  \node[wbox] (w0) at (\bx,4.55) {};
+  \node[wbox] (w1) at (\bx,3.75) {};
+  \node[wbox] (w2) at (\bx,2.95) {};
+  \node at (\bx,2.38) {$\vdots$};
+  \node[wbox] (ww) at (\bx,1.6) {};
+  \node[wbox] (ww1) at (\bx,0.65) {};
+  \node at (\bx,0.12) {$\vdots$};
+  % the names of the blocks
+  \foreach \n/\t in {w0/0, w1/1, w2/2, ww/\omega, ww1/\omega+1}
+    \node[tealtext, font=\footnotesize, anchor=east, inner sep=1pt] at ([xshift=-0.08cm]\n.west) {$\t$};
+  % example relations inside the blocks
+  \node[pt] at ([xshift=0.3cm]w0.west) {};
+  \node[ex] at ([xshift=0.45cm]w0.west) {$\varnothing$};
+  \node[pt] at ([xshift=0.3cm]w1.west) {};
+  \node[ex] at ([xshift=0.45cm]w1.west) {$\{(5,5)\}$};
+  \node[pt] at ([xshift=2.1cm]w1.west) {};
+  \node[ex] at ([xshift=2.25cm]w1.west) {$\{(0,0)\}$};
+  \node[pt] at ([xshift=0.3cm]w2.west) {};
+  \node[ex] at ([xshift=0.45cm]w2.west) {$\{(0,0),(1,1),(0,1)\}$};
+  \node[pt] at ([xshift=0.3cm]ww.west) {};
+  \node[ex] at ([xshift=0.45cm]ww.west) {$\mathbb{N}$ 上的 $\le$};
+  \node[pt] at ([xshift=1.95cm]ww.west) {};
+  \node[ex] at ([xshift=2.1cm]ww.west) {偶数上的 $\le$};
+  \node[pt] at ([xshift=0.3cm]ww1.west) {};
+  \node[ex] at ([xshift=0.45cm]ww1.west) {$1,2,3,\dots$ 之后是 $0$};
+
+  % ---------- below the frame ----------
+  \node[note, anchor=north] at (2.2,-0.45) {这样的块与 $\mathbb{R}$ 一样多};
+  \node[note, anchor=north] at (7.35,-0.45) {每个可数序数一块，共 $\omega_1$ 块};
+\end{tikzpicture}
+\end{document}

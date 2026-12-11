@@ -1,0 +1,44 @@
+% The proof of theorem 21.5. Levels M_0 = M, M_1 = P(M_0), M_2 = P(M_1),
+% M_3 = P(M_2), bottom to top. H, the Hartogs number of M (teal: determined by
+% M), is at first only known to inject into M_3. At each step the disjoint
+% union Y_k of M_k and H lies between M_k and M_{k+1}; GCH makes it
+% equinumerous with one of them. To the right: Y_k equinumerous with M_{k+1},
+% lemma 21.2 injects M_{k+1} into H and the proof ends. Downward: Y_k
+% equinumerous with M_k, H moves down one level. At M itself this is
+% impossible.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  lab/.style={inner sep=2pt},
+  outbox/.style={draw=acink, rounded corners=3pt, align=left, inner sep=4pt, font=\small},
+  stp/.style={draw=acink, ->},
+]
+  \def\d{1.9}   % distance between levels
+  \def\hx{2.2}  % x of H
+  % ---------- the four levels ----------
+  \foreach \k/\name in {0/{$M_0=M$}, 1/{$M_1=\mathcal{P}(M_0)$}, 2/{$M_2=\mathcal{P}(M_1)$}, 3/{$M_3=\mathcal{P}(M_2)$}} {
+    \draw[draw=acink, line width=0.9pt] (0.6,\k*\d) -- (3.8,\k*\d);
+    \node[lab, anchor=east] at (0.5,\k*\d) {\name};
+  }
+  % ---------- H on the levels it injects into ----------
+  \foreach \k in {1,2,3}
+    \node[rulept] (H\k) at (\hx,\k*\d) {};
+  \node[lab, tealtext, anchor=south] at (\hx,3*\d+0.05) {$H=\aleph(M)$ 单射进 $M_3$};
+  % ---------- the steps ----------
+  \foreach \k/\kk in {2/3, 1/2, 0/1} {
+    \node[lab, fill=white] (Y\k) at (\hx,\k*\d+0.5*\d) {$Y_{\k}$};
+    \draw[draw=acink] (H\kk) -- (Y\k);
+    \node[outbox, anchor=west] (O\k) at (5.0,\k*\d+0.5*\d)
+      {$Y_{\k}\approx M_{\kk}$：$M_{\kk}$ 单射进 $H$\\$X$ 可以良序化};
+    \draw[stp] (Y\k.east) -- (O\k.west);
+  }
+  \foreach \k in {2,1}
+    \draw[stp] (Y\k.south) -- (H\k) node[lab, midway, left=1pt, font=\footnotesize] {$Y_{\k}\approx M_{\k}$};
+  % ---------- the bottom: impossible ----------
+  \coordinate (H0) at (\hx,0.12);
+  \draw[stp, draw=acmute] (Y0.south) -- (H0) node[lab, midway, left=1pt, font=\footnotesize, text=acmute] {$Y_0\approx M_0$};
+  \draw[draw=acmute, line width=1.1pt] (\hx-0.2,-0.2) -- (\hx+0.2,0.2);
+  \draw[draw=acmute, line width=1.1pt] (\hx-0.2,0.2) -- (\hx+0.2,-0.2);
+  \node[outbox, anchor=west, draw=acmute, text=acmute] at (5.0,0) {$H$ 单射进 $M$：不可能};
+\end{tikzpicture}
+\end{document}

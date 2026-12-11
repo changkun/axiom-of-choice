@@ -1,0 +1,64 @@
+% Figure for chapter 13: from colourings of finite subgraphs to a colouring of
+% the whole graph (example 13.7, theorem 13.6). Top: the graph with vertices
+% x_0, x_1, x_2, ...; x_2 is adjacent to x_0 and x_1, then a path x_2 x_3 x_4
+% and so on. Bottom: the tree whose level n consists of the 2-colourings of
+% G_n, the subgraph on x_0, ..., x_{n-1}; a node lists the colours of
+% x_0, x_1, ... in order, the root is the empty colouring. 12 and 21 colour
+% G_2 but do not extend to G_3 (gray, dead ends). The teal branch is the one
+% the rule of theorem 13.1 picks (least child, by length and then
+% lexicographically, that has infinitely many descendants); its union is a
+% 2-colouring of the whole graph.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  col/.style={draw=acink, rounded corners=2pt, inner sep=2.2pt, minimum height=0.48cm, font=\small},
+  colrule/.style={col, draw=acteal, fill=actealsoft, text=acteal},
+  coldead/.style={col, draw=acmute, fill=acgraysoft, text=acmute},
+  lab/.style={inner sep=1.5pt},
+]
+  % ---------- the graph ----------
+  \begin{scope}[yshift=0.2cm]
+    \node[pt] (x0) at (0.9, 0.45) {};
+    \node[pt] (x1) at (0.9, -0.45) {};
+    \node[pt] (x2) at (2.1, 0) {};
+    \node[pt] (x3) at (3.3, 0) {};
+    \node[pt] (x4) at (4.5, 0) {};
+    \node[pt] (x5) at (5.7, 0) {};
+    \draw (x0) -- (x2) -- (x1);
+    \draw (x2) -- (x3) -- (x4) -- (x5) -- (6.3, 0);
+    \node[anchor=west] at (6.35, 0) {$\cdots$};
+    \node[lab, left] at (x0) {$x_0$};
+    \node[lab, left] at (x1) {$x_1$};
+    \node[lab, below=1pt] at (x2) {$x_2$};
+    \foreach \v/\i in {x3/3, x4/4, x5/5}
+      \node[lab, above] at (\v) {$x_{\i}$};
+  \end{scope}
+  % ---------- the tree of 2-colourings ----------
+  \def\dy{0.85}
+  \def\top{-1.35}
+  \foreach \n in {0,...,5}
+    \node[anchor=east, font=\footnotesize, text=acmute] at (-0.55, {\top-\n*\dy}) {$G_{\n}$ 的着色};
+  \node[colrule] (e)    at (3.0,  {\top}) {$\varnothing$};
+  \node[colrule] (c1)   at (1.6,  {\top-\dy}) {$1$};
+  \node[col]     (c2)   at (4.4,  {\top-\dy}) {$2$};
+  \node[colrule] (c11)  at (0.8,  {\top-2*\dy}) {$11$};
+  \node[coldead] (c12)  at (2.3,  {\top-2*\dy}) {$12$};
+  \node[coldead] (c21)  at (3.7,  {\top-2*\dy}) {$21$};
+  \node[col]     (c22)  at (5.2,  {\top-2*\dy}) {$22$};
+  \node[colrule] (c112) at (0.8,  {\top-3*\dy}) {$112$};
+  \node[col]     (c221) at (5.2,  {\top-3*\dy}) {$221$};
+  \node[colrule] (c1121) at (0.8, {\top-4*\dy}) {$1121$};
+  \node[col]     (c2212) at (5.2, {\top-4*\dy}) {$2212$};
+  \node[colrule] (c11212) at (0.8, {\top-5*\dy}) {$11212$};
+  \node[col]     (c22121) at (5.2, {\top-5*\dy}) {$22121$};
+  \draw (e) -- (c2);
+  \draw (c2) -- (c22);
+  \draw[draw=acmute] (c1) -- (c12);
+  \draw[draw=acmute] (c2) -- (c21);
+  \draw (c22) -- (c221) -- (c2212) -- (c22121) -- (5.2, {\top-5.6*\dy});
+  \node[inner sep=0pt] at (5.2, {\top-5.95*\dy}) {$\vdots$};
+  \draw[rule, hl] (e) -- (c1) -- (c11) -- (c112) -- (c1121) -- (c11212) -- (0.8, {\top-5.6*\dy});
+  \node[inner sep=0pt, tealtext] at (0.8, {\top-5.95*\dy}) {$\vdots$};
+  \node[anchor=north, font=\footnotesize, text=acmute, align=center] at (3.0, {\top-2.35*\dy}) {死路：不能延拓\\成 $G_3$ 的着色};
+\end{tikzpicture}
+\end{document}

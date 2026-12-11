@@ -1,0 +1,50 @@
+\input{preamble.tex}
+% A maximal linearly independent set in R^2. The chain of independent sets
+% {} < {v1} < {v1,v2} cannot be extended: adding w = v1 + v2 makes the set
+% dependent. Finite dimension, no choice, so no vermilion.
+\begin{document}
+\begin{tikzpicture}[
+  vec/.style={->, draw=acink, line width=1.2pt, >={Stealth[length=7pt]}},
+  wvec/.style={->, draw=acmute, densely dotted, line width=1.2pt, >={Stealth[length=7pt]}},
+  helper/.style={draw=acmute, densely dotted, line width=0.6pt},
+]
+  % ---------- the plane ----------
+  \begin{scope}[scale=1.05]
+    \draw[->, draw=acmute] (-0.4,0) -- (3.8,0) node[right, text=acmute] {$x_1$};
+    \draw[->, draw=acmute] (0,-0.4) -- (0,3.8) node[above, text=acmute] {$x_2$};
+    \foreach \t in {1,2,3} {
+      \draw[draw=acmute] (\t,-0.07) -- (\t,0.07);
+      \node[note, below=2pt] at (\t,0) {$\t$};
+      \draw[draw=acmute] (-0.07,\t) -- (0.07,\t);
+      \node[note, left=2pt] at (0,\t) {$\t$};
+    }
+    \node[anchor=west, text=acmute] at (0.2,3.6) {$\mathbb{R}^2$};
+    \draw[helper] (2,1) -- (3,3);
+    \draw[helper] (1,2) -- (3,3);
+    \draw[wvec] (0,0) -- (3,3);
+    \draw[vec] (0,0) -- (2,1);
+    \draw[vec] (0,0) -- (1,2);
+    \node[anchor=west] at (2.05,0.95) {$v_1$};
+    \node[anchor=south] at (1,2.05) {$v_2$};
+    \node[anchor=south west, text=acmute] at (3.0,3.0) {$w$};
+    \node[anchor=north west, align=left] at (-0.4,-0.6)
+      {$v_1=(2,1)$，$v_2=(1,2)$\\\textcolor{acmute}{$w=(3,3)=v_1+v_2$}};
+  \end{scope}
+  % ---------- the chain of independent sets ----------
+  \begin{scope}[xshift=6.9cm]
+    \node (s0) at (0,0)    {$\varnothing$};
+    \node (s1) at (0,1.05) {$\{v_1\}$};
+    \node[draw=acink, line width=1.2pt, rounded corners=3pt, inner sep=3pt]
+          (s2) at (0,2.1)  {$\{v_1,v_2\}$};
+    \node[text=acmute] (s3) at (0,3.35) {$\{v_1,v_2,w\}$};
+    \draw[draw=acink] (s0) -- (s1);
+    \draw[draw=acink] (s1) -- (s2);
+    \draw[helper, line width=0.9pt] (s2) -- (s3);
+    \foreach \n/\t in {s0/线性无关, s1/线性无关, s2/线性无关, s3/线性相关}
+      \node[note, anchor=west] at (s3.east |- \n) {\t};
+  \end{scope}
+  \node[note, anchor=south] at (6.9,3.75) {线性无关集组成的链};
+  \node[anchor=north, align=center] at (6.9,-0.55)
+    {加入 $w$ 后线性相关，\\$\{v_1,v_2\}$ 是极大线性无关集};
+\end{tikzpicture}
+\end{document}

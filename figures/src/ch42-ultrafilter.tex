@@ -1,0 +1,67 @@
+% Decisive coalitions of F_U for a non-principal ultrafilter U on the voters
+% 0, 1, 2, ... One row per coalition; filled dots are members.
+% Gray: a finite coalition, not decisive. Teal: cofinite coalitions and their
+% intersection, decisive. Vermilion dashes: even and odd voters, exactly one
+% decisive, no rule says which.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  lab/.style={anchor=east, align=right, inner sep=1pt},
+  num/.style={font=\footnotesize, text=acmute},
+  slot/.style={circle, fill=acgraysoft, draw=acgraysoft, inner sep=1.1pt},
+  grayin/.style={circle, fill=acmute, draw=acmute, inner sep=1.9pt},
+]
+  \def\dx{0.62}
+  \def\ya{-0.8}
+  \def\yb{-1.8}
+  \def\yc{-2.6}
+  \def\yd{-3.4}
+  \def\ye{-4.55}
+  \def\yf{-5.35}
+  \foreach \n in {0,...,11}
+    \node[num] at (\n*\dx, 0) {$\n$};
+  \node[num] at (12*\dx+0.1, 0) {$\cdots$};
+  \node[num, anchor=east] at (-0.55, 0) {选民};
+  \foreach \y in {\ya,\yb,\yc,\yd,\ye,\yf}
+    \foreach \n in {0,...,11}
+      \node[slot] at (\n*\dx, \y) {};
+
+  % finite coalition
+  \foreach \n in {0,1,2}
+    \node[grayin] at (\n*\dx, \ya) {};
+  \node[lab] at (-0.55, \ya) {$\{0,1,2\}$\\[-1pt]{\footnotesize\color{acmute}有限，不起决定作用}};
+
+  % cofinite A = {n >= 3}
+  \foreach \n in {3,...,11}
+    \node[rulept] at (\n*\dx, \yb) {};
+  \node[tealtext] at (12*\dx+0.1, \yb) {$\cdots$};
+  \node[lab] at (-0.55, \yb) {$A=\{n:n\ge3\}$};
+  % cofinite B = N minus {1,6}
+  \foreach \n in {0,2,3,4,5,7,8,9,10,11}
+    \node[rulept] at (\n*\dx, \yc) {};
+  \node[tealtext] at (12*\dx+0.1, \yc) {$\cdots$};
+  \node[lab] at (-0.55, \yc) {$B=\mathbb{N}\setminus\{1,6\}$};
+  % intersection
+  \foreach \n in {3,4,5,7,8,9,10,11}
+    \node[rulept] at (\n*\dx, \yd) {};
+  \node[tealtext] at (12*\dx+0.1, \yd) {$\cdots$};
+  \node[lab] at (-0.55, \yd) {$A\cap B$};
+  \draw[rule, rounded corners=5pt] (-3.35, \yd-0.35) rectangle (12*\dx+0.45, \yb+0.35);
+  \node[tealtext, font=\footnotesize, anchor=west] at (12*\dx+0.55, \yc) {补集有限，};
+  \node[tealtext, font=\footnotesize, anchor=west] at (12*\dx+0.55, \yc-0.4) {起决定作用};
+
+  % even and odd voters
+  \foreach \n in {0,2,...,10}
+    \node[pt] at (\n*\dx, \ye) {};
+  \node at (12*\dx+0.1, \ye) {$\cdots$};
+  \node[lab] at (-0.55, \ye) {偶数号选民};
+  \foreach \n in {1,3,...,11}
+    \node[pt] at (\n*\dx, \yf) {};
+  \node at (12*\dx+0.1, \yf) {$\cdots$};
+  \node[lab] at (-0.55, \yf) {奇数号选民};
+  \draw[redbox, fill=none, line width=0.9pt]
+    (-3.35, \yf-0.4) rectangle (12*\dx+0.45, \ye+0.4);
+  \node[redtext, anchor=north, font=\footnotesize] at (5.5*\dx-1.4, \yf-0.5)
+    {两者恰有一个起决定作用，是哪一个没有规则指定};
+\end{tikzpicture}
+\end{document}

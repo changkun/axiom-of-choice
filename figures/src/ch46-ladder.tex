@@ -1,0 +1,44 @@
+% Figure 46.3: a chain of theories from Peano arithmetic to ZFC, weak at the
+% bottom. Bottom band: arithmetical sentences about finite computations
+% (a physical prediction lands there when ZF proves it equivalent to one).
+% Then PA; then ACA0 and Feferman's W side by side, both
+% conservative over PA for arithmetical sentences; then Z2, ZF, ZF + DC, and
+% ZFC on top, the axiom of choice as a vermilion dashed box. Right: the
+% mathematics developed at each level. A bracket between ZF and ZFC marks the
+% conservativity of chapter 27.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  th/.style={draw=acink, rounded corners=3pt, minimum width=3.4cm, minimum height=0.72cm, align=center, fill=white},
+  small/.style={draw=acink, rounded corners=3pt, minimum width=1.55cm, minimum height=0.72cm, align=center, fill=white},
+  math/.style={anchor=west, align=left, font=\footnotesize, inner sep=1pt},
+]
+  \def\d{1.15}
+  % bottom band
+  \node[draw=acink, fill=acgraysoft, rounded corners=4pt, minimum width=13.6cm, minimum height=0.75cm, anchor=west] (pred) at (-3.0,0) {关于有限计算的算术句子};
+  % theories
+  \node[th] (pa) at (0,\d) {Peano 算术 $\mathrm{PA}$};
+  \node[small] (aca) at (-0.92,2*\d) {$\mathrm{ACA}_0$};
+  \node[small] (w) at (0.92,2*\d) {系统 W};
+  \node[th] (z2) at (0,3*\d) {二阶算术 $\mathrm{Z}_2$};
+  \node[th] (zf) at (0,4*\d) {ZF};
+  \node[th] (dc) at (0,5*\d) {ZF 加依赖选择公理};
+  \node[th, draw=acred, dashed, fill=acredsoft, text=acred] (zfc) at (0,6*\d) {ZFC：再加选择公理};
+  % stronger upward
+  \draw[->, acmute] (-3.55,0.7) -- (-3.55,{6*\d+0.3});
+  \node[rotate=90, font=\footnotesize, text=acmute, anchor=south] at (-3.6,{2*\d}) {越往上越强};
+  % conservativity of ACA0 and W over PA
+  \draw[acink] (aca.south) -- (aca.south |- pa.north);
+  \draw[acink] (w.south) -- (w.south |- pa.north);
+  % bracket ZF -- ZFC
+  \draw[decorate, decoration={brace, amplitude=5pt}, line width=0.8pt]
+    ([xshift=-6pt]zf.south west) -- ([xshift=-6pt]zfc.north west)
+    node[midway, anchor=south, rotate=90, yshift=6pt, font=\footnotesize, align=center] {关于算术句子和\\第二层句子保守};
+  % mathematics on the right
+  \node[math] at (2.05,2*\d) {左边两个系统证明的算术句子，$\mathrm{PA}$ 都能证明；据 Feferman，在 W 中\\能展开 19 世纪的分析，Lebesgue 积分，可分 Banach 空间和\\Hilbert 空间上的基本定理，有界自伴算子的谱理论};
+  \node[math] at (2.05,3*\d) {可数和可分的对象（第 28 章）};
+  \node[math] at (2.05,4*\d) {可分 Hilbert 空间（定理 40.1）};
+  \node[math] at (2.05,5*\d) {完备度量空间上的分析，Lebesgue 测度（定理 22.3）};
+  \node[math, text=acred] at (2.05,6*\d) {关于任意结构的一般定理：\\每个向量空间有基，Tychonoff 定理};
+\end{tikzpicture}
+\end{document}

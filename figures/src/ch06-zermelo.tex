@@ -1,0 +1,53 @@
+\input{preamble.tex}
+% Zermelo's proof of the well-ordering theorem. The axiom of choice is used
+% once, to fix a choice function f on the nonempty subsets of X. After that,
+% transfinite recursion determines x_alpha = f(X \ {x_beta : beta < alpha})
+% at every step, until X is exhausted at some theta < aleph(X).
+\begin{document}
+\begin{tikzpicture}[
+  tick/.style={draw=acink},
+  ord/.style={anchor=east, font=\small},
+  val/.style={anchor=west, font=\small, text=acteal},
+]
+  % ---------- the one use of choice ----------
+  \node[redbox, inner sep=5pt, text=acink] (f) at (1.55,0.45)
+    {只在这里用选择公理：取定 $f\colon\mathcal{P}(X)\setminus\{\varnothing\}\to X$，$f(A)\in A$};
+  % ---------- the set X ----------
+  \draw[draw=acink] plot[smooth cycle, tension=0.8] coordinates
+    {(-1.7,-0.45) (-0.6,-0.95) (-0.4,-2.4) (-0.75,-3.8) (-1.8,-4.35) (-2.8,-3.5) (-2.95,-1.8) (-2.55,-0.8)};
+  \node at (-2.95,-0.45) {$X$};
+  \foreach \p/\l/\a in {(-1.4,-1.1)/x_0/above, (-2.15,-1.55)/x_1/left,
+                        (-1.0,-2.0)/x_2/right, (-1.85,-2.55)/x_\omega/below} {
+    \node[rulept] at \p {};
+    \node[tealtext, \a=2pt] at \p {$\l$};
+  }
+  \foreach \p in {(-1.1,-3.3), (-2.15,-3.45), (-1.6,-3.85)}
+    \node[rulept] at \p {};
+  % ---------- the ordinals and the values ----------
+  \def\lx{0.9}
+  \draw[tick] (\lx,-0.3) -- (\lx,-6.15);
+  \foreach \y/\o/\v in {
+      -0.6/0/{x_0=f(X)},
+      -1.25/1/{x_1=f(X\setminus\{x_0\})},
+      -1.9/2/{x_2=f(X\setminus\{x_0,x_1\})},
+      -3.15/\omega/{x_\omega=f(X\setminus\{x_n:n<\omega\})},
+      -3.8/\omega+1/{x_{\omega+1}}} {
+    \draw[tick] (\lx-0.08,\y) -- (\lx+0.08,\y);
+    \node[ord] at (\lx-0.15,\y) {$\o$};
+    \node[val] at (\lx+0.2,\y) {$\v$};
+  }
+  \node at (\lx-0.4,-2.45) {$\vdots$};
+  \node[tealtext] at (\lx+0.55,-2.45) {$\vdots$};
+  \node at (\lx-0.4,-4.35) {$\vdots$};
+  \node[tealtext] at (\lx+0.55,-4.35) {$\vdots$};
+  % general rule
+  \draw[tick] (\lx-0.08,-4.95) -- (\lx+0.08,-4.95);
+  \node[ord] at (\lx-0.15,-4.95) {$\alpha$};
+  \node[val] at (\lx+0.2,-4.95) {$x_\alpha=f(X\setminus\{x_\beta:\beta<\alpha\})$};
+  \node[note, anchor=north west] at (\lx+0.2,-5.25) {此后每一步都由递归确定};
+  % theta
+  \draw[tick, line width=1.4pt] (\lx-0.14,-6.15) -- (\lx+0.14,-6.15);
+  \node[ord] at (\lx-0.15,-6.15) {$\theta$};
+  \node[anchor=west] at (\lx+0.2,-6.15) {$X$ 取尽，$\theta<\aleph(X)$};
+\end{tikzpicture}
+\end{document}

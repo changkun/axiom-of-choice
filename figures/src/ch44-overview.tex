@@ -1,0 +1,31 @@
+% Figure 44.4: the set-theoretic assumptions behind the four connections of
+% chapter 44. Bottom bar: learning programs handle finite data (teal, ZF).
+% Columns: measurability, EMX learnability, formal libraries, preference
+% aggregation. Teal solid: ZF or countable choice suffices; gray: statements
+% of the kind of the continuum hypothesis; vermilion dashed: the axiom of
+% choice or the ultrafilter lemma is used, or taken as the default foundation.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  cell/.style={minimum width=3.6cm, minimum height=1.45cm, align=center, font=\footnotesize, text width=3.3cm},
+  head/.style={font=\small, align=center},
+]
+  \def\dx{3.95}
+  % headings
+  \node[head] at (0*\dx,3.55) {可测性\\（44.1 节、44.2 节）};
+  \node[head] at (1*\dx,3.55) {EMX 可学习性\\（44.3 节）};
+  \node[head] at (2*\dx,3.55) {形式化数学库\\（44.4 节）};
+  \node[head] at (3*\dx,3.55) {偏好聚合\\（44.5 节）};
+  % upper row
+  \node[cell, graybox] at (0*\dx,2.1) {去掉可测性条件的反例：$\mathbb{R}\approx\omega_1$ 或 Martin 公理（命题 44.2）};
+  \node[cell, graybox, minimum height=3.2cm] at (1*\dx,1.225) {$[[0,1]]^{<\omega}$ 能否 EMX 学会：等价于 $2^{\aleph_0}<\aleph_\omega$，ZF 相容时独立于 ZFC（定理 44.2，推论 44.1）};
+  \node[cell, redbox] at (2*\dx,2.1) {set.mm、mathlib：选择公理和排中律是默认的基础};
+  \node[cell, redbox] at (3*\dx,2.1) {无穷多个参与者：非主超滤子，超滤子引理（第 42 章）};
+  % lower row
+  \node[cell, tealbox] at (0*\dx,0.35) {可测条件下的基本定理：可数选择公理就够（定理 44.1）};
+  \node[cell, tealbox] at (2*\dx,0.35) {Rocq 的标准库：经典公理要用时才导入};
+  \node[cell, tealbox] at (3*\dx,0.35) {有限多个参与者：Arrow 不可能定理，ZF};
+  % bottom bar
+  \node[tealbox, minimum width=15.45cm, minimum height=0.8cm, font=\small] at (1.5*\dx,-1.05) {学习的程序：有限的数据和有限的计算，ZF 即可（推论 27.3）};
+\end{tikzpicture}
+\end{document}

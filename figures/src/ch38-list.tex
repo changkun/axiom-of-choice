@@ -1,0 +1,72 @@
+% Figure 38.1. Left: a finite list a1,...,a6; the cell in column a_i and row
+% a_j is teal when a_i comes before a_j (i < j). Row counts (elements before
+% the row's element) on the right, column counts (elements after the column's
+% element) below; both add up to 15. Right, schematic only: the unit square
+% with a well-ordering of the reals in which every element has countably many
+% predecessors. A horizontal line meets the relation in countably many points
+% (vermilion squares); a vertical line meets it in all but countably many
+% points (vermilion dashes). The well-ordering exists only by choice, so it is
+% drawn in vermilion and without a definite shape.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  cell/.style={draw=acmute, line width=0.4pt},
+  fullcell/.style={draw=acteal, fill=actealsoft, line width=0.6pt},
+  lab/.style={font=\footnotesize},
+  cnt/.style={font=\footnotesize, text=acteal},
+]
+  \def\s{0.62}
+  % ---------- left panel: the finite list ----------
+  \foreach \i in {1,...,6} {
+    \foreach \j in {1,...,6} {
+      \ifnum\i<\j
+        \draw[fullcell] ({(\i-1)*\s},{(\j-1)*\s}) rectangle ++(\s,\s);
+      \else
+        \draw[cell] ({(\i-1)*\s},{(\j-1)*\s}) rectangle ++(\s,\s);
+      \fi
+    }
+  }
+  % column labels (x) below, row labels (y) on the left
+  \foreach \i in {1,...,6}
+    \node[lab] at ({(\i-0.5)*\s},-0.25) {$a_{\i}$};
+  \foreach \j in {1,...,6}
+    \node[lab, anchor=east] at (-0.05,{(\j-0.5)*\s}) {$a_{\j}$};
+  \node[lab, text=acmute] at ({3*\s},-0.62) {$x$};
+  \node[lab, text=acmute, anchor=east] at (-0.5,{3*\s}) {$y$};
+  % row counts on the right: j-1
+  \foreach \j/\c in {1/0,2/1,3/2,4/3,5/4,6/5}
+    \node[cnt] at ({6*\s+0.3},{(\j-0.5)*\s}) {$\c$};
+  \node[note, anchor=south, align=center] at ({6*\s+0.3},{6*\s+0.05}) {前面\\的个数};
+  % column counts below: 6-i
+  \foreach \i/\c in {1/5,2/4,3/3,4/2,5/1,6/0}
+    \node[cnt] at ({(\i-0.5)*\s},-0.98) {$\c$};
+  \node[note, anchor=east] at (-0.1,-0.98) {后面的个数};
+  \node[font=\footnotesize, text=acteal, anchor=north] at ({3*\s},-1.25)
+    {按行：$0+1+\dots+5=15$；按列：$5+4+\dots+0=15$};
+  \node[font=\small, anchor=south] at ({3*\s},{6*\s+0.62}) {有限的一列};
+
+  % ---------- right panel: schematic well-ordering of the unit square ----------
+  \begin{scope}[xshift=6.6cm]
+    \def\L{3.72}
+    \draw[acink] (0,0) rectangle (\L,\L);
+    \node[lab] at (0,-0.25) {$0$};
+    \node[lab] at (\L,-0.25) {$1$};
+    \node[lab, anchor=east] at (-0.05,\L) {$1$};
+    % a horizontal line at height y0: countably many points of the relation
+    \def\yy{2.55}
+    \draw[acmute, line width=0.5pt] (0,\yy) -- (\L,\yy);
+    \foreach \p in {0.22,0.55,0.71,1.36,1.83,2.40,3.05,3.42}
+      \node[pickpt, inner sep=1.6pt] at (\p,\yy) {};
+    \node[lab, anchor=east] at (-0.05,\yy) {$y$};
+    % a vertical line at x0: all but countably many points of the relation
+    \def\xx{1.05}
+    \draw[pick, line width=1.4pt] (\xx,0) -- (\xx,\L);
+    \node[lab] at (\xx,-0.25) {$x$};
+    \node[note, text=acred, anchor=west, align=left] at (\L+0.2,\yy+0.55)
+      {水平线上：排在 $y$ 前面的点\\只有可数多个，长度 $0$};
+    \node[note, text=acred, anchor=west, align=left] at (\L+0.2,0.95)
+      {竖线上：排在 $x$ 后面的点\\只缺可数多个，长度 $1$};
+    \node[font=\small, anchor=south] at ({\L/2},{\L+0.24}) {实数的良序（只是示意）};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

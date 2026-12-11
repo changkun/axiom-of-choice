@@ -1,0 +1,28 @@
+% Figure 28.4: a Weihrauch reduction of f to g. The name p of an instance of
+% f is translated by the algorithm K into the name of an instance of g; g is
+% asked once and returns some solution q (any one: the reduction must work for
+% every q, so this is not a choice made by the proof); the algorithm H reads q
+% and the original p and writes a solution of the instance of f. Teal boxes are
+% algorithms (determined by a rule); the gray box is the problem g.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  alg/.style={tealbox, minimum width=1.2cm, minimum height=0.9cm, text=acteal, font=\normalsize},
+  prob/.style={graybox, minimum width=1.2cm, minimum height=0.9cm},
+  dat/.style={align=center, font=\footnotesize, inner sep=2pt},
+]
+  \node[dat] (p)  at (0,0) {$f$ 的实例\\的名字 $p$};
+  \node[alg] (K)  at (2.3,0) {$K$};
+  \node[prob] (g) at (5.3,0) {$g$};
+  \node[alg] (H)  at (8.3,0) {$H$};
+  \node[dat] (out) at (10.7,0) {$f$ 的这个实例\\的一个解的名字};
+  \draw[->, rule] (p) -- (K);
+  \draw[->, rule] (K) -- (g) node[dat, midway, above=2pt, text=acink] {$g$ 的实例\\的名字};
+  \draw[->] (g) -- (H) node[dat, midway, above=2pt] {任何一个解\\的名字 $q$};
+  \draw[->, rule] (H) -- (out);
+  % p is also read by H
+  \draw[->, rule] (0,-0.45) -- (0,-1.3) -- (8.3,-1.3) -- (H.south);
+  \node[dat, text=acmute] at (4.15,-1.6) {$H$ 同时读入原来的 $p$};
+  \node[dat, text=acmute] at (5.3,0.95) {只问一次 $g$};
+\end{tikzpicture}
+\end{document}

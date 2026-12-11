@@ -1,0 +1,120 @@
+# 附录六, figure A6.1: the main line of the chronology. tools/timeline.py
+# turns it into gen/app06-timeline.tex. Every event here is a row of the
+# tables in book/app06.md, with the same year. Strings holding TeX are
+# literal strings.
+kind = "timeline"
+
+[[event]]
+year = 1874
+person = 'Cantor'
+label = '实数不可数'
+
+[[event]]
+year = 1883
+person = 'Cantor'
+label = '良序原理是思维规律'
+
+[[event]]
+year = 1890
+person = 'Peano'
+label = '拒绝无穷多次任意选取'
+
+[[event]]
+year = 1900
+person = 'Hilbert'
+label = '连续统问题列为第一问题'
+
+[[event]]
+year = 1901
+person = 'Russell'
+label = 'Russell 悖论'
+
+[[event]]
+year = 1904
+person = 'Zermelo'
+label = '良序定理，选择原理'
+
+[[event]]
+year = 1905
+person = 'Borel 等'
+label = '五封信'
+
+[[event]]
+year = 1905
+person = 'Vitali'
+label = '不可测集'
+
+[[event]]
+year = 1908
+person = 'Zermelo'
+label = '七条公理'
+
+[[event]]
+year = 1918
+person = 'Sierpiński'
+label = '整理选择公理的用处'
+
+[[event]]
+year = 1922
+person = 'Fraenkel'
+label = '原子与置换'
+
+[[event]]
+year = 1924
+person = 'Tarski'
+label = '基数命题等价于选择公理'
+
+[[event]]
+year = 1924
+person = 'Banach 和 Tarski'
+label = '悖论分解'
+
+[[event]]
+year = 1935
+person = 'Zorn'
+label = '极大原理用于代数'
+
+[[event]]
+year = 1938
+person = 'Gödel'
+label = '选择公理与 ZF 相对相容'
+
+[[event]]
+year = 1950
+person = 'Kelley'
+label = 'Tychonoff 定理推出选择公理'
+
+[[event]]
+year = 1962
+person = 'Mycielski 和 Steinhaus'
+label = '决定性公理'
+
+[[event]]
+year = 1963
+person = 'Cohen'
+label = '力迫法，选择公理不能由 ZF 推出'
+
+[[event]]
+year = 1964
+person = 'Solovay'
+label = 'Solovay 模型'
+
+[[event]]
+year = 1974
+person = 'Martin'
+label = 'Borel 决定性'
+
+[[event]]
+year = 1975
+person = 'Diaconescu'
+label = '选择公理推出排中律'
+
+[[event]]
+year = 1984
+person = 'Shelah'
+label = '不可达基数不能去掉'
+
+[[event]]
+year = 1985
+person = 'Martin 和 Steel'
+label = '射影决定性'

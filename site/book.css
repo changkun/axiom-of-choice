@@ -1,0 +1,25 @@
+/* The styles of this book's own features, appended to the engine's stylesheet. */
+
+/* The quotation that opens a part, directly below the title: upright, set to
+   the right, its last line the attribution. */
+.article h1 + blockquote { margin: 1.6em 0 2.2em auto; max-width: 34em; padding: 0; font-style: normal; color: var(--ink-2); }
+.article h1 + blockquote p { margin: 0 0 0.45em; }
+.article h1 + blockquote p:last-child { margin-top: 0.9em; text-align: right; font-size: 0.92em; color: var(--ink-3); }
+/* The title of a work in the attribution is set in italics, not in the bold
+   the engine gives emphasis in Chinese text. */
+:root[lang="zh"] .article h1 + blockquote p:last-child em { font-style: italic; font-weight: inherit; }
+
+/* A title that wraps does not end in a line of one character: a page title
+   breaks into lines of similar length, a title in the sidebar keeps its
+   first line full and takes a few characters down with the last one. */
+.article h1 { text-wrap: balance; }
+.sidebar .nav-title, .sidebar .nav-part-link { text-wrap: pretty; }
+
+/* A table that lists declarations: a name in code is not broken in the
+   middle, and a cell does not end in a line of one character. A table too
+   wide for the column scrolls inside its own box, as every table does. */
+.article td code { white-space: nowrap; }
+.article td, .article th { text-wrap: pretty; }
+/* In the table of a section on formalization (the class is set in
+   book.config.ts) the theorem's number and the axiom report stay on one line. */
+.article table.lean-decls td:first-child, .article table.lean-decls td:last-child { white-space: nowrap; }

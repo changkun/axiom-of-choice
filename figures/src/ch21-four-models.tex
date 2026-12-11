@@ -1,0 +1,39 @@
+% The four combinations of the axiom of choice and CH, each with a model of
+% ZF. Columns: CH holds, CH fails. Rows: AC holds, AC fails. Top left: the
+% constructible universe L (GCH too). Top right: the generic extension of L
+% by aleph_2 Cohen reals, where aleph_2 injects into R. Bottom left: the
+% Solovay model, which needs an inaccessible cardinal; GCH cannot hold there
+% since GCH implies AC (theorem 21.5). Bottom right: the basic Cohen model.
+% The other three cells need only the consistency of ZF. Ink and gray only:
+% the cells state facts, not selections.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  head/.style={font=\small, align=center},
+  main/.style={font=\small, align=center},
+  sub/.style={note, align=center},
+]
+  \def\w{4.4}  % cell width
+  \def\h{2.3}  % cell height
+  % ---------- grid ----------
+  \draw[draw=acink] (0,0) rectangle (2*\w,2*\h);
+  \draw[draw=acink] (\w,0) -- (\w,2*\h);
+  \draw[draw=acink] (0,\h) -- (2*\w,\h);
+  % ---------- headers ----------
+  \node[head, anchor=south] at (0.5*\w,2*\h+0.1) {$\mathrm{CH}$ 成立};
+  \node[head, anchor=south] at (1.5*\w,2*\h+0.1) {$\mathrm{CH}$ 不成立};
+  \node[head, anchor=east] at (-0.15,1.5*\h) {选择公理\\成立};
+  \node[head, anchor=east] at (-0.15,0.5*\h) {选择公理\\不成立};
+  % ---------- cells ----------
+  \node[main] at (0.5*\w,1.5*\h+0.3) {可构造宇宙 $\mathbf{L}$};
+  \node[sub]  at (0.5*\w,1.5*\h-0.35) {$\mathrm{GCH}$ 也成立\\第 16 章};
+  \node[main] at (1.5*\w,1.5*\h+0.3) {在 $\mathbf{L}$ 上加入 $\aleph_2$ 个\\Cohen 实数的脱殊扩张};
+  \node[sub]  at (1.5*\w,1.5*\h-0.55) {$\aleph_2$ 单射进 $\mathbb{R}$，第 18 章};
+  \node[main] at (0.5*\w,0.5*\h+0.55) {Solovay 模型};
+  \node[sub]  at (0.5*\w,0.5*\h+0.0) {要假设存在不可达基数，第 19 章};
+  \node[sub, draw=acmute, rounded corners=2pt, inner sep=3pt] at (0.5*\w,0.5*\h-0.65)
+    {$\mathrm{GCH}$ 在这里不能成立\\（定理 21.5）};
+  \node[main] at (1.5*\w,0.5*\h+0.3) {基本 Cohen 模型};
+  \node[sub]  at (1.5*\w,0.5*\h-0.35) {有无穷而没有可数无穷\\子集的实数集，第 18 章};
+\end{tikzpicture}
+\end{document}

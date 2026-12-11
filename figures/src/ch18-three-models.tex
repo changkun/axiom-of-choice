@@ -1,0 +1,45 @@
+% Chapter 18: the ground model M, the symmetric extension N and the generic
+% extension M[G] as three nested cones with a common apex and the same height,
+% since the three models have the same ordinals. M (gray) holds the forcing
+% poset and the names. Between M and N lie the Cohen reals c_0, c_1, c_2 and
+% the set A of them. Between N and M[G] lie the generic filter G and the
+% enumeration n -> c_n, which only M[G] contains.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  lab/.style={inner sep=2pt},
+]
+  \def\H{5.6}
+  % outer cone M[G]
+  \draw (0,0) -- (-5.2,\H) -- (5.2,\H) -- cycle;
+  % middle cone N
+  \draw (0,0) -- (-3.4,\H) -- (3.4,\H) -- cycle;
+  % inner cone M
+  \draw[graybox, rounded corners=0pt] (0,0) -- (-1.3,\H) -- (1.3,\H) -- cycle;
+  % model labels above the top edge
+  \node[lab, above=2pt] at (0,\H) {$M$};
+  \node[lab, above=2pt] at (2.35,\H) {$N$};
+  \node[lab, above=2pt] at (-2.35,\H) {$N$};
+  \node[lab, above=2pt] at (4.3,\H) {$M[G]$};
+  \node[lab, above=2pt] at (-4.3,\H) {$M[G]$};
+  % contents of M
+  \node[font=\footnotesize, align=center] at (0,4.5) {$\mathbb{P}$\\名称};
+  % contents of N outside M: the Cohen reals and A
+  \draw[setbox] (1.85,4.65) ellipse (0.55cm and 0.66cm);
+  \node[pt] (c0) at (1.6,5.0) {};
+  \node[pt] (c1) at (1.8,4.65) {};
+  \node[pt] (c2) at (1.65,4.3) {};
+  \node[font=\footnotesize, anchor=west, inner sep=1pt] at (c0.east) {$c_0$};
+  \node[font=\footnotesize, anchor=west, inner sep=1pt] at (c1.east) {$c_1$};
+  \node[font=\footnotesize, anchor=west, inner sep=1pt] at (c2.east) {$c_2$};
+  \node[font=\footnotesize] at (1.5,3.7) {$A$};
+  % contents of M[G] outside N
+  \node[font=\small] at (-3.6,4.75) {$G$};
+  \node[font=\footnotesize] at (3.65,4.75) {$n\mapsto c_n$};
+  % the ordinal axis
+  \draw[->, mute] (5.9,0) -- (5.9,\H+0.3);
+  \node[note, anchor=west, align=left] at (6.0,\H) {序数};
+  \draw[mute, dashed] (5.2,\H) -- (5.9,\H);
+  \node[note, anchor=north, align=center] at (0,-0.15) {三个模型的序数相同，高度相同};
+\end{tikzpicture}
+\end{document}

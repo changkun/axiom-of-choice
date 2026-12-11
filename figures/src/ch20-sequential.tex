@@ -1,0 +1,48 @@
+% The function f of Theorem 20.12, schematic. A horizontal line is the real
+% line near x, marked at x. The points of E are ink dots on the line,
+% crowding towards x from both sides; above each, at height 1, an ink dot
+% shows f = 1 there; everywhere else f = 0, so the line itself carries the
+% value 0, and f(x) = 0. Below the line, open rings mark a sequence y_n that
+% converges to x; only finitely many of its terms (here one, far left) lie in
+% E. Notes: every neighbourhood of x contains points of E, so f is not
+% continuous at x; along the sequence f is eventually 0.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.78cm,
+  axis/.style={draw=acink, line width=0.6pt},
+  lev/.style={draw=acmute, line width=0.4pt, dashed},
+  lab/.style={inner sep=2pt},
+  seqpt/.style={instpt, inner sep=1.5pt},
+  epts/.style={pt, inner sep=1.1pt},
+]
+  \def\H{1.5}   % height of the value 1
+  \def\yS{-0.75} % the row of the sequence
+  % the real line and the level 1
+  \draw[axis, ->] (-5,0) -- (5,0);
+  \node[anchor=west, lab] at (5,0) {$\mathbb{R}$};
+  \draw[lev] (-5,\H) -- (5,\H);
+  \node[anchor=east, note] at (-5.05,\H) {$f=1$};
+  \node[anchor=east, note] at (-5.05,0) {$f=0$};
+  % x
+  \draw[acink, line width=0.8pt] (0,-0.12) -- (0,0.12);
+  \node[lab, anchor=north] at (0,-0.12) {$x$};
+  % the points of E, crowding towards x (schematic)
+  \foreach \v in {-4.3,-3.1,-2.2,-1.55,-1.08,-0.76,-0.52,-0.33,
+                  0.36,0.56,0.84,1.25,1.85,2.65,3.8} {
+    \node[epts] at (\v,0) {};
+    \node[epts] at (\v,\H) {};
+    \draw[acmute, line width=0.3pt] (\v,0.08) -- (\v,\H-0.08);
+  }
+  \node[note, anchor=south] at (-3.1,\H+0.12) {$E$ 的点};
+  % the sequence y_n
+  \draw[acmute, line width=0.3pt] (-4.3,\yS) -- (-4.3,-0.08);
+  \foreach \v in {-4.3,-2.6,1.75,-1.3,0.95,-0.62,0.42,-0.2}
+    \node[seqpt] at (\v,\yS) {};
+  \node[lab, anchor=east] at (-4.45,\yS) {$y_n$};
+  \node[note, anchor=north] at (0,\yS-0.2) {$y_n$ 收敛到 $x$，只有有限多项落在 $E$ 中，图中是最左边的一项};
+  % the neighbourhood note
+  \draw[decorate, decoration={brace, amplitude=4pt}, acmute, line width=0.5pt]
+    (-0.65,\H+0.25) -- (0.7,\H+0.25);
+  \node[note, anchor=south] at (0.02,\H+0.4) {$x$ 的每个邻域里都有 $E$ 的点};
+\end{tikzpicture}
+\end{document}

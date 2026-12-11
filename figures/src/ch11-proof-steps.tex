@@ -1,0 +1,29 @@
+% Figure for chapter 11: the structure of the proof of the Banach-Tarski
+% theorem. Eight steps; the teal boxes are theorems of ZF, the one vermilion
+% dashed box is the only selection without a rule (a transversal of the
+% orbits). A side note records Pawlikowski's replacement of that step.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  zfbox/.style={tealbox, text=acink, align=left, text width=8.6cm, inner sep=4pt, font=\small},
+  choice/.style={redbox, text=acink, align=left, text width=8.6cm, inner sep=4pt, font=\small},
+  num/.style={font=\small, anchor=east},
+  tag/.style={font=\footnotesize, anchor=west},
+  flow/.style={->, line width=0.7pt},
+]
+\def\dy{1.05}
+\node[zfbox]  (s1) at (0,0)        {$F_2$ 有悖论分解（定理 11.1）};
+\node[zfbox]  (s2) at (0,-1*\dy)   {$\sigma$、$\tau$ 生成的群 $H$ 与 $F_2$ 一样（引理 11.1）};
+\node[zfbox]  (s3) at (0,-2*\dy)   {不动点集 $D$ 可数，$H$ 在 $S^2\setminus D$ 上自由作用};
+\node[choice] (s4) at (0,-3*\dy)   {从每条轨道取一个点，得到截面 $M$（定理 1.4）};
+\node[zfbox]  (s5) at (0,-4*\dy)   {把 $F_2$ 的分解搬到每条轨道上：$S^2\setminus D$ 有悖论分解（引理 11.2）};
+\node[zfbox]  (s6) at (0,-5*\dy)   {补回 $D$：$S^2$ 有悖论分解（引理 11.3）};
+\node[zfbox]  (s7) at (0,-6*\dy)   {沿半径延伸：$B\setminus\{0\}$ 有悖论分解};
+\node[zfbox]  (s8) at (0,-7*\dy)   {补回球心：$B$ 有悖论分解（引理 11.3，定理 11.5）};
+\foreach \i in {1,...,8} \node[num] at ($(s\i.west)+(-0.15,0)$) {\i};
+\foreach \i/\j in {1/2,2/3,3/4,4/5,5/6,6/7,7/8} \draw[flow] (s\i.south) -- (s\j.north);
+\foreach \i in {1,2,3,5,6,7,8} \node[tag, tealtext] at ($(s\i.east)+(0.15,0)$) {ZF};
+\node[tag, redtext] at ($(s4.east)+(0.15,0)$) {选取};
+\node[note, anchor=west, align=left] at ($(s4.east)+(0.95,0)$) {Pawlikowski：不取代表元，只用\\Hahn–Banach 定理也能得到第 5 步};
+\end{tikzpicture}
+\end{document}

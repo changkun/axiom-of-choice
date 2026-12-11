@@ -1,0 +1,54 @@
+% An epsilon structure (M, Phi). The domain M is a rounded box with points and
+% dots suggesting an arbitrary domain. Two subsets defined by formulas phi and
+% psi are teal solid outlines. The extensional choice function Phi picks one
+% element of each nonempty subset: vermilion squares, joined to their labels by
+% dashed vermilion lines. The empty set, defined by x != x, lies outside the
+% box; Phi still assigns it some element of M: a dashed vermilion arrow.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  lab/.style={font=\small},
+]
+  % domain
+  \draw[acink, rounded corners=14pt] (0,0) rectangle (9.4,4.6);
+  \node[lab, anchor=north west] at (0.15,4.55) {论域 $M$};
+
+  % subset defined by phi
+  \draw[rule, line width=1pt] (2.3,2.15) ellipse (1.55 and 1.05);
+  \node[lab, tealtext] at (2.3,3.55) {$\varphi$ 定义的子集};
+  \node[pt] at (1.35,2.45) {};
+  \node[pt] at (1.75,1.55) {};
+  \node[pt] at (2.95,1.65) {};
+  \node[pickpt] (a) at (2.55,2.6) {};
+
+  % subset defined by psi
+  \draw[rule, line width=1pt] (6.55,2.55) ellipse (1.25 and 0.9);
+  \node[lab, tealtext] at (6.55,3.85) {$\psi$ 定义的子集};
+  \node[pt] at (5.85,2.35) {};
+  \node[pt] at (7.2,2.85) {};
+  \node[pickpt] (b) at (6.75,2.1) {};
+
+  % other points of M
+  \node[pt] at (0.6,0.6) {};
+  \node[pt] at (4.35,3.9) {};
+  \node[pt] at (4.6,0.75) {};
+  \node[pickpt] (c) at (8.5,0.75) {};
+  \node[pt] at (5.6,0.55) {};
+  \node[pt] at (8.7,3.95) {};
+  \node[acmute] at (4.45,2.3) {$\cdots$};
+  \node[acmute] at (3.4,0.45) {$\cdots$};
+
+  % labels of the picks
+  \node[lab, redtext, anchor=west] (la) at (-0.2,-0.85) {$\varepsilon x\,\varphi(x)$ 的值};
+  \draw[pick] (a) -- (1.0,-0.6);
+  \node[lab, redtext, anchor=west] (lb) at (4.6,-0.85) {$\varepsilon x\,\psi(x)$ 的值};
+  \draw[pick] (b) -- (5.5,-0.6);
+
+  % the empty set outside M
+  \node[lab, anchor=west] (e) at (10.2,3.2) {$x\neq x$ 定义空集};
+  \draw[rule] (10.75,2.3) circle (0.32);
+  \node[font=\footnotesize, tealtext] at (10.75,2.3) {$\varnothing$};
+  \draw[pick, ->] (10.75,1.95) to[bend left=25] (c);
+  \node[lab, redtext, anchor=west] at (9.75,0.2) {$\Phi(\varnothing)$};
+\end{tikzpicture}
+\end{document}

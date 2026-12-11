@@ -1,0 +1,49 @@
+% Two structures made of sets (Example 15.3); an arrow from p to q means that
+% p belongs to q. Left: the transitive set M = {0,1,2,3}; every arrow into a
+% point of the frame starts inside the frame. The subset {1} of 2 lies
+% outside, so inside M the elements of 3 are exactly the subsets of 2 that M
+% contains, and 3 passes for the power set of 2. Right: A = {1}; the only
+% element 0 of 1 lies outside, so inside A the set 1 has no elements and
+% passes for the empty set.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  karr/.style={->, draw=acink, shorten <=2.5pt, shorten >=3pt},
+  marr/.style={->, draw=acmute, shorten <=2.5pt, shorten >=3pt},
+  lab/.style={inner sep=1.5pt},
+  frame/.style={rounded corners=6pt, line width=0.9pt},
+]
+  % ---------- left: M = {0,1,2,3} ----------
+  \draw[frame, draw=acteal, fill=actealsoft] (-0.1,-0.75) rectangle (4.9,1.85);
+  \node[anchor=south west, tealtext] at (-0.1,1.9) {传递集 $M=\{0,1,2,3\}$};
+  \node[pt] (p0) at (0.5,0) {};
+  \node[pt] (p1) at (1.8,0) {};
+  \node[pt] (p2) at (3.1,0) {};
+  \node[pt] (p3) at (4.3,0) {};
+  \node[lab, below=2pt] at (p0) {$0$};
+  \node[lab, below left=1pt and 0pt] at (p1) {$1$};
+  \node[lab, below=2pt] at (p2) {$2$};
+  \node[lab, below=2pt] at (p3) {$3$};
+  \draw[karr] (p0) -- (p1);
+  \draw[karr] (p1) -- (p2);
+  \draw[karr] (p2) -- (p3);
+  \draw[karr] (p0) to[bend left=40] (p2);
+  \draw[karr] (p1) to[bend left=40] (p3);
+  \draw[karr] (p0) to[bend left=50] (p3);
+  % the missing subset {1} of 2, outside the frame
+  \node[pt, draw=acmute, fill=acmute] (q) at (2.45,-1.55) {};
+  \node[lab, right=3pt, text=acmute] at (q) {$\{1\}$：$2$ 的子集，不在 $M$ 中};
+  \draw[marr] (p1) -- (q);
+  % ---------- right: A = {1} ----------
+  \begin{scope}[xshift=6.6cm]
+    \draw[frame, draw=acink] (0,-0.75) rectangle (2.0,1.85);
+    \node[anchor=south west] at (0,1.9) {$A=\{1\}$};
+    \node[pt] (a1) at (1.0,0) {};
+    \node[lab, right=2pt] at (a1) {$1$};
+    \node[note, align=center, anchor=south] at (1.0,0.55) {在 $A$ 中\\$1$ 没有元素};
+    \node[pt, draw=acmute, fill=acmute] (a0) at (1.0,-1.55) {};
+    \node[lab, right=3pt, text=acmute] at (a0) {$0$，不在 $A$ 中};
+    \draw[marr] (a0) -- (a1);
+  \end{scope}
+\end{tikzpicture}
+\end{document}

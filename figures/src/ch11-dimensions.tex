@@ -1,0 +1,46 @@
+% Figure for chapter 11: line, plane and space compared. Rows: the isometry
+% group; whether some nonempty set has a paradoxical decomposition; whether a
+% bounded set with interior has one; whether an isometry-invariant finitely
+% additive measure on all bounded sets, agreeing with Lebesgue measure, exists.
+% A comparison table, ink only: nothing here is a selection.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  cell/.style={align=center, font=\small, inner sep=2pt},
+  rowlab/.style={align=left, font=\small, anchor=west, inner sep=2pt},
+  head/.style={font=\small},
+]
+\def\cA{4.9}\def\cB{8.5}\def\cC{12.1}
+\def\yH{0}\def\yA{-1.35}\def\yB{-2.55}\def\yC{-3.75}\def\yD{-4.95}
+% icons
+\draw[line width=1.4pt] (\cA-1.0,0.75) -- (\cA+1.0,0.75);
+\fill (\cA-1.0,0.75) circle (1.6pt); \fill (\cA+1.0,0.75) circle (1.6pt);
+\filldraw[fill=acgraysoft, draw=acink, line width=0.8pt] (\cB,0.75) circle (0.45);
+\filldraw[fill=acgraysoft, draw=acink, line width=0.8pt] (\cC,0.75) circle (0.45);
+\draw[acmute, line width=0.45pt] (\cC,0.75) ellipse (0.45 and 0.12);
+\node[head] at (\cA,\yH) {直线 $\mathbb{R}$};
+\node[head] at (\cB,\yH) {平面 $\mathbb{R}^2$};
+\node[head] at (\cC,\yH) {空间 $\mathbb{R}^3$};
+% grid
+\foreach \y in {-0.6,-1.95,-3.15,-4.35} \draw[acmute, line width=0.4pt] (0,\y) -- (13.9,\y);
+% rows
+\node[rowlab] at (0,\yA) {等距变换群};
+\node[cell] at (\cA,\yA) {可解，可均};
+\node[cell] at (\cB,\yA) {可解，可均};
+\node[cell] at (\cC,\yA) {含 $F_2$ 那样的子群\\不可均};
+\node[rowlab] at (0,\yB) {有悖论分解的\\非空集合};
+\node[cell] at (\cA,\yB) {没有\\（定理 11.6）};
+\node[cell] at (\cB,\yB) {有：Sierpiński–\\Mazurkiewicz 集};
+\node[cell] at (\cC,\yB) {有：球};
+\node[rowlab] at (0,\yC) {内部非空的\\有界集合};
+\node[cell] at (\cA,\yC) {没有悖论分解};
+\node[cell] at (\cB,\yC) {没有悖论分解};
+\node[cell] at (\cC,\yC) {有悖论分解\\（定理 11.5）};
+\node[rowlab] at (0,\yD) {全体有界子集上\\等距不变的测度};
+\node[cell] at (\cA,\yD) {存在（定理 11.8）};
+\node[cell] at (\cB,\yD) {存在（定理 11.8）};
+\node[cell] at (\cC,\yD) {不存在（Hausdorff）};
+\node[note, anchor=north west, text width=13.6cm] at (0,-5.65)
+  {不用选择公理：定理 11.6，Sierpiński–Mazurkiewicz 集。证明中用到超滤子引理：第一行，定理 11.8，定理 11.5。};
+\end{tikzpicture}
+\end{document}

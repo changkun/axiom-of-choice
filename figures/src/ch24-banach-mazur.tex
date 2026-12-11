@@ -1,0 +1,41 @@
+% The Banach-Mazur game on N^N. Top: the finite sequences written in turn by
+% I (s0, s2) and II (s1, s3), concatenated into x. Below: the basic open sets of
+% the sequences beginning with s0, s0s1, s0s1s2, s0s1s2s3, each inside the
+% previous one, shrinking to x. Nothing is chosen without a rule; ink only.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  seg/.style={draw=acink, minimum height=0.6cm, inner sep=0pt, anchor=west},
+  segII/.style={seg, fill=acgraysoft},
+  who/.style={font=\footnotesize, inner sep=1pt},
+  bar/.style={draw=acink, line width=0.9pt},
+  tick/.style={draw=acink, line width=0.9pt},
+]
+  % ---------- the concatenated sequence ----------
+  \node[seg,   minimum width=2.0cm] (s0) at (0,0)   {$s_0$};
+  \node[segII, minimum width=1.6cm] (s1) at (2.0,0) {$s_1$};
+  \node[seg,   minimum width=2.4cm] (s2) at (3.6,0) {$s_2$};
+  \node[segII, minimum width=1.2cm] (s3) at (6.0,0) {$s_3$};
+  \node[anchor=west] at (7.25,0) {$\cdots$};
+  \node[who, above] at (s0.north) {I};
+  \node[who, above] at (s1.north) {II};
+  \node[who, above] at (s2.north) {I};
+  \node[who, above] at (s3.north) {II};
+  \node[anchor=west] at (7.85,0) {$=x$};
+  % ---------- nested basic open sets ----------
+  \foreach \l/\r/\y/\t in {
+      0.3/9.0/-1.2/{以 $s_0$ 开头},
+      2.3/7.9/-1.9/{以 $s_0s_1$ 开头},
+      3.9/6.8/-2.6/{以 $s_0s_1s_2$ 开头},
+      4.6/6.0/-3.3/{以 $s_0s_1s_2s_3$ 开头}} {
+    \draw[bar] (\l,\y) -- (\r,\y);
+    \draw[tick] (\l,\y-0.12) -- (\l,\y+0.12);
+    \draw[tick] (\r,\y-0.12) -- (\r,\y+0.12);
+    \node[anchor=east, font=\footnotesize] at (\l-0.1,\y) {\t};
+  }
+  \draw[mute, dashed] (5.3,-3.45) -- (5.3,-3.95);
+  \node[pt] (x) at (5.3,-4.1) {};
+  \node[right, inner sep=3pt] at (x) {$x$};
+  \node[note, anchor=west] at (6.2,-3.9) {每一条包含在上一条里};
+\end{tikzpicture}
+\end{document}

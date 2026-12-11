@@ -1,0 +1,49 @@
+% The critical sequence of a nontrivial elementary embedding j : V -> V
+% (section 23.5). Ordinals increase to the right. Ordinals below kappa_0 are
+% fixed by j (small loops); j sends kappa_0 to kappa_1, kappa_1 to kappa_2, and
+% so on; the supremum lambda is fixed again. j is a given embedding, drawn in
+% teal (determined, not chosen).
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  lab/.style={inner sep=2pt},
+  jarr/.style={draw=acteal, ->, line width=0.8pt},
+]
+  % ---------- the line of ordinals ----------
+  \draw[draw=acink, line width=0.8pt, ->] (0,0) -- (10.4,0);
+  \node[note, anchor=west] at (10.45,0) {序数};
+  % positions
+  \def\xa{0.7}  \def\xb{1.5}
+  \def\ka{2.6}  \def\kb{5.0}  \def\kc{6.9}  \def\kd{8.0}
+  \def\la{9.3}
+  % ---------- points ----------
+  \node[pt] at (0,0) {};
+  \node[lab, below=2pt] at (0,0) {$0$};
+  \node[pt] at (\xa,0) {};
+  \node[pt] at (\xb,0) {};
+  \node[lab, below=2pt] at (\xb,0) {$\alpha$};
+  \foreach \x/\n in {\ka/0,\kb/1,\kc/2,\kd/3}
+    \node[rulept] at (\x,0) {};
+  \node[lab, below=3pt] at (\ka,0) {$\kappa_0$};
+  \node[lab, below=3pt] at (\kb,0) {$\kappa_1$};
+  \node[lab, below=3pt] at (\kc,0) {$\kappa_2$};
+  \node[lab, below=3pt] at (\kd,0) {$\kappa_3$};
+  \node[lab] at (8.65,-0.32) {$\cdots$};
+  \node[rulept] at (\la,0) {};
+  \node[lab, below=3pt] at (\la,0) {$\lambda$};
+  % ---------- fixed points: small loops ----------
+  \foreach \x in {\xa,\xb,\la}
+    \draw[jarr] (\x-0.08,0.12) .. controls (\x-0.35,0.75) and (\x+0.35,0.75) .. (\x+0.08,0.12);
+  % ---------- the moves of j ----------
+  \draw[jarr] (\ka,0.14) .. controls (\ka+0.6,1.5) and (\kb-0.6,1.5) .. (\kb,0.14);
+  \draw[jarr] (\kb,0.14) .. controls (\kb+0.5,1.25) and (\kc-0.5,1.25) .. (\kc,0.14);
+  \draw[jarr] (\kc,0.14) .. controls (\kc+0.3,0.95) and (\kd-0.3,0.95) .. (\kd,0.14);
+  \node[lab, tealtext] at (0.5*\ka+0.5*\kb,1.38) {$j$};
+  \node[lab, tealtext] at (0.5*\kb+0.5*\kc,1.12) {$j$};
+  \node[lab, tealtext] at (0.5*\kc+0.5*\kd,0.92) {$j$};
+  % ---------- notes ----------
+  \node[note, anchor=north] at (0.75,-0.65) {$j(\alpha)=\alpha$};
+  \node[note, anchor=north, align=center] at (\la,-0.65) {$j(\lambda)=\lambda$\\ $\lambda=\sup_n\kappa_n$};
+  \node[note, anchor=north, align=center] at (\ka,-0.65) {临界点};
+\end{tikzpicture}
+\end{document}

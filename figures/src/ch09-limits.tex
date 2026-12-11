@@ -1,0 +1,38 @@
+% One coordinate of the proof of Theorem 9.1. The ultrafilter on the product,
+% projected to the column X_i, is an ultrafilter on X_i; its members are drawn
+% as nested intervals. Left: X_i is Hausdorff, the limit is unique and fixed by
+% the ultrafilter (teal). Right: Kelley's space Y_i = X_i + {*} with the open
+% sets {}, {*}, Y_i: every point of X_i is a limit, one must be picked
+% (vermilion square), which needs the axiom of choice.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}
+  % ---------------- left panel: a Hausdorff factor ----------------
+  \node[anchor=south] at (0,2.55) {Hausdorff 空间 $X_i$};
+  \draw[setbox] (-0.9,-1.9) rectangle (0.9,2.3);
+  % nested members of the projected ultrafilter
+  \draw[draw=acmute, rounded corners=4pt] (-0.7,-1.6) rectangle (0.7,1.9);
+  \draw[draw=acmute, rounded corners=4pt] (-0.5,-0.9) rectangle (0.5,1.3);
+  \draw[draw=acmute, rounded corners=4pt] (-0.3,-0.35) rectangle (0.3,0.75);
+  \node[rulept] (L) at (0,0.2) {};
+  \node[tealtext, anchor=west] at (1.05,0.2) {$x(i)$};
+  \draw[acteal] (1.05,0.2) -- (L);
+  \node[note, anchor=north] at (0,-2.0) {极限只有一个，由超滤子确定};
+  % ---------------- right panel: Kelley's space ----------------
+  \begin{scope}[xshift=5.6cm]
+    \node[anchor=south] at (0,2.55) {Kelley 的空间 $Y_i=X_i\cup\{*\}$};
+    \draw[setbox] (-0.9,-1.9) rectangle (0.9,2.3);
+    \node[pt] (star) at (0,1.75) {};
+    \node[anchor=west, inner sep=2pt] at (star.east) {$*$};
+    \draw[setbox, rounded corners=4pt] (-0.7,-1.6) rectangle (0.7,1.15);
+    \node[anchor=north east, inner sep=3pt] at (0.7,1.15) {$X_i$};
+    % every point of X_i is a limit
+    \foreach \p in {(-0.35,0.65), (0.3,0.3), (-0.3,-0.55), (0.35,-1.15)}
+      \node[pt] at \p {};
+    \node[pickpt] at (0.25,-0.3) {};
+    \node[redtext, anchor=west] at (0.95,-0.95) {取一个};
+    \draw[pick] (0.95,-0.95) -- (0.4,-0.4);
+    \node[note, anchor=north, align=center] at (0,-2.0) {$X_i$ 的每个点都是极限\\从中取一个要用选择公理};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

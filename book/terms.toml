@@ -1,0 +1,3105 @@
+# The terms of the book: the Chinese term, its English name, and the unit that
+# defines it. 附录七 lists them, and tools/en/app07.py writes the English
+# edition's glossary en/app07.md from this file. scripts/check.sh requires that
+# a term defined in bold with its English name is listed here under the unit
+# that defines it, and that no unit uses a term of a later unit without a
+# pointer to that unit. `check = false` exempts a term too short or too common
+# to search for.
+
+[[term]]
+zh = "集合族"
+en = "indexed family of sets"
+unit = "0.3"
+
+[[term]]
+zh = "选择函数"
+en = "choice function"
+unit = "1"
+
+[[term]]
+zh = "乘积"
+en = "product"
+unit = "0.3"
+check = false
+
+[[term]]
+zh = "截面"
+en = "transversal"
+unit = "1"
+
+[[term]]
+zh = "Hartogs 数"
+en = "Hartogs number"
+unit = "5"
+
+[[term]]
+zh = "链"
+en = "chain"
+unit = "0.3"
+check = false
+
+[[term]]
+zh = "上界"
+en = "upper bound"
+unit = "0.3"
+
+[[term]]
+zh = "极大元"
+en = "maximal element"
+unit = "0.3"
+
+[[term]]
+zh = "极大链"
+en = "maximal chain"
+unit = "6"
+
+[[term]]
+zh = "有限特征"
+en = "finite character"
+unit = "6"
+
+[[term]]
+zh = "一阶逻辑"
+en = "first-order logic"
+unit = "0.1"
+
+[[term]]
+zh = "语言"
+en = "language"
+unit = "0.1"
+
+[[term]]
+zh = "关系符号"
+en = "relation symbol"
+unit = "0.1"
+
+[[term]]
+zh = "函数符号"
+en = "function symbol"
+unit = "0.1"
+
+[[term]]
+zh = "常元"
+en = "constant symbol"
+unit = "0.1"
+
+[[term]]
+zh = "项"
+en = "term"
+unit = "0.1"
+
+[[term]]
+zh = "原子公式"
+en = "atomic formula"
+unit = "0.1"
+
+[[term]]
+zh = "公式"
+en = "formula"
+unit = "0.1"
+
+[[term]]
+zh = "自由变元"
+en = "free variable"
+unit = "0.1"
+
+[[term]]
+zh = "约束变元"
+en = "bound variable"
+unit = "0.1"
+
+[[term]]
+zh = "句子"
+en = "sentence"
+unit = "0.1"
+
+[[term]]
+zh = "理论"
+en = "theory"
+unit = "0.1"
+
+[[term]]
+zh = "形式证明"
+en = "formal proof"
+unit = "0.1"
+
+[[term]]
+zh = "可证"
+en = "provable"
+unit = "0.1"
+
+[[term]]
+zh = "相容"
+en = "consistent"
+unit = "0.1"
+
+[[term]]
+zh = "结构"
+en = "structure"
+unit = "0.1"
+
+[[term]]
+zh = "论域"
+en = "domain of a structure"
+unit = "0.1"
+
+[[term]]
+zh = "满足"
+en = "satisfaction"
+unit = "0.1"
+
+[[term]]
+zh = "模型"
+en = "model"
+unit = "0.1"
+
+[[term]]
+zh = "逻辑推论"
+en = "logical consequence"
+unit = "0.1"
+
+[[term]]
+zh = "可靠性定理"
+en = "soundness theorem"
+unit = "0.1"
+
+[[term]]
+zh = "完备性定理"
+en = "completeness theorem"
+unit = "0.1"
+
+[[term]]
+zh = "紧致性定理"
+en = "compactness theorem"
+unit = "0.1"
+
+[[term]]
+zh = "独立于"
+en = "independent of"
+unit = "0.1"
+
+[[term]]
+zh = "定义性扩张"
+en = "definitional extension"
+unit = "0.1"
+
+[[term]]
+zh = "保守扩张"
+en = "conservative extension"
+unit = "0.1"
+
+[[term]]
+zh = "元数"
+en = "arity"
+unit = "0.1"
+
+[[term]]
+zh = "约束出现"
+en = "bound occurrence"
+unit = "0.1"
+
+[[term]]
+zh = "自由出现"
+en = "free occurrence"
+unit = "0.1"
+
+[[term]]
+zh = "公理化演算"
+en = "Hilbert-style system"
+unit = "0.1"
+
+[[term]]
+zh = "自然演绎"
+en = "natural deduction"
+unit = "0.1"
+
+[[term]]
+zh = "矢列演算"
+en = "sequent calculus"
+unit = "0.1"
+
+[[term]]
+zh = "可数语言"
+en = "countable language"
+unit = "0.1"
+
+[[term]]
+zh = "完全理论"
+en = "complete theory"
+unit = "0.1"
+
+[[term]]
+zh = "定义公理"
+en = "defining axiom"
+unit = "0.1"
+
+[[term]]
+zh = "外延公理"
+en = "axiom of extensionality"
+unit = "0.2"
+
+[[term]]
+zh = "子集"
+en = "subset"
+unit = "0.2"
+
+[[term]]
+zh = "空集公理"
+en = "empty set axiom"
+unit = "0.2"
+
+[[term]]
+zh = "参数"
+en = "parameter"
+unit = "0.2"
+
+[[term]]
+zh = "空集"
+en = "empty set"
+unit = "0.2"
+not = ["非空集"]
+
+[[term]]
+zh = "配对公理"
+en = "axiom of pairing"
+unit = "0.2"
+
+[[term]]
+zh = "无序对"
+en = "unordered pair"
+unit = "0.2"
+
+[[term]]
+zh = "单元素集"
+en = "singleton"
+unit = "0.2"
+
+[[term]]
+zh = "并集公理"
+en = "axiom of union"
+unit = "0.2"
+
+[[term]]
+zh = "并集"
+en = "union"
+unit = "0.2"
+
+[[term]]
+zh = "幂集公理"
+en = "power set axiom"
+unit = "0.2"
+
+[[term]]
+zh = "幂集"
+en = "power set"
+unit = "0.2"
+
+[[term]]
+zh = "公理模式"
+en = "axiom schema"
+unit = "0.2"
+
+[[term]]
+zh = "分离模式"
+en = "axiom schema of separation"
+unit = "0.2"
+
+[[term]]
+zh = "交集"
+en = "intersection"
+unit = "0.2"
+
+[[term]]
+zh = "差集"
+en = "difference"
+unit = "0.2"
+
+[[term]]
+zh = "替换模式"
+en = "axiom schema of replacement"
+unit = "0.2"
+
+[[term]]
+zh = "后继"
+en = "successor"
+unit = "0.2"
+check = false
+
+[[term]]
+zh = "归纳集"
+en = "inductive set"
+unit = "0.2"
+
+[[term]]
+zh = "无穷公理"
+en = "axiom of infinity"
+unit = "0.2"
+
+[[term]]
+zh = "正则公理"
+en = "axiom of regularity"
+unit = "0.2"
+
+[[term]]
+zh = "概括原则"
+en = "unrestricted comprehension"
+unit = "0.2"
+
+[[term]]
+zh = "Russell 悖论"
+en = "Russell's paradox"
+unit = "0.2"
+
+[[term]]
+zh = "类"
+en = "class"
+unit = "0.2"
+
+[[term]]
+zh = "真类"
+en = "proper class"
+unit = "0.2"
+
+[[term]]
+zh = "有序对"
+en = "ordered pair"
+unit = "0.3"
+
+[[term]]
+zh = "分量"
+en = "component"
+unit = "0.3"
+
+[[term]]
+zh = "元组"
+en = "tuple"
+unit = "0.3"
+
+[[term]]
+zh = "笛卡尔积"
+en = "Cartesian product"
+unit = "0.3"
+
+[[term]]
+zh = "关系"
+en = "relation"
+unit = "0.3"
+not = ["包含关系", "属于关系"]
+
+[[term]]
+zh = "定义域"
+en = "domain of a relation"
+unit = "0.3"
+
+[[term]]
+zh = "值域"
+en = "range"
+unit = "0.3"
+
+[[term]]
+zh = "函数"
+en = "function"
+unit = "0.3"
+
+[[term]]
+zh = "图像"
+en = "graph of a function"
+unit = "0.3"
+
+[[term]]
+zh = "像"
+en = "image"
+unit = "0.3"
+
+[[term]]
+zh = "原像"
+en = "preimage"
+unit = "0.3"
+
+[[term]]
+zh = "单射"
+en = "injection"
+unit = "0.3"
+
+[[term]]
+zh = "满射"
+en = "surjection"
+unit = "0.3"
+
+[[term]]
+zh = "双射"
+en = "bijection"
+unit = "0.3"
+
+[[term]]
+zh = "复合"
+en = "composition"
+unit = "0.3"
+
+[[term]]
+zh = "恒等函数"
+en = "identity function"
+unit = "0.3"
+
+[[term]]
+zh = "限制"
+en = "restriction"
+unit = "0.3"
+
+[[term]]
+zh = "逆函数"
+en = "inverse function"
+unit = "0.3"
+
+[[term]]
+zh = "自反"
+en = "reflexive"
+unit = "0.3"
+
+[[term]]
+zh = "对称"
+en = "symmetric"
+unit = "0.3"
+
+[[term]]
+zh = "反对称"
+en = "antisymmetric"
+unit = "0.3"
+
+[[term]]
+zh = "传递"
+en = "transitive"
+unit = "0.3"
+
+[[term]]
+zh = "等价关系"
+en = "equivalence relation"
+unit = "0.3"
+
+[[term]]
+zh = "等价类"
+en = "equivalence class"
+unit = "0.3"
+
+[[term]]
+zh = "商集"
+en = "quotient set"
+unit = "0.3"
+
+[[term]]
+zh = "代表元"
+en = "representative"
+unit = "0.3"
+
+[[term]]
+zh = "划分"
+en = "partition"
+unit = "0.3"
+
+[[term]]
+zh = "指标集"
+en = "index set"
+unit = "0.3"
+
+[[term]]
+zh = "偏序"
+en = "partial order"
+unit = "0.3"
+
+[[term]]
+zh = "偏序集"
+en = "partially ordered set"
+unit = "0.3"
+
+[[term]]
+zh = "可比较"
+en = "comparable"
+unit = "0.3"
+
+[[term]]
+zh = "线序"
+en = "linear order"
+unit = "0.3"
+
+[[term]]
+zh = "最小元"
+en = "least element"
+unit = "0.3"
+
+[[term]]
+zh = "最大元"
+en = "greatest element"
+unit = "0.3"
+
+[[term]]
+zh = "良序"
+en = "well-order"
+unit = "0.3"
+
+[[term]]
+zh = "良序集"
+en = "well-ordered set"
+unit = "0.3"
+
+[[term]]
+zh = "反自反"
+en = "irreflexive"
+unit = "0.3"
+
+[[term]]
+zh = "严格偏序"
+en = "strict partial order"
+unit = "0.3"
+
+[[term]]
+zh = "严格线序"
+en = "strict linear order"
+unit = "0.3"
+
+[[term]]
+zh = "极小元"
+en = "minimal element"
+unit = "0.3"
+
+[[term]]
+zh = "自然数"
+en = "natural number"
+unit = "0.4"
+
+[[term]]
+zh = "归纳原理"
+en = "principle of induction"
+unit = "0.4"
+
+[[term]]
+zh = "递归定理"
+en = "recursion theorem"
+unit = "0.4"
+
+[[term]]
+zh = "整数"
+en = "integer"
+unit = "0.4"
+
+[[term]]
+zh = "整除"
+en = "divides"
+unit = "0.4"
+
+[[term]]
+zh = "有理数"
+en = "rational number"
+unit = "0.4"
+
+[[term]]
+zh = "Dedekind 分割"
+en = "Dedekind cut"
+unit = "0.4"
+
+[[term]]
+zh = "实数"
+en = "real number"
+unit = "0.4"
+
+[[term]]
+zh = "上确界"
+en = "supremum"
+unit = "0.4"
+
+[[term]]
+zh = "区间"
+en = "interval"
+unit = "0.4"
+
+[[term]]
+zh = "闭区间"
+en = "closed interval"
+unit = "0.4"
+
+[[term]]
+zh = "开区间"
+en = "open interval"
+unit = "0.4"
+
+[[term]]
+zh = "半开区间"
+en = "half-open interval"
+unit = "0.4"
+
+[[term]]
+zh = "复数"
+en = "complex number"
+unit = "0.4"
+
+[[term]]
+zh = "等势"
+en = "equinumerous"
+unit = "0.5"
+
+[[term]]
+zh = "有限集"
+en = "finite set"
+unit = "0.5"
+
+[[term]]
+zh = "无穷集"
+en = "infinite set"
+unit = "0.5"
+
+[[term]]
+zh = "抽屉原理"
+en = "pigeonhole principle"
+unit = "0.5"
+
+[[term]]
+zh = "可数无穷"
+en = "countably infinite"
+unit = "0.5"
+
+[[term]]
+zh = "可数"
+en = "countable"
+unit = "0.5"
+
+[[term]]
+zh = "不可数集"
+en = "uncountable set"
+unit = "0.5"
+
+[[term]]
+zh = "对角线论证"
+en = "diagonal argument"
+unit = "0.5"
+
+[[term]]
+zh = "Cantor 定理"
+en = "Cantor's theorem"
+unit = "0.5"
+
+[[term]]
+zh = "特征函数"
+en = "characteristic function"
+unit = "0.5"
+
+[[term]]
+zh = "0-1 序列"
+en = "binary sequence"
+unit = "0.5"
+
+[[term]]
+zh = "Cantor–Bernstein 定理"
+en = "Cantor–Bernstein theorem"
+unit = "0.5"
+
+[[term]]
+zh = "连续统假设"
+en = "continuum hypothesis"
+unit = "0.5"
+
+[[term]]
+zh = "向量空间"
+en = "vector space"
+unit = "0.6"
+
+[[term]]
+zh = "线性无关"
+en = "linearly independent"
+unit = "0.6"
+
+[[term]]
+zh = "基"
+en = "basis"
+unit = "0.6"
+
+[[term]]
+zh = "群"
+en = "group"
+unit = "0.6"
+
+[[term]]
+zh = "子群"
+en = "subgroup"
+unit = "0.6"
+
+[[term]]
+zh = "自由群"
+en = "free group"
+unit = "0.6"
+
+[[term]]
+zh = "阿贝尔群"
+en = "abelian group"
+unit = "0.6"
+
+[[term]]
+zh = "自同构"
+en = "automorphism"
+unit = "0.6"
+
+[[term]]
+zh = "环"
+en = "ring"
+unit = "0.6"
+
+[[term]]
+zh = "理想"
+en = "ideal"
+unit = "0.6"
+
+[[term]]
+zh = "极大理想"
+en = "maximal ideal"
+unit = "0.6"
+
+[[term]]
+zh = "素理想"
+en = "prime ideal"
+unit = "0.6"
+
+[[term]]
+zh = "域"
+en = "field"
+unit = "0.6"
+
+[[term]]
+zh = "代数闭域"
+en = "algebraically closed field"
+unit = "0.6"
+
+[[term]]
+zh = "代数闭包"
+en = "algebraic closure"
+unit = "0.6"
+
+[[term]]
+zh = "拓扑空间"
+en = "topological space"
+unit = "0.6"
+
+[[term]]
+zh = "开集"
+en = "open set"
+unit = "0.6"
+
+[[term]]
+zh = "闭集"
+en = "closed set"
+unit = "0.6"
+
+[[term]]
+zh = "连续映射"
+en = "continuous map"
+unit = "0.6"
+
+[[term]]
+zh = "紧空间"
+en = "compact space"
+unit = "0.6"
+
+[[term]]
+zh = "乘积拓扑"
+en = "product topology"
+unit = "0.6"
+
+[[term]]
+zh = "稠密"
+en = "dense"
+unit = "0.6"
+
+[[term]]
+zh = "无处稠密"
+en = "nowhere dense"
+unit = "0.6"
+
+[[term]]
+zh = "贫集"
+en = "meager set"
+unit = "0.6"
+
+[[term]]
+zh = "Baire 纲定理"
+en = "Baire category theorem"
+unit = "0.6"
+
+[[term]]
+zh = "Baire 性质"
+en = "Baire property"
+unit = "0.6"
+
+[[term]]
+zh = "度量空间"
+en = "metric space"
+unit = "0.6"
+
+[[term]]
+zh = "完备度量空间"
+en = "complete metric space"
+unit = "0.6"
+
+[[term]]
+zh = "可分"
+en = "separable"
+unit = "0.6"
+
+[[term]]
+zh = "波兰空间"
+en = "Polish space"
+unit = "0.6"
+
+[[term]]
+zh = "完全集"
+en = "perfect set"
+unit = "0.6"
+
+[[term]]
+zh = "σ-代数"
+en = "σ-algebra"
+unit = "0.6"
+
+[[term]]
+zh = "测度"
+en = "measure"
+unit = "0.6"
+
+[[term]]
+zh = "Borel 集"
+en = "Borel set"
+unit = "0.6"
+
+[[term]]
+zh = "外测度"
+en = "outer measure"
+unit = "0.6"
+
+[[term]]
+zh = "Lebesgue 测度"
+en = "Lebesgue measure"
+unit = "0.6"
+
+[[term]]
+zh = "可测集"
+en = "measurable set"
+unit = "0.6"
+
+[[term]]
+zh = "零测集"
+en = "null set"
+unit = "0.6"
+
+[[term]]
+zh = "可数可加性"
+en = "countable additivity"
+unit = "0.6"
+
+[[term]]
+zh = "有限可加性"
+en = "finite additivity"
+unit = "0.6"
+
+[[term]]
+zh = "平移不变性"
+en = "translation invariance"
+unit = "0.6"
+
+[[term]]
+zh = "概率测度"
+en = "probability measure"
+unit = "0.6"
+
+[[term]]
+zh = "范数"
+en = "norm"
+unit = "0.6"
+
+[[term]]
+zh = "赋范空间"
+en = "normed space"
+unit = "0.6"
+
+[[term]]
+zh = "Banach 空间"
+en = "Banach space"
+unit = "0.6"
+
+[[term]]
+zh = "Hilbert 空间"
+en = "Hilbert space"
+unit = "0.6"
+
+[[term]]
+zh = "线性算子"
+en = "linear operator"
+unit = "0.6"
+
+[[term]]
+zh = "线性泛函"
+en = "linear functional"
+unit = "0.6"
+
+[[term]]
+zh = "对偶空间"
+en = "dual space"
+unit = "0.6"
+
+[[term]]
+zh = "可计算函数"
+en = "computable function"
+unit = "0.6"
+
+[[term]]
+zh = "可判定谓词"
+en = "decidable predicate"
+unit = "0.6"
+
+[[term]]
+zh = "算术层级"
+en = "arithmetical hierarchy"
+unit = "0.6"
+
+[[term]]
+zh = "算术命题"
+en = "arithmetical statement"
+unit = "0.6"
+
+[[term]]
+zh = "选择公理"
+en = "axiom of choice"
+unit = "1"
+
+[[term]]
+zh = "存在量词消去"
+en = "existential elimination"
+unit = "1"
+
+[[term]]
+zh = "Dedekind 无穷"
+en = "Dedekind-infinite"
+unit = "2"
+
+[[term]]
+zh = "Dedekind 有限"
+en = "Dedekind-finite"
+unit = "2"
+
+[[term]]
+zh = "序列连续"
+en = "sequentially continuous"
+unit = "2"
+
+[[term]]
+zh = "良序定理"
+en = "well-ordering theorem"
+unit = "3"
+
+[[term]]
+zh = "可良序化"
+en = "well-orderable"
+unit = "3"
+
+[[term]]
+zh = "Zermelo 集合论"
+en = "Zermelo set theory"
+unit = "4"
+
+[[term]]
+zh = "Burali-Forti 悖论"
+en = "Burali-Forti paradox"
+unit = "4"
+
+[[term]]
+zh = "序同构"
+en = "order isomorphism"
+unit = "5"
+
+[[term]]
+zh = "序型"
+en = "order type"
+unit = "5"
+
+[[term]]
+zh = "前段"
+en = "initial segment"
+unit = "5"
+
+[[term]]
+zh = "传递集"
+en = "transitive set"
+unit = "5"
+
+[[term]]
+zh = "序数"
+en = "ordinal"
+unit = "5"
+
+[[term]]
+zh = "后继序数"
+en = "successor ordinal"
+unit = "5"
+
+[[term]]
+zh = "极限序数"
+en = "limit ordinal"
+unit = "5"
+
+[[term]]
+zh = "良基关系"
+en = "well-founded relation"
+unit = "5"
+
+[[term]]
+zh = "超限归纳"
+en = "transfinite induction"
+unit = "5"
+
+[[term]]
+zh = "超限递归"
+en = "transfinite recursion"
+unit = "5"
+
+[[term]]
+zh = "秩"
+en = "rank"
+unit = "5"
+
+[[term]]
+zh = "累积层级"
+en = "cumulative hierarchy"
+unit = "5"
+
+[[term]]
+zh = "基数"
+en = "cardinal"
+unit = "5"
+
+[[term]]
+zh = "初始序数"
+en = "initial ordinal"
+unit = "5"
+
+[[term]]
+zh = "阿列夫"
+en = "aleph"
+unit = "5"
+
+[[term]]
+zh = "Scott 技巧"
+en = "Scott's trick"
+unit = "5"
+
+[[term]]
+zh = "Zorn 引理"
+en = "Zorn's lemma"
+unit = "6"
+
+[[term]]
+zh = "Hausdorff 极大原理"
+en = "Hausdorff maximal principle"
+unit = "6"
+
+[[term]]
+zh = "Tukey 引理"
+en = "Tukey's lemma"
+unit = "6"
+
+[[term]]
+zh = "多重选择公理"
+en = "axiom of multiple choice"
+unit = "6"
+
+[[term]]
+zh = "Tychonoff 定理"
+en = "Tychonoff's theorem"
+unit = "6"
+
+[[term]]
+zh = "可数选择公理"
+en = "axiom of countable choice"
+unit = "7"
+
+[[term]]
+zh = "依赖选择公理"
+en = "axiom of dependent choice"
+unit = "7"
+
+[[term]]
+zh = "滤子"
+en = "filter"
+unit = "7"
+
+[[term]]
+zh = "超滤子"
+en = "ultrafilter"
+unit = "7"
+
+[[term]]
+zh = "超滤子引理"
+en = "ultrafilter lemma"
+unit = "7"
+
+[[term]]
+zh = "布尔代数"
+en = "Boolean algebra"
+unit = "7"
+
+[[term]]
+zh = "布尔素理想定理"
+en = "Boolean prime ideal theorem"
+unit = "7"
+
+[[term]]
+zh = "Hahn–Banach 定理"
+en = "Hahn–Banach theorem"
+unit = "7"
+
+[[term]]
+zh = "Krein–Milman 定理"
+en = "Krein–Milman theorem"
+unit = "7"
+
+[[term]]
+zh = "线序原理"
+en = "ordering principle"
+unit = "7"
+
+[[term]]
+zh = "可线序化"
+en = "linearly orderable"
+unit = "7"
+
+[[term]]
+zh = "有限集的选择公理"
+en = "axiom of choice for finite sets"
+unit = "7"
+
+[[term]]
+zh = "n 元集的选择公理"
+en = "axiom of choice for n-element sets"
+unit = "7"
+
+[[term]]
+zh = "Hamel 基"
+en = "Hamel basis"
+unit = "8"
+
+[[term]]
+zh = "可加函数"
+en = "additive function"
+unit = "8"
+
+[[term]]
+zh = "Nielsen–Schreier 定理"
+en = "Nielsen–Schreier theorem"
+unit = "8"
+
+[[term]]
+zh = "可除群"
+en = "divisible group"
+unit = "8"
+
+[[term]]
+zh = "内射阿贝尔群"
+en = "injective abelian group"
+unit = "8"
+
+[[term]]
+zh = "Noether 环"
+en = "Noetherian ring"
+unit = "8"
+
+[[term]]
+zh = "Stone–Čech 紧化"
+en = "Stone–Čech compactification"
+unit = "9"
+
+[[term]]
+zh = "Banach 极限"
+en = "Banach limit"
+unit = "9"
+
+[[term]]
+zh = "一致有界原理"
+en = "uniform boundedness principle"
+unit = "9"
+
+[[term]]
+zh = "开映射定理"
+en = "open mapping theorem"
+unit = "9"
+
+[[term]]
+zh = "闭图像定理"
+en = "closed graph theorem"
+unit = "9"
+
+[[term]]
+zh = "测度问题"
+en = "measure problem"
+unit = "10"
+
+[[term]]
+zh = "Vitali 集"
+en = "Vitali set"
+unit = "10"
+
+[[term]]
+zh = "不可测集"
+en = "nonmeasurable set"
+unit = "10"
+
+[[term]]
+zh = "Bernstein 集"
+en = "Bernstein set"
+unit = "10"
+
+[[term]]
+zh = "群作用"
+en = "group action"
+unit = "11"
+
+[[term]]
+zh = "轨道"
+en = "orbit"
+unit = "11"
+
+[[term]]
+zh = "等距变换"
+en = "isometry"
+unit = "11"
+
+[[term]]
+zh = "悖论分解"
+en = "paradoxical decomposition"
+unit = "11"
+
+[[term]]
+zh = "分解等价"
+en = "equidecomposable"
+unit = "11"
+
+[[term]]
+zh = "Hausdorff 悖论"
+en = "Hausdorff paradox"
+unit = "11"
+
+[[term]]
+zh = "Banach–Tarski 定理"
+en = "Banach–Tarski theorem"
+unit = "11"
+
+[[term]]
+zh = "可均群"
+en = "amenable group"
+unit = "11"
+
+[[term]]
+zh = "化圆为方问题"
+en = "circle-squaring problem"
+unit = "11"
+
+[[term]]
+zh = "主超滤子"
+en = "principal ultrafilter"
+unit = "12"
+
+[[term]]
+zh = "非主超滤子"
+en = "nonprincipal ultrafilter"
+unit = "12"
+
+[[term]]
+zh = "超积"
+en = "ultraproduct"
+unit = "12"
+
+[[term]]
+zh = "超幂"
+en = "ultrapower"
+unit = "12"
+
+[[term]]
+zh = "Łoś 定理"
+en = "Łoś's theorem"
+unit = "12"
+
+[[term]]
+zh = "初等嵌入"
+en = "elementary embedding"
+unit = "12"
+
+[[term]]
+zh = "Löwenheim–Skolem 定理"
+en = "Löwenheim–Skolem theorem"
+unit = "12"
+
+[[term]]
+zh = "饱和模型"
+en = "saturated model"
+unit = "12"
+
+[[term]]
+zh = "超实数"
+en = "hyperreal number"
+unit = "12"
+
+[[term]]
+zh = "无穷小"
+en = "infinitesimal"
+unit = "12"
+
+[[term]]
+zh = "非标准分析"
+en = "nonstandard analysis"
+unit = "12"
+
+[[term]]
+zh = "树"
+en = "tree"
+unit = "13"
+
+[[term]]
+zh = "枝"
+en = "branch"
+unit = "13"
+
+[[term]]
+zh = "有限分支"
+en = "finitely branching"
+unit = "13"
+
+[[term]]
+zh = "Kőnig 引理"
+en = "Kőnig's lemma"
+unit = "13"
+
+[[term]]
+zh = "有限集的可数选择公理"
+en = "axiom of countable choice for finite sets"
+unit = "13"
+
+[[term]]
+zh = "Ramsey 定理"
+en = "Ramsey's theorem"
+unit = "13"
+
+[[term]]
+zh = "图"
+en = "simple graph"
+unit = "13"
+
+[[term]]
+zh = "着色"
+en = "coloring"
+unit = "13"
+
+[[term]]
+zh = "de Bruijn–Erdős 定理"
+en = "de Bruijn–Erdős theorem"
+unit = "13"
+
+[[term]]
+zh = "匹配"
+en = "matching"
+unit = "13"
+
+[[term]]
+zh = "Hall 婚姻定理"
+en = "Hall's marriage theorem"
+unit = "13"
+
+[[term]]
+zh = "连通图"
+en = "connected graph"
+unit = "13"
+
+[[term]]
+zh = "生成树"
+en = "spanning tree"
+unit = "13"
+
+[[term]]
+zh = "无穷博弈"
+en = "infinite game"
+unit = "14"
+
+[[term]]
+zh = "策略"
+en = "strategy"
+unit = "14"
+
+[[term]]
+zh = "必胜策略"
+en = "winning strategy"
+unit = "14"
+
+[[term]]
+zh = "Gale–Stewart 博弈"
+en = "Gale–Stewart game"
+unit = "14"
+
+[[term]]
+zh = "帽子猜谜问题"
+en = "hat puzzle"
+unit = "14"
+
+[[term]]
+zh = "相对相容性"
+en = "relative consistency"
+unit = "15"
+
+[[term]]
+zh = "传递模型"
+en = "transitive model"
+unit = "15"
+
+[[term]]
+zh = "可数传递模型"
+en = "countable transitive model"
+unit = "15"
+
+[[term]]
+zh = "内模型"
+en = "inner model"
+unit = "15"
+
+[[term]]
+zh = "相对化"
+en = "relativization"
+unit = "15"
+
+[[term]]
+zh = "绝对性"
+en = "absoluteness"
+unit = "15"
+
+[[term]]
+zh = "Skolem 悖论"
+en = "Skolem's paradox"
+unit = "15"
+
+[[term]]
+zh = "可定义集"
+en = "definable set"
+unit = "16"
+
+[[term]]
+zh = "可构造宇宙"
+en = "constructible universe"
+unit = "16"
+
+[[term]]
+zh = "可构造集"
+en = "constructible set"
+unit = "16"
+
+[[term]]
+zh = "可构造性公理"
+en = "axiom of constructibility"
+unit = "16"
+
+[[term]]
+zh = "广义连续统假设"
+en = "generalized continuum hypothesis"
+unit = "16"
+
+[[term]]
+zh = "原子"
+en = "atom"
+unit = "17"
+check = false
+
+[[term]]
+zh = "带原子的集合论"
+en = "set theory with atoms"
+unit = "17"
+
+[[term]]
+zh = "置换模型"
+en = "permutation model"
+unit = "17"
+
+[[term]]
+zh = "支撑"
+en = "support"
+unit = "17"
+
+[[term]]
+zh = "正规滤子"
+en = "normal filter"
+unit = "17"
+
+[[term]]
+zh = "遗传对称"
+en = "hereditarily symmetric"
+unit = "17"
+
+[[term]]
+zh = "基本 Fraenkel 模型"
+en = "basic Fraenkel model"
+unit = "17"
+
+[[term]]
+zh = "Mostowski 有序模型"
+en = "ordered Mostowski model"
+unit = "17"
+
+[[term]]
+zh = "Jech–Sochor 嵌入定理"
+en = "Jech–Sochor embedding theorem"
+unit = "17"
+
+[[term]]
+zh = "力迫法"
+en = "forcing"
+unit = "18"
+
+[[term]]
+zh = "力迫偏序"
+en = "forcing poset"
+unit = "18"
+
+[[term]]
+zh = "兼容"
+en = "compatible"
+unit = "18"
+
+[[term]]
+zh = "稠密集"
+en = "dense set"
+unit = "18"
+
+[[term]]
+zh = "脱殊滤子"
+en = "generic filter"
+unit = "18"
+
+[[term]]
+zh = "基础模型"
+en = "ground model"
+unit = "18"
+
+[[term]]
+zh = "名称"
+en = "name"
+unit = "18"
+check = false
+
+[[term]]
+zh = "脱殊扩张"
+en = "generic extension"
+unit = "18"
+
+[[term]]
+zh = "力迫关系"
+en = "forcing relation"
+unit = "18"
+
+[[term]]
+zh = "力迫定理"
+en = "forcing theorem"
+unit = "18"
+
+[[term]]
+zh = "Cohen 实数"
+en = "Cohen real"
+unit = "18"
+
+[[term]]
+zh = "反链"
+en = "antichain"
+unit = "18"
+
+[[term]]
+zh = "可数链条件"
+en = "countable chain condition"
+unit = "18"
+
+[[term]]
+zh = "对称名称"
+en = "symmetric name"
+unit = "18"
+
+[[term]]
+zh = "遗传对称名称"
+en = "hereditarily symmetric name"
+unit = "18"
+
+[[term]]
+zh = "对称扩张"
+en = "symmetric extension"
+unit = "18"
+
+[[term]]
+zh = "基本 Cohen 模型"
+en = "basic Cohen model"
+unit = "18"
+
+[[term]]
+zh = "Feferman–Lévy 模型"
+en = "Feferman–Lévy model"
+unit = "19"
+
+[[term]]
+zh = "共尾度"
+en = "cofinality"
+unit = "19"
+
+[[term]]
+zh = "正则基数"
+en = "regular cardinal"
+unit = "19"
+
+[[term]]
+zh = "奇异基数"
+en = "singular cardinal"
+unit = "19"
+
+[[term]]
+zh = "强极限基数"
+en = "strong limit cardinal"
+unit = "19"
+
+[[term]]
+zh = "不可达基数"
+en = "inaccessible cardinal"
+unit = "19"
+
+[[term]]
+zh = "Solovay 模型"
+en = "Solovay model"
+unit = "19"
+
+[[term]]
+zh = "Gitik 模型"
+en = "Gitik model"
+unit = "19"
+
+[[term]]
+zh = "Hilbert 旅馆"
+en = "Hilbert's hotel"
+unit = "20"
+
+[[term]]
+zh = "划分原理"
+en = "partition principle"
+unit = "20"
+
+[[term]]
+zh = "对偶 Cantor–Bernstein 定理"
+en = "dual Cantor–Bernstein theorem"
+unit = "20"
+
+[[term]]
+zh = "大基数"
+en = "large cardinal"
+unit = "23"
+
+[[term]]
+zh = "大基数公理"
+en = "large cardinal axiom"
+unit = "23"
+
+[[term]]
+zh = "可测基数"
+en = "measurable cardinal"
+unit = "23"
+
+[[term]]
+zh = "Woodin 基数"
+en = "Woodin cardinal"
+unit = "23"
+
+[[term]]
+zh = "Kunen 不相容性定理"
+en = "Kunen inconsistency theorem"
+unit = "23"
+
+[[term]]
+zh = "Reinhardt 基数"
+en = "Reinhardt cardinal"
+unit = "23"
+
+[[term]]
+zh = "序数可定义集"
+en = "ordinal definable set"
+unit = "23"
+
+[[term]]
+zh = "遗传序数可定义集"
+en = "hereditarily ordinal definable set"
+unit = "23"
+
+[[term]]
+zh = "HOD 猜想"
+en = "HOD conjecture"
+unit = "23"
+
+[[term]]
+zh = "决定性公理"
+en = "axiom of determinacy"
+unit = "24"
+
+[[term]]
+zh = "决定的"
+en = "determined"
+unit = "24"
+check = false
+
+[[term]]
+zh = "Banach–Mazur 博弈"
+en = "Banach–Mazur game"
+unit = "24"
+
+[[term]]
+zh = "Borel 决定性定理"
+en = "Borel determinacy theorem"
+unit = "24"
+
+[[term]]
+zh = "正则性质"
+en = "regularity property"
+unit = "24"
+
+[[term]]
+zh = "完全集性质"
+en = "perfect set property"
+unit = "24"
+
+[[term]]
+zh = "描述集合论"
+en = "descriptive set theory"
+unit = "25"
+
+[[term]]
+zh = "Borel 层级"
+en = "Borel hierarchy"
+unit = "25"
+
+[[term]]
+zh = "解析集"
+en = "analytic set"
+unit = "25"
+
+[[term]]
+zh = "余解析集"
+en = "coanalytic set"
+unit = "25"
+
+[[term]]
+zh = "射影集"
+en = "projective set"
+unit = "25"
+
+[[term]]
+zh = "射影层级"
+en = "projective hierarchy"
+unit = "25"
+
+[[term]]
+zh = "射影决定性"
+en = "projective determinacy"
+unit = "25"
+
+[[term]]
+zh = "描述组合学"
+en = "descriptive combinatorics"
+unit = "25"
+
+[[term]]
+zh = "Borel 图"
+en = "Borel graph"
+unit = "25"
+
+[[term]]
+zh = "一致化"
+en = "uniformization"
+unit = "26"
+
+[[term]]
+zh = "截线"
+en = "section"
+unit = "26"
+
+[[term]]
+zh = "集值映射"
+en = "set-valued map"
+unit = "26"
+
+[[term]]
+zh = "可测选择定理"
+en = "measurable selection theorem"
+unit = "26"
+
+[[term]]
+zh = "Aumann 积分"
+en = "Aumann integral"
+unit = "26"
+
+[[term]]
+zh = "Shoenfield 绝对性定理"
+en = "Shoenfield absoluteness theorem"
+unit = "27"
+
+[[term]]
+zh = "解析层级"
+en = "analytical hierarchy"
+unit = "27"
+
+[[term]]
+zh = "Whitehead 问题"
+en = "Whitehead problem"
+unit = "27"
+
+[[term]]
+zh = "Calkin 代数"
+en = "Calkin algebra"
+unit = "27"
+
+[[term]]
+zh = "反推数学"
+en = "reverse mathematics"
+unit = "28"
+
+[[term]]
+zh = "二阶算术"
+en = "second-order arithmetic"
+unit = "28"
+
+[[term]]
+zh = "概括模式"
+en = "comprehension scheme"
+unit = "28"
+
+[[term]]
+zh = "集合存在公理"
+en = "set existence axiom"
+unit = "28"
+
+[[term]]
+zh = "弱 Kőnig 引理"
+en = "weak Kőnig's lemma"
+unit = "28"
+
+[[term]]
+zh = "选择模式"
+en = "choice scheme"
+unit = "28"
+
+[[term]]
+zh = "可计算分析"
+en = "computable analysis"
+unit = "28"
+
+[[term]]
+zh = "Weihrauch 归约"
+en = "Weihrauch reduction"
+unit = "28"
+
+[[term]]
+zh = "直谓"
+en = "predicative"
+unit = "28"
+
+[[term]]
+zh = "黎曼猜想"
+en = "Riemann hypothesis"
+unit = "29"
+
+[[term]]
+zh = "ζ 函数"
+en = "Riemann zeta function"
+unit = "29"
+
+[[term]]
+zh = "丢番图方程"
+en = "Diophantine equation"
+unit = "29"
+
+[[term]]
+zh = "构造性数学"
+en = "constructive mathematics"
+unit = "30"
+
+[[term]]
+zh = "排中律"
+en = "law of excluded middle"
+unit = "30"
+
+[[term]]
+zh = "直觉主义逻辑"
+en = "intuitionistic logic"
+unit = "30"
+
+[[term]]
+zh = "Diaconescu 定理"
+en = "Diaconescu's theorem"
+unit = "30"
+
+[[term]]
+zh = "类型论"
+en = "type theory"
+unit = "31"
+
+[[term]]
+zh = "Martin-Löf 类型论"
+en = "Martin-Löf type theory"
+unit = "31"
+
+[[term]]
+zh = "同伦类型论"
+en = "homotopy type theory"
+unit = "31"
+
+[[term]]
+zh = "命题截断"
+en = "propositional truncation"
+unit = "31"
+
+[[term]]
+zh = "证明助手"
+en = "proof assistant"
+unit = "31"
+
+[[term]]
+zh = "范畴"
+en = "category"
+unit = "32"
+
+[[term]]
+zh = "态射"
+en = "morphism"
+unit = "32"
+
+[[term]]
+zh = "满态射"
+en = "epimorphism"
+unit = "32"
+
+[[term]]
+zh = "范畴等价"
+en = "equivalence of categories"
+unit = "32"
+
+[[term]]
+zh = "集合范畴的初等理论"
+en = "elementary theory of the category of sets"
+unit = "32"
+
+[[term]]
+zh = "topos"
+en = "topos"
+unit = "32"
+
+[[term]]
+zh = "初等 topos"
+en = "elementary topos"
+unit = "32"
+
+[[term]]
+zh = "布尔 topos"
+en = "Boolean topos"
+unit = "32"
+
+[[term]]
+zh = "内部选择公理"
+en = "internal axiom of choice"
+unit = "32"
+
+[[term]]
+zh = "外部选择公理"
+en = "external axiom of choice"
+unit = "32"
+
+[[term]]
+zh = "全局选择公理"
+en = "axiom of global choice"
+unit = "32"
+
+[[term]]
+zh = "大小限制公理"
+en = "axiom of limitation of size"
+unit = "32"
+
+[[term]]
+zh = "ε 算子"
+en = "epsilon operator"
+unit = "32"
+
+[[term]]
+zh = "无点拓扑"
+en = "point-free topology"
+unit = "33"
+
+[[term]]
+zh = "格"
+en = "lattice"
+unit = "33"
+
+[[term]]
+zh = "框架"
+en = "frame"
+unit = "33"
+check = false
+
+[[term]]
+zh = "locale"
+en = "locale"
+unit = "33"
+
+[[term]]
+zh = "Stone 表示定理"
+en = "Stone representation theorem"
+unit = "33"
+
+[[term]]
+zh = "Gelfand 对偶"
+en = "Gelfand duality"
+unit = "33"
+
+[[term]]
+zh = "新基础系统"
+en = "New Foundations"
+unit = "34"
+
+[[term]]
+zh = "分层公式"
+en = "stratified formula"
+unit = "34"
+
+[[term]]
+zh = "正集合论"
+en = "positive set theory"
+unit = "34"
+
+[[term]]
+zh = "非构造性证明"
+en = "nonconstructive proof"
+unit = "35"
+
+[[term]]
+zh = "内在理由"
+en = "intrinsic justification"
+unit = "36"
+
+[[term]]
+zh = "外在理由"
+en = "extrinsic justification"
+unit = "36"
+
+[[term]]
+zh = "多宇宙观"
+en = "multiverse view"
+unit = "37"
+
+[[term]]
+zh = "实在论"
+en = "realism"
+unit = "37"
+
+[[term]]
+zh = "约定论"
+en = "conventionalism"
+unit = "37"
+
+[[term]]
+zh = "无界算子"
+en = "unbounded operator"
+unit = "40"
+
+[[term]]
+zh = "稠定算子"
+en = "densely defined operator"
+unit = "40"
+
+[[term]]
+zh = "无穷张量积"
+en = "infinite tensor product"
+unit = "40"
+
+[[term]]
+zh = "隐变量模型"
+en = "hidden-variable model"
+unit = "40"
+
+[[term]]
+zh = "Kolmogorov 公理"
+en = "Kolmogorov axioms"
+unit = "41"
+
+[[term]]
+zh = "社会选择理论"
+en = "social choice theory"
+unit = "42"
+
+[[term]]
+zh = "Arrow 不可能定理"
+en = "Arrow's impossibility theorem"
+unit = "42"
+
+[[term]]
+zh = "社会福利函数"
+en = "social welfare function"
+unit = "42"
+
+[[term]]
+zh = "独裁者"
+en = "dictator"
+unit = "42"
+
+[[term]]
+zh = "决定性联盟"
+en = "decisive coalition"
+unit = "42"
+
+[[term]]
+zh = "Pareto 条件"
+en = "Pareto condition"
+unit = "42"
+
+[[term]]
+zh = "匿名性"
+en = "anonymity"
+unit = "42"
+
+[[term]]
+zh = "代际公平"
+en = "intergenerational equity"
+unit = "42"
+
+[[term]]
+zh = "一般均衡"
+en = "general equilibrium"
+unit = "42"
+
+[[term]]
+zh = "Skolem 化"
+en = "Skolemization"
+unit = "43"
+
+[[term]]
+zh = "程序提取"
+en = "program extraction"
+unit = "43"
+
+[[term]]
+zh = "bar 递归"
+en = "bar recursion"
+unit = "43"
+
+[[term]]
+zh = "高阶逻辑"
+en = "higher-order logic"
+unit = "43"
+
+[[term]]
+zh = "统计学习理论"
+en = "statistical learning theory"
+unit = "44"
+
+[[term]]
+zh = "假设类"
+en = "hypothesis class"
+unit = "44"
+
+[[term]]
+zh = "可学习性"
+en = "learnability"
+unit = "44"
+
+[[term]]
+zh = "ε 演算"
+en = "epsilon calculus"
+unit = "45"
+
+[[term]]
+zh = "形式语义学"
+en = "formal semantics"
+unit = "45"
+
+[[term]]
+zh = "不定名词短语"
+en = "indefinite noun phrase"
+unit = "45"
+
+[[term]]
+zh = "辖域"
+en = "scope"
+unit = "45"
+
+[[term]]
+zh = "不可或缺性论证"
+en = "indispensability argument"
+unit = "46"
+
+[[term]]
+zh = "乘法公理"
+en = "multiplicative axiom"
+unit = "1"
+
+[[term]]
+zh = "γ 集"
+en = "γ-set"
+unit = "3"
+
+[[term]]
+zh = "线性组合"
+en = "linear combination"
+unit = "0.6"
+
+[[term]]
+zh = "张成"
+en = "span"
+unit = "0.6"
+
+[[term]]
+zh = "子空间"
+en = "subspace"
+unit = "0.6"
+
+[[term]]
+zh = "同态"
+en = "homomorphism"
+unit = "0.6"
+
+[[term]]
+zh = "同构"
+en = "isomorphism"
+unit = "0.6"
+
+[[term]]
+zh = "交换环"
+en = "commutative ring"
+unit = "0.6"
+
+[[term]]
+zh = "真理想"
+en = "proper ideal"
+unit = "0.6"
+
+[[term]]
+zh = "扩域"
+en = "extension field"
+unit = "0.6"
+
+[[term]]
+zh = "代数元"
+en = "algebraic element"
+unit = "0.6"
+
+[[term]]
+zh = "闭包"
+en = "closure"
+unit = "0.6"
+
+[[term]]
+zh = "内部"
+en = "interior"
+unit = "0.6"
+
+[[term]]
+zh = "Hausdorff 空间"
+en = "Hausdorff space"
+unit = "0.6"
+
+[[term]]
+zh = "开覆盖"
+en = "open cover"
+unit = "0.6"
+
+[[term]]
+zh = "收敛"
+en = "converge"
+unit = "0.6"
+
+[[term]]
+zh = "孤立点"
+en = "isolated point"
+unit = "0.6"
+
+[[term]]
+zh = "Cantor 集"
+en = "Cantor set"
+unit = "0.6"
+
+[[term]]
+zh = "内积"
+en = "inner product"
+unit = "0.6"
+
+[[term]]
+zh = "有界线性算子"
+en = "bounded linear operator"
+unit = "0.6"
+
+[[term]]
+zh = "局面"
+en = "position"
+unit = "14"
+check = false
+
+[[term]]
+zh = "对局"
+en = "play"
+unit = "14"
+
+[[term]]
+zh = "获胜集"
+en = "payoff set"
+unit = "14"
+
+[[term]]
+zh = "端点"
+en = "extreme point"
+unit = "7"
+check = false
+
+[[term]]
+zh = "顶点"
+en = "vertex"
+unit = "13"
+check = false
+
+[[term]]
+zh = "边"
+en = "edge"
+unit = "13"
+check = false
+
+[[term]]
+zh = "路"
+en = "path"
+unit = "13"
+check = false
+
+[[term]]
+zh = "圈"
+en = "cycle"
+unit = "13"
+check = false
+
+[[term]]
+zh = "子图"
+en = "subgraph"
+unit = "13"
+
+[[term]]
+zh = "根"
+en = "root"
+unit = "13"
+check = false
+
+[[term]]
+zh = "有根树"
+en = "rooted tree"
+unit = "13"
+
+[[term]]
+zh = "齐次集"
+en = "homogeneous set"
+unit = "13"
+
+[[term]]
+zh = "Hall 条件"
+en = "Hall's condition"
+unit = "13"
+
+[[term]]
+zh = "自由作用"
+en = "free action"
+unit = "11"
+
+[[term]]
+zh = "可解群"
+en = "solvable group"
+unit = "11"
+
+[[term]]
+zh = "二阶逻辑"
+en = "second-order logic"
+unit = "4"
+
+[[term]]
+zh = "显式构造"
+en = "explicit construction"
+unit = "8"
+
+[[term]]
+zh = "初等等价"
+en = "elementarily equivalent"
+unit = "12"
+
+[[term]]
+zh = "初等扩张"
+en = "elementary extension"
+unit = "12"
+
+[[term]]
+zh = "κ 饱和"
+en = "κ-saturated"
+unit = "12"
+
+[[term]]
+zh = "标准部分"
+en = "standard part"
+unit = "12"
+
+[[term]]
+zh = "转移原理"
+en = "transfer principle"
+unit = "12"
+
+[[term]]
+zh = "次线性泛函"
+en = "sublinear functional"
+unit = "9"
+
+[[term]]
+zh = "有界公式"
+en = "bounded formula"
+unit = "15"
+
+[[term]]
+zh = "自由阿贝尔群"
+en = "free abelian group"
+unit = "27"
+
+[[term]]
+zh = "Whitehead 群"
+en = "Whitehead group"
+unit = "27"
+
+[[term]]
+zh = "紧算子"
+en = "compact operator"
+unit = "27"
+
+[[term]]
+zh = "内自同构"
+en = "inner automorphism"
+unit = "27"
+
+[[term]]
+zh = "离散拓扑"
+en = "discrete topology"
+unit = "0.6"
+
+[[term]]
+zh = "真子集"
+en = "proper subset"
+unit = "0.2"
+
+[[term]]
+zh = "初等子结构"
+en = "elementary substructure"
+unit = "12"
+
+[[term]]
+zh = "陪集"
+en = "coset"
+unit = "8"
+
+[[term]]
+zh = "右陪集"
+en = "right coset"
+unit = "8"
+
+[[term]]
+zh = "商群"
+en = "quotient group"
+unit = "8"
+
+[[term]]
+zh = "核"
+en = "kernel"
+unit = "8"
+check = false
+
+[[term]]
+zh = "直和"
+en = "direct sum"
+unit = "8"
+
+[[term]]
+zh = "换位子群"
+en = "commutator subgroup"
+unit = "8"
+
+[[term]]
+zh = "商环"
+en = "quotient ring"
+unit = "8"
+
+[[term]]
+zh = "实闭域"
+en = "real closed field"
+unit = "8"
+
+[[term]]
+zh = "Lebesgue 积分"
+en = "Lebesgue integral"
+unit = "26"
+
+[[term]]
+zh = "可积"
+en = "integrable"
+unit = "26"
+
+[[term]]
+zh = "直径"
+en = "diameter"
+unit = "22"
+
+[[term]]
+zh = "正交"
+en = "orthogonal"
+unit = "22"
+check = false
+
+[[term]]
+zh = "自动连续性"
+en = "automatic continuity"
+unit = "22"
+
+[[term]]
+zh = "κ 完备"
+en = "κ-complete"
+unit = "23"
+
+[[term]]
+zh = "可数完备"
+en = "countably complete"
+unit = "23"
+
+[[term]]
+zh = "临界点"
+en = "critical point"
+unit = "23"
+
+[[term]]
+zh = "相容性强度"
+en = "consistency strength"
+unit = "23"
+
+[[term]]
+zh = "可扩张基数"
+en = "extendible cardinal"
+unit = "23"
+
+[[term]]
+zh = "η 函数"
+en = "Dirichlet eta function"
+unit = "29"
+
+[[term]]
+zh = "全纯函数"
+en = "holomorphic function"
+unit = "29"
+
+[[term]]
+zh = "解析延拓"
+en = "analytic continuation"
+unit = "29"
+
+[[term]]
+zh = "调和数"
+en = "harmonic number"
+unit = "29"
+
+[[term]]
+zh = "Borel 着色"
+en = "Borel coloring"
+unit = "25"
+
+[[term]]
+zh = "ω 模型"
+en = "ω-model"
+unit = "28"
+
+[[term]]
+zh = "良基集"
+en = "well-founded set"
+unit = "15"
+
+[[term]]
+zh = "Mostowski 坍塌"
+en = "Mostowski collapse"
+unit = "15"
+
+[[term]]
+zh = "纯集合"
+en = "pure set"
+unit = "17"
+
+[[term]]
+zh = "第二 Fraenkel 模型"
+en = "second Fraenkel model"
+unit = "17"
+
+[[term]]
+zh = "可界句子"
+en = "boundable statement"
+unit = "17"
+
+[[term]]
+zh = "BHK 解释"
+en = "BHK interpretation"
+unit = "30"
+
+[[term]]
+zh = "直觉主义集合论"
+en = "intuitionistic set theory"
+unit = "30"
+
+[[term]]
+zh = "双重否定消去"
+en = "double negation elimination"
+unit = "30"
+
+[[term]]
+zh = "依赖积"
+en = "dependent product"
+unit = "31"
+
+[[term]]
+zh = "依赖和"
+en = "dependent sum"
+unit = "31"
+
+[[term]]
+zh = "相等类型"
+en = "identity type"
+unit = "31"
+
+[[term]]
+zh = "命题即类型"
+en = "propositions as types"
+unit = "31"
+
+[[term]]
+zh = "类型论选择公理"
+en = "type-theoretic axiom of choice"
+unit = "31"
+
+[[term]]
+zh = "外延选择公理"
+en = "extensional axiom of choice"
+unit = "31"
+
+[[term]]
+zh = "纯命题"
+en = "mere proposition"
+unit = "31"
+
+[[term]]
+zh = "h-集合"
+en = "h-set"
+unit = "31"
+
+[[term]]
+zh = "泛等公理"
+en = "univalence axiom"
+unit = "31"
+
+[[term]]
+zh = "函数外延性"
+en = "function extensionality"
+unit = "31"
+
+[[term]]
+zh = "命题外延性"
+en = "propositional extensionality"
+unit = "31"
+
+[[term]]
+zh = "反射原理"
+en = "reflection principle"
+unit = "16"
+
+[[term]]
+zh = "凝聚引理"
+en = "condensation lemma"
+unit = "16"
+
+[[term]]
+zh = "商空间"
+en = "quotient space"
+unit = "22"
+
+[[term]]
+zh = "单态射"
+en = "monomorphism"
+unit = "32"
+
+[[term]]
+zh = "函子"
+en = "functor"
+unit = "32"
+
+[[term]]
+zh = "自然同构"
+en = "natural isomorphism"
+unit = "32"
+
+[[term]]
+zh = "拟逆"
+en = "quasi-inverse"
+unit = "32"
+
+[[term]]
+zh = "完全函子"
+en = "full functor"
+unit = "32"
+
+[[term]]
+zh = "忠实函子"
+en = "faithful functor"
+unit = "32"
+
+[[term]]
+zh = "本质满"
+en = "essentially surjective"
+unit = "32"
+
+[[term]]
+zh = "小范畴"
+en = "small category"
+unit = "32"
+
+[[term]]
+zh = "终对象"
+en = "terminal object"
+unit = "32"
+
+[[term]]
+zh = "纤维积"
+en = "pullback"
+unit = "32"
+
+[[term]]
+zh = "子对象"
+en = "subobject"
+unit = "32"
+
+[[term]]
+zh = "子对象分类子"
+en = "subobject classifier"
+unit = "32"
+
+[[term]]
+zh = "指数对象"
+en = "exponential object"
+unit = "32"
+
+[[term]]
+zh = "内部语言"
+en = "internal language"
+unit = "32"
+
+[[term]]
+zh = "完全素滤子"
+en = "completely prime filter"
+unit = "33"
+
+[[term]]
+zh = "空间式"
+en = "spatial"
+unit = "33"
+
+[[term]]
+zh = "共尾子集"
+en = "cofinal subset"
+unit = "19"
+
+[[term]]
+zh = "弱不可达基数"
+en = "weakly inaccessible cardinal"
+unit = "19"
+
+[[term]]
+zh = "强紧基数"
+en = "strongly compact cardinal"
+unit = "19"
+
+[[term]]
+zh = "Lévy 坍塌"
+en = "Lévy collapse"
+unit = "19"
+
+[[term]]
+zh = "简单类型论"
+en = "simple theory of types"
+unit = "34"
+
+[[term]]
+zh = "分层概括模式"
+en = "stratified comprehension scheme"
+unit = "34"
+
+[[term]]
+zh = "全集"
+en = "universal set"
+unit = "34"
+
+[[term]]
+zh = "Specker 数"
+en = "Specker number"
+unit = "34"
+
+[[term]]
+zh = "正公式"
+en = "positive formula"
+unit = "34"
+
+[[term]]
+zh = "广义正公式"
+en = "generalized positive formula"
+unit = "34"
+
+[[term]]
+zh = "正则开集"
+en = "regular open set"
+unit = "33"
+
+[[term]]
+zh = "特征标"
+en = "character"
+unit = "33"
+
+[[term]]
+zh = "经验法则"
+en = "rule of thumb"
+unit = "36"
+
+[[term]]
+zh = "极大化法则"
+en = "maximize"
+unit = "36"
+
+[[term]]
+zh = "单一宇宙观"
+en = "universe view"
+unit = "37"
+
+[[term]]
+zh = "脱殊多宇宙"
+en = "generic multiverse"
+unit = "37"
+
+[[term]]
+zh = "形式主义"
+en = "formalism"
+unit = "37"
+
+[[term]]
+zh = "酉算子"
+en = "unitary operator"
+unit = "40"
+
+[[term]]
+zh = "规范正交基"
+en = "orthonormal basis"
+unit = "40"
+
+[[term]]
+zh = "对称算子"
+en = "symmetric operator"
+unit = "40"
+
+[[term]]
+zh = "自伴算子"
+en = "self-adjoint operator"
+unit = "40"
+
+[[term]]
+zh = "张量积"
+en = "tensor product"
+unit = "40"
+
+[[term]]
+zh = "酉等价"
+en = "unitarily equivalent"
+unit = "40"
+
+[[term]]
+zh = "自旋 1/2 函数"
+en = "spin-1/2 function"
+unit = "40"
+
+[[term]]
+zh = "扇区"
+en = "sector"
+unit = "40"
+
+[[term]]
+zh = "部分可计算函数"
+en = "partial computable function"
+unit = "43"
+
+[[term]]
+zh = "偏好"
+en = "preference"
+unit = "42"
+
+[[term]]
+zh = "偏好组合"
+en = "preference profile"
+unit = "42"
+
+[[term]]
+zh = "无关选项独立性"
+en = "independence of irrelevant alternatives"
+unit = "42"
+
+[[term]]
+zh = "效用流"
+en = "utility stream"
+unit = "42"
+
+[[term]]
+zh = "社会福利序"
+en = "social welfare order"
+unit = "42"
+
+[[term]]
+zh = "有限置换"
+en = "finite permutation"
+unit = "42"
+
+[[term]]
+zh = "Ramsey 性质"
+en = "Ramsey property"
+unit = "42"
+
+[[term]]
+zh = "超额需求"
+en = "excess demand"
+unit = "42"
+
+[[term]]
+zh = "Walras 法则"
+en = "Walras's law"
+unit = "42"
+
+[[term]]
+zh = "Brouwer 不动点定理"
+en = "Brouwer fixed point theorem"
+unit = "42"
+
+[[term]]
+zh = "最小不动点"
+en = "least fixed point"
+unit = "43"
+
+[[term]]
+zh = "学习规则"
+en = "learning rule"
+unit = "44"
+
+[[term]]
+zh = "打散"
+en = "shatter"
+unit = "44"
+
+[[term]]
+zh = "VC 维"
+en = "VC dimension"
+unit = "44"
+
+[[term]]
+zh = "相符的学习规则"
+en = "consistent learning rule"
+unit = "44"
+
+[[term]]
+zh = "普遍可分"
+en = "universally separable"
+unit = "44"
+
+[[term]]
+zh = "一致收敛性"
+en = "uniform convergence property"
+unit = "44"
+
+[[term]]
+zh = "EMX 问题"
+en = "EMX problem"
+unit = "44"
+
+[[term]]
+zh = "单调压缩方案"
+en = "monotone compression scheme"
+unit = "44"
+
+[[term]]
+zh = "形式化数学库"
+en = "formal mathematical library"
+unit = "44"
+
+[[term]]
+zh = "人类反馈强化学习"
+en = "reinforcement learning from human feedback"
+unit = "44"
+
+[[term]]
+zh = "临界公式"
+en = "critical formula"
+unit = "45"
+
+[[term]]
+zh = "ε 外延公理"
+en = "axiom of epsilon-extensionality"
+unit = "45"
+
+[[term]]
+zh = "外延选择函数"
+en = "extensional choice function"
+unit = "45"
+
+[[term]]
+zh = "ε 结构"
+en = "epsilon structure"
+unit = "45"
+
+[[term]]
+zh = "辖域岛"
+en = "scope island"
+unit = "45"
+
+[[term]]
+zh = "存在封闭"
+en = "existential closure"
+unit = "45"
+
+[[term]]
+zh = "广义量词"
+en = "generalized quantifier"
+unit = "45"
+
+[[term]]
+zh = "重言式"
+en = "tautology"
+unit = "45"
+
+[[term]]
+zh = "本体论承诺"
+en = "ontological commitment"
+unit = "46"
+
+[[term]]
+zh = "自然主义"
+en = "naturalism"
+unit = "46"
+
+[[term]]
+zh = "确证整体论"
+en = "confirmational holism"
+unit = "46"
+
+[[term]]
+zh = "唯名论"
+en = "nominalism"
+unit = "46"
+
+[[term]]
+zh = "Peano 算术"
+en = "Peano arithmetic"
+unit = "43"

@@ -1,0 +1,58 @@
+\input{preamble.tex}
+% Finite character of "is a chain", on the divisors of 12 under divisibility.
+% Left: B = {2,3,4} is not a chain, because the two-element subsets {2,3}
+% and {3,4} are not chains. Right: every finite subset of B' = {1,2,4} is a
+% chain, so B' is a chain.
+\begin{document}
+\begin{tikzpicture}[
+  el/.style={circle, draw=acink, fill=white, inner sep=0pt, minimum size=18pt},
+  inB/.style={fill=acgraysoft, line width=1.5pt},
+  edge/.style={draw=acink},
+  incomp/.style={draw=acink, densely dotted, line width=0.9pt},
+]
+  % ---------- left: B = {2,3,4} ----------
+  \begin{scope}
+    \node[el]      (a1)  at (0,0)      {$1$};
+    \node[el, inB] (a2)  at (-1.2,1.4) {$2$};
+    \node[el, inB] (a3)  at (1.2,1.4)  {$3$};
+    \node[el, inB] (a4)  at (-2.4,2.8) {$4$};
+    \node[el]      (a6)  at (0,2.8)    {$6$};
+    \node[el]      (a12) at (-1.2,4.2) {$12$};
+    \begin{scope}[on background layer]
+      \draw[edge] (a1) -- (a2);
+      \draw[edge] (a1) -- (a3);
+      \draw[edge, line width=1.5pt] (a2) -- (a4);
+      \draw[edge] (a2) -- (a6);
+      \draw[edge] (a3) -- (a6);
+      \draw[edge] (a4) -- (a12);
+      \draw[edge] (a6) -- (a12);
+      \draw[incomp] (a2) -- (a3);
+      \draw[incomp] (a3) -- (a4);
+    \end{scope}
+    \node[anchor=south] at (-0.6,5.0) {$B=\{2,3,4\}$};
+    \node[note, align=center, anchor=north] at (-0.6,-0.6)
+      {点线：$2,3$ 不可比，$3,4$ 不可比\\有一个二元子集不是链，\\$B$ 不是链};
+  \end{scope}
+  % ---------- right: B' = {1,2,4} ----------
+  \begin{scope}[xshift=6.2cm]
+    \node[el, inB] (b1)  at (0,0)      {$1$};
+    \node[el, inB] (b2)  at (-1.2,1.4) {$2$};
+    \node[el]      (b3)  at (1.2,1.4)  {$3$};
+    \node[el, inB] (b4)  at (-2.4,2.8) {$4$};
+    \node[el]      (b6)  at (0,2.8)    {$6$};
+    \node[el]      (b12) at (-1.2,4.2) {$12$};
+    \begin{scope}[on background layer]
+      \draw[edge, line width=1.5pt] (b1) -- (b2);
+      \draw[edge] (b1) -- (b3);
+      \draw[edge, line width=1.5pt] (b2) -- (b4);
+      \draw[edge] (b2) -- (b6);
+      \draw[edge] (b3) -- (b6);
+      \draw[edge] (b4) -- (b12);
+      \draw[edge] (b6) -- (b12);
+    \end{scope}
+    \node[anchor=south] at (-0.6,5.0) {$B'=\{1,2,4\}$};
+    \node[note, align=center, anchor=north] at (-0.6,-0.6)
+      {每个有限子集都是链，\\$B'$ 是链};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

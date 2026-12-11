@@ -1,0 +1,43 @@
+% Representations of fractions and the function read off from a proof.
+% Left: two gray boxes, the representations (1,2), (2,4), (3,6) of 1/2 and
+% (1,3), (2,6) of 1/3. Right: the integers 1, 2, 3. Teal arrows: the function
+% (a,b) |-> |a| obtained from the proof in example 31.5, a rule, so teal and
+% solid. Representations in the same box go to different integers.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  rep/.style={inner sep=2pt, font=\small},
+  mv/.style={->, rule, line width=0.8pt, shorten >=3pt, shorten <=1pt},
+  lab/.style={inner sep=2pt},
+]
+  % ---------- left: the two classes ----------
+  \node[rep] (r12) at (0,3.0) {$(1,2)$};
+  \node[rep] (r24) at (0,2.3) {$(2,4)$};
+  \node[rep] (r36) at (0,1.6) {$(3,6)$};
+  \node[rep] (r13) at (0,0.3) {$(1,3)$};
+  \node[rep] (r26) at (0,-0.4) {$(2,6)$};
+  \begin{scope}[on background layer]
+    \node[graybox, fit=(r12)(r36), inner xsep=10pt, inner ysep=6pt] (c1) {};
+    \node[graybox, fit=(r13)(r26), inner xsep=10pt, inner ysep=6pt] (c2) {};
+  \end{scope}
+  \node[lab, anchor=east] at (c1.west) {$\tfrac12$ 的表示};
+  \node[lab, anchor=east] at (c2.west) {$\tfrac13$ 的表示};
+
+  % ---------- right: the integers ----------
+  \node[pt] (z1) at (5.0,2.6) {};
+  \node[pt] (z2) at (5.0,1.3) {};
+  \node[pt] (z3) at (5.0,0.0) {};
+  \node[lab, right=3pt] at (z1) {$1$};
+  \node[lab, right=3pt] at (z2) {$2$};
+  \node[lab, right=3pt] at (z3) {$3$};
+  \node[lab] at (5.15,3.55) {整数};
+
+  % ---------- the function (a,b) |-> |a| ----------
+  \draw[mv] (r12.east) -- (z1);
+  \draw[mv] (r24.east) -- (z2);
+  \draw[mv] (r36.east) -- (z3);
+  \draw[mv] (r13.east) to[out=10, in=200] (z1);
+  \draw[mv] (r26.east) to[out=10, in=210] (z2);
+  \node[tealtext, lab] at (2.5,3.55) {$f(a,b)=|a|$};
+\end{tikzpicture}
+\end{document}

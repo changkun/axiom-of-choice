@@ -1,0 +1,36 @@
+% Figure 38.2. Galileo's squares. Top row: the natural numbers 0..5. Bottom:
+% a number line from 0 to 25, the squares as teal dots, the other numbers as
+% small gray dots. Teal solid lines join n to n^2: the correspondence is given
+% by a formula. The squares thin out along the bottom row.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  num/.style={font=\footnotesize},
+  small/.style={circle, fill=acmute, draw=acmute, inner sep=0.8pt},
+]
+  \def\u{0.5}    % unit on the number line
+  \def\top{2.2}  % height of the top row
+  % number line 0..25
+  \draw[acmute, line width=0.5pt] (-0.2,0) -- ({25*\u+0.3},0);
+  \foreach \k in {0,...,25} {
+    \node[small] at ({\k*\u},0) {};
+  }
+
+  % top row: natural numbers 0..5, evenly spaced over the line
+  \foreach \n in {0,...,5} {
+    \pgfmathsetmacro{\xt}{\n*2.5}
+    \pgfmathsetmacro{\xb}{\n*\n*\u}
+    \draw[rule, line width=0.8pt] (\xt,\top-0.18) -- (\xb,0.12);
+    \node[rulept] at (\xb,0) {};
+    \node[num, fill=white, inner sep=1.5pt] at (\xt,\top) {$\n$};
+  }
+  % labels of the squares just above the line
+  \foreach \q in {0,1,4,9,16,25}
+    \node[num, text=acteal] at ({\q*\u},-0.32) {$\q$};
+  \node[num, anchor=east] at (-0.45,\top) {自然数};
+  \node[num, anchor=east, align=right] at (-0.45,0) {0 到 25\\的数};
+  \node[note, anchor=west] at ({25*\u+0.5},\top) {$n\mapsto n^2$};
+  \node[note, anchor=north west, align=left] at ({25*\u+0.5},-0.05)
+    {平方数越来越稀疏：\\$0$ 到 $25$ 中只有 $6$ 个};
+\end{tikzpicture}
+\end{document}

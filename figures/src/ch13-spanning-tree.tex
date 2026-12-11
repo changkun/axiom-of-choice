@@ -1,0 +1,53 @@
+% Figure for chapter 13: the converse of theorem 13.11. I = {1, 2, 3},
+% A_1 = {a, b}, A_2 = {b, c}, A_3 = {c, d}. The vertex r is adjacent to every
+% element of A; the vertex i is adjacent to the elements of A_i. Heavy ink: a
+% spanning tree T, given by the hypothesis (one instance, no rule needed).
+% Thin gray: the other edges of the graph. Teal: the first step of the unique
+% path in T from i to r; its end is f(i), determined by T.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  lab/.style={inner sep=2pt},
+  other/.style={draw=acmute, line width=0.5pt},
+  tree/.style={draw=acink, line width=1.5pt},
+  first/.style={rule, line width=1.6pt, ->, >={Stealth[length=6pt, width=5pt]}},
+]
+  \coordinate (r) at (3.0, 0);
+  \foreach \v/\x in {a/0.9, b/2.3, c/3.7, d/5.1} \coordinate (\v) at (\x, -1.45);
+  \foreach \v/\x in {1/1.6, 2/3.0, 3/4.4} \coordinate (i\v) at (\x, -2.9);
+  % the other edges of the graph
+  \draw[other] (r) -- (c);
+  \draw[other] (i1) -- (b);
+  \draw[other] (i3) -- (d);
+  % the spanning tree
+  \draw[tree] (a) -- (r) -- (b);
+  \draw[tree] (r) -- (d);
+  \draw[tree] (i2) -- (c);
+  % first steps of the paths to r
+  \draw[first, shorten >=3pt] (i1) -- (a);
+  \draw[first, shorten >=3pt] (i2) -- (b);
+  \draw[first, shorten >=3pt] (i3) -- (c);
+  % vertices
+  \node[pt] at (r) {};
+  \node[pt] at (d) {};
+  \foreach \v in {a, b, c} \node[rulept] at (\v) {};
+  \foreach \v in {1, 2, 3} \node[pt] at (i\v) {};
+  \node[lab, above=3pt] at (r) {$r$};
+  \node[lab, left=3pt] at (a) {$a$};
+  \node[lab, above left=0pt and 2pt] at (b) {$b$};
+  \node[lab, above right=0pt and 2pt] at (c) {$c$};
+  \node[lab, right=3pt] at (d) {$d$};
+  \foreach \v in {1, 2, 3} \node[lab, below=2pt] at (i\v) {$\v$};
+  % notes
+  \node[anchor=west, note] at (6.0, -1.45) {$A$ 的元素};
+  \node[anchor=west, note] at (6.0, -2.9) {$I$ 的元素};
+  \node[anchor=north, tealtext, font=\small] at (3.0, -3.55) {$f(1)=a,\quad f(2)=b,\quad f(3)=c$};
+  % legend
+  \draw[tree] (0.0, -4.45) -- (0.5, -4.45);
+  \node[anchor=west, font=\footnotesize] at (0.55, -4.45) {生成树的边};
+  \draw[other] (2.75, -4.45) -- (3.25, -4.45);
+  \node[anchor=west, font=\footnotesize, text=acmute] at (3.3, -4.45) {其余的边};
+  \draw[first] (0.0, -5.0) -- (0.5, -5.0);
+  \node[anchor=west, font=\footnotesize, tealtext] at (0.55, -5.0) {从 $i$ 到 $r$ 的路的第一步};
+\end{tikzpicture}
+\end{document}

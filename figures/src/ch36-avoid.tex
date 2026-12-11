@@ -1,0 +1,35 @@
+% Three questions asked two ways (Section 36.7). Left: the question about
+% arbitrary objects, whose answer depends on the axiom of choice (vermilion,
+% dashed). Right: the question with an added hypothesis, provable in ZF (teal,
+% solid). The arrow carries the added hypothesis: bounded, countable, separable.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  q/.style={align=center, minimum width=5.2cm, minimum height=1.25cm, inner sep=4pt},
+]
+  \def\dy{1.75}
+  % column heads
+  \node[font=\small\bfseries] at (-3.6,0.95) {对任意对象的问法};
+  \node[font=\small\bfseries] at (3.6,0.95) {加上条件的问法};
+  % row 1: additive functions
+  \node[redbox, q, text=acink] (l1) at (-3.6,0)
+    {每个可加函数都形如 $cx$ 吗？\\{\footnotesize 选择公理下不是；有的模型中是}};
+  \node[tealbox, q, text=acink] (r1) at (3.6,0)
+    {在某个区间上有上界的\\可加函数都形如 $cx$\\{\footnotesize ZF，命题 8.4}};
+  % row 2: maximal ideals
+  \node[redbox, q, text=acink] (l2) at (-3.6,-\dy)
+    {每个含单位元、$1\neq0$ 的\\交换环都有极大理想\\{\footnotesize 与选择公理等价，定理 6.9}};
+  \node[tealbox, q, text=acink] (r2) at (3.6,-\dy)
+    {可数的含单位元、$1\neq0$ 的\\交换环都有极大理想\\{\footnotesize ZF，定理 8.18}};
+  % row 3: Hahn--Banach
+  \node[redbox, q, text=acink] (l3) at (-3.6,-2*\dy)
+    {子空间上的泛函能保范扩张\\{\footnotesize 超滤子引理够用，依赖选择不够}};
+  \node[tealbox, q, text=acink] (r3) at (3.6,-2*\dy)
+    {可分赋范空间中，子空间上的\\泛函能保范扩张\\{\footnotesize ZF，命题 9.2}};
+  % arrows with the added hypothesis
+  \foreach \i/\lab in {1/有界, 2/可数, 3/可分} {
+    \draw[->, line width=1pt, acink] (l\i.east) -- (r\i.west)
+      node[midway, above, font=\footnotesize] {加上\lab};
+  }
+\end{tikzpicture}
+\end{document}

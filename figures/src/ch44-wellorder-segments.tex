@@ -1,0 +1,39 @@
+% Figure 44.2: the class of Proposition 44.2. Top: the interval [0,1] in its
+% usual order with five sample points. Bottom: a schematic of a well-ordering
+% in which every element has countably many predecessors (vermilion dashed:
+% it is not given by a formula). The same five points in that order; z is the
+% first point after all of them. The part before z contains every sample point
+% and is countable (outer measure 0); the rest from z on has outer measure 1.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[x=11cm, y=1cm]
+  % usual order
+  \draw[acink] (0,2.6) -- (1,2.6);
+  \foreach \x/\l in {0/0, 1/1} {
+    \draw[acink] (\x,2.48) -- (\x,2.72);
+    \node[anchor=south, font=\footnotesize] at (\x,2.75) {$\l$};
+  }
+  \node[anchor=west, font=\small] at (1.03,2.6) {通常的次序};
+  % well-order (schematic)
+  \draw[pick, ->, line width=0.9pt] (0,0) -- (1,0);
+  \node[anchor=west, redtext, font=\small, align=left] at (1.03,0) {良序 $\prec$\\（示意）};
+  % sample points: usual position / position in the well-order
+  \foreach \u/\w/\i in {0.15/0.24/1, 0.82/0.40/2, 0.40/0.08/3, 0.63/0.55/4, 0.27/0.32/5} {
+    \draw[acmute, densely dotted, line width=0.5pt] (\u,2.6) -- (\w,0);
+    \node[pt] at (\u,2.6) {};
+    \node[anchor=south, font=\footnotesize] at (\u,2.68) {$x_{\i}$};
+    \node[pt] at (\w,0) {};
+    \node[anchor=north, font=\footnotesize] at (\w,-0.08) {$x_{\i}$};
+  }
+  % z: the first point after all sample points
+  \node[rulept] (z) at (0.62,0) {};
+  \node[anchor=north, tealtext, font=\footnotesize] at (0.62,-0.08) {$z$};
+  % the two parts
+  \draw[decorate, decoration={brace, amplitude=6pt, mirror}, rule, line width=0.8pt]
+    (0,-0.55) -- (0.605,-0.55)
+    node[midway, below=7pt, tealtext, font=\footnotesize, align=center] {$z$ 前面的部分 $I_z$：包含全部样本点\\可数，外测度 $0$};
+  \draw[decorate, decoration={brace, amplitude=6pt, mirror}, mute, line width=0.8pt]
+    (0.62,-0.55) -- (1,-0.55)
+    node[midway, below=7pt, text=acmute, font=\footnotesize, align=center] {从 $z$ 起的其余部分\\外测度 $1$};
+\end{tikzpicture}
+\end{document}

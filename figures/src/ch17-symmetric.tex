@@ -1,0 +1,57 @@
+% Figure for chapter 17: permutations of atoms and symmetric sets.
+% Top row: the atoms a_0, a_1, ...; E = {a_0, a_1} in a teal frame; arcs show a
+% permutation pi that swaps a_2 <-> a_3 and a_4 <-> a_7 and fixes the rest.
+% Middle row: S = A minus a_0 (teal): pi S = S, as for every permutation fixing a_0.
+% Bottom row: T = the atoms with even index (gray): pi moves a_2 to a_3, so
+% pi T != T; T has no finite support. No vermilion: nothing is chosen here.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  slot/.style={circle, fill=acgraysoft, draw=acmute, line width=0.4pt, inner sep=1.5pt},
+  grayin/.style={circle, fill=acmute, draw=acmute, inner sep=1.9pt},
+  lab/.style={anchor=east, inner sep=1pt},
+  idx/.style={font=\footnotesize},
+]
+  \def\dx{0.95}
+  \def\ya{0}      % atoms
+  \def\yb{-1.45}  % S
+  \def\yc{-2.75}  % T
+
+  % --- row 1: the atoms and the permutation pi
+  \foreach \n in {0,...,9}
+    \node[pt] (a\n) at (\n*\dx, \ya) {};
+  \foreach \n in {0,...,9}
+    \node[idx] at (\n*\dx, \ya-0.38) {$a_{\n}$};
+  \node at (10*\dx, \ya) {$\cdots$};
+  \node[lab] at (-0.55, \ya) {原子};
+
+  % E = {a_0, a_1}
+  \draw[rule, rounded corners=5pt] (-0.32, \ya-0.66) rectangle (1*\dx+0.32, \ya+0.3);
+  \node[tealtext, font=\footnotesize] at (0.5*\dx, \ya-0.9) {$E$};
+
+  % pi: swaps a_2, a_3 and a_4, a_7
+  \draw[<->] (2*\dx, \ya+0.18) to[out=70, in=110] (3*\dx, \ya+0.18);
+  \draw[<->] (4*\dx, \ya+0.18) to[out=60, in=120] (7*\dx, \ya+0.18);
+  \node at (5.5*\dx, \ya+1.12) {$\pi$};
+  \node[note, anchor=west] at (7.6*\dx, \ya+0.75) {$\pi$ 不动 $E$ 中的原子};
+
+  % --- row 2: S = A \ {a_0}
+  \node[slot] at (0, \yb) {};
+  \draw[rule, line width=1.2pt] (1*\dx, \yb) -- (9*\dx, \yb);
+  \foreach \n in {1,...,9}
+    \node[rulept] at (\n*\dx, \yb) {};
+  \node[tealtext] at (10*\dx, \yb) {$\cdots$};
+  \node[lab] at (-0.55, \yb) {$S$};
+  \node[tealtext, font=\footnotesize, anchor=west] at (1*\dx-0.1, \yb-0.42) {$a_0$ 以外的全体原子，$\pi S=S$};
+
+  % --- row 3: T = atoms with even index
+  \foreach \n in {1,3,5,7,9}
+    \node[slot] at (\n*\dx, \yc) {};
+  \foreach \n in {0,2,4,6,8}
+    \node[grayin] (t\n) at (\n*\dx, \yc) {};
+  \node[text=acmute] at (10*\dx, \yc) {$\cdots$};
+  \node[lab] at (-0.55, \yc) {$T$};
+  \draw[mute, ->] (2*\dx+0.12, \yc+0.12) to[out=50, in=130] (3*\dx-0.12, \yc+0.12);
+  \node[text=acmute, font=\footnotesize, anchor=west] at (1*\dx-0.1, \yc-0.42) {下标为偶数的原子；$\pi$ 把 $a_2$ 换成 $a_3$，$\pi T\neq T$};
+\end{tikzpicture}
+\end{document}

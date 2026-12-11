@@ -1,0 +1,45 @@
+% Example 21.1. The square stands for R x R; the bijection h sends it onto R.
+% The gray points form S, the countably many points that h sends to rationals;
+% the gray ticks under the square are their first coordinates. The open ring
+% x0 is one point taken off these ticks (existential instantiation, no choice).
+% The vertical line through x0 is determined by x0 (teal) and misses S, so h
+% sends it injectively into the irrationals.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  spt/.style={circle, fill=acmute, draw=acmute, inner sep=1.3pt},
+  lab/.style={inner sep=2pt},
+]
+  \def\s{3.8}
+  % ---------- the square R x R ----------
+  \draw[setbox, rounded corners=0pt] (0,0) rectangle (\s,\s);
+  \node[lab, anchor=south west] at (0,\s) {$\mathbb{R}\times\mathbb{R}$};
+  % the points of S and their first coordinates
+  \foreach \x/\y in {0.35/2.9, 0.8/0.6, 1.25/3.35, 1.55/1.7, 2.45/2.6, 2.75/0.95, 3.15/3.1, 3.45/1.5} {
+    \node[spt] at (\x,\y) {};
+    \draw[mute, densely dotted] (\x,\y-0.12) -- (\x,-0.45);
+    \draw[mute, line width=1pt] (\x,-0.38) -- (\x,-0.62);
+  }
+  \node[lab, text=acmute, anchor=north west] at (0.05,\s-0.05) {$S$};
+  % the axis of first coordinates
+  \draw[mute] (-0.1,-0.5) -- (\s+0.1,-0.5);
+  \node[lab, text=acmute, anchor=west] at (\s+0.15,-0.5) {$\pi[S]$ 可数};
+  % the chosen point x0 and the vertical line through it
+  \def\xo{2.05}
+  \draw[rule, line width=1.4pt] (\xo,0) -- (\xo,\s);
+  \node[instpt] at (\xo,-0.5) {};
+  \node[lab, anchor=north] at (\xo,-0.68) {$x_0$};
+  \node[lab, tealtext, anchor=south] at (\xo,\s) {$\{x_0\}\times\mathbb{R}$};
+  % ---------- the image ----------
+  \begin{scope}[xshift=6.6cm, yshift=1.9cm]
+    \draw[setbox] (0,0) ellipse (1.25cm and 1.75cm);
+    \node[lab, anchor=south] at (0,1.75) {$\mathbb{R}$};
+    \draw[graybox] (0,0.95) ellipse (0.75cm and 0.42cm);
+    \node[lab, text=acmute] at (0,0.95) {$\mathbb{Q}$};
+    \node[lab] at (0.1,-0.45) {无理数};
+  \end{scope}
+  \draw[mute, ->] (3.6,3.25) to[bend left=12] node[lab, above] {$h$} (5.92,2.95);
+  \draw[rule, ->] (\xo+0.08,0.32) -- (5.6,1.0);
+  \node[lab, tealtext, anchor=north] at (4.6,0.74) {$g$};
+\end{tikzpicture}
+\end{document}

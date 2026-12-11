@@ -1,0 +1,197 @@
+# The parts one to nine as boxes; part zero is left out, since every part
+# looks things up there. An arrow from part A to part B: at least a third of
+# the chapters of B must read some chapter of A first; heavy when at least
+# half of them must. A chapter must read an earlier one first when it cites
+# it at least five times outside its 历史注记 and 文献注记, and in five
+# further cases where a main construction rests on the earlier chapter
+# (定理 1.4 in chapters 10 and 11; the ordinals of chapter 5 and 定理 6.1,
+# 引理 6.1 in chapter 10; 定理 6.1 and 引理 6.1 in chapter 14). Chapter 28
+# cites chapter 7 mostly in lists of chapters and only looks it up. The
+# rows are fixed by hand so that arrowheads stay apart. Strings holding TeX
+# are literal strings ('...').
+kind = "relgraph"
+
+[graph]
+nodesep = 0.4
+ranksep = 0.6
+legend = true
+
+[legend]
+main = '后一部分至少半数的章要先读前一部分'
+full = '后一部分至少三分之一的章要先读前一部分'
+
+[[node]]
+id = "P1"
+label = '第一部分\\陈述与历史\\{\footnotesize 第 1 至 4 章}'
+rank = 0
+
+[[node]]
+id = "P7"
+label = '第七部分\\其他基础理论\\{\footnotesize 第 30 至 34 章}'
+rank = 1
+
+[[node]]
+id = "P2"
+label = '第二部分\\等价命题与弱原理\\{\footnotesize 第 5 至 7 章}'
+rank = 1
+
+[[node]]
+id = "P3"
+label = '第三部分\\选择公理的推论\\{\footnotesize 第 8 至 14 章}'
+rank = 2
+
+[[node]]
+id = "P4"
+label = '第四部分\\相容性与独立性\\{\footnotesize 第 15 至 19 章}'
+rank = 2
+
+[[node]]
+id = "P6"
+label = '第六部分\\绝对性与保守性\\{\footnotesize 第 27 至 29 章}'
+rank = 3
+
+[[node]]
+id = "P5"
+label = '第五部分\\不含选择公理\\{\footnotesize 第 20 至 26 章}'
+rank = 3
+
+[[node]]
+id = "P8"
+label = '第八部分\\数学哲学问题\\{\footnotesize 第 35 至 39 章}'
+rank = 4
+
+[[node]]
+id = "P9"
+label = '第九部分\\与其他学科的联系\\{\footnotesize 第 40 至 46 章}'
+rank = 5
+
+[[edge]]
+from = "P1"
+to = "P2"
+proof = "full"
+main = true
+
+[[edge]]
+from = "P1"
+to = "P3"
+proof = "full"
+main = true
+
+[[edge]]
+from = "P1"
+to = "P6"
+proof = "full"
+
+[[edge]]
+from = "P1"
+to = "P7"
+proof = "full"
+
+[[edge]]
+from = "P1"
+to = "P8"
+proof = "full"
+
+[[edge]]
+from = "P2"
+to = "P3"
+proof = "full"
+main = true
+
+[[edge]]
+from = "P2"
+to = "P4"
+proof = "full"
+main = true
+
+[[edge]]
+from = "P2"
+to = "P5"
+proof = "full"
+
+[[edge]]
+from = "P2"
+to = "P6"
+proof = "full"
+
+[[edge]]
+from = "P2"
+to = "P7"
+proof = "full"
+main = true
+
+[[edge]]
+from = "P2"
+to = "P8"
+proof = "full"
+main = true
+
+[[edge]]
+from = "P3"
+to = "P5"
+proof = "full"
+main = true
+
+[[edge]]
+from = "P3"
+to = "P6"
+proof = "full"
+
+[[edge]]
+from = "P3"
+to = "P8"
+proof = "full"
+main = true
+
+[[edge]]
+from = "P3"
+to = "P9"
+proof = "full"
+
+[[edge]]
+from = "P4"
+to = "P5"
+proof = "full"
+
+[[edge]]
+from = "P4"
+to = "P6"
+proof = "full"
+
+[[edge]]
+from = "P4"
+to = "P8"
+proof = "full"
+main = true
+
+[[edge]]
+from = "P4"
+to = "P9"
+proof = "full"
+
+[[edge]]
+from = "P5"
+to = "P8"
+proof = "full"
+main = true
+
+[[edge]]
+from = "P5"
+to = "P9"
+proof = "full"
+
+[[edge]]
+from = "P6"
+to = "P8"
+proof = "full"
+
+[[edge]]
+from = "P6"
+to = "P9"
+proof = "full"
+main = true
+
+[[edge]]
+from = "P7"
+to = "P9"
+proof = "full"

@@ -1,0 +1,54 @@
+% The tree of Example 43.4, Y(alpha) = alpha(0). Vertices are finite
+% sequences of natural numbers, the root is the empty sequence, a child appends
+% one number. A sequence of length l starting with a stops (Y(s^) < |s|) iff
+% a < l. The first stopped vertices (the bar) are teal boxes, determined by Y,
+% a rule; nothing is drawn below them. Sequences starting with a stop at
+% length a + 1, so the bar has no bounded depth.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  v/.style={font=\footnotesize, inner sep=2pt},
+  b/.style={font=\footnotesize, inner sep=2.5pt, draw=acteal, fill=actealsoft, rounded corners=2pt, text=acink},
+  e/.style={draw=acink, line width=0.5pt},
+]
+  \def\dy{1.25}
+  \node[v] (r) at (0,0) {$\langle\rangle$};
+  % level 1
+  \node[b] (a0) at (-5.2,-\dy) {$\langle0\rangle$};
+  \node[v] (a1) at (-3.0,-\dy) {$\langle1\rangle$};
+  \node[v] (a2) at (0.4,-\dy) {$\langle2\rangle$};
+  \node[v] (a3) at (4.0,-\dy) {$\langle3\rangle$};
+  \node[v] (a4) at (6.3,-\dy) {$\cdots$};
+  \foreach \n in {a0,a1,a2,a3} \draw[e] (r) -- (\n);
+  \draw[e, dotted] (r) -- (a4);
+  % under <1>: every child stops
+  \node[b] (b10) at (-4.0,-2*\dy) {$\langle1,0\rangle$};
+  \node[b] (b11) at (-2.75,-2*\dy) {$\langle1,1\rangle$};
+  \node[v] (b1x) at (-1.85,-2*\dy) {$\cdots$};
+  \draw[e] (a1) -- (b10); \draw[e] (a1) -- (b11); \draw[e, dotted] (a1) -- (b1x);
+  % under <2>: children do not stop, grandchildren stop
+  \node[v] (b20) at (-0.6,-2*\dy) {$\langle2,0\rangle$};
+  \node[v] (b21) at (1.35,-2*\dy) {$\langle2,1\rangle$};
+  \node[v] (b2x) at (2.3,-2*\dy) {$\cdots$};
+  \draw[e] (a2) -- (b20); \draw[e] (a2) -- (b21); \draw[e, dotted] (a2) -- (b2x);
+  \node[b] (c200) at (-1.35,-3*\dy) {$\langle2,0,0\rangle$};
+  \node[v] (c20x) at (-0.2,-3*\dy) {$\cdots$};
+  \draw[e] (b20) -- (c200); \draw[e, dotted] (b20) -- (c20x);
+  \node[b] (c210) at (0.95,-3*\dy) {$\langle2,1,0\rangle$};
+  \node[v] (c21x) at (2.05,-3*\dy) {$\cdots$};
+  \draw[e] (b21) -- (c210); \draw[e, dotted] (b21) -- (c21x);
+  % under <3>: one path down to length 4
+  \node[v] (b30) at (3.6,-2*\dy) {$\langle3,0\rangle$};
+  \node[v] (b3x) at (4.7,-2*\dy) {$\cdots$};
+  \draw[e] (a3) -- (b30); \draw[e, dotted] (a3) -- (b3x);
+  \node[v] (c300) at (3.6,-3*\dy) {$\langle3,0,0\rangle$};
+  \node[v] (c30x) at (4.85,-3*\dy) {$\cdots$};
+  \draw[e] (b30) -- (c300); \draw[e, dotted] (b30) -- (c30x);
+  \node[b] (d3000) at (3.6,-4*\dy) {$\langle3,0,0,0\rangle$};
+  \node[v] (d300x) at (5.0,-4*\dy) {$\cdots$};
+  \draw[e] (c300) -- (d3000); \draw[e, dotted] (c300) -- (d300x);
+  % depth labels
+  \foreach \l in {0,1,2,3,4}
+    \node[note, anchor=east] at (-6.3,-\l*\dy) {长度 \l};
+\end{tikzpicture}
+\end{document}

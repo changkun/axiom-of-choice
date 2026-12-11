@@ -1,0 +1,30 @@
+% Example 42.1: three voters, three alternatives, pairwise majority cycles.
+% Left: one column per voter, ranking from top to bottom.
+% Right: the three majority verdicts as arrows a -> b -> c -> a, each 2:1.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  head/.style={font=\small, text=acmute},
+  alt/.style={font=\normalsize},
+  opt/.style={circle, draw=acink, minimum size=0.75cm, font=\normalsize},
+]
+  \def\dx{1.4}
+  % columns
+  \foreach \i/\r in {1/{a,b,c},2/{b,c,a},3/{c,a,b}} {
+    \node[head] at (\i*\dx, 0.75) {选民 \i};
+    \foreach \x [count=\k] in \r
+      \node[alt] at (\i*\dx, -\k*0.7+0.7) {$\x$};
+  }
+  \draw[acmute, ->] (0.35, 0.25) -- (0.35, -1.65) node[midway, left, note, align=right] {从优\\到劣};
+  % the cycle
+  \begin{scope}[xshift=6.6cm, yshift=-0.55cm]
+    \node[opt] (a) at (90:1.25) {$a$};
+    \node[opt] (b) at (-30:1.25) {$b$};
+    \node[opt] (c) at (210:1.25) {$c$};
+    \draw[->, line width=0.9pt] (a) -- node[right=2pt, note] {$2:1$} (b);
+    \draw[->, line width=0.9pt] (b) -- node[below=2pt, note] {$2:1$} (c);
+    \draw[->, line width=0.9pt] (c) -- node[left=2pt, note] {$2:1$} (a);
+    \node[note, align=center] at (0, -2.05) {箭头从多数认为较优的选项指向较劣的选项};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

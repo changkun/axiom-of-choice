@@ -1,0 +1,36 @@
+% Figure for chapter 25 (图 25.1): a closed set F in X x N^N and its projection A.
+% Horizontal axis: the space X; vertical axis: the space of sequences of natural
+% numbers. F (gray) is two ellipses; its projection A is the teal heavy part of
+% the horizontal axis, determined by F. The vertical line over x meets F; the
+% open ring is one point (x, z) of F on it, taken by existential instantiation.
+% The vertical line over x' misses F, so x' is not in A.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[x=1.3cm, y=1.3cm,
+  vline/.style={draw=acmute, line width=0.5pt},
+  edge/.style={draw=acmute, line width=0.4pt},
+]
+  % axes
+  \draw[->] (-0.2,0) -- (6.3,0) node[right] {$X$};
+  \draw[->] (0,-0.2) -- (0,3.3) node[above] {$\mathbb{N}^{\mathbb{N}}$};
+  % the closed set F
+  \filldraw[fill=acgraysoft, draw=acink] (1.7,1.6) ellipse (0.9 and 0.7);
+  \filldraw[fill=acgraysoft, draw=acink] (4.5,2.1) ellipse (0.9 and 0.6);
+  \node at (4.75,2.25) {$F$};
+  % edges of the shadow
+  \foreach \u in {0.8,2.6,3.6,5.4} \draw[edge] (\u,0) -- (\u,3.0);
+  % the projection A
+  \draw[rule, hl] (0.8,0) -- (2.6,0);
+  \draw[rule, hl] (3.6,0) -- (5.4,0);
+  \node[tealtext, below] at (4.5,-0.05) {$A$};
+  \node[tealtext, below] at (0.95,-0.05) {$A$};
+  % the vertical line over x, which meets F
+  \draw[vline] (1.85,0) -- (1.85,3.0);
+  \node[instpt] at (1.85,1.25) {};
+  \node[anchor=east, font=\footnotesize] at (1.76,1.25) {$(x,z)$};
+  \node[below] at (1.85,-0.05) {$x$};
+  % the vertical line over x', which misses F
+  \draw[vline] (3.1,0) -- (3.1,3.0);
+  \node[below] at (3.1,-0.05) {$x'$};
+\end{tikzpicture}
+\end{document}

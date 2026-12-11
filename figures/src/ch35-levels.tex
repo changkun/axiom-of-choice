@@ -1,0 +1,44 @@
+% Figure for chapter 35: the examples of the chapter in three levels of
+% existence. Inner: objects that can be computed (teal, filled dots), among
+% them the pair that example 35.2 does not determine. Middle: an object with
+% an explicit construction that cannot be determined (teal dot with a question
+% mark). Outer: objects only known to exist, with no explicit construction
+% (vermilion squares, dashed boundary). The arrows say what separates the
+% levels in these examples: excluded middle, then the axiom of choice.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  head/.style={anchor=west, font=\small\bfseries, inner sep=1pt},
+  item/.style={anchor=west, inner sep=1pt},
+  qmark/.style={font=\small\bfseries, text=acteal, inner sep=0pt},
+]
+% Boxes, outer first.
+\draw[redbox] (0,0) rectangle (12.4,7.2);
+\draw[draw=acteal, fill=white, rounded corners=6pt] (0.4,0.35) rectangle (12.0,5.2);
+\draw[tealbox] (0.8,0.7) rectangle (11.6,3.25);
+% Outer level.
+\node[head, text=acred] at (0.35,6.8) {只知道存在，没有显式构造};
+\node[pickpt] at (0.75,5.95) {};
+\node[item] at (0.95,5.95) {Hamel 基（例 35.1）};
+\node[pickpt] at (5.35,5.95) {};
+\node[item] at (5.55,5.95) {Vitali 集（第 10 章）};
+% Middle level.
+\node[head, text=acteal] at (0.75,4.8) {有显式构造，无法确定是哪一个};
+\node[rulept] (m1) at (1.15,3.95) {};
+\node[qmark] at ([xshift=6pt, yshift=6pt]m1) {?};
+\node[item] at (1.6,3.95) {例 35.3 的数 $n$：$0$ 还是 $1$};
+% Inner level.
+\node[head, text=acteal] at (1.15,2.85) {算得出};
+\node[rulept] at (1.55,2.0) {};
+\node[item] at (1.75,2.0) {例 35.1 中由 $f$ 定义的集合 $D$};
+\node[rulept] at (6.75,2.0) {};
+\node[item] at (6.95,2.0) {$\sqrt2$ 和 $\log_2 9$（命题 35.1）};
+\node[rulept] at (1.55,1.2) {};
+\node[item] at (1.75,1.2) {例 35.2 中实际满足要求的一对数 $(\sqrt2^{\sqrt2},\sqrt2)$};
+% What separates the levels in these examples.
+\draw[->, acmute] (13.0,2.1) -- (13.0,4.1);
+\node[note, anchor=west] at (13.15,3.1) {排中律};
+\draw[->, acmute] (13.0,4.5) -- (13.0,6.2);
+\node[note, anchor=west] at (13.15,5.35) {选择公理};
+\end{tikzpicture}
+\end{document}

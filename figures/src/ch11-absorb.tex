@@ -1,0 +1,44 @@
+% Figure for chapter 11, example 11.1: the unit circle K absorbs a point.
+% c_n is c_0 turned by n radians about the origin; the c_n are distinct and
+% form C (teal, given by a rule). Turning C by rho and leaving the rest fixed
+% gives K minus c_0. No choice anywhere.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  lab/.style={font=\small, inner sep=1pt},
+  small/.style={circle, fill=acteal, draw=acteal, inner sep=0.8pt},
+]
+\def\r{1.8}
+% ---------- left: K ----------
+\draw[line width=0.8pt] (0,0) circle (\r);
+\fill[acmute] (0,0) circle (0.9pt);
+\foreach \n in {7,...,12} \node[small] at ({deg(\n)}:\r) {};
+\foreach \n in {0,...,6} {
+  \node[rulept] (L\n) at ({deg(\n)}:\r) {};
+  \node[lab, tealtext] at ({deg(\n)}:\r+0.38) {$c_{\n}$};
+}
+% rho arrows outside the circle
+\foreach \n/\m in {0/1,1/2,2/3} {
+  \draw[rule, ->, line width=0.7pt] ({deg(\n)+6}:\r+0.75) arc[start angle={deg(\n)+6}, end angle={deg(\m)-6}, radius=\r+0.75];
+}
+\node[lab, tealtext] at ({deg(0.5)}:\r+1.05) {$\rho$};
+\node[lab, tealtext] at ({deg(1.5)}:\r+1.05) {$\rho$};
+\node[lab, tealtext] at ({deg(2.5)}:\r+1.05) {$\rho$};
+\node[anchor=north] at (0,-\r-0.55) {$K=(K\setminus C)\cup C$};
+% ---------- right: K minus c_0 ----------
+\begin{scope}[xshift=7.2cm]
+\draw[line width=0.8pt] (5:\r) arc[start angle=5, end angle=355, radius=\r];
+\fill[acmute] (0,0) circle (0.9pt);
+\foreach \n in {7,...,12} \node[small] at ({deg(\n)}:\r) {};
+\foreach \n in {1,...,6} {
+  \node[rulept] at ({deg(\n)}:\r) {};
+  \node[lab, tealtext] at ({deg(\n)}:\r+0.38) {$c_{\n}$};
+}
+\node[note, anchor=west] at (\r+0.2,0) {$c_0$ 处空出};
+\node[anchor=north] at (0,-\r-0.55) {$K\setminus\{c_0\}=(K\setminus C)\cup\rho[C]$};
+\end{scope}
+% ---------- the move ----------
+\draw[->, line width=0.8pt] (2.75,-0.9) -- (4.45,-0.9);
+\node[note, anchor=north, align=center] at (3.6,-1.0) {$C$ 上用 $\rho$\\其余不动};
+\end{tikzpicture}
+\end{document}

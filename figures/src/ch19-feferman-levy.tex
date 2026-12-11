@@ -1,0 +1,51 @@
+% Chapter 19, definition 19.4: the Feferman-Levy model. Left, a condition as a
+% table: row n holds finitely many values below omega_n of M. Middle, the
+% union of row n over the generic filter is f_n, a map of omega onto omega_n^M
+% (teal: determined by the generic filter, and each f_n lies in N). The dashed
+% vermilion box around the f_n: arranging all of them into one sequence would
+% be a simultaneous choice of enumerations, and that sequence is not in N.
+% Right, the nested sets R_0, R_1, R_2, R_3 of reals with names that use only
+% the first n rows; their union is the set of all reals of N.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  cell/.style={font=\footnotesize, inner sep=0pt},
+  lab/.style={font=\footnotesize, inner sep=1pt},
+]
+  \def\cw{0.55}
+  \def\ch{0.55}
+  % ---------------- the table ----------------
+  \draw[mute, line width=0.4pt] (0,0) grid[xstep=\cw, ystep=\ch] (5*\cw,-4*\ch);
+  \draw (0,0) rectangle (5*\cw,-4*\ch);
+  \foreach \n in {0,1,2,3}
+    \node[lab, anchor=east] at (-0.08, {-(\n+0.5)*\ch}) {$\n$};
+  \node[lab, anchor=south] at (-0.2, 0.05) {行};
+  \node[lab, text=acmute, anchor=south] at ({2.5*\cw}, 0.05) {列 $i$};
+  \newcommand{\entry}[3]{\node[cell] at ({(#2+0.5)*\cw}, {-(#1+0.5)*\ch}) {$#3$};}
+  \entry{0}{0}{3} \entry{0}{2}{0}
+  \entry{1}{1}{\alpha}
+  \entry{2}{0}{\beta} \entry{2}{3}{\gamma}
+  \entry{3}{2}{\delta}
+  \node[lab] at ({2.5*\cw}, {-4*\ch-0.25}) {$\vdots$};
+  \node[note, anchor=north, align=center] at ({2.5*\cw}, {-4*\ch-0.55}) {第 $n$ 行的值\\小于 $\omega_n^M$};
+  % ---------------- the maps f_n ----------------
+  \def\xa{5*\cw+0.12}
+  \def\xf{3.45}
+  \draw[redbox] (\xf-0.12, 0.12) rectangle (\xf+2.2, {-4*\ch-0.12});
+  \node[note, anchor=south] at (\xf+1.04, 0.15) {每个 $f_n$ 都在 $N$ 中};
+  \node[note, redtext, anchor=north, align=center] at (\xf+1.04, {-4*\ch-0.2}) {把它们排成一列的\\序列 $n\mapsto f_n$ 不在 $N$ 中};
+  \foreach \n/\t in {0/{\omega},1/{\omega_1^M},2/{\omega_2^M},3/{\omega_3^M}} {
+    \draw[->, rule] (\xa, {-(\n+0.5)*\ch}) -- (\xf-0.05, {-(\n+0.5)*\ch});
+    \node[lab, tealtext, anchor=west] at (\xf, {-(\n+0.5)*\ch}) {$f_\n\colon\omega\twoheadrightarrow\t$};
+  }
+  % ---------------- the nested sets R_n ----------------
+  \def\xr{6.4}
+  \def\yr{-2.75}
+  \foreach \k/\w/\h in {3/3.5/2.95, 2/2.75/2.25, 1/2.0/1.55, 0/1.25/0.85} {
+    \draw[setbox, rounded corners=4pt] (\xr, \yr) rectangle (\xr+\w, \yr+\h);
+    \node[lab, anchor=north east] at (\xr+\w-0.05, \yr+\h-0.05) {$R_\k$};
+  }
+  \node[lab, anchor=south] at (\xr+1.75, 0.3) {$\mathbb{R}=\bigcup_n R_n$};
+  \node[note, anchor=north, align=center] at (\xr+1.75, \yr-0.1) {$R_n$ 的名称在 $M$ 中\\至多有 $\omega_{n+1}^M$ 个；\\$f_{n+1}$ 使 $R_n$ 在 $N$ 中可数};
+\end{tikzpicture}
+\end{document}

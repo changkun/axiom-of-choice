@@ -1,0 +1,298 @@
+# The chapters of parts one to five. An arrow from chapter A to chapter B:
+# B must read A first (same relation as in app10-parts.toml). Arrows that
+# follow from others by transitivity are left out. Each part takes its own
+# rows: part one rows 1-2, part two row 3, part three rows 4-5, part four
+# rows 6-8, part five rows 9-11. Within a row the order is chosen so that
+# every arrow points down, or to the right along a chain inside a row
+# (5, 6, 7; 18, 19; 24, 25). Strings holding TeX are literal strings.
+kind = "relgraph"
+
+[graph]
+nodesep = 0.22
+ranksep = 0.5
+legend = false
+
+[[node]]
+id = "C1"
+label = '第 1 章\\选择公理的陈述'
+rank = 0
+
+[[node]]
+id = "C4"
+label = '第 4 章\\ZF 公理系统'
+rank = 1
+
+[[node]]
+id = "C2"
+label = '第 2 章\\隐含使用'
+rank = 1
+
+[[node]]
+id = "C3"
+label = '第 3 章\\良序定理'
+rank = 1
+
+[[node]]
+id = "C5"
+label = '第 5 章\\序数与基数'
+rank = 2
+
+[[node]]
+id = "C6"
+label = '第 6 章\\等价命题'
+rank = 2
+
+[[node]]
+id = "C7"
+label = '第 7 章\\弱选择原理'
+rank = 2
+
+[[node]]
+id = "C10"
+label = '第 10 章\\不可测集'
+rank = 3
+
+[[node]]
+id = "C9"
+label = '第 9 章\\拓扑与\\泛函分析'
+rank = 3
+
+[[node]]
+id = "C8"
+label = '第 8 章\\代数'
+rank = 3
+
+[[node]]
+id = "C11"
+label = '第 11 章\\悖论分解'
+rank = 3
+
+[[node]]
+id = "C14"
+label = '第 14 章\\超限递归构造'
+rank = 4
+
+[[node]]
+id = "C12"
+label = '第 12 章\\超滤子与超积'
+rank = 4
+
+[[node]]
+id = "C13"
+label = '第 13 章\\组合学与图论'
+rank = 4
+
+[[node]]
+id = "C15"
+label = '第 15 章\\模型与相容性'
+rank = 5
+
+[[node]]
+id = "C16"
+label = '第 16 章\\可构造宇宙'
+rank = 6
+
+[[node]]
+id = "C17"
+label = '第 17 章\\置换模型'
+rank = 6
+
+[[node]]
+id = "C18"
+label = '第 18 章\\力迫法'
+rank = 7
+
+[[node]]
+id = "C19"
+label = '第 19 章\\选择公理\\不成立的模型'
+rank = 7
+
+[[node]]
+id = "C20"
+label = '第 20 章\\ZF 中的基数'
+rank = 8
+
+[[node]]
+id = "C23"
+label = '第 23 章\\大基数'
+rank = 8
+
+[[node]]
+id = "C21"
+label = '第 21 章\\连续统假设'
+rank = 8
+
+[[node]]
+id = "C22"
+label = '第 22 章\\依赖选择\\下的分析'
+rank = 8
+
+[[node]]
+id = "C24"
+label = '第 24 章\\决定性公理'
+rank = 9
+
+[[node]]
+id = "C25"
+label = '第 25 章\\描述集合论'
+rank = 9
+
+[[node]]
+id = "C26"
+label = '第 26 章\\一致化'
+rank = 10
+
+[[edge]]
+from = "C1"
+to = "C2"
+proof = "full"
+
+[[edge]]
+from = "C1"
+to = "C3"
+proof = "full"
+
+[[edge]]
+from = "C1"
+to = "C4"
+proof = "full"
+
+[[edge]]
+from = "C1"
+to = "C6"
+proof = "full"
+
+[[edge]]
+from = "C5"
+to = "C6"
+proof = "full"
+
+[[edge]]
+from = "C6"
+to = "C7"
+proof = "full"
+
+[[edge]]
+from = "C7"
+to = "C8"
+proof = "full"
+
+[[edge]]
+from = "C7"
+to = "C9"
+proof = "full"
+
+[[edge]]
+from = "C6"
+to = "C10"
+proof = "full"
+
+[[edge]]
+from = "C1"
+to = "C11"
+proof = "full"
+
+[[edge]]
+from = "C7"
+to = "C12"
+proof = "full"
+
+[[edge]]
+from = "C7"
+to = "C13"
+proof = "full"
+
+[[edge]]
+from = "C10"
+to = "C14"
+proof = "full"
+
+[[edge]]
+from = "C5"
+to = "C15"
+proof = "full"
+
+[[edge]]
+from = "C15"
+to = "C16"
+proof = "full"
+
+[[edge]]
+from = "C7"
+to = "C17"
+proof = "full"
+
+[[edge]]
+from = "C15"
+to = "C17"
+proof = "full"
+
+[[edge]]
+from = "C16"
+to = "C18"
+proof = "full"
+
+[[edge]]
+from = "C17"
+to = "C18"
+proof = "full"
+
+[[edge]]
+from = "C10"
+to = "C19"
+proof = "full"
+
+[[edge]]
+from = "C18"
+to = "C19"
+proof = "full"
+
+[[edge]]
+from = "C2"
+to = "C20"
+proof = "full"
+
+[[edge]]
+from = "C19"
+to = "C20"
+proof = "full"
+
+[[edge]]
+from = "C18"
+to = "C21"
+proof = "full"
+
+[[edge]]
+from = "C9"
+to = "C22"
+proof = "full"
+
+[[edge]]
+from = "C12"
+to = "C23"
+proof = "full"
+
+[[edge]]
+from = "C19"
+to = "C23"
+proof = "full"
+
+[[edge]]
+from = "C14"
+to = "C24"
+proof = "full"
+
+[[edge]]
+from = "C13"
+to = "C25"
+proof = "full"
+
+[[edge]]
+from = "C24"
+to = "C25"
+proof = "full"
+
+[[edge]]
+from = "C25"
+to = "C26"
+proof = "full"

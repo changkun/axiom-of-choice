@@ -1,0 +1,41 @@
+% Figure for chapter 30, example 30.4: two representations of the real number
+% 1. Upper row: q_n = 1 + 2^{-(n+1)}, approaching 1 from the right. Lower row:
+% q'_n = 1 - 2^{-(n+1)}, approaching 1 from the left. Both are given by
+% formulas (teal). The method m = floor(q_1) + 2 looks only at the term of
+% index 1 and gives 3 for the upper row, 2 for the lower row.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[x=3.2cm]
+% axis
+\draw[->] (-0.15,0) -- (3.45,0);
+\foreach \k in {0,1,2,3} {
+  \draw (\k,0.09) -- (\k,-0.09);
+  \node[below=3pt] at (\k,0) {$\k$};
+}
+\node[rulept] (one) at (1,0) {};
+\node[tealtext, font=\footnotesize, anchor=south east] at (0.98,0.06) {$x=1$};
+% upper row: q_n = 1 + 2^{-(n+1)}
+\def\yu{1.0}
+\draw[mute] (0.9,\yu) -- (1.65,\yu);
+\node[text=acmute, anchor=east, font=\footnotesize] at (0.88,\yu) {$q_n$};
+\foreach \n/\v in {0/1.5, 2/1.125, 3/1.0625, 4/1.03125}
+  \node[rulept, inner sep=1.4pt] at (\v,\yu) {};
+\node[rulept] (u1) at (1.25,\yu) {};
+\node[below=2pt, font=\footnotesize] at (1.5,\yu) {$q_0=\frac32$};
+\node[above=2pt, font=\footnotesize, tealtext] at (1.25,\yu) {$q_1=\frac54$};
+% lower row: q'_n = 1 - 2^{-(n+1)}
+\def\yl{-1.15}
+\draw[mute] (0.35,\yl) -- (1.1,\yl);
+\node[text=acmute, anchor=east, font=\footnotesize] at (0.33,\yl) {$q'_n$};
+\foreach \n/\v in {0/0.5, 2/0.875, 3/0.9375, 4/0.96875}
+  \node[rulept, inner sep=1.4pt] at (\v,\yl) {};
+\node[rulept] (l1) at (0.75,\yl) {};
+\node[below=2pt, font=\footnotesize] at (0.5,\yl) {$q'_0=\frac12$};
+\node[above=2pt, font=\footnotesize, tealtext] at (0.75,\yl) {$q'_1=\frac34$};
+% the method m = floor(q_1) + 2
+\node[rulept] (m3) at (3,0) {};
+\node[rulept] (m2) at (2,0) {};
+\draw[rule, ->] (u1) to[bend left=22] node[above, font=\footnotesize, pos=0.5] {$\lfloor\frac54\rfloor+2=3$} (m3);
+\draw[rule, ->] (l1) to[out=-35, in=-50] node[below, font=\footnotesize, pos=0.45] {$\lfloor\frac34\rfloor+2=2$} (m2);
+\end{tikzpicture}
+\end{document}

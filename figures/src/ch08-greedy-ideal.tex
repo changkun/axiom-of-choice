@@ -1,0 +1,34 @@
+\input{preamble.tex}
+% Example 8.8 / Theorem 8.19 on Z with the enumeration 0, 1, -1, 2, -2, 3, ...
+% The enumeration is given by a rule, so nothing is vermilion: each element is
+% added (teal, filled) when the ideal stays proper, skipped (gray, open)
+% otherwise. Same layout as ch08-hamel, for comparison.
+\begin{document}
+\begin{tikzpicture}[
+  term/.style={font=\small, minimum width=30pt, minimum height=20pt, inner sep=1pt},
+  taken/.style={circle, fill=acteal, draw=acteal, inner sep=0pt, minimum size=8pt},
+  skipped/.style={circle, fill=white, draw=acmute, line width=0.9pt, inner sep=0pt, minimum size=8pt},
+  why/.style={font=\footnotesize, text=acmute, align=center},
+]
+  \def\dx{1.7}
+  \foreach \i/\v in {0/{0}, 1/{1}, 2/{-1}, 3/{2}, 4/{-2}, 5/{3}, 6/{-3}, 7/{4}} {
+    \node[note] at (\dx*\i,0.62) {$x_{\i}$};
+    \node[term] (t\i) at (\dx*\i,0) {$\v$};
+  }
+  \node[tealtext] (dots) at (\dx*8,0) {$\cdots$};
+  \coordinate (top) at ($(t0)+(0,0.85)$);
+  \node[draw=acteal, rounded corners=6pt, line width=0.9pt, inner xsep=8pt, inner ysep=4pt,
+        fit=(t0) (dots) (top)] (frame) {};
+  \node[tealtext, anchor=south west, font=\footnotesize] at (frame.north west)
+    {$\mathbb{Z}$ 的枚举，由规则给出};
+  \foreach \i/\s in {0/taken, 1/skipped, 2/skipped, 3/taken, 4/taken, 5/skipped, 6/skipped, 7/taken}
+    \node[\s] (m\i) at (\dx*\i,-1.0) {};
+  % the ideal after each step, or the reason for skipping
+  \foreach \i/\w in {0/{(0)}, 3/{(2)}, 4/{(2)}, 7/{(2)}}
+    \node[font=\footnotesize, tealtext, anchor=north] at ($(m\i)+(0,-0.15)$) {$\w$};
+  \foreach \i/\w in {1/{(0)+(1)}, 2/{(0)+(-1)}, 5/{(2)+(3)}, 6/{(2)+(-3)}}
+    \node[why, anchor=north] at ($(m\i)+(0,-0.15)$) {$\w$\\$=\mathbb{Z}$};
+  \node[note, anchor=west] at (-0.4,-2.35)
+    {青色下面是加进后的理想，灰色下面是跳过的理由。结果 $\mathfrak{m}=(2)$};
+\end{tikzpicture}
+\end{document}

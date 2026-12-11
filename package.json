@@ -1,0 +1,9 @@
+{
+  "name": "axiom-of-choice-site",
+  "private": true,
+  "type": "module",
+  "description": "The website of the book, built by bookkit",
+  "engines": { "node": ">=24.2" },
+  "scripts": { "build": "bookkit build", "dev": "bookkit dev" },
+  "dependencies": { "bookkit": "file:../bookkit" }
+}

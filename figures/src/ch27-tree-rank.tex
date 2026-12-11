@@ -1,0 +1,56 @@
+% Two trees, root on top, nodes written as the finite sequences they are.
+% Left: the strictly decreasing sequences of 0, 1, 2 (part of the tree D of
+% Example 27.2); every node carries its rank in teal: leaves 0, otherwise the
+% maximum of (rank of child + 1); the root has rank 3.
+% Right: a tree with an infinite branch (heavy line, going on downward), which
+% has no rank function.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  nd/.style={font=\footnotesize, inner sep=2pt},
+  rk/.style={font=\footnotesize, text=acteal, inner sep=1pt, right=1pt},
+  edge/.style={draw=acink, line width=0.6pt},
+]
+  \def\h{1.15} % height of one level
+  % ---------- left: the decreasing sequences of 0, 1, 2 ----------
+  \node[nd] (r)    at (2.3,0)     {空序列};
+  \node[nd] (a0)   at (0,-\h)     {$(0)$};
+  \node[nd] (a1)   at (1.7,-\h)   {$(1)$};
+  \node[nd] (a2)   at (4.0,-\h)   {$(2)$};
+  \node[nd] (a10)  at (1.7,-2*\h) {$(1,0)$};
+  \node[nd] (a20)  at (3.3,-2*\h) {$(2,0)$};
+  \node[nd] (a21)  at (4.9,-2*\h) {$(2,1)$};
+  \node[nd] (a210) at (4.9,-3*\h) {$(2,1,0)$};
+  \foreach \u/\v in {r/a0, r/a1, r/a2, a1/a10, a2/a20, a2/a21, a21/a210}
+    \draw[edge] (\u) -- (\v);
+  \node[rk] at (r.east)    {秩 3};
+  \node[rk] at (a0.east)   {秩 0};
+  \node[rk] at (a1.east)   {秩 1};
+  \node[rk] at (a2.east)   {秩 2};
+  \node[rk] at (a10.east)  {秩 0};
+  \node[rk] at (a20.east)  {秩 0};
+  \node[rk] at (a21.east)  {秩 1};
+  \node[rk] at (a210.east) {秩 0};
+  \node[font=\small] at (2.6,-5.0) {有秩函数};
+  % ---------- right: a tree with an infinite branch ----------
+  \begin{scope}[xshift=8.1cm]
+    \node[nd] (b)    at (0,0)       {空序列};
+    \node[nd] (b0)   at (0,-\h)     {$(0)$};
+    \node[nd] (b00)  at (0,-2*\h)   {$(0,0)$};
+    \node[nd] (b000) at (0,-3*\h)   {$(0,0,0)$};
+    \node[nd] (b1)   at (1.35,-\h)   {$(1)$};
+    \node[nd] (b01)  at (1.35,-2*\h) {$(0,1)$};
+    \node[nd] (b001) at (1.35,-3*\h) {$(0,0,1)$};
+    \draw[edge, hl] (b) -- (b0);
+    \draw[edge, hl] (b0) -- (b00);
+    \draw[edge, hl] (b00) -- (b000);
+    \draw[edge, hl] (b000) -- (0,-3*\h-0.45);
+    \foreach \t in {0.62,0.78,0.94} \fill[acink] (0,-3*\h-\t) circle (0.9pt);
+    \draw[edge] (b) -- (b1);
+    \draw[edge] (b0) -- (b01);
+    \draw[edge] (b00) -- (b001);
+    \node[note, anchor=east] at (-0.35,-1.5*\h) {无穷枝};
+    \node[font=\small] at (0.6,-5.0) {没有秩函数};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

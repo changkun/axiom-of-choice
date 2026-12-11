@@ -1,0 +1,1738 @@
+# The notation of the book: the LaTeX as the text writes it, what it means, and
+# the unit that introduces it. 附录八 lists it. A notation
+# must occur in its unit; one LaTeX string has one meaning.
+
+[[notation]]
+tex = '(A_i)_{i\in I}'
+meaning = "以 I 为指标集的集合族"
+unit = "0.3"
+
+[[notation]]
+tex = '\prod_{i\in I}A_i'
+meaning = "集合族的乘积，即全体选择函数的集合"
+unit = "0.3"
+
+[[notation]]
+tex = '\aleph(X)'
+meaning = "X 的 Hartogs 数"
+unit = "5"
+
+[[notation]]
+tex = '|X|\le|Y|'
+meaning = "存在从 X 到 Y 的单射"
+unit = "0.5"
+
+[[notation]]
+tex = 'X\approx Y'
+meaning = "存在从 X 到 Y 的双射"
+unit = "0.5"
+
+[[notation]]
+tex = '\varphi(x_1,\dots,x_n)'
+meaning = "自由变元都在 x1,…,xn 之中的公式 φ"
+unit = "0.1"
+
+[[notation]]
+tex = 'T\vdash\varphi'
+meaning = "理论 T 证明公式 φ"
+unit = "0.1"
+
+[[notation]]
+tex = 'T\nvdash\varphi'
+meaning = "理论 T 不证明公式 φ"
+unit = "0.1"
+
+[[notation]]
+tex = 'T+\sigma'
+meaning = "在理论 T 中加入句子 σ 得到的理论"
+unit = "0.1"
+
+[[notation]]
+tex = 'R^{\mathcal{M}}'
+meaning = "符号 R 在结构 M 中的解释"
+unit = "0.1"
+
+[[notation]]
+tex = '\mathcal{M}\models\varphi[a_1,\dots,a_n]'
+meaning = "结构 M 在 a1,…,an 处满足公式 φ"
+unit = "0.1"
+
+[[notation]]
+tex = '\mathcal{M}\models\sigma'
+meaning = "句子 σ 在结构 M 中成立"
+unit = "0.1"
+
+[[notation]]
+tex = 'T\models\sigma'
+meaning = "句子 σ 是理论 T 的逻辑推论"
+unit = "0.1"
+
+[[notation]]
+tex = '\exists!'
+meaning = "恰有一个"
+unit = "0.1"
+
+[[notation]]
+tex = 'x\neq y'
+meaning = "¬ x=y 的缩写"
+unit = "0.1"
+
+[[notation]]
+tex = 'x\notin y'
+meaning = "¬ x∈y 的缩写"
+unit = "0.1"
+
+[[notation]]
+tex = '\forall x\in y\,\varphi'
+meaning = "∀x (x∈y → φ) 的缩写"
+unit = "0.1"
+
+[[notation]]
+tex = '\exists x\in y\,\varphi'
+meaning = "∃x (x∈y ∧ φ) 的缩写"
+unit = "0.1"
+
+[[notation]]
+tex = '\bigwedge'
+meaning = "有限多个公式的合取"
+unit = "0.1"
+
+[[notation]]
+tex = 'x\subseteq y'
+meaning = "x 是 y 的子集：x 的每个元素都是 y 的元素"
+unit = "0.2"
+
+[[notation]]
+tex = '\varnothing'
+meaning = "空集，没有元素的集合"
+unit = "0.2"
+
+[[notation]]
+tex = '\{a,b\}'
+meaning = "a 与 b 的无序对，元素恰好是 a 和 b"
+unit = "0.2"
+
+[[notation]]
+tex = '\{a\}'
+meaning = "a 的单元素集，唯一的元素是 a"
+unit = "0.2"
+
+[[notation]]
+tex = '\{a_1,\dots,a_n\}'
+meaning = "元素恰好是 a_1, …, a_n 的集合"
+unit = "0.2"
+
+[[notation]]
+tex = '\bigcup\mathcal{A}'
+meaning = "𝒜 的并集，元素是 𝒜 的元素的元素"
+unit = "0.2"
+
+[[notation]]
+tex = 'a\cup b'
+meaning = "a 与 b 的并集"
+unit = "0.2"
+
+[[notation]]
+tex = 'a\cap b'
+meaning = "a 与 b 的交集"
+unit = "0.2"
+
+[[notation]]
+tex = 'a\setminus b'
+meaning = "a 与 b 的差集，a 中不属于 b 的元素组成的集合"
+unit = "0.2"
+
+[[notation]]
+tex = '\bigcap\mathcal{A}'
+meaning = "非空集合 𝒜 的交集，元素属于 𝒜 的每个元素"
+unit = "0.2"
+
+[[notation]]
+tex = '\mathcal{P}(X)'
+meaning = "X 的幂集，元素是 X 的全部子集"
+unit = "0.2"
+
+[[notation]]
+tex = '\{x\in X:\varphi(x)\}'
+meaning = "由分离模式从 X 中分出的满足 φ 的元素组成的集合"
+unit = "0.2"
+
+[[notation]]
+tex = '\{F(x):x\in X\}'
+meaning = "由替换模式得到的集合，元素是 X 的元素 x 对应的 F(x)"
+unit = "0.2"
+
+[[notation]]
+tex = '\{x:\varphi(x)\}'
+meaning = "由公式 φ 给出的类"
+unit = "0.2"
+
+[[notation]]
+tex = '\mathrm{ZF}'
+meaning = "Zermelo–Fraenkel 集合论"
+unit = "0.2"
+
+[[notation]]
+tex = 'R_A'
+meaning = "集合 A 中不属于自己的元素组成的集合 {x∈A: x∉x}"
+unit = "0.2"
+
+[[notation]]
+tex = '(a,b)'
+meaning = 'a 与 b 的有序对 {{a},{a,b}}；只在正文写明"区间"的地方表示开区间 {x∈ℝ: a<x<b}（第 0.4 节）'
+unit = "0.3"
+
+[[notation]]
+tex = '(a_1,\dots,a_n)'
+meaning = "以 a1,…,an 为分量的 n 元组"
+unit = "0.3"
+
+[[notation]]
+tex = 'A\times B'
+meaning = "A 与 B 的笛卡尔积"
+unit = "0.3"
+
+[[notation]]
+tex = 'M^n'
+meaning = "M 的元素组成的全体 n 元组的集合，n 是正整数；这时 M^n 不读作从 n 到 M 的函数的集合"
+unit = "0.3"
+
+[[notation]]
+tex = 'x\,R\,y'
+meaning = "(x,y) 属于关系 R"
+unit = "0.3"
+
+[[notation]]
+tex = '\operatorname{dom}R'
+meaning = "关系 R 的定义域"
+unit = "0.3"
+
+[[notation]]
+tex = '\operatorname{ran}R'
+meaning = "关系 R 的值域"
+unit = "0.3"
+
+[[notation]]
+tex = 'f(x)'
+meaning = "函数 f 在 x 处的值"
+unit = "0.3"
+
+[[notation]]
+tex = 'f\colon X\to Y'
+meaning = "f 是定义域为 X、值都属于 Y 的函数"
+unit = "0.3"
+
+[[notation]]
+tex = 'x\mapsto F(x)'
+meaning = "由公式给出的对应限制在一个集合上得到的函数"
+unit = "0.3"
+
+[[notation]]
+tex = 'Y^X'
+meaning = "从 X 到 Y 的全体函数的集合，上标 X 是集合；上标是正整数时见 M^n"
+unit = "0.3"
+
+[[notation]]
+tex = 'f[A]'
+meaning = "A 在函数 f 下的像"
+unit = "0.3"
+
+[[notation]]
+tex = 'f^{-1}[B]'
+meaning = "B 在函数 f 下的原像"
+unit = "0.3"
+
+[[notation]]
+tex = 'g\circ f'
+meaning = "g 与 f 的复合，先作用 f，再作用 g"
+unit = "0.3"
+
+[[notation]]
+tex = '\mathrm{id}_X'
+meaning = "X 上的恒等函数"
+unit = "0.3"
+
+[[notation]]
+tex = 'f\restriction A'
+meaning = "函数 f 在 A 上的限制"
+unit = "0.3"
+
+[[notation]]
+tex = 'f^{-1}'
+meaning = "双射 f 的逆函数"
+unit = "0.3"
+
+[[notation]]
+tex = 'x\sim y'
+meaning = "x 与 y 在等价关系 ∼ 下等价"
+unit = "0.3"
+
+[[notation]]
+tex = '[x]'
+meaning = "x 的等价类"
+unit = "0.3"
+
+[[notation]]
+tex = 'A/{\sim}'
+meaning = "A 对等价关系 ∼ 的商集"
+unit = "0.3"
+
+[[notation]]
+tex = '\bigcup_{i\in I}A_i'
+meaning = "集合族 (A_i) 各项的并集"
+unit = "0.3"
+
+[[notation]]
+tex = '(P,\le)'
+meaning = "集合 P 与它上面的偏序 ≤ 组成的偏序集"
+unit = "0.3"
+
+[[notation]]
+tex = 'A_1\times\cdots\times A_n'
+meaning = "A1,…,An 的笛卡尔积，即 (A1×⋯×An−1)×An，元素是第 k 个分量属于 Ak 的 n 元组"
+unit = "0.3"
+
+[[notation]]
+tex = '\le'
+meaning = "偏序，即自反、反对称、传递的关系；用于数时是通常的小于等于"
+unit = "0.3"
+
+[[notation]]
+tex = '<'
+meaning = "严格偏序，即反自反、传递的关系；用于数时是通常的小于"
+unit = "0.3"
+
+[[notation]]
+tex = 'S(x)'
+meaning = "x 的后继 x∪{x}"
+unit = "0.4"
+
+[[notation]]
+tex = '\mathbb{N}'
+meaning = "自然数集，最小的归纳集；自然数包括 0"
+unit = "0.4"
+
+[[notation]]
+tex = '\mathbb{Z}'
+meaning = "整数集"
+unit = "0.4"
+
+[[notation]]
+tex = '\mathbb{Q}'
+meaning = "有理数集"
+unit = "0.4"
+
+[[notation]]
+tex = '\mathbb{R}'
+meaning = "实数集，全体 Dedekind 分割组成的集合"
+unit = "0.4"
+
+[[notation]]
+tex = '\mathbb{C}'
+meaning = "复数集"
+unit = "0.4"
+
+[[notation]]
+tex = 'x\mid y'
+meaning = "整数 x 整除 y：有整数 k 使 y=kx"
+unit = "0.4"
+
+[[notation]]
+tex = 'a/b'
+meaning = "有理数，即有序对 (a,b) 所在的等价类，b 不为 0"
+unit = "0.4"
+
+[[notation]]
+tex = '\sqrt{2}'
+meaning = "由负有理数和平方小于 2 的有理数组成的实数"
+unit = "0.4"
+
+[[notation]]
+tex = '\sup A'
+meaning = "实数集 A 的上确界，即 A 的上界中的最小元"
+unit = "0.4"
+
+[[notation]]
+tex = '[a,b]'
+meaning = "闭区间，满足 a≤x≤b 的实数 x 组成的集合"
+unit = "0.4"
+
+[[notation]]
+tex = '[a,b)'
+meaning = "半开区间，满足 a≤x<b 的实数 x 组成的集合"
+unit = "0.4"
+
+[[notation]]
+tex = '(a,b]'
+meaning = "半开区间，满足 a<x≤b 的实数 x 组成的集合"
+unit = "0.4"
+
+[[notation]]
+tex = 'a+bi'
+meaning = "复数 (a,b)，其中 i=(0,1)"
+unit = "0.4"
+
+[[notation]]
+tex = '|X|<|Y|'
+meaning = "存在从 X 到 Y 的单射，并且 X 与 Y 不等势"
+unit = "0.5"
+
+[[notation]]
+tex = '\chi_A'
+meaning = "集合 A 的特征函数：在 A 的元素处取 1，在其余元素处取 0"
+unit = "0.5"
+
+[[notation]]
+tex = '\mathrm{CH}'
+meaning = "连续统假设"
+unit = "0.5"
+
+[[notation]]
+tex = '\mathrm{AC}'
+meaning = "选择公理（第 1 章）写成集合论语言的句子"
+unit = "0.1"
+
+[[notation]]
+tex = 'm(A)'
+meaning = "集合 A 的 Lebesgue 测度"
+unit = "0.6"
+
+[[notation]]
+tex = 'm^*(A)'
+meaning = "集合 A 的 Lebesgue 外测度"
+unit = "0.6"
+
+[[notation]]
+tex = '\Sigma^0_n'
+meaning = "算术层级第 n 层：开头有 n 组交替的量词、第一组是存在量词、其余部分只含有界量词的算术公式；细体，也指由这样的公式不带参数定义的谓词"
+unit = "0.6"
+
+[[notation]]
+tex = '\Pi^0_n'
+meaning = "算术层级第 n 层：开头有 n 组交替的量词、第一组是全称量词、其余部分只含有界量词的算术公式；细体，也指由这样的公式不带参数定义的谓词"
+unit = "0.6"
+
+[[notation]]
+tex = '\mathrm{ZFC}'
+meaning = "ZF 加选择公理"
+unit = "0.1"
+
+[[notation]]
+tex = '\omega'
+meaning = "最小的无穷序数，即作为序数的自然数集"
+unit = "5"
+
+[[notation]]
+tex = '\omega_1'
+meaning = "最小的不可数序数"
+unit = "5"
+
+[[notation]]
+tex = '\aleph_0'
+meaning = "可数无穷集的基数，等于 ω"
+unit = "5"
+
+[[notation]]
+tex = '\aleph_1'
+meaning = "最小的不可数基数，等于 ω₁"
+unit = "5"
+
+[[notation]]
+tex = '\aleph_\alpha'
+meaning = "第 α 个无穷基数，即无穷的初始序数中的第 α 个"
+unit = "5"
+
+[[notation]]
+tex = '2^{\aleph_0}'
+meaning = "ℕ 的幂集的基数，也是 ℝ 的基数"
+unit = "5"
+
+[[notation]]
+tex = '|X|'
+meaning = "集合 X 的基数"
+unit = "5"
+
+[[notation]]
+tex = '\mathrm{Ord}'
+meaning = "全体序数组成的类"
+unit = "5"
+
+[[notation]]
+tex = 'V_\alpha'
+meaning = "累积层级的第 α 层：V_0 是空集，后继一步取幂集，极限处取并集"
+unit = "5"
+
+[[notation]]
+tex = '\mathbf{V}'
+meaning = "集合宇宙，全体集合组成的类，等于各层 V_α 的并"
+unit = "5"
+
+[[notation]]
+tex = '\mathrm{AC}_\omega'
+meaning = "可数选择公理"
+unit = "7"
+
+[[notation]]
+tex = '\mathrm{AC}_\omega(\mathbb{R})'
+meaning = "实数的非空子集组成的可数族有选择函数"
+unit = "7"
+
+[[notation]]
+tex = '\mathrm{DC}'
+meaning = "依赖选择公理"
+unit = "7"
+
+[[notation]]
+tex = '\ell^\infty'
+meaning = "有界实数列组成的 Banach 空间，范数是上确界范数"
+unit = "9"
+
+[[notation]]
+tex = '\varphi^M'
+meaning = "公式 φ 相对于类 M 的相对化：量词限制在 M 中"
+unit = "15"
+
+[[notation]]
+tex = '\mathrm{Con}'
+meaning = "Con(T) 表示理论 T 相容"
+unit = "15"
+
+[[notation]]
+tex = '\mathbf{L}'
+meaning = "可构造宇宙"
+unit = "16"
+
+[[notation]]
+tex = 'L_\alpha'
+meaning = "可构造层级的第 α 层"
+unit = "16"
+
+[[notation]]
+tex = '\mathbf{V}=\mathbf{L}'
+meaning = "可构造性公理：每个集合都是可构造的"
+unit = "16"
+
+[[notation]]
+tex = '\mathrm{GCH}'
+meaning = "广义连续统假设"
+unit = "16"
+
+[[notation]]
+tex = '\mathrm{ZFA}'
+meaning = "带原子的集合论"
+unit = "17"
+
+[[notation]]
+tex = '\mathbb{P}'
+meaning = "力迫偏序"
+unit = "18"
+
+[[notation]]
+tex = '\Vdash'
+meaning = "力迫关系：p ⊩ φ 读作 p 力迫 φ"
+unit = "18"
+
+[[notation]]
+tex = 'M[G]'
+meaning = "基础模型 M 由脱殊滤子 G 得到的脱殊扩张"
+unit = "18"
+
+[[notation]]
+tex = '\operatorname{cf}'
+meaning = "共尾度：cf(α) 是 α 的共尾子集的最小序型"
+unit = "19"
+
+[[notation]]
+tex = '\le^*'
+meaning = "满射比较：|X|≤*|Y| 指 X 为空或存在从 Y 到 X 的满射"
+unit = "20"
+
+[[notation]]
+tex = '\mathrm{HOD}'
+meaning = "遗传序数可定义集组成的类"
+unit = "23"
+
+[[notation]]
+tex = '\mathrm{AD}'
+meaning = "决定性公理"
+unit = "24"
+
+[[notation]]
+tex = '\mathbf{L}(\mathbb{R})'
+meaning = "包含全体实数的最小的传递内模型"
+unit = "24"
+
+[[notation]]
+tex = '\boldsymbol{\Sigma}^1_n'
+meaning = "射影层级第 n 层的 Σ 类（粗体，允许实数参数）：n=1 时是解析集"
+unit = "25"
+
+[[notation]]
+tex = '\boldsymbol{\Pi}^1_n'
+meaning = "射影层级第 n 层的 Π 类（粗体，允许实数参数）：n=1 时是余解析集"
+unit = "25"
+
+[[notation]]
+tex = '\Sigma^1_n'
+meaning = "解析层级第 n 层：前面有 n 组交替的集合量词、以存在量词开头、其余部分是算术公式 θ 的二阶算术公式，θ 可以含有自由的集合变元（定义 27.2）；细体，也指由这样的公式不带参数定义的集合和关系"
+unit = "27"
+
+[[notation]]
+tex = '\Pi^1_n'
+meaning = "解析层级第 n 层：前面有 n 组交替的集合量词、以全称量词开头、其余部分是算术公式 θ 的二阶算术公式，θ 可以含有自由的集合变元（定义 27.2）；细体，也指由这样的公式不带参数定义的集合和关系"
+unit = "27"
+
+[[notation]]
+tex = '\cong'
+meaning = "两个良序集序同构"
+unit = "5"
+
+[[notation]]
+tex = 'W_{\prec w}'
+meaning = "良序集 W 中由 w 确定的前段，即排在 w 前面的元素组成的集合"
+unit = "3"
+
+[[notation]]
+tex = '\alpha+1'
+meaning = "序数 α 的后继 S(α)"
+unit = "5"
+
+[[notation]]
+tex = '\omega\cdot 2'
+meaning = "ω 之后的第一个极限序数，也写作 ω+ω"
+unit = "5"
+
+[[notation]]
+tex = '\operatorname{rank}(x)'
+meaning = "集合 x 的秩：使 x⊆V_α 的最小序数 α"
+unit = "5"
+
+[[notation]]
+tex = '\omega_\alpha'
+meaning = "第 α 个无穷初始序数：ω₀=ω，后继处取 Hartogs 数，极限处取并集"
+unit = "5"
+
+[[notation]]
+tex = 'x^{-1}'
+meaning = "群中 x 的逆元；域中非零元素 x 的乘法逆元"
+unit = "0.6"
+
+[[notation]]
+tex = 'F_X'
+meaning = "集合 X 上的自由群，元素是约化字"
+unit = "0.6"
+
+[[notation]]
+tex = '(a)'
+meaning = "交换环中由 a 生成的理想 {ra : r ∈ R}"
+unit = "0.6"
+
+[[notation]]
+tex = '\mathbb{Z}/n'
+meaning = "整数模 n 的等价类组成的交换环"
+unit = "0.6"
+
+[[notation]]
+tex = '\operatorname{cl}A'
+meaning = "拓扑空间中 A 的闭包"
+unit = "0.6"
+
+[[notation]]
+tex = '\operatorname{int}A'
+meaning = "拓扑空间中 A 的内部"
+unit = "0.6"
+
+[[notation]]
+tex = 'N_s'
+meaning = "以有限序列 s 开头的序列组成的基本开集：第 0.6 节对 {0,1}^ℕ 中的 0-1 串，第 24、25 章对一般的有限序列"
+unit = "0.6"
+
+[[notation]]
+tex = 'B(x,r)'
+meaning = "度量空间中以 x 为中心、r 为半径的开球"
+unit = "0.6"
+
+[[notation]]
+tex = '[0,\infty]'
+meaning = "非负实数加上一个比它们都大的元素 ∞"
+unit = "0.6"
+
+[[notation]]
+tex = 'A+x'
+meaning = "实数集 A 平移 x 得到的集合 {a+x : a ∈ A}"
+unit = "0.6"
+
+[[notation]]
+tex = '\|x\|'
+meaning = "赋范空间中向量 x 的范数"
+unit = "0.6"
+
+[[notation]]
+tex = '\langle x,y\rangle'
+meaning = "向量 x 与 y 的内积；尖括号只在正文说到 Hilbert 空间或内积时这样读，其余地方是有限序列（第 0.4 节）"
+unit = "0.6"
+
+[[notation]]
+tex = '\ell^2'
+meaning = "平方和收敛的实数列组成的 Hilbert 空间"
+unit = "0.6"
+
+[[notation]]
+tex = 'V^*'
+meaning = "赋范空间 V 的对偶空间"
+unit = "0.6"
+
+[[notation]]
+tex = '\vec n'
+meaning = "元组 (n_1,…,n_k) 的简写，分量可以是任何对象"
+unit = "0.6"
+
+[[notation]]
+tex = '\langle a_0,\dots,a_{n-1}\rangle'
+meaning = "长度为 n、依次取值 a₀,…,aₙ₋₁ 的有限序列，即定义在 {0,…,n−1} 上的函数；空序列记作 ⟨⟩；正文说到 Hilbert 空间或内积时，尖括号是内积（第 0.4 节）"
+unit = "14"
+
+[[notation]]
+tex = 'M^{<\mathbb{N}}'
+meaning = "M 的元素组成的全体有限序列（包括空序列）的集合"
+unit = "14"
+
+[[notation]]
+tex = 'G(A)'
+meaning = "以 A 为 I 的获胜集的无穷博弈"
+unit = "14"
+
+[[notation]]
+tex = '\sigma*y'
+meaning = "I 服从策略 σ、II 依次出 y(0), y(1), … 时得到的对局"
+unit = "14"
+
+[[notation]]
+tex = 'x*\tau'
+meaning = "I 依次出 x(0), x(1), …、II 服从策略 τ 时得到的对局"
+unit = "14"
+
+[[notation]]
+tex = 'E_0'
+meaning = "{0,1}^ℕ 上的等价关系：两个序列只在有限多项上不同"
+unit = "14"
+
+[[notation]]
+tex = '[X]^n'
+meaning = "集合 X 的全体 n 元子集组成的集合，n 是正整数"
+unit = "13"
+
+[[notation]]
+tex = 'Gx'
+meaning = "点 x 在群 G 作用下的轨道"
+unit = "11"
+
+[[notation]]
+tex = 'A\sim_G B'
+meaning = "A 与 B 在群 G 的作用下分解等价"
+unit = "11"
+
+[[notation]]
+tex = 'F_2'
+meaning = "两个生成元的自由群"
+unit = "11"
+
+[[notation]]
+tex = '\mathrm{Isom}(\mathbb{R}^n)'
+meaning = "R^n 的全体等距变换组成的群"
+unit = "11"
+
+[[notation]]
+tex = '\mathrm{SO}(3)'
+meaning = "三维空间中绕过原点的轴的全体旋转组成的群"
+unit = "11"
+
+[[notation]]
+tex = 'S^2'
+meaning = "三维空间中的单位球面"
+unit = "11"
+
+[[notation]]
+tex = 'a_E'
+meaning = "结构 (M,E) 中 a 的元素组成的集合 {b∈M : b E a}"
+unit = "4"
+
+[[notation]]
+tex = '\overline{\mathbb{Q}}'
+meaning = "复数中全体代数数组成的域，ℚ 的一个代数闭包"
+unit = "8"
+
+[[notation]]
+tex = '\operatorname{span}'
+meaning = "张成的子空间：span T 是向量集 T 中向量的全体有限线性组合"
+unit = "8"
+
+[[notation]]
+tex = 'f\sim_{\mathcal{U}}g'
+meaning = "f 与 g 模超滤子 U 等价：使 f(i)=g(i) 的指标组成的集合属于 U"
+unit = "12"
+
+[[notation]]
+tex = '\prod_{i\in I}\mathcal{M}_i/\mathcal{U}'
+meaning = "结构族 (M_i) 对超滤子 U 的超积"
+unit = "12"
+
+[[notation]]
+tex = '\mathcal{M}^I/\mathcal{U}'
+meaning = "结构 M 对指标集 I 上的超滤子 U 的超幂"
+unit = "12"
+
+[[notation]]
+tex = '\mathcal{M}\equiv\mathcal{N}'
+meaning = "结构 M 与 N 初等等价：满足同样的句子"
+unit = "12"
+
+[[notation]]
+tex = 'L_{\mathbb{R}}'
+meaning = "以每个实数、每个实函数和每个实数上的关系为符号的语言"
+unit = "12"
+
+[[notation]]
+tex = '{}^*\mathbb{R}'
+meaning = "超实数集：L_R 结构 R 对 N 上一个非主超滤子的超幂"
+unit = "12"
+
+[[notation]]
+tex = '{}^*f'
+meaning = "实函数 f 在超实数上的延拓，即 f 的符号在 *R 中的解释"
+unit = "12"
+
+[[notation]]
+tex = '\operatorname{st}(x)'
+meaning = "有限超实数 x 的标准部分：与 x 无穷接近的唯一实数"
+unit = "12"
+
+[[notation]]
+tex = '\beta X'
+meaning = "拓扑空间 X 的 Stone–Čech 紧化；X 是 ℕ 时写作 βℕ"
+unit = "9"
+
+[[notation]]
+tex = 'c_{00}'
+meaning = "只有有限多项不为 0 的实数列组成的赋范空间，范数是上确界范数"
+unit = "9"
+
+[[notation]]
+tex = '\mathbf{L}^{\mathcal{M}}'
+meaning = "ZF 的模型 M 中满足可构造集公式的元素组成的子结构，即 M 自己的可构造宇宙"
+unit = "27"
+
+[[notation]]
+tex = '\mathcal{B}(H)'
+meaning = "Hilbert 空间 H 上全体有界线性算子"
+unit = "27"
+
+[[notation]]
+tex = '\mathcal{K}(H)'
+meaning = "Hilbert 空间 H 上全体紧算子，B(H) 的双边理想"
+unit = "27"
+
+[[notation]]
+tex = '\mathcal{Q}(H)'
+meaning = "Calkin 代数 B(H)/K(H)"
+unit = "27"
+
+[[notation]]
+tex = 'T^{*}'
+meaning = "有界线性算子 T 的伴随算子；稠定算子（第 40 章）和 Calkin 代数中元素的伴随同样记作 T^*"
+unit = "27"
+
+[[notation]]
+tex = '\mathrm{TA}'
+meaning = "Todorcevic 公理，又称开着色公理"
+unit = "27"
+
+[[notation]]
+tex = 's^\frown t'
+meaning = "有限序列 s 后面接上有限序列（或一招）t 得到的序列"
+unit = "24"
+
+[[notation]]
+tex = 'G^{**}(B)'
+meaning = "以 B 为 I 的获胜集的 Banach–Mazur 博弈：两方轮流出非空有限序列，接起来属于 B 时 I 胜"
+unit = "24"
+
+[[notation]]
+tex = 'L_\alpha(\mathbb{R})'
+meaning = "L(ℝ) 的第 α 层：第 0 层是 V_{ω+1}，后继一步取可定义子集，极限处取并"
+unit = "24"
+
+[[notation]]
+tex = 'P_x'
+meaning = "集合 P ⊆ X×Y 在 x 处的截线 {y : (x,y) ∈ P}"
+unit = "26"
+
+[[notation]]
+tex = '\int_0^1 F\,dm'
+meaning = "从 [0,1] 到 ℝⁿ 的集值映射 F 的 Aumann 积分：F 的全体可积选择函数的积分组成的集合"
+unit = "26"
+
+[[notation]]
+tex = '|x|'
+meaning = '实数（或复数）x 的绝对值；只对写明是实数或复数的 x 使用，集合的大小另见 |X|'
+unit = "0.4"
+
+[[notation]]
+tex = 'x\subsetneq y'
+meaning = "x 是 y 的真子集"
+unit = "0.2"
+
+[[notation]]
+tex = 'K(a_0,\dots,a_n)'
+meaning = "扩域中包含域 K 和元素 a0,…,an 的最小子域"
+unit = "8"
+
+[[notation]]
+tex = 'G/N'
+meaning = "阿贝尔群 G 对子群 N 的商群，元素是陪集 g+N"
+unit = "8"
+
+[[notation]]
+tex = '\int_E f\,dm'
+meaning = "可测函数 f 在 Lebesgue 可测集 E 上的 Lebesgue 积分"
+unit = "26"
+
+[[notation]]
+tex = '\liminf'
+meaning = "有界实数列的下极限：liminf xₙ 是 inf_{n≥N} xₙ 对 N 的上确界"
+unit = "9"
+
+[[notation]]
+tex = '\limsup'
+meaning = "有界实数列的上极限：limsup xₙ 是 sup_{n≥N} xₙ 对 N 的下确界"
+unit = "9"
+
+[[notation]]
+tex = '\operatorname{diam}'
+meaning = "度量空间中非空集合的直径：diam C 是 C 中两点距离的上确界，可以是 ∞"
+unit = "22"
+
+[[notation]]
+tex = 'd(x,C)'
+meaning = "度量空间中点 x 到非空集合 C 的距离：d(x,y)（y∈C）的下确界"
+unit = "22"
+
+[[notation]]
+tex = '\ell^1'
+meaning = "各项绝对值之和有限的实数列组成的 Banach 空间，范数是 ‖a‖₁ = Σ|aₙ|"
+unit = "22"
+
+[[notation]]
+tex = 'c_0'
+meaning = "收敛到 0 的实数列组成的 ℓ^∞ 的闭子空间"
+unit = "22"
+
+[[notation]]
+tex = '\ell^\infty/c_0'
+meaning = "ℓ^∞ 对 c₀ 的商空间，元素是等价类 x + c₀，范数是 limsup |xₙ|"
+unit = "22"
+
+[[notation]]
+tex = '\operatorname{crit}'
+meaning = "初等嵌入的临界点：crit(j) 是使 j(α)≠α 的最小序数 α"
+unit = "23"
+
+[[notation]]
+tex = '\mathrm{OD}'
+meaning = "序数可定义集组成的类"
+unit = "23"
+
+[[notation]]
+tex = '\exp z'
+meaning = "复指数函数，幂级数 Σ zᵏ/k! 的和"
+unit = "29"
+
+[[notation]]
+tex = '\log x'
+meaning = "正实数 x 的自然对数：满足 exp y = x 的实数 y"
+unit = "29"
+
+[[notation]]
+tex = 'x^{-s}'
+meaning = "正实数 x 的 -s 次幂 exp(-s log x)，s 是复数"
+unit = "29"
+
+[[notation]]
+tex = '\operatorname{Re}'
+meaning = "复数的实部：Re z 是复数 z 的实部"
+unit = "22"
+
+[[notation]]
+tex = '\operatorname{Im}s'
+meaning = "复数 s 的虚部"
+unit = "29"
+
+[[notation]]
+tex = '\zeta(s)'
+meaning = "ζ 函数在 s 处的值；Re s>1 时是 Σ n^{-s}"
+unit = "29"
+
+[[notation]]
+tex = '\eta(s)'
+meaning = "η 函数在 s 处的值，即 Re s>0 时交错级数 Σ (-1)^{n-1} n^{-s} 的和"
+unit = "29"
+
+[[notation]]
+tex = '\sigma(n)'
+meaning = "正整数 n 的全部正因数之和"
+unit = "29"
+
+[[notation]]
+tex = 'H_n'
+meaning = "第 n 个调和数 1+1/2+…+1/n"
+unit = "29"
+
+[[notation]]
+tex = '\boldsymbol{\Sigma}^0_\xi'
+meaning = "Borel 层级第 ξ 层的 Σ 类（粗体）：ξ=1 时是开集，ξ>1 时是低层 Π 类集合的可数并"
+unit = "25"
+
+[[notation]]
+tex = '\boldsymbol{\Pi}^0_\xi'
+meaning = "Borel 层级第 ξ 层的 Π 类（粗体）：Σ⁰_ξ 集合的补集"
+unit = "25"
+
+[[notation]]
+tex = '\boldsymbol{\Delta}^1_n'
+meaning = "射影层级第 n 层的 Δ 类：同时属于 Σ¹_n 和 Π¹_n 的集合；n=1 时是 Borel 集"
+unit = "25"
+
+[[notation]]
+tex = 'x\oplus t'
+meaning = "x∈[0,1) 与实数 t 之和的小数部分，即 [0,1) 看成圆周时把 x 转过 t"
+unit = "25"
+
+[[notation]]
+tex = '\mathrm{Z}_2'
+meaning = "二阶算术：基本公理、归纳公理和不受限制的概括模式"
+unit = "28"
+
+[[notation]]
+tex = '(Z)_n'
+meaning = "集合 Z 的第 n 列 {m : J(m,n) ∈ Z}，J 是例 0.5.2 的配对函数"
+unit = "28"
+
+[[notation]]
+tex = '\mathrm{REC}'
+meaning = "全体可计算的自然数集合组成的族，RCA₀ 的最小 ω 模型"
+unit = "28"
+
+[[notation]]
+tex = '\Delta^0_1'
+meaning = "同时能用 Σ⁰₁ 公式和 Π⁰₁ 公式定义的；Δ⁰₁ 概括说这样定义的集合存在"
+unit = "28"
+
+[[notation]]
+tex = '\mathrm{RCA}_0'
+meaning = "二阶算术的基础系统：基本公理、Σ⁰₁ 归纳和 Δ⁰₁ 概括"
+unit = "28"
+
+[[notation]]
+tex = '\mathrm{WKL}_0'
+meaning = "RCA₀ 加上弱 Kőnig 引理"
+unit = "28"
+
+[[notation]]
+tex = '\mathrm{ACA}_0'
+meaning = "基本公理、归纳公理和算术概括组成的二阶算术子系统"
+unit = "28"
+
+[[notation]]
+tex = '\mathrm{ATR}_0'
+meaning = "ACA₀ 加上算术超限递归"
+unit = "28"
+
+[[notation]]
+tex = '\Pi^1_1\text{-}\mathrm{CA}_0'
+meaning = "基本公理、归纳公理和 Π¹₁ 公式的概括组成的二阶算术子系统"
+unit = "28"
+
+[[notation]]
+tex = '\Sigma^1_k\text{-}\mathrm{AC}_0'
+meaning = "ACA₀ 加上 Σ¹ₖ 选择模式"
+unit = "28"
+
+[[notation]]
+tex = '\Delta^1_2\text{-}\mathrm{CA}_0'
+meaning = "RCA₀ 加上 Δ¹₂ 概括"
+unit = "28"
+
+[[notation]]
+tex = 'f\le_{\mathrm{W}}g'
+meaning = "问题 f 可以 Weihrauch 归约到问题 g"
+unit = "28"
+
+[[notation]]
+tex = 'f<_{\mathrm{W}}g'
+meaning = "f ≤_W g 而 g 不能 Weihrauch 归约到 f"
+unit = "28"
+
+[[notation]]
+tex = '\mathrm{LPO}'
+meaning = "判断一个自然数序列中是否有 0 的问题（有则答 0，否则答 1）"
+unit = "28"
+
+[[notation]]
+tex = '\mathrm{LLPO}'
+meaning = "对至多一项不为 0 的序列，指出偶数位或奇数位上全为 0 的问题"
+unit = "28"
+
+[[notation]]
+tex = '\mathrm{C}_{\mathbb{N}}'
+meaning = "离散选择：给出 ℕ 的非空子集的反面信息，求它的一个元素"
+unit = "28"
+
+[[notation]]
+tex = '\mathrm{C}_{\mathrm{I}}'
+meaning = "区间选择：给出 [0,1] 的非空闭区间的反面信息，求其中一点"
+unit = "28"
+
+[[notation]]
+tex = '\mathrm{C}_{\mathrm{K}}'
+meaning = "紧选择：给出 [0,1] 的非空紧子集的反面信息，求其中一点"
+unit = "28"
+
+[[notation]]
+tex = '\mathrm{ZF}^-'
+meaning = "去掉正则公理的 ZF"
+unit = "15"
+
+[[notation]]
+tex = '\mathrm{WF}'
+meaning = "良基集组成的类：属于某个 V_α 的集合"
+unit = "15"
+
+[[notation]]
+tex = '\mathcal{P}^\alpha(X)'
+meaning = "带原子的集合论中从 X 出发的第 α 层：第 0 层是 X，后继一步并上前一层的幂集，极限处取并集"
+unit = "17"
+
+[[notation]]
+tex = '\operatorname{sym}_G(x)'
+meaning = "置换群 G 中不移动 x 的元素组成的子群 {π∈G : πx=x}"
+unit = "17"
+
+[[notation]]
+tex = '\operatorname{fix}_G(E)'
+meaning = "置换群 G 中不动 E 的每个元素的置换组成的子群"
+unit = "17"
+
+[[notation]]
+tex = '0_{\mathbb{P}}'
+meaning = "力迫偏序 ℙ 的最小元，最弱的条件"
+unit = "18"
+
+[[notation]]
+tex = '\operatorname{Fn}(I,2)'
+meaning = "从 I 到 {0,1} 的有限部分函数组成的力迫偏序，按包含关系排序"
+unit = "18"
+
+[[notation]]
+tex = '\tau_G'
+meaning = "名称 τ 在滤子 G 下的值"
+unit = "18"
+
+[[notation]]
+tex = '\check{x}'
+meaning = "集合 x 的标准名称 {(y̌, 0_ℙ) : y ∈ x}，它在任何滤子下的值都是 x"
+unit = "18"
+
+[[notation]]
+tex = '\pi\tau'
+meaning = "偏序的自同构 π 作用在名称 τ 上得到的名称 {(πσ, πp) : (σ, p) ∈ τ}"
+unit = "18"
+
+[[notation]]
+tex = '\operatorname{sym}(\tau)'
+meaning = "自同构群 𝒢 中使 πτ=τ 的元素 π 组成的子群；即第 17 章的 sym_G，第 18 章的群固定为 𝒢，所以省去下标"
+unit = "18"
+
+[[notation]]
+tex = '\operatorname{fix}(e)'
+meaning = "基本 Cohen 模型中，由固定有限集 e 的每个元素的置换给出的自同构组成的子群；即第 17 章的 fix_G，群固定为 𝒢，所以省去下标"
+unit = "18"
+
+[[notation]]
+tex = '\mathrm{HS}'
+meaning = "基础模型中的遗传对称名称组成的集合"
+unit = "18"
+
+[[notation]]
+tex = '\lfloor w\rfloor'
+meaning = "不超过实数 w 的最大整数"
+unit = "8"
+
+[[notation]]
+tex = 'a:A'
+meaning = "a 是类型 A 的项（类型论中的基本判断）"
+unit = "31"
+
+[[notation]]
+tex = '\lambda x.\,t'
+meaning = "类型论中把 x 送到 t 的函数"
+unit = "31"
+
+[[notation]]
+tex = 'A\to B'
+meaning = "从类型 A 到类型 B 的函数类型；按命题即类型，也是 A 蕴含 B"
+unit = "31"
+
+[[notation]]
+tex = 'A+B'
+meaning = "类型 A 与 B 的和：项是 A 的项或 B 的项，并带有来自哪一边的标记"
+unit = "31"
+
+[[notation]]
+tex = '\mathsf{0}'
+meaning = "没有项的类型；按命题即类型，即假"
+unit = "31"
+
+[[notation]]
+tex = '\mathsf{1}'
+meaning = "恰有一个项 ⋆ 的类型"
+unit = "31"
+
+[[notation]]
+tex = '\mathsf{2}'
+meaning = "恰有两个项 0₂ 和 1₂ 的类型"
+unit = "31"
+
+[[notation]]
+tex = '\prod_{x:A}B(x)'
+meaning = "类型族 B 的依赖积；按命题即类型，即对每个 x:A 都有 B(x)"
+unit = "31"
+
+[[notation]]
+tex = '\sum_{x:A}B(x)'
+meaning = "类型族 B 的依赖和，项是有序对 (a,b)，b:B(a)；按命题即类型，即带见证的存在"
+unit = "31"
+
+[[notation]]
+tex = '\mathrm{pr}_1'
+meaning = "依赖和的第一投影；第二投影记作 pr₂"
+unit = "31"
+
+[[notation]]
+tex = 'a=_A b'
+meaning = "类型 A 的项 a 与 b 的相等类型"
+unit = "31"
+
+[[notation]]
+tex = '\mathrm{refl}_a'
+meaning = "a=_A a 的项，a 与自己相等的证明"
+unit = "31"
+
+[[notation]]
+tex = '\mathrm{ac}'
+meaning = "类型论选择公理的证明项 λg.(λx.pr₁(g(x)), λx.pr₂(g(x)))"
+unit = "31"
+
+[[notation]]
+tex = '\lVert A\rVert_{-1}'
+meaning = "类型 A 的命题截断，只记得 A 有没有项；文献中常省去下标 −1，本书保留它，因为双竖线是范数"
+unit = "31"
+
+[[notation]]
+tex = '\mathrm{tr}(a)'
+meaning = "a:A 在命题截断 ‖A‖₋₁ 中给出的项"
+unit = "31"
+
+[[notation]]
+tex = '\mathrm{Def}(A)'
+meaning = "集合 A 上全体可定义集组成的集合"
+unit = "16"
+
+[[notation]]
+tex = '\rho_{\mathbf{L}}(x)'
+meaning = "可构造集 x 第一次出现的层，即使 x 属于 L_α 的最小序数 α"
+unit = "16"
+
+[[notation]]
+tex = '<_{\mathbf{L}}'
+meaning = "可构造集之间的典范良序：先比层，再比公式，再比参数"
+unit = "16"
+
+[[notation]]
+tex = '2^{\aleph_\alpha}'
+meaning = "𝒫(ℵ_α) 的基数，即第 19 章的 2^λ 取 λ=ℵ_α；有选择公理时是大于 ℵ_α 的阿列夫"
+unit = "16"
+
+[[notation]]
+tex = '\Vdash_{\mathrm{HS}}'
+meaning = "说对称扩张中真假的力迫关系：名称取在 HS 中，量词只取遍 HS"
+unit = "18"
+
+[[notation]]
+tex = '\mathbf{Set}'
+meaning = "集合范畴：对象是全体集合，态射是函数"
+unit = "32"
+
+[[notation]]
+tex = 'G\text{-}\mathbf{Set}'
+meaning = "群 G 的作用下的集合（G-集合）和保持作用的函数组成的范畴"
+unit = "32"
+
+[[notation]]
+tex = '\mathrm{Hom}_{\mathcal{C}}(A,B)'
+meaning = "范畴 C 中从对象 A 到对象 B 的全体态射"
+unit = "32"
+
+[[notation]]
+tex = '\mathrm{Id}_{\mathcal{C}}'
+meaning = "范畴 C 上把每个对象和态射送到自身的函子"
+unit = "32"
+
+[[notation]]
+tex = '\mathrm{ETCS}'
+meaning = "Lawvere 的集合范畴的初等理论"
+unit = "32"
+
+[[notation]]
+tex = '\top\colon 1\to\Omega'
+meaning = "topos 的子对象分类子 Ω 和它的态射 ⊤，1 是终对象"
+unit = "32"
+
+[[notation]]
+tex = 'q^A'
+meaning = "topos 中态射 q: Y→X 诱导的指数对象之间的态射 Y^A→X^A；在集合范畴中把 φ 送到 q∘φ"
+unit = "32"
+
+[[notation]]
+tex = '\mathrm{NBG}'
+meaning = "von Neumann–Bernays–Gödel 类理论，含大小限制公理"
+unit = "32"
+
+[[notation]]
+tex = '\varepsilon x\,\varphi(x)'
+meaning = "Hilbert 的 ε 项：一个满足 φ 的 x"
+unit = "32"
+
+[[notation]]
+tex = '\tau_x(R)'
+meaning = "Bourbaki 的 τ 项，即 Hilbert 的 ε 项"
+unit = "32"
+
+[[notation]]
+tex = '\mathcal{O}(X)'
+meaning = "拓扑空间 X 的全体开集按包含关系组成的框架；X 是 locale 时，指 X 的框架"
+unit = "33"
+
+[[notation]]
+tex = '\bigvee S'
+meaning = "完备格中子集 S 的上确界"
+unit = "33"
+
+[[notation]]
+tex = '\mathbf{2}'
+meaning = "两元素的框架 {0,1}"
+unit = "33"
+
+[[notation]]
+tex = '\mathrm{pt}(X)'
+meaning = "locale X 的全体点（完全素滤子）组成的集合"
+unit = "33"
+
+[[notation]]
+tex = '\mathcal{N}_x'
+meaning = "拓扑空间中包含点 x 的全体开集，它是开集框架的完全素滤子"
+unit = "33"
+
+[[notation]]
+tex = '\mathrm{RO}(\mathbb{R})'
+meaning = "实数轴的全体正则开集组成的框架"
+unit = "33"
+
+[[notation]]
+tex = '\langle G\mid R\rangle'
+meaning = "由生成元集合 G 和关系 R 给出的框架"
+unit = "33"
+
+[[notation]]
+tex = '\iota_i(u)'
+meaning = "乘积 locale 的框架中，第 i 个因子的开集 u 对应的生成元"
+unit = "33"
+
+[[notation]]
+tex = '\bigoplus_{i\in I}\mathcal{O}(X_i)'
+meaning = "locale 族 (X_i) 的乘积 locale 的框架"
+unit = "33"
+
+[[notation]]
+tex = '\operatorname{Idl}(B)'
+meaning = "布尔代数 B 的全体理想（允许等于 B）组成的框架"
+unit = "33"
+
+[[notation]]
+tex = '{\downarrow}b'
+meaning = "布尔代数中不大于 b 的全体元素组成的理想"
+unit = "33"
+
+[[notation]]
+tex = 'b\Subset a'
+meaning = "框架中有 c 使 b∧c=0 且 c∨a=1；在开集框架中即 b 的闭包包含于 a"
+unit = "33"
+
+[[notation]]
+tex = 'C(X)'
+meaning = "紧 Hausdorff 空间 X 上全体复值连续函数组成的交换 C*-代数"
+unit = "33"
+
+[[notation]]
+tex = '\Sigma_A'
+meaning = "交换 C*-代数 A 的谱，作为紧的 locale"
+unit = "33"
+
+[[notation]]
+tex = '\mathbf{Fn}(E)'
+meaning = "实赋范空间 E 的对偶空间单位球的无点描述：由生成元 [λy<q] 给出的框架（粗体，与第 18 章的 Fn(I,2) 区分）"
+unit = "33"
+
+[[notation]]
+tex = '[\lambda y<q]'
+meaning = "框架 𝐅𝐧(E) 的生成元，读作泛函在 y 处的值小于 q"
+unit = "33"
+
+[[notation]]
+tex = '\mathbf{L}[a]'
+meaning = "把实数 a 当作已知的集合逐层构造得到的、包含 a 的最小内模型"
+unit = "19"
+
+[[notation]]
+tex = '\mathrm{TST}'
+meaning = "简单类型论：变元分层，属于关系只从一层指向上一层"
+unit = "34"
+
+[[notation]]
+tex = '\tau(x)'
+meaning = "变元 x 的层次：简单类型论中变元带的层次，或分层公式的层次函数在 x 处的值"
+unit = "34"
+
+[[notation]]
+tex = '\mathrm{NF}'
+meaning = "Quine 的新基础系统：外延公理加分层概括模式"
+unit = "34"
+
+[[notation]]
+tex = '\mathrm{NFU}'
+meaning = "允许原子的新基础系统"
+unit = "34"
+
+[[notation]]
+tex = '\mathcal{P}_1(A)'
+meaning = "A 的全体单元素子集组成的集合 {{a} : a∈A}"
+unit = "34"
+
+[[notation]]
+tex = '\mathrm{T}(\kappa)'
+meaning = "NF 中的运算 T：T(|A|)=|𝒫₁(A)|"
+unit = "34"
+
+[[notation]]
+tex = '\bot'
+meaning = "恒假的公式"
+unit = "34"
+
+[[notation]]
+tex = '\mathrm{GPK}^+_\infty'
+meaning = "Esser 的正集合论：外延公理、广义正概括模式、闭包公理和无穷公理"
+unit = "34"
+
+[[notation]]
+tex = '\mathcal{V}_M'
+meaning = "由 ZFC 的可数传递模型 M 生成的脱殊多宇宙"
+unit = "37"
+
+[[notation]]
+tex = '\mathrm{T}[s]'
+meaning = "Specker 定理的证明中，把 Specker 数列 s 逐项作用 T 所得的数列（Holmes 的记号）"
+unit = "34"
+
+[[notation]]
+tex = 'm_2'
+meaning = "平面 ℝ² 上的 Lebesgue 测度"
+unit = "38"
+
+[[notation]]
+tex = 'P^y'
+meaning = "集合 P ⊆ X×Y 在 y 处的水平截线 {x : (x,y) ∈ P}"
+unit = "38"
+
+[[notation]]
+tex = '\ell^2_{\mathbb{C}}'
+meaning = "平方和收敛的复数列组成的 Hilbert 空间"
+unit = "40"
+
+[[notation]]
+tex = 'D(A)'
+meaning = "Hilbert 空间中的线性算子 A 的定义域"
+unit = "40"
+
+[[notation]]
+tex = 'H\otimes K'
+meaning = "Hilbert 空间 H 与 K 的张量积"
+unit = "40"
+
+[[notation]]
+tex = '\bigotimes_{n\in\mathbb{N}}Q_n'
+meaning = "Hilbert 空间 Q₀, Q₁, … 的无穷张量积（von Neumann 的完全直积）"
+unit = "40"
+
+[[notation]]
+tex = '\sigma^z_n'
+meaning = "无穷多个磁针的状态空间中，测量第 n 个磁针朝向的算子"
+unit = "40"
+
+[[notation]]
+tex = '\sigma^x_n'
+meaning = "无穷多个磁针的状态空间中，翻转第 n 个磁针的算子"
+unit = "40"
+
+[[notation]]
+tex = '\Pr'
+meaning = "概率空间中的概率，即一个概率测度；本书不用黑板粗体 P 表示概率"
+unit = "41"
+
+[[notation]]
+tex = 'd_n(A)'
+meaning = "A ⊆ ℕ 在前 n 个自然数中所占的比例 |A ∩ {0,…,n−1}|/n"
+unit = "41"
+
+[[notation]]
+tex = '\varphi_e'
+meaning = "第 e 个程序计算的部分可计算函数"
+unit = "43"
+
+[[notation]]
+tex = '\mathrm{LO}(X)'
+meaning = "有限集 X 上全体严格线序（偏好）组成的集合"
+unit = "42"
+
+[[notation]]
+tex = 'I_P(x,y)'
+meaning = "偏好组合 P 中认为选项 x 优于 y 的选民组成的集合"
+unit = "42"
+
+[[notation]]
+tex = '\mathcal{D}_F'
+meaning = "社会福利函数 F 的全体决定性联盟组成的族"
+unit = "42"
+
+[[notation]]
+tex = 'F_{\mathcal{U}}'
+meaning = "由选民集合上的超滤子 U 给出的社会福利函数：I_P(x,y) 属于 U 时集体认为 x 优于 y"
+unit = "42"
+
+[[notation]]
+tex = 's_n(x)'
+meaning = "效用流 x 的前 n+1 项之和 x₀+⋯+xₙ"
+unit = "42"
+
+[[notation]]
+tex = '\Delta_l'
+meaning = "l 种商品的价格单纯形：分量非负、和为 1 的价格向量组成的集合"
+unit = "42"
+
+[[notation]]
+tex = 'W_e'
+meaning = "使 φₑ(n) 有定义的 n 组成的集合"
+unit = "43"
+
+[[notation]]
+tex = '\varphi^{\mathrm{S}}'
+meaning = "前束句子 φ 的 Skolem 化"
+unit = "43"
+
+[[notation]]
+tex = '\hat s'
+meaning = "有限序列 s 后面补上无穷多个 0 得到的序列"
+unit = "43"
+
+[[notation]]
+tex = '\bigsqcup_n d_n'
+meaning = "偏序集中递增序列 d₀ ⊑ d₁ ⊑ ⋯ 的最小上界"
+unit = "43"
+
+[[notation]]
+tex = '\mathcal{H}'
+meaning = "假设类：集合 X 上一族可测子集，每个成员把它的元素标为 1、其余元素标为 0"
+unit = "44"
+
+[[notation]]
+tex = '\operatorname{VC}(\mathcal{H})'
+meaning = "假设类 H 的 VC 维：被 H 打散的有限集的元素个数的最大值，没有最大值时为无穷"
+unit = "44"
+
+[[notation]]
+tex = '\mu^n'
+meaning = "概率测度 μ 的 n 重乘积测度，即 n 次独立抽取的联合分布"
+unit = "44"
+
+[[notation]]
+tex = 'h\triangle c'
+meaning = "集合 h 与 c 的对称差 (h∖c)∪(c∖h)"
+unit = "44"
+
+[[notation]]
+tex = '[X]^{<\omega}'
+meaning = "集合 X 的全体有限子集组成的集合"
+unit = "44"
+
+[[notation]]
+tex = '\nu_{\bar x}(h)'
+meaning = "样本 x̄=(x₁,…,xₙ) 中落在集合 h 里的点所占的比例 |{i : xᵢ∈h}|/n"
+unit = "44"
+
+[[notation]]
+tex = 'L_\varepsilon'
+meaning = "在语言 L 上加入 ε 项得到的语言"
+unit = "45"
+
+[[notation]]
+tex = '\vdash_{\varepsilon}'
+meaning = "在 ε 演算（含 ε 外延公理）中可证"
+unit = "45"
+
+[[notation]]
+tex = '\varphi^{\varepsilon}'
+meaning = "公式 φ 的 ε 翻译：量词换成 ε 项后得到的不含量词的公式"
+unit = "45"
+
+[[notation]]
+tex = '\mathrm{CF}(E)'
+meaning = "非空集合 E 上全体外延选择函数 Φ: P(E)→E 组成的集合"
+unit = "45"
+
+[[notation]]
+tex = '(\mathcal{M},\Phi)'
+meaning = "ε 结构：结构 M 连同其论域上的外延选择函数 Φ"
+unit = "45"
+
+[[notation]]
+tex = '\mathrm{ZF}_\varepsilon'
+meaning = "ε 演算加上 ZF 的公理，分离模式和替换模式只对不含 ε 项的公式成立"
+unit = "45"
+
+[[notation]]
+tex = '\hat f(A)'
+meaning = "Winter 的写法：A 非空时由 f(A) 生成的主超滤子，A 为空集时为空集"
+unit = "45"
+
+[[notation]]
+tex = '\mathrm{PA}'
+meaning = "Peano 算术：基本公理加上对算术语言的每个公式的归纳公理"
+unit = "46"
+
+[[notation]]
+tex = '2^\lambda'
+meaning = "𝒫(λ) 的基数（定义 5.11）；𝒫(λ) 可以良序化时是阿列夫，有选择公理时总是如此"
+unit = "19"
+
+[[notation]]
+tex = '(a,\infty)'
+meaning = '区间 {x∈ℝ: a<x}；[a,∞)、(−∞,b)、(−∞,b] 同样定义，∞ 和 −∞ 只是记号（第 0.6 节的 [0,∞] 另把 ∞ 作为一个元素加入）；同 (a,b) 一样只在写明"区间"的地方这样读'
+unit = "0.4"
+
+[[notation]]
+tex = '\neg'
+meaning = '联结词"非"'
+unit = "0.1"
+
+[[notation]]
+tex = '\wedge'
+meaning = '公式之间是联结词"且"；布尔代数或格的两个元素之间是下确界（第 7 章、第 33 章）'
+unit = "0.1"
+
+[[notation]]
+tex = '\vee'
+meaning = '公式之间是联结词"或"；布尔代数或格的两个元素之间是上确界（第 7 章、第 33 章）'
+unit = "0.1"
+
+[[notation]]
+tex = '\to'
+meaning = '联结词"蕴含"；函数的箭头见 f: X→Y'
+unit = "0.1"
+
+[[notation]]
+tex = '\leftrightarrow'
+meaning = '联结词"当且仅当"'
+unit = "0.1"
+
+[[notation]]
+tex = '\forall'
+meaning = '全称量词"对每个"'
+unit = "0.1"
+
+[[notation]]
+tex = '\exists'
+meaning = '存在量词"存在"'
+unit = "0.1"
+
+[[notation]]
+tex = '='
+meaning = "等号，所有语言共用的逻辑符号"
+unit = "0.1"
+
+[[notation]]
+tex = '\in'
+meaning = "属于：集合论语言唯一的非逻辑符号"
+unit = "0.1"
+
+[[notation]]
+tex = 'J(m,n)'
+meaning = "例 0.5.2 的配对函数 (m+n)(m+n)+n，从 ℕ×ℕ 到 ℕ 的单射"
+unit = "0.5"
+
+[[notation]]
+tex = '\bar B(x,r)'
+meaning = "度量空间中以 x 为中心、r 为半径的闭球 {y : d(x,y) ≤ r}"
+unit = "7"
+
+[[notation]]
+tex = '\mathbf{1}'
+meaning = "常数序列 (1,1,1,…)"
+unit = "9"
+
+[[notation]]
+tex = 'K[x]'
+meaning = "系数属于交换环 K 的多项式组成的环"
+unit = "8"
+
+[[notation]]
+tex = 'e^z'
+meaning = "复指数函数 exp z 的另一种写法（第 29 章定义 29.1）"
+unit = "11"
+
+[[notation]]
+tex = '\lceil y\rceil'
+meaning = "不小于实数 y 的最小整数"
+unit = "41"
+
+[[notation]]
+tex = '\inf A'
+meaning = "实数集 A 的下确界，即 A 的下界中的最大元"
+unit = "0.4"
+
+[[notation]]
+tex = '\lim_nx_n'
+meaning = "收敛的实数列或度量空间中的序列 (x_n) 的极限"
+unit = "9"
+
+[[notation]]
+tex = 'n\mathbb{Z}'
+meaning = "n 的整数倍组成的集合 {nk : k∈ℤ}，ℤ 的子群"
+unit = "8"
+
+[[notation]]
+tex = '\bar t'
+meaning = "复数 t 的共轭复数；较长的式子上画长横线"
+unit = "22"
+
+[[notation]]
+tex = '\iff'
+meaning = '元语言的"当且仅当"：连接两个关于结构或集合的陈述，不是公式中的联结词 ↔'
+unit = "12"

@@ -1,0 +1,227 @@
+# The consequences of the countable axiom of choice and of "the reals can be
+# well-ordered" registered in book/implications.toml, with the boxes and
+# arrows of app01-main they hang from. A solid arrow is left out when solid
+# arrows already connect its ends, a dashed one when any arrows do. A one-headed arrow says nothing about its
+# converse; book/app01.md lists the converses the chapters refute.
+# Strings holding TeX are literal strings ('...').
+kind = "relgraph"
+
+[graph]
+nodesep = 0.3    # cm between neighbouring nodes of a rank
+ranksep = 0.7    # cm between ranks
+
+[legend]
+full = '书中给出完整证明'
+idea = '书中没有给出完整证明'
+
+[[node]]
+id = "DC"
+label = '依赖选择公理\\Baire 纲定理'
+rank = 0
+
+
+[[node]]
+id = "AD"
+label = '决定性公理'
+theorem = "24.1 节"
+rank = 0
+
+
+[[node]]
+id = "WOR"
+label = '实数集\\可良序化'
+theorem = "命题 7.1"
+rank = 0
+
+
+[[node]]
+id = "OMT"
+label = '开映射定理'
+theorem = "定理 9.6"
+rank = 1
+
+
+[[node]]
+id = "ACW"
+label = '可数选择公理'
+theorem = "定义 7.1"
+rank = 1
+
+
+[[node]]
+id = "HAMEL"
+label = '$\mathbb{R}$ 有\\Hamel 基'
+theorem = "定义 8.2"
+rank = 1
+
+
+[[node]]
+id = "CGT"
+label = '闭图像定理'
+theorem = "定理 9.7"
+rank = 2
+
+
+[[node]]
+id = "LOSW"
+label = 'Łoś 定理\\指标集为 $\mathbb{N}$'
+theorem = "定理 12.4"
+rank = 2
+
+
+[[node]]
+id = "ACWR"
+label = '$\mathrm{AC}_\omega(\mathbb{R})$'
+theorem = "定义 7.1"
+rank = 2
+
+
+[[node]]
+id = "DAF"
+label = '存在不连续\\的可加函数'
+theorem = "定理 8.5"
+rank = 2
+
+
+[[node]]
+id = "INFS"
+label = '无穷集有可数\\无穷子集'
+theorem = "定理 7.1"
+rank = 3
+
+
+[[node]]
+id = "UBP"
+label = '一致有界原理'
+theorem = "定理 9.5"
+rank = 3
+
+
+[[node]]
+id = "CUC"
+label = '可数个可数集\\的并集可数'
+theorem = "定理 7.2"
+rank = 3
+
+
+[[node]]
+id = "RT"
+label = '任意无穷集上的\\Ramsey 定理'
+theorem = "定理 13.5"
+rank = 4
+
+
+[[node]]
+id = "W1REG"
+label = '$\omega_1$ 是\\正则基数'
+theorem = "定理 19.2"
+rank = 4
+
+
+[[node]]
+id = "KL"
+label = 'Kőnig 引理\\有限集的可数\\选择公理'
+theorem = "命题 13.1"
+rank = 5
+
+[[node]]
+id = "RNCU"
+label = '$\mathbb{R}$ 不是可数个\\可数集的并'
+theorem = "推论 19.1"
+rank = 5
+
+
+[[edge]]
+from = "WOR"
+to = "HAMEL"
+proof = "full"
+
+[[edge]]
+from = "HAMEL"
+to = "DAF"
+proof = "full"
+
+[[edge]]
+from = "WOR"
+to = "ACWR"
+proof = "full"
+
+[[edge]]
+from = "DC"
+to = "ACW"
+proof = "full"
+
+[[edge]]
+from = "DC"
+to = "OMT"
+proof = "idea"
+
+[[edge]]
+from = "AD"
+to = "ACWR"
+proof = "full"
+
+[[edge]]
+from = "ACW"
+to = "ACWR"
+proof = "full"
+
+[[edge]]
+from = "ACW"
+to = "LOSW"
+proof = "full"
+
+[[edge]]
+from = "ACW"
+to = "CGT"
+proof = "full"
+
+[[edge]]
+from = "OMT"
+to = "CGT"
+proof = "full"
+
+[[edge]]
+from = "ACW"
+to = "CUC"
+proof = "full"
+
+[[edge]]
+from = "ACW"
+to = "INFS"
+proof = "full"
+
+[[edge]]
+from = "ACW"
+to = "UBP"
+proof = "idea"
+
+[[edge]]
+from = "ACWR"
+to = "W1REG"
+proof = "full"
+
+[[edge]]
+from = "CUC"
+to = "W1REG"
+proof = "full"
+
+[[edge]]
+from = "W1REG"
+to = "RNCU"
+proof = "full"
+
+[[edge]]
+from = "INFS"
+to = "RT"
+proof = "full"
+
+[[edge]]
+from = "RT"
+to = "KL"
+proof = "full"
+
+[[edge]]
+from = "DC"
+to = "UBP"
+proof = "full"

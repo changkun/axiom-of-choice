@@ -1,0 +1,161 @@
+# The principles of chapters 6 and 7 and the implications among them, with
+# every class of principles equivalent in ZF drawn as one box. A solid arrow
+# is left out when solid arrows already connect its ends, a dashed one when
+# any arrows do. Every one-headed arrow is
+# one whose converse a chapter shows to fail in ZF, assuming ZF consistent
+# (图 7.3 and 7.7 节 for the arrows of chapter 7, 21.5 节 for GCH, 7.7 节 with
+# 定理 7.8 for AC -> Hahn-Banach); the caption
+# in book/app01.md says so. Strings holding TeX are literal strings ('...').
+kind = "relgraph"
+
+[graph]
+nodesep = 0.45   # cm between neighbouring nodes of a rank
+ranksep = 0.7    # cm between ranks
+
+[legend]
+full = '书中给出完整证明'
+idea = '书中没有给出完整证明'
+
+[[node]]
+id = "GCH"
+label = '广义连续统假设'
+theorem = "定义 16.4"
+rank = 0
+
+[[node]]
+id = "AC"
+label = '选择公理\\良序定理\\Zorn 引理等'
+rank = 1
+
+[[node]]
+id = "WOR"
+label = '实数集\\可良序化'
+theorem = "命题 7.1"
+rank = 2
+
+[[node]]
+id = "DC"
+label = '依赖选择公理\\Baire 纲定理'
+rank = 2
+
+[[node]]
+id = "UL"
+label = '超滤子引理\\布尔素理想定理\\紧致性定理等'
+rank = 2
+
+[[node]]
+id = "ACW"
+label = '可数选择公理'
+theorem = "定义 7.1"
+rank = 3
+
+[[node]]
+id = "HB"
+label = 'Hahn–Banach\\定理'
+theorem = "定理 7.14"
+rank = 3
+
+[[node]]
+id = "OP"
+label = '线序原理'
+theorem = "定义 7.8"
+rank = 3
+
+[[node]]
+id = "ACWR"
+label = '$\mathrm{AC}_\omega(\mathbb{R})$'
+theorem = "定义 7.1"
+rank = 4
+
+[[node]]
+id = "INFS"
+label = '无穷集有可数\\无穷子集'
+theorem = "定理 7.1"
+rank = 4
+
+[[node]]
+id = "CUC"
+label = '可数个可数集\\的并集可数'
+theorem = "定理 7.2"
+rank = 4
+
+[[node]]
+id = "ACFIN"
+label = '有限集的\\选择公理'
+theorem = "定义 7.9"
+rank = 4
+
+[[node]]
+id = "C2"
+label = '二元集、四元集\\的选择公理'
+rank = 5
+
+[[edge]]
+from = "GCH"
+to = "AC"
+proof = "full"
+
+[[edge]]
+from = "AC"
+to = "WOR"
+proof = "full"
+
+[[edge]]
+from = "AC"
+to = "DC"
+proof = "full"
+
+[[edge]]
+from = "AC"
+to = "UL"
+proof = "full"
+
+[[edge]]
+from = "WOR"
+to = "ACWR"
+proof = "full"
+
+[[edge]]
+from = "DC"
+to = "ACW"
+proof = "full"
+
+[[edge]]
+from = "ACW"
+to = "ACWR"
+proof = "full"
+
+[[edge]]
+from = "ACW"
+to = "INFS"
+proof = "full"
+
+[[edge]]
+from = "ACW"
+to = "CUC"
+proof = "full"
+
+[[edge]]
+from = "UL"
+to = "HB"
+proof = "idea"
+
+[[edge]]
+from = "UL"
+to = "OP"
+proof = "full"
+
+[[edge]]
+from = "OP"
+to = "ACFIN"
+proof = "full"
+
+[[edge]]
+from = "ACFIN"
+to = "C2"
+proof = "full"
+
+[[edge]]
+from = "AC"
+to = "HB"
+proof = "full"

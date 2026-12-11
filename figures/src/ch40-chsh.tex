@@ -1,0 +1,27 @@
+% Figure 40.3: the four measuring directions in the plane used in the proof of
+% Corollary 40.1: a at 0, b at 45, a' at 90, b' at -45 degrees. The pairs
+% (a,b), (a,b'), (a',b) make 45 degrees, the pair (a',b') makes 135 degrees.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[scale=2.2]
+  \draw[acmute, line width=0.4pt] (0,0) circle (1);
+  % first instrument: a, a' (ink); second instrument: b, b' (gray)
+  \draw[->, line width=1.1pt] (0,0) -- (0:1) node[anchor=west] {$a$};
+  \draw[->, line width=1.1pt] (0,0) -- (90:1) node[anchor=south] {$a'$};
+  \draw[->, mute, line width=1.1pt] (0,0) -- (45:1) node[anchor=south west, text=acmute] {$b$};
+  \draw[->, mute, line width=1.1pt] (0,0) -- (-45:1) node[anchor=north west, text=acmute] {$b'$};
+  % angles
+  \draw[acink, line width=0.5pt] (0:0.32) arc (0:45:0.32);
+  \node[font=\footnotesize] at (22.5:0.48) {$45^\circ$};
+  \draw[acink, line width=0.5pt] (45:0.42) arc (45:90:0.42);
+  \node[font=\footnotesize] at (67.5:0.58) {$45^\circ$};
+  \draw[acink, line width=0.5pt] (-45:0.32) arc (-45:0:0.32);
+  \node[font=\footnotesize] at (-22.5:0.48) {$45^\circ$};
+  \draw[acink, line width=0.6pt, dotted] (-45:0.74) arc (-45:90:0.74);
+  \node[font=\footnotesize, fill=white, inner sep=1pt] at (20:0.80) {$135^\circ$};
+  % legend
+  \node[anchor=west, font=\footnotesize] at (1.35,0.35) {黑色：第一台仪器的方向};
+  \node[anchor=west, font=\footnotesize, text=acmute] at (1.35,0.10) {灰色：第二台仪器的方向};
+  \node[anchor=west, font=\footnotesize] at (1.35,-0.15) {点线：$a'$ 与 $b'$ 的夹角};
+\end{tikzpicture}
+\end{document}

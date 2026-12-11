@@ -1,0 +1,39 @@
+% Figure for chapter 1: Russell's boots and socks. In each pair of boots the
+% left one differs from the right one, so "take the left one" is a rule
+% (teal, solid frame). The two socks of a pair do not differ; a pick has no
+% rule (vermilion, dashed square frame).
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  % A boot with its toe to the right; xscale=-1 gives the left one.
+  boot/.pic={\draw[pic actions, rounded corners=1.5pt]
+    (-0.15,0) -- (0.47,0) -- (0.47,0.17) -- (0.15,0.29) -- (0.15,0.75) -- (-0.15,0.75) -- cycle;},
+  sock/.style={circle, draw=acink, fill=acgraysoft, minimum size=0.54cm, inner sep=0pt}]
+\foreach \i/\x in {1/0, 2/2.4, 3/4.8} {
+  % Boots: the left one is taken by the rule.
+  \draw[setbox] (\x-1.05, -0.5) rectangle (\x+1.05, 1.05);
+  \node[above] at (\x, 1.05) {$\i$};
+  \pic[draw=acteal, fill=actealsoft, xscale=-1] at (\x-0.3, 0) {boot};
+  \pic[draw=acink] at (\x+0.3, 0) {boot};
+  \node[font=\footnotesize, tealtext] at (\x-0.46, -0.27) {左};
+  \node[font=\footnotesize] at (\x+0.46, -0.27) {右};
+  \draw[rule, rounded corners=4pt] (\x-0.92, -0.1) rectangle (\x-0.05, 0.88);
+  % Socks: two equal circles; one is taken, but by no rule.
+  \draw[setbox] (\x-1.05, -3.45) rectangle (\x+1.05, -1.95);
+  \node[above] at (\x, -1.95) {$\i$};
+  \node[sock] (l\i) at (\x-0.45, -2.95) {};
+  \node[sock] (r\i) at (\x+0.45, -2.95) {};
+}
+% The sock taken in each pair: no rule says which, so it varies.
+\foreach \s in {l1, r2, l3} {
+  \draw[pick] ($(\s)+(-0.38,-0.38)$) rectangle ($(\s)+(0.38,0.38)$);
+  \node[redtext] at ($(\s)+(0,0.6)$) {?};
+}
+\node at (6.35, 0.3) {$\cdots$};
+\node at (6.35, -2.7) {$\cdots$};
+\node[anchor=east] at (-1.25, 0.3) {靴子};
+\node[anchor=east] at (-1.25, -2.7) {袜子};
+\node[anchor=west, tealtext] at (-1.05, -0.95) {规则：每双取左脚的那只};
+\node[anchor=west, redtext] at (-1.05, -3.9) {两只没有区别，没有规则可用};
+\end{tikzpicture}
+\end{document}

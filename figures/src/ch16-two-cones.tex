@@ -1,0 +1,57 @@
+% Figure 16.2. The universe V (outer cone, gray) and the constructible universe L
+% (inner cone, teal) over the same axis of ordinals. Up to level omega the two
+% hierarchies agree (L_n = V_n, L_omega = V_omega), so the teal cone fills the
+% gray one there. From omega+1 on, the level L_{omega+1} is countable while
+% V_{omega+1} is uncountable; the outer cone widens faster. Whether the whole of
+% L equals V is not decided in ZF (if ZF is consistent); the narrow inner cone only shows that each
+% level of L takes fewer subsets.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  lab/.style={inner sep=2pt},
+  axispt/.style={circle, fill=acink, draw=acink, inner sep=1.1pt},
+]
+  \def\s{0.62}   % half-width per unit of height up to level omega
+  \def\w{3.6}    % height of level omega
+  \def\top{6.0}  % top of the picture
+  % half-widths at the top: outer widens fast, inner slowly
+  \pgfmathsetmacro{\hw}{\s*\w}          % half-width at omega
+  \pgfmathsetmacro{\outtop}{\hw+1.25*(\top-\w)}
+  \pgfmathsetmacro{\intop}{\hw+0.28*(\top-\w)}
+  \pgfmathsetmacro{\outone}{\hw+1.25*0.8}  % at omega+1 (height \w+0.8)
+  \pgfmathsetmacro{\inone}{\hw+0.28*0.8}
+  % outer cone V
+  \fill[acgraysoft] (0,0) -- (-\hw,\w) -- (-\outtop,\top) -- (\outtop,\top) -- (\hw,\w) -- cycle;
+  \draw[acink] (0,0) -- (-\hw,\w) -- (-\outtop,\top);
+  \draw[acink] (0,0) -- (\hw,\w) -- (\outtop,\top);
+  % inner cone L
+  \fill[actealsoft] (0,0) -- (-\hw,\w) -- (-\intop,\top) -- (\intop,\top) -- (\hw,\w) -- cycle;
+  \draw[acteal, line width=1pt] (\hw,\w) -- (\intop,\top);
+  \draw[acteal, line width=1pt] (-\hw,\w) -- (-\intop,\top);
+  % finite levels, where L_n = V_n
+  \foreach \y/\n in {0.7/1, 1.4/2, 2.1/3} {
+    \draw[acteal, line width=0.9pt] (-\y*\s,\y) -- (\y*\s,\y);
+    \node[lab, anchor=west] at (\y*\s+0.12,\y) {$L_{\n}=V_{\n}$};
+  }
+  \node at (0.55,2.8) {$\vdots$};
+  % level omega
+  \draw[acteal, line width=1.6pt] (-\hw,\w) -- (\hw,\w);
+  \node[lab, anchor=west] at (\hw+0.12,\w) {$L_\omega=V_\omega$};
+  % level omega+1: two different sets
+  \draw[acink, line width=0.9pt] (-\outone,\w+0.8) -- (\outone,\w+0.8);
+  \draw[acteal, line width=1.6pt] (-\inone,\w+0.8) -- (\inone,\w+0.8);
+  \node[lab, anchor=west] at (\outone+0.12,\w+0.8) {$V_{\omega+1}$：不可数};
+  \node[lab, anchor=south, tealtext, fill=actealsoft, inner sep=1pt] at (-1.25,\w+0.82) {$L_{\omega+1}$：可数};
+  % apex
+  \node[lab, anchor=west] at (0.15,0) {$L_0=V_0=\varnothing$};
+  % the common axis of ordinals
+  \draw[acink, line width=0.9pt] (0,0) -- (0,\top-0.05);
+  \foreach \y in {0, 0.7, 1.4, 2.1, \w, \w+0.8} { \node[axispt] at (0,\y) {}; }
+  \draw[acmute, ->] (-1.15,1.05) -- (-0.08,1.05);
+  \node[note, anchor=east, align=right] at (-1.2,1.05) {中轴：序数，\\两边相同};
+  % labels at the top
+  \node[anchor=south] at (-\outtop+0.9,\top+0.05) {$\mathbf{V}$：全体集合};
+  \node[anchor=south, tealtext] at (0.9,\top+0.05) {$\mathbf{L}$：可构造集};
+  \node[note, anchor=west, align=left] at (2.3,1.3) {假设 ZF 相容，整个 $\mathbf{L}$\\是否等于 $\mathbf{V}$，ZF 不能判定};
+\end{tikzpicture}
+\end{document}

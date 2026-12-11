@@ -1,0 +1,55 @@
+% Elements of the ultrapower of (N,<) over N. Each column is a copy of N,
+% indices n = 0..7 from left to right. The function f(n) = n (ink) and the
+% function h(n) = max(n,3) (gray, drawn as a wide band under f) pass through the
+% columns. They agree from column 3 on; the set {n : f(n) = h(n)} = {3,4,5,...}
+% is marked by a teal brace below. It is cofinite, so it belongs to every
+% non-principal ultrafilter, and f and h are the same element of the ultrapower.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  col/.style={draw=acmute, line width=0.5pt},
+  lvl/.style={circle, fill=acgraysoft, draw=acmute, line width=0.3pt, inner sep=0.9pt},
+  num/.style={font=\footnotesize, text=acmute},
+  fline/.style={draw=acink, line width=0.9pt},
+  hline/.style={draw=acmute, line width=4.2pt, line cap=round, line join=round, opacity=1},
+  hpt/.style={circle, fill=acmute, draw=acmute, inner sep=2.6pt},
+  fpt/.style={circle, fill=acink, draw=acink, inner sep=1.5pt},
+]
+  \def\dx{1.05}   % distance between columns
+  \def\dy{0.5}    % distance between levels
+  % columns and levels 0..8
+  \foreach \n in {0,...,7} {
+    \draw[col] (\n*\dx, -0.15) -- (\n*\dx, 8.4*\dy);
+    \foreach \k in {0,...,8}
+      \node[lvl] at (\n*\dx, \k*\dy) {};
+    \node[num] at (\n*\dx, -0.45) {$\n$};
+  }
+  \node[num] at (8*\dx-0.2, -0.45) {$\cdots$};
+  \node[num, anchor=east] at (-0.3, -0.45) {指标 $n$};
+  \foreach \k in {0,2,4,6,8}
+    \node[num, anchor=east] at (-0.25, \k*\dy) {$\k$};
+  \node[num, anchor=south] at (0, 8.6*\dy) {每一列是 $\mathbb{N}$};
+
+  % h(n) = max(n,3): gray band
+  \draw[hline] (0,3*\dy) -- (3*\dx,3*\dy) -- (7*\dx,7*\dy);
+  \foreach \n in {0,1,2}
+    \node[hpt] at (\n*\dx, 3*\dy) {};
+  % f(n) = n: ink line on top
+  \draw[fline] (0,0) -- (7*\dx,7*\dy);
+  \foreach \n in {0,...,7}
+    \node[fpt] at (\n*\dx, \n*\dy) {};
+  \draw[fline] (7*\dx,7*\dy) -- (7.55*\dx,7.55*\dy);
+
+  % labels of the two functions
+  \node[anchor=west, font=\small] at (7.6*\dx, 7.6*\dy) {$f(n)=n$};
+  \node[anchor=south, text=acmute, font=\small, fill=white, inner sep=1.5pt]
+    at (1*\dx, 3.55*\dy) {$h(n)=\max(n,3)$};
+
+  % the set where they agree
+  \draw[rule, decorate, decoration={brace, mirror, amplitude=5pt}]
+    (3*\dx-0.1, -0.8) -- (7.75*\dx, -0.8);
+  \node[tealtext, anchor=north, align=center] at (5.35*\dx, -1.05)
+    {$f$ 与 $h$ 取值相同的指标：$\{3,4,5,\dots\}$\\[1pt]
+     {\footnotesize 余有限集，属于每个非主超滤子}};
+\end{tikzpicture}
+\end{document}

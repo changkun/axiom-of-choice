@@ -1,0 +1,32 @@
+% Two models of the order axioms O1 to O3: ({1,2,3},<), where 1 is the least
+% element (teal) and sigma_min holds, and (Z,<), where every point has a
+% smaller one and sigma_min fails.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  num/.style={below=3pt, inner sep=1pt},
+]
+  \def\d{0.9} % distance between neighbouring points
+  % ({1,2,3},<)
+  \draw (0,0) -- (2*\d,0);
+  \node[rulept] (m) at (0,0) {};
+  \node[pt] at (\d,0) {};
+  \node[pt] at (2*\d,0) {};
+  \foreach \k in {1,2,3} \node[num] at ({(\k-1)*\d},0) {$\k$};
+  \node[tealtext, above=4pt] at (m) {前面没有点};
+  \node at (\d,1.0) {$(\{1,2,3\},<)$};
+  \node at (\d,-1.05) {$\sigma_{\min}$ 成立};
+  % (Z,<)
+  \def\z{6.2} % position of 0
+  \draw (\z-2*\d-0.45,0) -- (\z+2*\d+0.45,0);
+  \node at (\z-2*\d-0.95,0) {$\cdots$};
+  \node at (\z+2*\d+0.95,0) {$\cdots$};
+  \foreach \k in {-2,...,2} {
+    \node[pt] at (\z+\k*\d,0) {};
+    \node[num] at (\z+\k*\d,0) {$\k$};
+  }
+  \node[note, above=4pt] at (\z,0) {每个点前面都还有点};
+  \node at (\z,1.0) {$(\mathbb{Z},<)$};
+  \node at (\z,-1.05) {$\sigma_{\min}$ 不成立};
+\end{tikzpicture}
+\end{document}

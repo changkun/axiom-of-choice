@@ -1,0 +1,255 @@
+% 附录六, figure A6.2: six threads of the chronology, time running down.
+% Written by a script from a selection of the rows of book/app06.md;
+% tools/timeline.py draws a single axis only, so this figure is drawn here.
+% Each lane is one thread; a dot on a lane belongs to that thread; the
+% year, the person and the event of the row stand to the right.
+\input{preamble.tex}
+\newlength\tlw \newlength\tlperson
+\begin{document}
+\setlength\tlperson{0pt}
+\settowidth\tlw{\small Banach 和 Tarski}\ifdim\tlw>\tlperson \setlength\tlperson{\tlw}\fi
+\settowidth\tlw{\small Bernays}\ifdim\tlw>\tlperson \setlength\tlperson{\tlw}\fi
+\settowidth\tlw{\small Bishop}\ifdim\tlw>\tlperson \setlength\tlperson{\tlw}\fi
+\settowidth\tlw{\small Blair}\ifdim\tlw>\tlperson \setlength\tlperson{\tlw}\fi
+\settowidth\tlw{\small Brouwer}\ifdim\tlw>\tlperson \setlength\tlperson{\tlw}\fi
+\settowidth\tlw{\small Cohen}\ifdim\tlw>\tlperson \setlength\tlperson{\tlw}\fi
+\settowidth\tlw{\small Diaconescu}\ifdim\tlw>\tlperson \setlength\tlperson{\tlw}\fi
+\settowidth\tlw{\small Feferman 和 Lévy}\ifdim\tlw>\tlperson \setlength\tlperson{\tlw}\fi
+\settowidth\tlw{\small Fraenkel}\ifdim\tlw>\tlperson \setlength\tlperson{\tlw}\fi
+\settowidth\tlw{\small Gale 和 Stewart}\ifdim\tlw>\tlperson \setlength\tlperson{\tlw}\fi
+\settowidth\tlw{\small Gitik}\ifdim\tlw>\tlperson \setlength\tlperson{\tlw}\fi
+\settowidth\tlw{\small Gödel}\ifdim\tlw>\tlperson \setlength\tlperson{\tlw}\fi
+\settowidth\tlw{\small Halpern 和 Lévy}\ifdim\tlw>\tlperson \setlength\tlperson{\tlw}\fi
+\settowidth\tlw{\small Hartogs}\ifdim\tlw>\tlperson \setlength\tlperson{\tlw}\fi
+\settowidth\tlw{\small Hausdorff}\ifdim\tlw>\tlperson \setlength\tlperson{\tlw}\fi
+\settowidth\tlw{\small Henkin}\ifdim\tlw>\tlperson \setlength\tlperson{\tlw}\fi
+\settowidth\tlw{\small Hodges}\ifdim\tlw>\tlperson \setlength\tlperson{\tlw}\fi
+\settowidth\tlw{\small Holmes 和 Wilshaw}\ifdim\tlw>\tlperson \setlength\tlperson{\tlw}\fi
+\settowidth\tlw{\small Jensen}\ifdim\tlw>\tlperson \setlength\tlperson{\tlw}\fi
+\settowidth\tlw{\small Kelley}\ifdim\tlw>\tlperson \setlength\tlperson{\tlw}\fi
+\settowidth\tlw{\small Laczkovich}\ifdim\tlw>\tlperson \setlength\tlperson{\tlw}\fi
+\settowidth\tlw{\small Lawvere}\ifdim\tlw>\tlperson \setlength\tlperson{\tlw}\fi
+\settowidth\tlw{\small Lebesgue}\ifdim\tlw>\tlperson \setlength\tlperson{\tlw}\fi
+\settowidth\tlw{\small Martin}\ifdim\tlw>\tlperson \setlength\tlperson{\tlw}\fi
+\settowidth\tlw{\small Martin 和 Steel}\ifdim\tlw>\tlperson \setlength\tlperson{\tlw}\fi
+\settowidth\tlw{\small Mostowski}\ifdim\tlw>\tlperson \setlength\tlperson{\tlw}\fi
+\settowidth\tlw{\small Mycielski 和 Steinhaus}\ifdim\tlw>\tlperson \setlength\tlperson{\tlw}\fi
+\settowidth\tlw{\small Quine}\ifdim\tlw>\tlperson \setlength\tlperson{\tlw}\fi
+\settowidth\tlw{\small Shelah}\ifdim\tlw>\tlperson \setlength\tlperson{\tlw}\fi
+\settowidth\tlw{\small Sierpiński}\ifdim\tlw>\tlperson \setlength\tlperson{\tlw}\fi
+\settowidth\tlw{\small Solovay}\ifdim\tlw>\tlperson \setlength\tlperson{\tlw}\fi
+\settowidth\tlw{\small Suslin}\ifdim\tlw>\tlperson \setlength\tlperson{\tlw}\fi
+\settowidth\tlw{\small Tarski}\ifdim\tlw>\tlperson \setlength\tlperson{\tlw}\fi
+\settowidth\tlw{\small Vitali}\ifdim\tlw>\tlperson \setlength\tlperson{\tlw}\fi
+\settowidth\tlw{\small Zermelo}\ifdim\tlw>\tlperson \setlength\tlperson{\tlw}\fi
+\settowidth\tlw{\small Zorn}\ifdim\tlw>\tlperson \setlength\tlperson{\tlw}\fi
+\begin{tikzpicture}
+\def\tlmid{0.36em}
+\node[anchor=south, inner sep=1pt, align=center] at (0,0.43) {\shortstack{等\\价\\命\\题}};
+\draw[mute, line width=0.5pt] ([yshift=\tlmid]0,0.35) -- ([yshift=\tlmid]0,-18.79);
+\draw[mute, line width=0.5pt] ([yshift=\tlmid]0,-19.01) -- ([yshift=\tlmid]0,-19.8);
+\draw[mute, line width=0.5pt] ([yshift=\tlmid]-0.1,-18.83) -- ([yshift=\tlmid]0.1,-18.75);
+\draw[mute, line width=0.5pt] ([yshift=\tlmid]-0.1,-19.05) -- ([yshift=\tlmid]0.1,-18.97);
+\node[anchor=south, inner sep=1pt, align=center] at (0.44,0.43) {\shortstack{弱\\选\\择\\原\\理}};
+\draw[mute, line width=0.5pt] ([yshift=\tlmid]0.44,0.35) -- ([yshift=\tlmid]0.44,-18.79);
+\draw[mute, line width=0.5pt] ([yshift=\tlmid]0.44,-19.01) -- ([yshift=\tlmid]0.44,-19.8);
+\draw[mute, line width=0.5pt] ([yshift=\tlmid]0.34,-18.83) -- ([yshift=\tlmid]0.54,-18.75);
+\draw[mute, line width=0.5pt] ([yshift=\tlmid]0.34,-19.05) -- ([yshift=\tlmid]0.54,-18.97);
+\node[anchor=south, inner sep=1pt, align=center] at (0.88,0.43) {\shortstack{悖\\论\\与\\测\\度}};
+\draw[mute, line width=0.5pt] ([yshift=\tlmid]0.88,0.35) -- ([yshift=\tlmid]0.88,-18.79);
+\draw[mute, line width=0.5pt] ([yshift=\tlmid]0.88,-19.01) -- ([yshift=\tlmid]0.88,-19.8);
+\draw[mute, line width=0.5pt] ([yshift=\tlmid]0.78,-18.83) -- ([yshift=\tlmid]0.98,-18.75);
+\draw[mute, line width=0.5pt] ([yshift=\tlmid]0.78,-19.05) -- ([yshift=\tlmid]0.98,-18.97);
+\node[anchor=south, inner sep=1pt, align=center] at (1.32,0.43) {\shortstack{模\\型\\与\\独\\立\\性}};
+\draw[mute, line width=0.5pt] ([yshift=\tlmid]1.32,0.35) -- ([yshift=\tlmid]1.32,-18.79);
+\draw[mute, line width=0.5pt] ([yshift=\tlmid]1.32,-19.01) -- ([yshift=\tlmid]1.32,-19.8);
+\draw[mute, line width=0.5pt] ([yshift=\tlmid]1.22,-18.83) -- ([yshift=\tlmid]1.42,-18.75);
+\draw[mute, line width=0.5pt] ([yshift=\tlmid]1.22,-19.05) -- ([yshift=\tlmid]1.42,-18.97);
+\node[anchor=south, inner sep=1pt, align=center] at (1.76,0.43) {\shortstack{描\\述\\集\\合\\论}};
+\draw[mute, line width=0.5pt] ([yshift=\tlmid]1.76,0.35) -- ([yshift=\tlmid]1.76,-18.79);
+\draw[mute, line width=0.5pt] ([yshift=\tlmid]1.76,-19.01) -- ([yshift=\tlmid]1.76,-19.8);
+\draw[mute, line width=0.5pt] ([yshift=\tlmid]1.66,-18.83) -- ([yshift=\tlmid]1.86,-18.75);
+\draw[mute, line width=0.5pt] ([yshift=\tlmid]1.66,-19.05) -- ([yshift=\tlmid]1.86,-18.97);
+\node[anchor=south, inner sep=1pt, align=center] at (2.2,0.43) {\shortstack{其\\他\\基\\础}};
+\draw[mute, line width=0.5pt] ([yshift=\tlmid]2.2,0.35) -- ([yshift=\tlmid]2.2,-18.79);
+\draw[mute, line width=0.5pt] ([yshift=\tlmid]2.2,-19.01) -- ([yshift=\tlmid]2.2,-19.8);
+\draw[mute, line width=0.5pt] ([yshift=\tlmid]2.1,-18.83) -- ([yshift=\tlmid]2.3,-18.75);
+\draw[mute, line width=0.5pt] ([yshift=\tlmid]2.1,-19.05) -- ([yshift=\tlmid]2.3,-18.97);
+\draw[mute, dotted, line width=0.5pt] ([yshift=\tlmid]0.1,0) -- ([yshift=\tlmid]2.58,0);
+\node[pt] at ([yshift=\tlmid]0,0) {};
+\node[anchor=base west, inner sep=0pt] at (2.7,0) {1904};
+\node[anchor=base west, inner sep=0pt] at (3.6,0) {Zermelo};
+\node[anchor=base west, inner sep=0pt] at ([xshift=\tlperson+1.0em]3.6,0) {良序定理};
+\draw[mute, dotted, line width=0.5pt] ([yshift=\tlmid]0.98,-0.5) -- ([yshift=\tlmid]2.58,-0.5);
+\node[pt] at ([yshift=\tlmid]0.88,-0.5) {};
+\node[anchor=base west, inner sep=0pt] at (2.7,-0.5) {1905};
+\node[anchor=base west, inner sep=0pt] at (3.6,-0.5) {Vitali};
+\node[anchor=base west, inner sep=0pt] at ([xshift=\tlperson+1.0em]3.6,-0.5) {不可测集};
+\draw[mute, dotted, line width=0.5pt] ([yshift=\tlmid]1.86,-1) -- ([yshift=\tlmid]2.58,-1);
+\node[pt] at ([yshift=\tlmid]1.76,-1) {};
+\node[anchor=base west, inner sep=0pt] at (3.6,-1) {Lebesgue};
+\node[anchor=base west, inner sep=0pt] at ([xshift=\tlperson+1.0em]3.6,-1) {描述集合论的开端};
+\draw[mute, dotted, line width=0.5pt] ([yshift=\tlmid]2.3,-1.5) -- ([yshift=\tlmid]2.58,-1.5);
+\node[pt] at ([yshift=\tlmid]2.2,-1.5) {};
+\node[anchor=base west, inner sep=0pt] at (2.7,-1.5) {1908};
+\node[anchor=base west, inner sep=0pt] at (3.6,-1.5) {Brouwer};
+\node[anchor=base west, inner sep=0pt] at ([xshift=\tlperson+1.0em]3.6,-1.5) {排中律不可靠};
+\draw[mute, dotted, line width=0.5pt] ([yshift=\tlmid]0.98,-2.1) -- ([yshift=\tlmid]2.58,-2.1);
+\node[pt] at ([yshift=\tlmid]0.88,-2.1) {};
+\node[anchor=base west, inner sep=0pt] at (2.7,-2.1) {1914};
+\node[anchor=base west, inner sep=0pt] at (3.6,-2.1) {Hausdorff};
+\node[anchor=base west, inner sep=0pt] at ([xshift=\tlperson+1.0em]3.6,-2.1) {球面上测度问题无解};
+\draw[mute, dotted, line width=0.5pt] ([yshift=\tlmid]0.1,-2.6) -- ([yshift=\tlmid]2.58,-2.6);
+\node[pt] at ([yshift=\tlmid]0,-2.6) {};
+\node[anchor=base west, inner sep=0pt] at (2.7,-2.6) {1915};
+\node[anchor=base west, inner sep=0pt] at (3.6,-2.6) {Hartogs};
+\node[anchor=base west, inner sep=0pt] at ([xshift=\tlperson+1.0em]3.6,-2.6) {可比较性推出良序定理};
+\draw[mute, dotted, line width=0.5pt] ([yshift=\tlmid]1.86,-3.1) -- ([yshift=\tlmid]2.58,-3.1);
+\node[pt] at ([yshift=\tlmid]1.76,-3.1) {};
+\node[anchor=base west, inner sep=0pt] at (2.7,-3.1) {1917};
+\node[anchor=base west, inner sep=0pt] at (3.6,-3.1) {Suslin};
+\node[anchor=base west, inner sep=0pt] at ([xshift=\tlperson+1.0em]3.6,-3.1) {解析集};
+\draw[mute, dotted, line width=0.5pt] ([yshift=\tlmid]0.54,-3.6) -- ([yshift=\tlmid]2.58,-3.6);
+\node[pt] at ([yshift=\tlmid]0.44,-3.6) {};
+\node[anchor=base west, inner sep=0pt] at (2.7,-3.6) {1918};
+\node[anchor=base west, inner sep=0pt] at (3.6,-3.6) {Sierpiński};
+\node[anchor=base west, inner sep=0pt] at ([xshift=\tlperson+1.0em]3.6,-3.6) {可数选择公理的出处};
+\draw[mute, dotted, line width=0.5pt] ([yshift=\tlmid]1.42,-4.1) -- ([yshift=\tlmid]2.58,-4.1);
+\node[pt] at ([yshift=\tlmid]1.32,-4.1) {};
+\node[anchor=base west, inner sep=0pt] at (2.7,-4.1) {1922};
+\node[anchor=base west, inner sep=0pt] at (3.6,-4.1) {Fraenkel};
+\node[anchor=base west, inner sep=0pt] at ([xshift=\tlperson+1.0em]3.6,-4.1) {原子与置换};
+\draw[mute, dotted, line width=0.5pt] ([yshift=\tlmid]0.1,-4.6) -- ([yshift=\tlmid]2.58,-4.6);
+\node[pt] at ([yshift=\tlmid]0,-4.6) {};
+\node[anchor=base west, inner sep=0pt] at (2.7,-4.6) {1924};
+\node[anchor=base west, inner sep=0pt] at (3.6,-4.6) {Tarski};
+\node[anchor=base west, inner sep=0pt] at ([xshift=\tlperson+1.0em]3.6,-4.6) {基数命题等价于选择公理};
+\draw[mute, dotted, line width=0.5pt] ([yshift=\tlmid]0.98,-5.1) -- ([yshift=\tlmid]2.58,-5.1);
+\node[pt] at ([yshift=\tlmid]0.88,-5.1) {};
+\node[anchor=base west, inner sep=0pt] at (3.6,-5.1) {Banach 和 Tarski};
+\node[anchor=base west, inner sep=0pt] at ([xshift=\tlperson+1.0em]3.6,-5.1) {悖论分解};
+\draw[mute, dotted, line width=0.5pt] ([yshift=\tlmid]0.1,-6.2) -- ([yshift=\tlmid]2.58,-6.2);
+\node[pt] at ([yshift=\tlmid]0,-6.2) {};
+\node[anchor=base west, inner sep=0pt] at (2.7,-6.2) {1935};
+\node[anchor=base west, inner sep=0pt] at (3.6,-6.2) {Zorn};
+\node[anchor=base west, inner sep=0pt] at ([xshift=\tlperson+1.0em]3.6,-6.2) {极大原理用于代数};
+\draw[mute, dotted, line width=0.5pt] ([yshift=\tlmid]2.3,-6.7) -- ([yshift=\tlmid]2.58,-6.7);
+\node[pt] at ([yshift=\tlmid]2.2,-6.7) {};
+\node[anchor=base west, inner sep=0pt] at (2.7,-6.7) {1937};
+\node[anchor=base west, inner sep=0pt] at (3.6,-6.7) {Quine};
+\node[anchor=base west, inner sep=0pt] at ([xshift=\tlperson+1.0em]3.6,-6.7) {新基础系统};
+\draw[mute, dotted, line width=0.5pt] ([yshift=\tlmid]1.42,-7.2) -- ([yshift=\tlmid]2.58,-7.2);
+\node[pt] at ([yshift=\tlmid]1.32,-7.2) {};
+\node[anchor=base west, inner sep=0pt] at (2.7,-7.2) {1938};
+\node[anchor=base west, inner sep=0pt] at (3.6,-7.2) {Gödel};
+\node[anchor=base west, inner sep=0pt] at ([xshift=\tlperson+1.0em]3.6,-7.2) {可构造宇宙，相对相容性};
+\draw[mute, dotted, line width=0.5pt] ([yshift=\tlmid]1.42,-7.7) -- ([yshift=\tlmid]2.58,-7.7);
+\node[pt] at ([yshift=\tlmid]1.32,-7.7) {};
+\node[anchor=base west, inner sep=0pt] at (2.7,-7.7) {1939};
+\node[anchor=base west, inner sep=0pt] at (3.6,-7.7) {Mostowski};
+\node[anchor=base west, inner sep=0pt] at ([xshift=\tlperson+1.0em]3.6,-7.7) {有序模型};
+\draw[mute, dotted, line width=0.5pt] ([yshift=\tlmid]0.54,-8.2) -- ([yshift=\tlmid]2.58,-8.2);
+\node[pt] at ([yshift=\tlmid]0.44,-8.2) {};
+\node[anchor=base west, inner sep=0pt] at (2.7,-8.2) {1942};
+\node[anchor=base west, inner sep=0pt] at (3.6,-8.2) {Bernays};
+\node[anchor=base west, inner sep=0pt] at ([xshift=\tlperson+1.0em]3.6,-8.2) {依赖选择公理};
+\draw[mute, dotted, line width=0.5pt] ([yshift=\tlmid]0.1,-9) -- ([yshift=\tlmid]2.58,-9);
+\node[pt] at ([yshift=\tlmid]0,-9) {};
+\node[anchor=base west, inner sep=0pt] at (2.7,-9) {1950};
+\node[anchor=base west, inner sep=0pt] at (3.6,-9) {Kelley};
+\node[anchor=base west, inner sep=0pt] at ([xshift=\tlperson+1.0em]3.6,-9) {Tychonoff 定理推出选择公理};
+\draw[mute, dotted, line width=0.5pt] ([yshift=\tlmid]1.86,-9.5) -- ([yshift=\tlmid]2.58,-9.5);
+\node[pt] at ([yshift=\tlmid]1.76,-9.5) {};
+\node[anchor=base west, inner sep=0pt] at (2.7,-9.5) {1953};
+\node[anchor=base west, inner sep=0pt] at (3.6,-9.5) {Gale 和 Stewart};
+\node[anchor=base west, inner sep=0pt] at ([xshift=\tlperson+1.0em]3.6,-9.5) {无穷博弈};
+\draw[mute, dotted, line width=0.5pt] ([yshift=\tlmid]0.54,-10) -- ([yshift=\tlmid]2.58,-10);
+\node[pt] at ([yshift=\tlmid]0.44,-10) {};
+\node[anchor=base west, inner sep=0pt] at (2.7,-10) {1954};
+\node[anchor=base west, inner sep=0pt] at (3.6,-10) {Henkin};
+\node[anchor=base west, inner sep=0pt] at ([xshift=\tlperson+1.0em]3.6,-10) {紧致性定理与素理想定理};
+\draw[mute, dotted, line width=0.5pt] ([yshift=\tlmid]1.86,-10.8) -- ([yshift=\tlmid]2.58,-10.8);
+\node[pt] at ([yshift=\tlmid]1.76,-10.8) {};
+\node[anchor=base west, inner sep=0pt] at (2.7,-10.8) {1962};
+\node[anchor=base west, inner sep=0pt] at (3.6,-10.8) {Mycielski 和 Steinhaus};
+\node[anchor=base west, inner sep=0pt] at ([xshift=\tlperson+1.0em]3.6,-10.8) {决定性公理};
+\draw[mute, dotted, line width=0.5pt] ([yshift=\tlmid]1.42,-11.3) -- ([yshift=\tlmid]2.58,-11.3);
+\node[pt] at ([yshift=\tlmid]1.32,-11.3) {};
+\node[anchor=base west, inner sep=0pt] at (2.7,-11.3) {1963};
+\node[anchor=base west, inner sep=0pt] at (3.6,-11.3) {Cohen};
+\node[anchor=base west, inner sep=0pt] at ([xshift=\tlperson+1.0em]3.6,-11.3) {力迫法};
+\draw[mute, dotted, line width=0.5pt] ([yshift=\tlmid]1.42,-11.8) -- ([yshift=\tlmid]2.58,-11.8);
+\node[pt] at ([yshift=\tlmid]1.32,-11.8) {};
+\node[anchor=base west, inner sep=0pt] at (3.6,-11.8) {Feferman 和 Lévy};
+\node[anchor=base west, inner sep=0pt] at ([xshift=\tlperson+1.0em]3.6,-11.8) {Feferman–Lévy 模型};
+\draw[mute, dotted, line width=0.5pt] ([yshift=\tlmid]0.98,-12.3) -- ([yshift=\tlmid]2.58,-12.3);
+\node[pt] at ([yshift=\tlmid]0.88,-12.3) {};
+\node[anchor=base west, inner sep=0pt] at (2.7,-12.3) {1964};
+\node[anchor=base west, inner sep=0pt] at (3.6,-12.3) {Solovay};
+\node[anchor=base west, inner sep=0pt] at ([xshift=\tlperson+1.0em]3.6,-12.3) {Solovay 模型};
+\draw[mute, dotted, line width=0.5pt] ([yshift=\tlmid]2.3,-12.8) -- ([yshift=\tlmid]2.58,-12.8);
+\node[pt] at ([yshift=\tlmid]2.2,-12.8) {};
+\node[anchor=base west, inner sep=0pt] at (3.6,-12.8) {Lawvere};
+\node[anchor=base west, inner sep=0pt] at ([xshift=\tlperson+1.0em]3.6,-12.8) {集合范畴};
+\draw[mute, dotted, line width=0.5pt] ([yshift=\tlmid]0.54,-13.3) -- ([yshift=\tlmid]2.58,-13.3);
+\node[pt] at ([yshift=\tlmid]0.44,-13.3) {};
+\node[anchor=base west, inner sep=0pt] at (2.7,-13.3) {1966};
+\node[anchor=base west, inner sep=0pt] at (3.6,-13.3) {Jensen};
+\node[anchor=base west, inner sep=0pt] at ([xshift=\tlperson+1.0em]3.6,-13.3) {可数选择推不出依赖选择};
+\draw[mute, dotted, line width=0.5pt] ([yshift=\tlmid]2.3,-13.8) -- ([yshift=\tlmid]2.58,-13.8);
+\node[pt] at ([yshift=\tlmid]2.2,-13.8) {};
+\node[anchor=base west, inner sep=0pt] at (2.7,-13.8) {1967};
+\node[anchor=base west, inner sep=0pt] at (3.6,-13.8) {Bishop};
+\node[anchor=base west, inner sep=0pt] at ([xshift=\tlperson+1.0em]3.6,-13.8) {构造性分析};
+\draw[mute, dotted, line width=0.5pt] ([yshift=\tlmid]0.54,-14.3) -- ([yshift=\tlmid]2.58,-14.3);
+\node[pt] at ([yshift=\tlmid]0.44,-14.3) {};
+\node[anchor=base west, inner sep=0pt] at (2.7,-14.3) {1971};
+\node[anchor=base west, inner sep=0pt] at (3.6,-14.3) {Halpern 和 Lévy};
+\node[anchor=base west, inner sep=0pt] at ([xshift=\tlperson+1.0em]3.6,-14.3) {素理想定理弱于选择公理};
+\draw[mute, dotted, line width=0.5pt] ([yshift=\tlmid]1.86,-14.8) -- ([yshift=\tlmid]2.58,-14.8);
+\node[pt] at ([yshift=\tlmid]1.76,-14.8) {};
+\node[anchor=base west, inner sep=0pt] at (2.7,-14.8) {1974};
+\node[anchor=base west, inner sep=0pt] at (3.6,-14.8) {Martin};
+\node[anchor=base west, inner sep=0pt] at ([xshift=\tlperson+1.0em]3.6,-14.8) {Borel 决定性};
+\draw[mute, dotted, line width=0.5pt] ([yshift=\tlmid]2.3,-15.3) -- ([yshift=\tlmid]2.58,-15.3);
+\node[pt] at ([yshift=\tlmid]2.2,-15.3) {};
+\node[anchor=base west, inner sep=0pt] at (2.7,-15.3) {1975};
+\node[anchor=base west, inner sep=0pt] at (3.6,-15.3) {Diaconescu};
+\node[anchor=base west, inner sep=0pt] at ([xshift=\tlperson+1.0em]3.6,-15.3) {选择推出排中律};
+\draw[mute, dotted, line width=0.5pt] ([yshift=\tlmid]0.54,-15.8) -- ([yshift=\tlmid]2.58,-15.8);
+\node[pt] at ([yshift=\tlmid]0.44,-15.8) {};
+\node[anchor=base west, inner sep=0pt] at (2.7,-15.8) {1977};
+\node[anchor=base west, inner sep=0pt] at (3.6,-15.8) {Blair};
+\node[anchor=base west, inner sep=0pt] at ([xshift=\tlperson+1.0em]3.6,-15.8) {Baire 纲定理推出依赖选择};
+\draw[mute, dotted, line width=0.5pt] ([yshift=\tlmid]0.1,-16.3) -- ([yshift=\tlmid]2.58,-16.3);
+\node[pt] at ([yshift=\tlmid]0,-16.3) {};
+\node[anchor=base west, inner sep=0pt] at (2.7,-16.3) {1979};
+\node[anchor=base west, inner sep=0pt] at (3.6,-16.3) {Hodges};
+\node[anchor=base west, inner sep=0pt] at ([xshift=\tlperson+1.0em]3.6,-16.3) {极大理想推出选择公理};
+\draw[mute, dotted, line width=0.5pt] ([yshift=\tlmid]1.42,-16.8) -- ([yshift=\tlmid]2.58,-16.8);
+\node[pt] at ([yshift=\tlmid]1.32,-16.8) {};
+\node[anchor=base west, inner sep=0pt] at (2.7,-16.8) {1980};
+\node[anchor=base west, inner sep=0pt] at (3.6,-16.8) {Gitik};
+\node[anchor=base west, inner sep=0pt] at ([xshift=\tlperson+1.0em]3.6,-16.8) {Gitik 模型};
+\draw[mute, dotted, line width=0.5pt] ([yshift=\tlmid]0.98,-17.3) -- ([yshift=\tlmid]2.58,-17.3);
+\node[pt] at ([yshift=\tlmid]0.88,-17.3) {};
+\node[anchor=base west, inner sep=0pt] at (2.7,-17.3) {1984};
+\node[anchor=base west, inner sep=0pt] at (3.6,-17.3) {Shelah};
+\node[anchor=base west, inner sep=0pt] at ([xshift=\tlperson+1.0em]3.6,-17.3) {不可达基数不能去掉};
+\draw[mute, dotted, line width=0.5pt] ([yshift=\tlmid]1.86,-17.8) -- ([yshift=\tlmid]2.58,-17.8);
+\node[pt] at ([yshift=\tlmid]1.76,-17.8) {};
+\node[anchor=base west, inner sep=0pt] at (2.7,-17.8) {1985};
+\node[anchor=base west, inner sep=0pt] at (3.6,-17.8) {Martin 和 Steel};
+\node[anchor=base west, inner sep=0pt] at ([xshift=\tlperson+1.0em]3.6,-17.8) {射影决定性};
+\draw[mute, dotted, line width=0.5pt] ([yshift=\tlmid]0.98,-18.3) -- ([yshift=\tlmid]2.58,-18.3);
+\node[pt] at ([yshift=\tlmid]0.88,-18.3) {};
+\node[anchor=base west, inner sep=0pt] at (2.7,-18.3) {1990};
+\node[anchor=base west, inner sep=0pt] at (3.6,-18.3) {Laczkovich};
+\node[anchor=base west, inner sep=0pt] at ([xshift=\tlperson+1.0em]3.6,-18.3) {化圆为方};
+\draw[mute, dotted, line width=0.5pt] ([yshift=\tlmid]2.3,-19.5) -- ([yshift=\tlmid]2.58,-19.5);
+\node[pt] at ([yshift=\tlmid]2.2,-19.5) {};
+\node[anchor=base west, inner sep=0pt] at (2.7,-19.5) {2024};
+\node[anchor=base west, inner sep=0pt] at (3.6,-19.5) {Holmes 和 Wilshaw};
+\node[anchor=base west, inner sep=0pt] at ([xshift=\tlperson+1.0em]3.6,-19.5) {新基础系统相容};
+\end{tikzpicture}
+\end{document}

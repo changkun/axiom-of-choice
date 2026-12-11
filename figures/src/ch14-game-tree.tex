@@ -1,0 +1,60 @@
+% Figure for chapter 14: the first four moves of the 0-1 game as a binary tree
+% of positions. The strategy sigma of example 14.2 (write 1 first, then copy
+% II's last move) keeps one edge where I moves and both edges where II moves;
+% those edges are teal. The four positions of length 4 reached that way are
+% labelled.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}
+\def\s{0.62}   % distance between two leaves
+\def\dy{1.15}  % distance between two levels
+% (v\n-\k): the k-th node of level n; k written in binary with n digits is the position.
+\foreach \n in {0,...,4} {
+  \pgfmathtruncatemacro\m{2^\n-1}
+  \foreach \k in {0,...,\m}
+    \coordinate (v\n-\k) at ({((\k+0.5)*2^(4-\n)-0.5)*\s}, {-\n*\dy});
+}
+% All edges, thin and gray.
+\foreach \n in {1,...,4} {
+  \pgfmathtruncatemacro\m{2^\n-1}
+  \pgfmathtruncatemacro\p{\n-1}
+  \foreach \k in {0,...,\m} {
+    \pgfmathtruncatemacro\q{floor(\k/2)}
+    \draw[mute, line width=0.5pt] (v\p-\q) -- (v\n-\k);
+  }
+}
+% The edges the rule allows.
+\foreach \a/\b in {0-0/1-1, 1-1/2-2, 1-1/2-3, 2-2/3-4, 2-3/3-7, 3-4/4-8, 3-4/4-9, 3-7/4-14, 3-7/4-15}
+  \draw[rule, hl] (v\a) -- (v\b);
+% Edge labels on the upper three levels.
+\foreach \n in {1,2,3} {
+  \pgfmathtruncatemacro\m{2^\n-1}
+  \pgfmathtruncatemacro\p{\n-1}
+  \foreach \k in {0,...,\m} {
+    \pgfmathtruncatemacro\q{floor(\k/2)}
+    \ifodd\k
+      \path (v\p-\q) -- node[auto, inner sep=1.5pt, pos=0.55, font=\footnotesize, text=acmute] {$1$} (v\n-\k);
+    \else
+      \path (v\p-\q) -- node[auto, swap, inner sep=1.5pt, pos=0.55, font=\footnotesize, text=acmute] {$0$} (v\n-\k);
+    \fi
+  }
+}
+% Nodes.
+\foreach \n in {0,...,4} {
+  \pgfmathtruncatemacro\m{2^\n-1}
+  \foreach \k in {0,...,\m}
+    \node[circle, fill=acmute, draw=acmute, inner sep=1pt] at (v\n-\k) {};
+}
+\foreach \c in {0-0,1-1,2-2,2-3,3-4,3-7,4-8,4-9,4-14,4-15}
+  \node[rulept] at (v\c) {};
+% Who moves at each level.
+\foreach \n/\who in {0/I, 1/II, 2/I, 3/II, 4/I}
+  \node[anchor=east] at (-0.45, {-\n*\dy}) {\who\ 出招};
+% The four positions of length 4 that follow the rule.
+\foreach \k/\lab in {8/{1,0,0,0}, 9/{1,0,0,1}, 14/{1,1,1,0}, 15/{1,1,1,1}}
+  \node[tealtext, font=\footnotesize, rotate=90, anchor=east] at ($(v4-\k)+(0,-0.15)$) {$\langle\lab\rangle$};
+% The rule.
+\node[anchor=west, note] at (-1.9, 0.75) {例 14.2 的规则：空局面写 $1$，否则写 II 刚写的数};
+\node[anchor=west, note] at (-1.9, -6.35) {左下的边写 $0$，右下的边写 $1$};
+\end{tikzpicture}
+\end{document}

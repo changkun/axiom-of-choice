@@ -1,0 +1,72 @@
+% The complex plane of chapter 29, real part across and imaginary part up, the
+% two axes at different scales. The half-plane Re s > 1 (where the series of
+% zeta converges absolutely) is filled teal, the strip 0 < Re s <= 1 (where
+% only the alternating series of eta converges) gray; braces on top name the
+% two half-planes. Inside the strip the line Re s = 1/2 is a heavy teal line.
+% A cross marks s = 1. On the line Re s = 1 two ink points mark
+% 1 +- 2 pi i / log 2 (about +-9.06 i), where 1 - 2^{1-s} = 0. Ink points on
+% the real axis mark the zeros -2, -4, -6.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  ax/.style={draw=acmute, line width=0.6pt, ->},
+  tick/.style={draw=acmute, line width=0.5pt},
+  lab/.style={font=\footnotesize, inner sep=1.5pt},
+]
+  \def\X{1.0}   % cm per unit, real part
+  \def\Y{0.3}   % cm per unit, imaginary part
+  \def\T{12.5}  % top of the drawn region (units of the imaginary part)
+  \def\B{-12.5} % bottom
+  \def\R{3.0}   % right end
+  \def\L{-7.0}  % left end
+
+  % regions
+  \fill[actealsoft] (1*\X,\B*\Y) rectangle (\R*\X,\T*\Y);
+  \fill[acgraysoft] (0,\B*\Y) rectangle (1*\X,\T*\Y);
+  \draw[acink, line width=0.6pt] (0,\B*\Y) -- (0,\T*\Y);
+  \draw[acink, line width=0.6pt] (1*\X,\B*\Y) -- (1*\X,\T*\Y);
+  \draw[rule, hl] (0.5*\X,\B*\Y) -- (0.5*\X,\T*\Y);
+
+  % axes
+  \draw[ax] (\L*\X,0) -- (\R*\X+0.35,0) node[right, lab, text=acink] {实部};
+  \draw[ax] (-0.0,\B*\Y-0.25) -- (0,\T*\Y+0.35) node[above, lab, text=acink] {虚部};
+  \foreach \v in {-6,-4,-2}
+    \draw[tick] (\v*\X,-0.07) -- (\v*\X,0.07);
+  \foreach \v in {2}
+    \draw[tick] (\v*\X,-0.07) -- (\v*\X,0.07);
+  \node[lab, anchor=north] at (2*\X,-0.08) {$2$};
+  \node[lab, anchor=north east] at (0,-0.08) {$0$};
+
+  % the pole s = 1
+  \draw[acink, line width=1.1pt] (1*\X-0.12,-0.12) -- (1*\X+0.12,0.12)
+                                 (1*\X-0.12,0.12) -- (1*\X+0.12,-0.12);
+  \node[lab, anchor=north west, fill=actealsoft] at (1*\X+0.08,-0.1) {$1$};
+
+  % the zeros of 1 - 2^{1-s} next to s = 1
+  \node[pt] (up) at (1*\X,9.06*\Y) {};
+  \node[pt] (dn) at (1*\X,-9.06*\Y) {};
+  \node[lab, anchor=west, fill=actealsoft] at (1*\X+0.1,9.06*\Y) {$1+\frac{2\pi i}{\log 2}$};
+  \node[lab, anchor=west, fill=actealsoft] at (1*\X+0.1,-9.06*\Y) {$1-\frac{2\pi i}{\log 2}$};
+
+  % the zeros at the negative even integers
+  \foreach \v in {-2,-4,-6} {
+    \node[pt] at (\v*\X,0) {};
+    \node[lab, anchor=south] at (\v*\X,0.1) {$\v$};
+  }
+  \node[note, anchor=north] at (-4*\X,-0.45) {$\zeta$ 在这三点为 $0$};
+
+  % braces naming the half-planes
+  \draw[acink, decorate, decoration={brace, amplitude=4pt}]
+    (1*\X,\T*\Y+0.15) -- (\R*\X,\T*\Y+0.15)
+    node[midway, above=5pt, lab, align=center] {$\operatorname{Re}s>1$\\$\zeta$ 的级数绝对收敛};
+  \draw[acink, decorate, decoration={brace, amplitude=4pt, mirror}]
+    (0,\B*\Y-0.15) -- (\R*\X,\B*\Y-0.15)
+    node[midway, below=5pt, lab, align=center] {$\operatorname{Re}s>0$：$\eta$ 的交错级数收敛};
+
+  % the critical line
+  \node[lab, tealtext, anchor=east, align=right] at (-0.15,6.2*\Y) {实部为 $\tfrac12$\\的直线};
+  \draw[rule, line width=0.5pt, ->] (-0.12,6.2*\Y) -- (0.5*\X-0.06,6.2*\Y);
+  \node[lab, anchor=east, align=right] at (-0.15,-6.2*\Y) {带形\\$0<\operatorname{Re}s<1$};
+  \draw[acink, line width=0.5pt, ->] (-0.12,-6.2*\Y) -- (0.25*\X,-6.2*\Y);
+\end{tikzpicture}
+\end{document}

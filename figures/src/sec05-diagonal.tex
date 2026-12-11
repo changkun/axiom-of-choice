@@ -1,0 +1,54 @@
+% The diagonal argument on a table of zeros and ones. Row n is the set f(n):
+% the entry in column m is 1 if m belongs to f(n) and 0 if not. The rows
+% f(0) to f(5) are the even numbers, the empty set, {1,2,3}, all natural
+% numbers, the odd numbers and {0,5}; their names stand in gray at the right.
+% The diagonal cells (1,0,1,1,0,1) are boxed in teal. Below the table, set
+% apart and in teal, the row D flips every diagonal entry: 0,1,0,0,1,0.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  cell/.style={inner sep=0pt, minimum width=\cw cm, minimum height=\rh cm},
+  diag/.style={draw=acteal, fill=actealsoft, line width=0.8pt, rounded corners=2pt},
+  rowlab/.style={anchor=east, inner sep=1pt},
+  more/.style={text=acmute, inner sep=0pt},
+  rulegray/.style={draw=acmute, line width=0.5pt},
+]
+  \def\cw{0.72}  % width of a column
+  \def\rh{0.56}  % height of a row
+  \def\yD{-4.45} % the row D
+  % ---------- diagonal boxes, under the digits ----------
+  \foreach \n in {0,...,5}
+    \draw[diag] (\n*\cw+0.1,-\n*\rh-\rh+0.06) rectangle (\n*\cw+\cw-0.1,-\n*\rh-0.06);
+  % ---------- header and rules ----------
+  \foreach \m in {0,...,5}
+    \node[cell] at (\m*\cw+\cw/2,\rh/2+0.04) {$\m$};
+  \node[cell, more] at (6*\cw+\cw/2,\rh/2+0.04) {$\cdots$};
+  \draw[rulegray] (-0.05,0) -- (7*\cw,0);
+  \draw[rulegray] (0,0.05) -- (0,-6*\rh-0.5);
+  % ---------- the table ----------
+  \foreach \n/\digits/\name in {
+      0/{1,0,1,0,1,0}/偶数集,
+      1/{0,0,0,0,0,0}/空集,
+      2/{0,1,1,1,0,0}/{$\{1,2,3\}$},
+      3/{1,1,1,1,1,1}/全体自然数,
+      4/{0,1,0,1,0,1}/奇数集,
+      5/{1,0,0,0,0,1}/{$\{0,5\}$}} {
+    \pgfmathsetmacro{\y}{-\n*\rh-\rh/2}
+    \node[rowlab] at (-0.12,\y) {$f(\n)$};
+    \foreach \v [count=\m from 0] in \digits
+      \node[cell] at (\m*\cw+\cw/2,\y) {$\v$};
+    \node[cell, more] at (6*\cw+\cw/2,\y) {$\cdots$};
+    \node[note, anchor=west] at (7*\cw+0.1,\y) {\name};
+  }
+  % the table goes on downward
+  \foreach \m in {0,...,5}
+    \node[more, anchor=north, yshift=6pt] at (\m*\cw+\cw/2,-6*\rh-0.06) {$\vdots$}; % \vdots starts with a 6pt kern
+  \node[more, anchor=north, yshift=6pt] at (-0.5,-6*\rh-0.06) {$\vdots$};
+  % ---------- the row D, set apart ----------
+  \draw[rulegray] (-0.05,\yD+0.5) -- (7*\cw,\yD+0.5);
+  \node[rowlab, tealtext] at (-0.12,\yD) {$D$};
+  \foreach \v [count=\m from 0] in {0,1,0,0,1,0}
+    \node[cell, tealtext] at (\m*\cw+\cw/2,\yD) {$\v$};
+  \node[cell, tealtext] at (6*\cw+\cw/2,\yD) {$\cdots$};
+\end{tikzpicture}
+\end{document}

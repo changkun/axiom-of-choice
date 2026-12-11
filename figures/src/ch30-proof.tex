@@ -1,0 +1,56 @@
+% Figure for chapter 30: the structure of the proof of Diaconescu's theorem
+% (theorem 30.1). Teal boxes: steps given by axioms or logic. The one
+% vermilion dashed box: the choice function, the only use of the axiom of
+% choice. Two gray boxes: extensionality and single-valuedness, which turn
+% phi into f(A) = f(B). Tags on the right name the axiom of each step.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  zfbox/.style={tealbox, text=acink, align=left, inner sep=4pt, font=\small},
+  choice/.style={redbox, text=acink, align=left, inner sep=4pt, font=\small},
+  keybox/.style={graybox, text=acink, align=left, inner sep=4pt, font=\small},
+  flow/.style={->, line width=0.7pt},
+  tag/.style={font=\footnotesize, anchor=west},
+]
+\def\W{9.8cm}
+\node[zfbox, text width=\W] (s1) at (0,0)
+  {(1) $A=\{x\in 2: x=0\vee\varphi\}$，$B=\{x\in 2: x=1\vee\varphi\}$；$0\in A$，$1\in B$};
+\node[zfbox, text width=\W] (s2) at (0,-1.15)
+  {(2) $X=\{A,B\}$，它的元素都非空};
+\node[choice, text width=\W] (s3) at (0,-2.3)
+  {(3) 选择函数 $f$：$f(A)\in A$，$f(B)\in B$};
+\node[zfbox, text width=\W] (s4) at (0,-3.45)
+  {(4) $f(A)=0$ 或 $\varphi$；$f(B)=1$ 或 $\varphi$\\所以：$\varphi$，或者 $f(A)=0$ 且 $f(B)=1$};
+% the two branches
+\node[zfbox, text width=2.6cm, align=center] (s5) at (-3.3,-5.0)
+  {(5) $\varphi$};
+\node[zfbox, text width=5.0cm] (s6) at (2.1,-5.0)
+  {(6) $f(A)=0$，$f(B)=1$；假设 $\varphi$};
+\node[keybox, text width=5.0cm] (s6a) at (2.1,-6.15)
+  {$A=2=B$};
+\node[keybox, text width=5.0cm] (s6b) at (2.1,-7.3)
+  {$f(A)=f(B)$，即 $0=1$，矛盾};
+\node[zfbox, text width=5.0cm] (s6c) at (2.1,-8.45)
+  {撤去假设，得 $\neg\varphi$};
+\node[zfbox, minimum width=\W+8pt, align=center] (s7) at (0,-9.8)
+  {$\varphi\vee\neg\varphi$};
+\draw[flow] (s1.south) -- (s2.north);
+\draw[flow] (s2.south) -- (s3.north);
+\draw[flow] (s3.south) -- (s4.north);
+\draw[flow] (s4.south -| s5.north) -- (s5.north);
+\draw[flow] (s4.south -| s6.north) -- (s6.north);
+\draw[flow] (s6.south) -- (s6a.north);
+\draw[flow] (s6a.south) -- (s6b.north);
+\draw[flow] (s6b.south) -- (s6c.north);
+\draw[flow] (s6c.south) -- (s6c.south |- s7.north);
+\draw[flow] (s5.south) -- (s5.south |- s7.north);
+% tags
+\node[tag, tealtext] at ($(s1.east)+(0.15,0)$) {分离模式};
+\node[tag, tealtext] at ($(s2.east)+(0.15,0)$) {配对公理};
+\node[tag, redtext]  at ($(s3.east)+(0.15,0)$) {选择公理};
+\node[tag]           at ($(s4.east)+(0.15,0)$) {逻辑};
+\node[tag]           at ($(s6a.east)+(0.15,0)$) {外延公理};
+\node[tag]           at ($(s6b.east)+(0.15,0)$) {单值性};
+\node[tag]           at ($(s6c.east)+(0.15,0)$) {否定引入};
+\end{tikzpicture}
+\end{document}

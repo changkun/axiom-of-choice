@@ -1,0 +1,71 @@
+% Figure for chapter 7: countable choice against dependent choice.
+% Top: the sets A_0, ..., A_3 are given in advance; one element is picked in
+% each, independently (vermilion). Bottom: x_0 is picked; the set of the y
+% with x_0 R y is determined by x_0 (teal box); x_1 is picked in it; the
+% next box is determined by x_1; and so on.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}
+\def\w{1.5}\def\h{1.6}
+% ---- top panel: countable choice
+\node[anchor=west] at (-0.85, 3.55) {可数选择公理};
+\foreach \i/\x in {0/0, 1/2.1, 2/4.2, 3/6.3} {
+  \draw[setbox] (\x-\w/2, -\h/2) rectangle (\x+\w/2, \h/2);
+  \node[below] at (\x, -\h/2) {$A_{\i}$};
+  \node (n\i) at (\x, 2.45) {$\i$};
+}
+\node at (7.75, 0) {$\cdots$};
+\node at (7.75, 2.45) {$\cdots$};
+\node[pickpt] (c0) at (-0.25, 0.3) {};
+\node[pt] at (0.4, -0.35) {};
+\node[pt] at (-0.35, -0.45) {};
+\node[pt] at (1.8, 0.5) {};
+\node[pickpt] (c1) at (2.45, -0.1) {};
+\node[pt] at (4.0, 0.45) {};
+\node[pickpt] (c2) at (4.5, 0.25) {};
+\node[pt] at (3.95, -0.5) {};
+\node[pt] at (4.6, -0.45) {};
+\node[pt] at (6.0, -0.4) {};
+\node[pickpt] (c3) at (6.4, 0.35) {};
+\foreach \i in {0,1,2,3}
+  \draw[pick, ->] (n\i) -- (c\i);
+\node[note, anchor=north west] at (-0.85, -1.25)
+  {集合事先全部给定，各次选取互不相干};
+% ---- bottom panel: dependent choice
+\begin{scope}[yshift=-4.7cm]
+\node[anchor=west] at (-0.85, 1.7) {依赖选择公理};
+\node[pickpt] (x0) at (-0.4, 0) {};
+\node[above=2pt, redtext] at (x0.north) {$x_0$};
+\foreach \k/\x in {1/2.0, 2/4.4, 3/6.8} {
+  \draw[tealbox] (\x-0.85, -0.75) rectangle (\x+0.85, 0.75);
+}
+\node[pt] at (1.5, 0.4) {};
+\node[pt] at (1.55, -0.4) {};
+\node[pickpt] (x1) at (2.3, -0.1) {};
+\node[pt] at (3.9, -0.4) {};
+\node[pt] at (3.95, 0.4) {};
+\node[pickpt] (x2) at (4.7, -0.1) {};
+\node[pt] at (6.3, 0.4) {};
+\node[pt] at (6.35, -0.4) {};
+\node[pickpt] (x3) at (7.1, -0.1) {};
+\node[above=1pt, redtext] at (x1.north) {$x_1$};
+\node[above=1pt, redtext] at (x2.north) {$x_2$};
+\node[above=1pt, redtext] at (x3.north) {$x_3$};
+\draw[rule, ->] (x0) -- (1.13, 0);
+\draw[rule, ->] (x1) -- (3.53, -0.1);
+\draw[rule, ->] (x2) -- (5.93, -0.1);
+\node at (8.25, 0) {$\cdots$};
+\foreach \k/\x in {0/2.0, 1/4.4, 2/6.8}
+  \node[below, tealtext, font=\footnotesize] at (\x, -0.75) {$\{y: x_{\k}\,R\,y\}$};
+\node[note, anchor=north west] at (-0.85, -1.4)
+  {每个方框由前一个选出的点确定，要等它选定之后才知道};
+\end{scope}
+% ---- legend
+\begin{scope}[yshift=-7.2cm]
+\node[pickpt] at (-0.6, 0) {};
+\node[anchor=west] at (-0.35, 0) {没有规则的选取};
+\draw[tealbox] (3.45, -0.22) rectangle (3.95, 0.22);
+\node[anchor=west] at (4.1, 0) {由规则确定的集合};
+\end{scope}
+\end{tikzpicture}
+\end{document}

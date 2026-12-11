@@ -1,0 +1,1244 @@
+# The strings of the English figures: figure, Chinese string as in the source, English.
+# Written by tools/en/figures.py strings; the English column is filled by hand.
+# docs/en/FIGURES.md explains the table. Tab-separated; a backslash is TeX, not an escape;
+# ⏎ stands for a line break of the source, inside a string that spans several lines.
+relgraph	本章完整证明的主循环	main cycle, fully proved in this chapter
+relgraph	本章给出完整证明	fully proved in this chapter
+relgraph	只给证明思路，完整证明见文献	proof idea only, full proof in the literature
+app01-choice	书中给出完整证明	full proof in the book
+app01-choice	书中没有给出完整证明	no full proof in the book
+app01-choice	可构造性公理	axiom of constructibility
+app01-choice	定义 16.3	Definition 16.3
+app01-choice	广义连续统假设	generalized continuum hypothesis
+app01-choice	定义 16.4	Definition 16.4
+app01-choice	定义 23.8	Definition 23.8
+app01-choice	选择公理\\良序定理\\Zorn 引理等	axiom of choice\\well-ordering theorem\\Zorn\rq{}s lemma, and others
+app01-choice	Krein–Milman\\定理	Krein–Milman\\theorem
+app01-choice	定义 7.7	Definition 7.7
+app01-choice	Łoś 定理	Łoś\rq{}s theorem
+app01-choice	定理 12.3	Theorem 12.3
+app01-choice	Nielsen–Schreier\\定理	Nielsen–Schreier\\theorem
+app01-choice	定理 8.8	Theorem 8.8
+app01-choice	划分原理	partition principle
+app01-choice	定义 20.2	Definition 20.2
+app01-choice	Łoś 定理\\指标集为 $\mathbb{N}$	Łoś\rq{}s theorem\\with index set $\mathbb{N}$
+app01-choice	定理 12.4	Theorem 12.4
+app01-choice	二元集、四元集\\的选择公理	axiom of choice for\\two- and four-element sets
+app01-choice	对偶 Cantor–\\Bernstein 定理	dual Cantor–\\Bernstein theorem
+app01-choice	没有划分的\\块多于点	no partition has\\more blocks than points
+app01-choice	定理 20.9	Theorem 20.9
+app01-countable	书中给出完整证明	full proof in the book
+app01-countable	书中没有给出完整证明	no full proof in the book
+app01-countable	依赖选择公理\\Baire 纲定理	axiom of dependent choice\\Baire category theorem
+app01-countable	决定性公理	axiom of determinacy
+app01-countable	24.1 节	Section 24.1
+app01-countable	实数集\\可良序化	the set of reals\\is well-orderable
+app01-countable	命题 7.1	Proposition 7.1
+app01-countable	开映射定理	open mapping\\theorem
+app01-countable	定理 9.6	Theorem 9.6
+app01-countable	可数选择公理	axiom of countable choice
+app01-countable	定义 7.1	Definition 7.1
+app01-countable	$\mathbb{R}$ 有\\Hamel 基	$\mathbb{R}$ has a\\Hamel basis
+app01-countable	定义 8.2	Definition 8.2
+app01-countable	闭图像定理	closed graph\\theorem
+app01-countable	定理 9.7	Theorem 9.7
+app01-countable	Łoś 定理\\指标集为 $\mathbb{N}$	Łoś\rq{}s theorem\\with index set $\mathbb{N}$
+app01-countable	定理 12.4	Theorem 12.4
+app01-countable	存在不连续\\的可加函数	there is a discontinuous\\additive function
+app01-countable	定理 8.5	Theorem 8.5
+app01-countable	无穷集有可数\\无穷子集	every infinite set\\has a countably\\infinite subset
+app01-countable	定理 7.1	Theorem 7.1
+app01-countable	一致有界原理	uniform boundedness\\principle
+app01-countable	定理 9.5	Theorem 9.5
+app01-countable	可数个可数集\\的并集可数	the union of countably\\many countable sets\\is countable
+app01-countable	定理 7.2	Theorem 7.2
+app01-countable	任意无穷集上的\\Ramsey 定理	Ramsey\rq{}s theorem on\\arbitrary infinite sets
+app01-countable	定理 13.5	Theorem 13.5
+app01-countable	$\omega_1$ 是\\正则基数	$\omega_1$ is a\\regular cardinal
+app01-countable	定理 19.2	Theorem 19.2
+app01-countable	Kőnig 引理\\有限集的可数\\选择公理	Kőnig\rq{}s lemma\\axiom of countable choice\\for finite sets
+app01-countable	命题 13.1	Proposition 13.1
+app01-countable	$\mathbb{R}$ 不是可数个\\可数集的并	$\mathbb{R}$ is not a union\\of countably many\\countable sets
+app01-countable	推论 19.1	Corollary 19.1
+app01-main	书中给出完整证明	full proof in the book
+app01-main	书中没有给出完整证明	no full proof in the book
+app01-main	广义连续统假设	generalized continuum hypothesis
+app01-main	定义 16.4	Definition 16.4
+app01-main	选择公理\\良序定理\\Zorn 引理等	axiom of choice\\well-ordering theorem\\Zorn\rq{}s lemma, and others
+app01-main	实数集\\可良序化	the set of reals\\is well-orderable
+app01-main	命题 7.1	Proposition 7.1
+app01-main	依赖选择公理\\Baire 纲定理	axiom of dependent choice\\Baire category theorem
+app01-main	超滤子引理\\布尔素理想定理\\紧致性定理等	ultrafilter lemma\\Boolean prime ideal theorem\\compactness theorem, and others
+app01-main	可数选择公理	axiom of countable choice
+app01-main	定义 7.1	Definition 7.1
+app01-main	Hahn–Banach\\定理	Hahn–Banach\\theorem
+app01-main	定理 7.14	Theorem 7.14
+app01-main	线序原理	ordering principle
+app01-main	定义 7.8	Definition 7.8
+app01-main	无穷集有可数\\无穷子集	every infinite set\\has a countably\\infinite subset
+app01-main	定理 7.1	Theorem 7.1
+app01-main	可数个可数集\\的并集可数	the union of countably\\many countable sets\\is countable
+app01-main	定理 7.2	Theorem 7.2
+app01-main	有限集的\\选择公理	axiom of choice\\for finite sets
+app01-main	定义 7.9	Definition 7.9
+app01-main	二元集、四元集\\的选择公理	axiom of choice for\\two- and four-element sets
+app01-ultrafilter	书中给出完整证明	full proof in the book
+app01-ultrafilter	书中没有给出完整证明	no full proof in the book
+app01-ultrafilter	超滤子引理\\布尔素理想定理\\紧致性定理等	ultrafilter lemma\\Boolean prime ideal theorem\\compactness theorem, and others
+app01-ultrafilter	Hall 婚姻定理\\有限集组成的族	Hall\rq{}s marriage theorem\\for families of finite sets
+app01-ultrafilter	定理 13.10	Theorem 13.10
+app01-ultrafilter	代数闭包的\\存在与唯一	existence and uniqueness\\of algebraic closures
+app01-ultrafilter	定理 7.15	Theorem 7.15
+app01-ultrafilter	向上的\\Löwenheim–Skolem\\定理	upward\\Löwenheim–Skolem\\theorem
+app01-ultrafilter	定理 12.6	Theorem 12.6
+app01-ultrafilter	Hahn–Banach\\定理	Hahn–Banach\\theorem
+app01-ultrafilter	定理 7.14	Theorem 7.14
+app01-ultrafilter	Stone–Čech\\紧化的存在	existence of the\\Stone–Čech\\compactification
+app01-ultrafilter	定理 9.2	Theorem 9.2
+app01-ultrafilter	$\mathbb{N}$ 上存在\\非主超滤子	there is a nonprincipal\\ultrafilter on $\mathbb{N}$
+app01-ultrafilter	定理 12.2	Theorem 12.2
+app01-ultrafilter	存在\\Banach 极限	there is a\\Banach limit
+app01-ultrafilter	定理 9.4	Theorem 9.4
+app01-ultrafilter	$\mathbb{N}$ 上存在在有限集上\\取 0 的有限可加概率测度	there is a finitely additive\\probability measure on $\mathbb{N}$\\that is $0$ on finite sets
+app01-ultrafilter	定义 41.2	Definition 41.2
+app02-table	选择公理成立	axiom of choice holds
+app02-table	选择公理不成立	axiom of choice fails
+app02-table	可构造\\宇宙 $\mathbf{L}$	construc-\\tible\\universe $\mathbf{L}$
+app02-table	加入\\$\aleph_2$ 个\\Cohen\\实数	adding\\$\aleph_2$\\Cohen\\reals
+app02-table	基本\\Cohen\\模型	basic\\Cohen\\model
+app02-table	Feferman–\\Lévy\\模型	Feferman–\\Lévy\\model
+app02-table	Shelah\\的 Baire\\性质模型	Shelah's\\Baire\\property\\model
+app02-table	Solovay\\模型	Solovay\\model
+app02-table	Gitik\\模型	Gitik\\model
+app02-table	所需的假设	\scriptsize required assumption
+app02-table	不可达	inacc.
+app02-table	强紧	s.\ compact
+app02-table	选择原理	choice principles
+app02-table	选择公理	\scriptsize axiom of choice
+app02-table	依赖选择公理	\scriptsize axiom of dependent choice
+app02-table	可数选择公理	\scriptsize axiom of countable choice
+app02-table	超滤子引理	\scriptsize ultrafilter lemma
+app02-table	线序原理	\scriptsize ordering principle
+app02-table	二元集的选择公理	\scriptsize choice for two-element sets
+app02-table	可数多个可数集的并集可数	\scriptsize $A_n$ countable $\Rightarrow$ $\bigcup_n A_n$ countable
+app02-table	实数与基数	reals and cardinals
+app02-table	$\mathbb{R}$ 可以良序化	\scriptsize $\mathbb{R}$ is well-orderable
+app02-table	$\mathbb{R}$ 是可数多个可数集的并集	\scriptsize $\mathbb{R}=\bigcup_n A_n$, each $A_n$ countable
+app02-table	有无穷的 Dedekind 有限实数集	\scriptsize infinite Dedekind-finite $A\subseteq\mathbb{R}$
+app02-table	$\omega_1$ 单射进 $\mathbb{R}$	\scriptsize $\omega_1$ injects into $\mathbb{R}$
+app02-table	$\omega_1$ 是正则基数	\scriptsize $\omega_1$ is a regular cardinal
+app02-table	每个不可数的阿列夫都奇异	\scriptsize all uncountable alephs singular
+app02-table	划分原理	\scriptsize partition principle
+app02-table	实数集与分析	sets of reals and analysis
+app02-table	每个实数集都 Lebesgue 可测	\scriptsize all $A\subseteq\mathbb{R}$ Lebesgue measurable
+app02-table	每个实数集都有 Baire 性质	\scriptsize every $A\subseteq\mathbb{R}$ has Baire property
+app02-table	每个实数集都有完全集性质	\scriptsize all $A\subseteq\mathbb{R}$: perfect set property
+app02-table	存在 Vitali 集	\scriptsize a Vitali set exists
+app02-table	每个实数集都是 Borel 集	\scriptsize every $A\subseteq\mathbb{R}$ is Borel
+app02-table	Lebesgue 测度可数可加	\scriptsize Lebesgue measure $\sigma$-additive
+app02-table	Hahn–Banach 定理	\scriptsize Hahn–Banach theorem
+app02-table	Banach–Tarski 定理	\scriptsize Banach–Tarski theorem
+app02-table	$\mathbb{R}$ 有 Hamel 基	\scriptsize $\mathbb{R}$ has a Hamel basis
+app02-table	决定性公理	\scriptsize axiom of determinacy
+app02-table	$\checkmark$ 成立，$\times$ 不成立，空白表示本书各章没有给出答案。所需的假设：ZF 指只需假设 ZF 相容；不可达指假设 ZFC 加存在不可达基数相容；强紧指假设 ZFC 加对每个序数都有更大的强紧基数相容；Woodin 指假设存在 $\omega$ 个 Woodin 基数和一个大于它们全体的可测基数。	$\checkmark$ holds, $\times$ does not hold; a blank means that the chapters of this book give no answer. Required assumption: ZF means that only the consistency of ZF is assumed; inacc.\ means that ZFC plus an inaccessible cardinal is assumed consistent; s.\ compact means that ZFC plus a strongly compact cardinal above every ordinal is assumed consistent; Woodin means that $\omega$ Woodin cardinals and a measurable cardinal above them all are assumed to exist.
+app06-threads	\small Banach 和 Tarski	\small Banach and Tarski
+app06-threads	\small Feferman 和 Lévy	\small Feferman and Lévy
+app06-threads	\small Gale 和 Stewart	\small Gale and Stewart
+app06-threads	\small Halpern 和 Lévy	\small Halpern and Lévy
+app06-threads	\small Holmes 和 Wilshaw	\small Holmes and Wilshaw
+app06-threads	\small Martin 和 Steel	\small Martin and Steel
+app06-threads	\small Mycielski 和 Steinhaus	\small Mycielski and Steinhaus
+app06-threads	等\\价\\命\\题	\rotatebox{90}{equivalents}
+app06-threads	弱\\选\\择\\原\\理	\rotatebox{90}{weak choice principles}
+app06-threads	悖\\论\\与\\测\\度	\rotatebox{90}{paradoxes and measure}
+app06-threads	模\\型\\与\\独\\立\\性	\rotatebox{90}{models and independence}
+app06-threads	描\\述\\集\\合\\论	\rotatebox{90}{descriptive set theory}
+app06-threads	其\\他\\基\\础	\rotatebox{90}{other foundations}
+app06-threads	良序定理	well-ordering theorem
+app06-threads	不可测集	nonmeasurable sets
+app06-threads	描述集合论的开端	beginning of descriptive set theory
+app06-threads	排中律不可靠	the law of excluded middle is unreliable
+app06-threads	球面上测度问题无解	the measure problem on the sphere has no solution
+app06-threads	可比较性推出良序定理	comparability implies the well-ordering theorem
+app06-threads	解析集	analytic sets
+app06-threads	可数选择公理的出处	origin of the axiom of countable choice
+app06-threads	原子与置换	atoms and permutations
+app06-threads	基数命题等价于选择公理	cardinal statements equivalent to the axiom of choice
+app06-threads	Banach 和 Tarski	Banach and Tarski
+app06-threads	悖论分解	paradoxical decomposition
+app06-threads	极大原理用于代数	maximal principle applied to algebra
+app06-threads	新基础系统	New Foundations
+app06-threads	可构造宇宙，相对相容性	constructible universe, relative consistency
+app06-threads	有序模型	ordered models
+app06-threads	依赖选择公理	axiom of dependent choice
+app06-threads	Tychonoff 定理推出选择公理	Tychonoff's theorem implies the axiom of choice
+app06-threads	Gale 和 Stewart	Gale and Stewart
+app06-threads	无穷博弈	infinite games
+app06-threads	紧致性定理与素理想定理	compactness theorem and prime ideal theorem
+app06-threads	Mycielski 和 Steinhaus	Mycielski and Steinhaus
+app06-threads	决定性公理	axiom of determinacy
+app06-threads	力迫法	forcing
+app06-threads	Feferman 和 Lévy	Feferman and Lévy
+app06-threads	Feferman–Lévy 模型	Feferman–Lévy model
+app06-threads	Solovay 模型	Solovay model
+app06-threads	集合范畴	category of sets
+app06-threads	可数选择推不出依赖选择	countable choice does not imply dependent choice
+app06-threads	构造性分析	constructive analysis
+app06-threads	Halpern 和 Lévy	Halpern and Lévy
+app06-threads	素理想定理弱于选择公理	the prime ideal theorem is weaker than the axiom of choice
+app06-threads	Borel 决定性	Borel determinacy
+app06-threads	选择推出排中律	choice implies the law of excluded middle
+app06-threads	Baire 纲定理推出依赖选择	the Baire category theorem implies dependent choice
+app06-threads	极大理想推出选择公理	maximal ideals imply the axiom of choice
+app06-threads	Gitik 模型	Gitik model
+app06-threads	不可达基数不能去掉	the inaccessible cardinal cannot be removed
+app06-threads	Martin 和 Steel	Martin and Steel
+app06-threads	射影决定性	projective determinacy
+app06-threads	化圆为方	circle squaring
+app06-threads	Holmes 和 Wilshaw	Holmes and Wilshaw
+app06-threads	新基础系统相容	New Foundations is consistent
+app06-timeline	实数不可数	the reals are uncountable
+app06-timeline	良序原理是思维规律	the well-ordering principle is a law of thought
+app06-timeline	拒绝无穷多次任意选取	rejects infinitely many arbitrary selections
+app06-timeline	连续统问题列为第一问题	continuum problem listed as the first problem
+app06-timeline	Russell 悖论	Russell\rq{}s paradox
+app06-timeline	良序定理，选择原理	well-ordering theorem, choice principle
+app06-timeline	Borel 等	Borel et al.
+app06-timeline	五封信	five letters
+app06-timeline	不可测集	nonmeasurable sets
+app06-timeline	七条公理	seven axioms
+app06-timeline	整理选择公理的用处	the uses of the axiom of choice collected
+app06-timeline	原子与置换	atoms and permutations
+app06-timeline	基数命题等价于选择公理	cardinal statements equivalent to the axiom of choice
+app06-timeline	Banach 和 Tarski	Banach and Tarski
+app06-timeline	悖论分解	paradoxical decomposition
+app06-timeline	极大原理用于代数	maximal principle applied to algebra
+app06-timeline	选择公理与 ZF 相对相容	axiom of choice relatively consistent with ZF
+app06-timeline	Tychonoff 定理推出选择公理	Tychonoff\rq{}s theorem implies the axiom of choice
+app06-timeline	Mycielski 和 Steinhaus	Mycielski and Steinhaus
+app06-timeline	决定性公理	axiom of determinacy
+app06-timeline	力迫法，选择公理不能由 ZF 推出	forcing; axiom of choice not derivable from ZF
+app06-timeline	Solovay 模型	Solovay model
+app06-timeline	Borel 决定性	Borel determinacy
+app06-timeline	选择公理推出排中律	the axiom of choice implies the law of excluded middle
+app06-timeline	不可达基数不能去掉	the inaccessible cardinal cannot be removed
+app06-timeline	Martin 和 Steel	Martin and Steel
+app06-timeline	射影决定性	projective determinacy
+app10-chapters	第 1 章\\选择公理的陈述	Chapter 1\\statement of the\\axiom of choice
+app10-chapters	第 4 章\\ZF 公理系统	Chapter 4\\ZF axiom system
+app10-chapters	第 2 章\\隐含使用	Chapter 2\\implicit uses
+app10-chapters	第 3 章\\良序定理	Chapter 3\\well-ordering theorem
+app10-chapters	第 5 章\\序数与基数	Chapter 5\\ordinals and cardinals
+app10-chapters	第 6 章\\等价命题	Chapter 6\\equivalents
+app10-chapters	第 7 章\\弱选择原理	Chapter 7\\weak choice principles
+app10-chapters	第 10 章\\不可测集	Chapter 10\\nonmeasurable sets
+app10-chapters	第 9 章\\拓扑与\\泛函分析	Chapter 9\\topology and\\functional analysis
+app10-chapters	第 8 章\\代数	Chapter 8\\algebra
+app10-chapters	第 11 章\\悖论分解	Chapter 11\\paradoxical\\decompositions
+app10-chapters	第 14 章\\超限递归构造	Chapter 14\\transfinite recursive\\constructions
+app10-chapters	第 12 章\\超滤子与超积	Chapter 12\\ultrafilters and\\ultraproducts
+app10-chapters	第 13 章\\组合学与图论	Chapter 13\\combinatorics and\\graph theory
+app10-chapters	第 15 章\\模型与相容性	Chapter 15\\models and\\consistency
+app10-chapters	第 16 章\\可构造宇宙	Chapter 16\\constructible universe
+app10-chapters	第 17 章\\置换模型	Chapter 17\\permutation models
+app10-chapters	第 18 章\\力迫法	Chapter 18\\forcing
+app10-chapters	第 19 章\\选择公理\\不成立的模型	Chapter 19\\models where the\\axiom of choice fails
+app10-chapters	第 20 章\\ZF 中的基数	Chapter 20\\cardinals in ZF
+app10-chapters	第 23 章\\大基数	Chapter 23\\large cardinals
+app10-chapters	第 21 章\\连续统假设	Chapter 21\\continuum hypothesis
+app10-chapters	第 22 章\\依赖选择\\下的分析	Chapter 22\\analysis under\\dependent choice
+app10-chapters	第 24 章\\决定性公理	Chapter 24\\axiom of determinacy
+app10-chapters	第 25 章\\描述集合论	Chapter 25\\descriptive set theory
+app10-chapters	第 26 章\\一致化	Chapter 26\\uniformization
+app10-parts	后一部分至少半数的章要先读前一部分	at least half of the chapters of the later part need the earlier part first
+app10-parts	后一部分至少三分之一的章要先读前一部分	at least a third of the chapters of the later part need the earlier part first
+app10-parts	第一部分\\陈述与历史\\{\footnotesize 第 1 至 4 章}	Part 1\\statement and history\\{\footnotesize Chapters 1 to 4}
+app10-parts	第七部分\\其他基础理论\\{\footnotesize 第 30 至 34 章}	Part 7\\other foundations\\{\footnotesize Chapters 30 to 34}
+app10-parts	第二部分\\等价命题与弱原理\\{\footnotesize 第 5 至 7 章}	Part 2\\equivalents and\\weak principles\\{\footnotesize Chapters 5 to 7}
+app10-parts	第三部分\\选择公理的推论\\{\footnotesize 第 8 至 14 章}	Part 3\\consequences of the\\axiom of choice\\{\footnotesize Chapters 8 to 14}
+app10-parts	第四部分\\相容性与独立性\\{\footnotesize 第 15 至 19 章}	Part 4\\consistency and\\independence\\{\footnotesize Chapters 15 to 19}
+app10-parts	第六部分\\绝对性与保守性\\{\footnotesize 第 27 至 29 章}	Part 6\\absoluteness and\\conservativity\\{\footnotesize Chapters 27 to 29}
+app10-parts	第五部分\\不含选择公理\\{\footnotesize 第 20 至 26 章}	Part 5\\without the\\axiom of choice\\{\footnotesize Chapters 20 to 26}
+app10-parts	第八部分\\数学哲学问题\\{\footnotesize 第 35 至 39 章}	Part 8\\questions in the\\philosophy of mathematics\\{\footnotesize Chapters 35 to 39}
+app10-parts	第九部分\\与其他学科的联系\\{\footnotesize 第 40 至 46 章}	Part 9\\connections with\\other disciplines\\{\footnotesize Chapters 40 to 46}
+ch01-boots-socks	左	left
+ch01-boots-socks	右	right
+ch01-boots-socks	靴子	boots
+ch01-boots-socks	袜子	socks
+ch01-boots-socks	规则：每双取左脚的那只	rule: from each pair take the left one
+ch01-boots-socks	两只没有区别，没有规则可用	the two do not differ; no rule is available
+ch01-choice-function	没有规则的选取，一般情形下要用选择公理	a selection without a rule: in general it needs the axiom of choice
+ch01-choice-function	$A_3$ 只有一个元素，$f(3)$ 是确定的	$A_3$ has only one element; $f(3)$ is determined
+ch01-finite-choice	归纳假设给出 $g$，$g(i)\in A_i\ (i\le 3)$	induction hypothesis: $g(i)\in A_i\ (i\le 3)$
+ch01-finite-choice	$A_4\neq\varnothing$，取 $x\in A_4$	$A_4\neq\varnothing$, take $x\in A_4$
+ch01-finite-choice	归纳步用两次存在量词消去：取 $g$，取 $x$	the induction step uses existential elimination twice: take $g$, take $x$
+ch01-finite-vs-infinite	非空	nonempty
+ch01-finite-vs-infinite	选择函数是一整条无穷枝	a choice function is a whole infinite branch
+ch01-finite-vs-infinite	第 $n$ 层非空：定理 1.1	level $n$ is nonempty: Theorem 1.1
+ch01-finite-vs-infinite	每一层非空，不等于有一条贯穿各层的枝	every level being nonempty is not the same as a branch through all the levels
+ch01-product	$\prod_{i\in I}A_i$ 的元素就是选择函数	the elements of $\prod_{i\in I}A_i$ are exactly the choice functions
+ch01-product	粗线是 $f(1)=a,\ f(2)=c,\ f(3)=e$，其中 $I=\{1,2,3\}$	the thick line is $f(1)=a,\ f(2)=c,\ f(3)=e$, where $I=\{1,2,3\}$
+ch01-transversal	没有集合与三者\\各恰有一个公共元素	no set has exactly one element\\in common with each of the three
+ch01-transversal	$T$ 与每一列恰有一个公共元素	$T$ has exactly one element in common with each column
+ch02-dedekind-rows	取定的单射	fixed injection
+ch02-dedekind-rows	拼出的 $h$	$h$ pieced together
+ch02-dedekind-rows	朱红：每一行用哪个单射，预先取定，没有规则	vermilion: which injection each row uses, fixed in advance, without a rule
+ch02-dedekind-rows	青色：每行左起第一个还没用过的值，由规则确定	teal: the first value from the left in each row not yet used, determined by a rule
+ch02-dedekind-rows	灰色：前面各行已经圈出的值，跳过	gray: values circled in earlier rows, skipped
+ch02-dedekind-shift	不是 $h$ 的值	not a value of $h$
+ch02-dedekind-shift	其余的点	other points
+ch02-dedekind-shift	不动	stay fixed
+ch02-enumeration-table	取定的枚举	\shortstack{fixed\\enumeration}
+ch02-enumeration-table	朱红：每一行用哪个枚举，预先取定，没有规则	vermilion: which enumeration each row uses, fixed in advance, without a rule
+ch02-enumeration-table	青色：沿斜线依次计数，小数字是计数的先后，由公式确定	teal: counted diagonal by diagonal, small numbers give the order, given by a formula
+ch02-point-to-sequence	第 $n$ 行是区间 $(x-1/n,\,x+1/n)$，每一行都有 $A$ 的点（黑点）	row $n$ is the interval $(x-1/n,\,x+1/n)$; every row has points of $A$ (black dots)
+ch02-point-to-sequence	每一行取一个点 $a_n$，引到数轴上：没有规则	a point $a_n$ taken from each row, carried down to the number line: no rule
+ch02-point-to-sequence	$a_1,a_2,a_3,a_4,\dots$ 越来越靠近 $x$，组成收敛到 $x$ 的序列	$a_1,a_2,a_3,a_4,\dots$ come closer and closer to $x$ and form a sequence converging to $x$
+ch03-no-least	区间 $(0,1)$	interval $(0,1)$
+ch03-no-least	取一半	take half
+ch03-no-least	每个数的一半更小，仍在区间中	half of each number is smaller\\and still in the interval
+ch03-no-least	区间 $[0,1)$	interval $[0,1)$
+ch03-no-least	$0$ 是最小元	$0$ is the least element
+ch03-selection	取定 $f$：对 $X$ 的每个非空子集 $A$，$f(A)\in A$	fix $f$: for each nonempty $A\subseteq X$, $f(A)\in A$
+ch03-selection	只在这里用选择公理	the axiom of choice is used only here
+ch03-selection	取出的先后	order taken out
+ch03-selection	步	step
+ch03-selection	$X$ 本身	$X$ itself
+ch03-selection	去掉 $x_0$	remove $x_0$
+ch03-selection	去掉 $x_1$	remove $x_1$
+ch03-selection	去掉 $x_2$	remove $x_2$
+ch03-selection	上面各行的交	intersection of\\the rows above
+ch03-selection	去掉 $x_\omega$	remove $x_\omega$
+ch03-selection	$X$ 被取尽	$X$ is exhausted
+ch03-selection	每一行的青色圆点是 $f$ 在这一行的方框上的值	each row's teal dot is the value of $f$ on its box
+ch04-axioms	公理	axiom
+ch04-axioms	输入	input
+ch04-axioms	输出	output
+ch04-axioms	⏎  0/配对/{$a$，$b$}/{$\{a,b\}$},⏎  -0.8/并集/{$\{\{a,b\},\{b,c\}\}$}/{$\{a,b,c\}$},⏎  -1.6/幂集/{$\{a,b\}$}/{$\{\varnothing,\{a\},\{b\},\{a,b\}\}$},⏎  -2.4/分离/{$\{1,2,3,4\}$，$x$ 是偶数}/{$\{2,4\}$},⏎  -3.2/替换/{$\{1,2,3\}$，$x\mapsto\{x\}$}/{$\{\{1\},\{2\},\{3\}\}$},⏎  -4.0/无穷/{无}/{$\mathbb{N}=\{0,1,2,\dots\}$}⏎	⏎  0/{\footnotesize pairing}/{$a$, $b$}/{$\{a,b\}$},⏎  -0.8/{\footnotesize union}/{$\{\{a,b\},\{b,c\}\}$}/{$\{a,b,c\}$},⏎  -1.6/{\footnotesize power set}/{$\{a,b\}$}/{$\{\varnothing,\{a\},\{b\},\{a,b\}\}$},⏎  -2.4/{\footnotesize separation}/{$\{1,2,3,4\}$, $x$ is even}/{$\{2,4\}$},⏎  -3.2/{\footnotesize\shortstack[l]{replace-\\ment}}/{$\{1,2,3\}$, $x\mapsto\{x\}$}/{$\{\{1\},\{2\},\{3\}\}$},⏎  -4.0/{\footnotesize infinity}/{none}/{$\mathbb{N}=\{0,1,2,\dots\}$}⏎
+ch04-axioms	最小的归纳集	the smallest inductive set
+ch04-axioms	选择	\footnotesize choice
+ch04-axioms	四个选择函数，写成 $(f(1),f(2),f(3))$	four choice functions, written $(f(1),f(2),f(3))$
+ch04-axioms	公理只说至少有一个，不说是哪一个	the axiom says only that there is at least one, not which one
+ch04-axioms	输出由输入唯一确定	uniquely determined by input
+ch04-axioms	输出没有规则，不由输入确定	output without a rule, not determined by the input
+ch04-replacement	替换模式给出的集合 $X$	set $X$ given by the replacement schema
+ch04-replacement	取幂集	take the power set
+ch04-timeline	全体序数的悖论	paradox of all the ordinals
+ch04-timeline	Russell 悖论	Russell\rq{}s paradox
+ch04-timeline	选择原理，良序定理	choice principle, well-ordering theorem
+ch04-timeline	Borel 等	Borel et al.
+ch04-timeline	五封信	five letters
+ch04-timeline	七条公理，为选择公理辩护	seven axioms, a defense of the axiom of choice
+ch04-timeline	确定的性质用公式表达	definite properties expressed by formulas
+ch04-timeline	整理选择公理的用处	the uses of the axiom of choice collected
+ch04-timeline	替换公理	axiom of replacement
+ch04-timeline	一阶的分离模式（报告）	first-order separation schema (talk)
+ch04-timeline	禁止无穷下降的属于序列	forbidding infinite descending membership sequences
+ch04-timeline	“Zermelo–Fraenkel”这个名称	the name \textquotedblleft Zermelo–Fraenkel\textquotedblright
+ch04-timeline	正则公理，相对相容性	axiom of regularity, relative consistency
+ch04-timeline	二阶的系统，含替换公理和正则公理	second-order system with the axioms of replacement and regularity
+ch04-timeline	坚持一阶的写法	insisting on the first-order formulation
+ch04-timeline	选择公理与 ZF 相对相容	axiom of choice relatively consistent with ZF
+ch04-timeline	选择公理不能由 ZF 推出	axiom of choice not derivable from ZF
+ch05-hartogs	$X$ 的子集上的良序	well-orders on subsets of $X$
+ch05-hartogs	共 16 个，这里画出 4 个	16 in all, 4 drawn here
+ch05-hartogs	序型	order type
+ch05-hartogs	没有从 4 到 $X$ 的单射	no injection from 4 to $X$
+ch05-hierarchy	$\varnothing$，0 个元素	$\varnothing$, 0 elements
+ch05-hierarchy	$\{\varnothing\}$，1 个元素	$\{\varnothing\}$, 1 element
+ch05-hierarchy	$\{\varnothing,\{\varnothing\}\}$，2 个元素	$\{\varnothing,\{\varnothing\}\}$, 2 elements
+ch05-hierarchy	4 个元素	4 elements
+ch05-hierarchy	各有限层的并集	union of the finite levels
+ch05-hierarchy	$V_\omega$ 的全部子集	all subsets of $V_\omega$
+ch05-hierarchy	$\mathbf{V}$：全体集合	$\mathbf{V}$: all sets
+ch05-ordinals	第一个不可数序数	first uncountable ordinal
+ch05-ordinals	可数序数	countable ordinals
+ch05-ordinals	长竖线：极限序数；短竖线：0 和后继序数	long bars: limit ordinals; short bars: 0 and successor ordinals
+ch05-recursion-cases	起点	starting point
+ch05-recursion-cases	直接给定	given directly
+ch05-recursion-cases	后继一步	successor step
+ch05-recursion-cases	只用前一个值	only the previous value
+ch05-recursion-cases	极限一步	limit step
+ch05-recursion-cases	用前面的全部值	all the earlier values
+ch05-three-orders	竖线：前面有无穷多个元素，	bar: infinitely many elements before it,
+ch05-three-orders	但没有紧挨着的一个	but none immediately before it
+ch06-basis	$v_1=(2,1)$，$v_2=(1,2)$\\\textcolor{acmute}{$w=(3,3)=v_1+v_2$}	$v_1=(2,1)$, $v_2=(1,2)$\\\textcolor{acmute}{$w=(3,3)=v_1+v_2$}
+ch06-basis	s0/线性无关, s1/线性无关, s2/线性无关, s3/线性相关	s0/linearly independent, s1/linearly independent, s2/linearly independent, s3/linearly dependent
+ch06-basis	线性无关集组成的链	a chain of linearly independent sets
+ch06-basis	加入 $w$ 后线性相关，\\$\{v_1,v_2\}$ 是极大线性无关集	adding $w$ makes it linearly dependent;\\$\{v_1,v_2\}$ is a maximal linearly independent set
+ch06-chain-bound	链 $C$	chain $C$
+ch06-chain-bound	上界 $u=\{1,2\}$	upper bound $u=\{1,2\}$
+ch06-chain-bound	三个极大元，没有最大元	three maximal elements, no greatest element
+ch06-finite-character	点线：$2,3$ 不可比，$3,4$ 不可比\\有一个二元子集不是链，\\$B$ 不是链	dotted: $2,3$ not comparable, $3,4$ not comparable\\a two-element subset is not a chain,\\$B$ is not a chain
+ch06-finite-character	每个有限子集都是链，\\$B'$ 是链	every finite subset is a chain,\\$B'$ is a chain
+ch06-hartogs	没有给定顺序	no given order
+ch06-hartogs	由可比较性得到	from comparability
+ch06-hartogs	不存在：Hartogs 数的定义	does not exist: definition\\of the Hartogs number
+ch06-hartogs	$x\preceq y \iff j(x)\le j(y)$：$X$ 上的一个良序	$x\preceq y \iff j(x)\le j(y)$: a well-order on $X$
+ch06-ideals	$=\mathbb{Z}/12$，不是真理想	$=\mathbb{Z}/12$, not a proper ideal
+ch06-ideals	双框：极大理想\\$(2)$ 和 $(3)$	double frame: maximal ideals\\$(2)$ and $(3)$
+ch06-ideals	链 $(0)\subset(4)\subset(2)$	chain $(0)\subset(4)\subset(2)$
+ch06-implications	基数可比较	comparability\\of cardinals
+ch06-implications	Hausdorff 极大原理	Hausdorff\\maximal principle
+ch06-implications	良序定理	well-ordering theorem
+ch06-implications	Zorn 引理	Zorn\rq{}s lemma
+ch06-implications	满射有右逆	every surjection\\has a right inverse
+ch06-implications	选择公理	axiom of choice
+ch06-implications	Tychonoff 定理	Tychonoff\rq{}s theorem
+ch06-implications	Tukey 引理	Tukey\rq{}s lemma
+ch06-implications	极大理想	maximal ideals
+ch06-implications	向量空间有基	every vector space\\has a basis
+ch06-kelley	$Y_i=X_i\cup\{*\}$\\$Y_i$ 紧	$Y_i=X_i\cup\{*\}$\\$Y_i$ compact
+ch06-kelley	有限个坐标：定理 1.1	finitely many coordinates: Theorem 1.1
+ch06-kelley	其余坐标取 $*$	other coordinates take $*$
+ch06-kelley	$Z_i=\{y\in\textstyle\prod_{j\in I}Y_j: y(i)\in X_i\}$\\[2pt]⏎     对每个有限的 $J\subseteq I$ 都能这样取点，所以 $\bigcap_{i\in J}Z_i\neq\varnothing$\\[2pt]⏎     $\bigcap_{i\in I}Z_i=\prod_{i\in I}X_i\neq\varnothing$：由紧性得到	$Z_i=\{y\in\textstyle\prod_{j\in I}Y_j: y(i)\in X_i\}$\\[2pt]⏎     for every finite $J\subseteq I$ a point can be taken this way, so $\bigcap_{i\in J}Z_i\neq\varnothing$\\[2pt]⏎     $\bigcap_{i\in I}Z_i=\prod_{i\in I}X_i\neq\varnothing$: by compactness
+ch06-maximal-chain	链 $\{1,2\}$	chain $\{1,2\}$
+ch06-maximal-chain	延拓成极大链\\$\{1,2,4,12\}$	extended to\\a maximal chain\\$\{1,2,4,12\}$
+ch06-maximal-chain	另一条极大链\\$\{1,3,6,12\}$	another\\maximal chain\\$\{1,3,6,12\}$
+ch06-maximal-chain	极大链不唯一	the maximal chain\\is not unique
+ch06-maximal-chain	$12$ 的因数，按整除排序	divisors of $12$, ordered by divisibility
+ch06-partial-choice	定义域\\的大小	size of\\the domain
+ch06-partial-choice	极大元：定义在整个 $I$ 上的选择函数	maximal elements: choice functions defined on all of $I$
+ch06-partial-choice	粗线：一条链 $\varnothing\subset\{1\mapsto a\}\subset\{1\mapsto a,2\mapsto c\}$\\⏎     $I=\{1,2\}$，$A_1=\{a,b\}$，$A_2=\{c,d\}$	thick lines: a chain $\varnothing\subset\{1\mapsto a\}\subset\{1\mapsto a,2\mapsto c\}$\\⏎     $I=\{1,2\}$, $A_1=\{a,b\}$, $A_2=\{c,d\}$
+ch06-right-inverse	虚线：原像有多个点，$h$ 从中选取一个\\实线：原像只有一个点，$h$ 的值是确定的	dashed: the preimage has several points, $h$ picks one of them\\solid: the preimage has only one point, the value of $h$ is determined
+ch06-tarski	$\varphi\colon X\times\aleph\to X\cup\aleph$ 是单射，$\aleph=\aleph(X)$	$\varphi\colon X\times\aleph\to X\cup\aleph$ is an injection, $\aleph=\aleph(X)$
+ch06-tarski	$\;\varphi(x,\alpha)\notin X$，所以 $\varphi(x,\alpha)\in\aleph$	$\;\varphi(x,\alpha)\notin X$, so $\varphi(x,\alpha)\in\aleph$
+ch06-tarski	$\;\alpha_x$：使 $\varphi(x,\alpha)\notin X$ 的最小的 $\alpha$	$\;\alpha_x$: the least $\alpha$ with $\varphi(x,\alpha)\notin X$
+ch06-tarski	每一行不能全落在 $X$ 中，否则 $\aleph\hookrightarrow X$	no row can lie entirely in $X$, otherwise $\aleph\hookrightarrow X$
+ch06-tarski	$x\mapsto\varphi(x,\alpha_x)\in\aleph$ 是单射	$x\mapsto\varphi(x,\alpha_x)\in\aleph$ is an injection
+ch06-timeline	良序定理	well-ordering theorem
+ch06-timeline	极大原理	maximal principle
+ch06-timeline	极大链	maximal chains
+ch06-timeline	可比较性推出良序定理	comparability implies the well-ordering theorem
+ch06-timeline	$\mathfrak{m}=\mathfrak{m}^2$ 推出选择公理	$\mathfrak{m}=\mathfrak{m}^2$ implies the axiom of choice
+ch06-timeline	极大理想	maximal ideals
+ch06-timeline	极大原理用于代数	maximal principle applied to algebra
+ch06-timeline	紧空间的乘积	products of compact spaces
+ch06-timeline	有限特征	finite character
+ch06-timeline	“Zorn 引理”一词见于印刷	the name \textquotedblleft Zorn\rq{}s lemma\textquotedblright{} in print
+ch06-timeline	Tychonoff 定理推出选择公理	Tychonoff\rq{}s theorem implies the axiom of choice
+ch06-timeline	极大理想推出选择公理	maximal ideals imply the axiom of choice
+ch06-timeline	基的存在推出选择公理	existence of bases implies the axiom of choice
+ch06-wo-zorn	把 $P$ 良序化：$p_0\prec p_1\prec\cdots\prec p_6$	well-order $P$: $p_0\prec p_1\prec\cdots\prec p_6$
+ch06-wo-zorn	沿良序递归定义 $C$：	define $C$ by recursion along the well-order:
+ch06-wo-zorn	$p\in C$ 当且仅当 $p$ 大于 $C$ 中所有排在 $p$ 之前的元素	$p\in C$ if and only if $p$ is greater than all elements of $C$ before $p$
+ch06-wo-zorn	实心：取进 $C$；空心：跳过。结果 $C=\{\{2\},\{2,3\}\}$	solid: taken into $C$; hollow: skipped. Result: $C=\{\{2\},\{2,3\}\}$
+ch06-wo-zorn	$C$ 的上界是极大元	the upper bound of $C$ is a maximal element
+ch06-wo-zorn	上界 $u=\{2,3\}$	upper bound $u=\{2,3\}$
+ch06-wo-zorn	若 $v>u$，则 $v$ 大于 $C$ 的\\每个元素，$v$ 会被取进 $C$，\\矛盾	if $v>u$, then $v$ is greater than\\every element of $C$, and $v$ would be\\taken into $C$: a contradiction
+ch06-zermelo	只在这里用选择公理：取定 $f\colon\mathcal{P}(X)\setminus\{\varnothing\}\to X$，$f(A)\in A$	the axiom of choice is used only here: fix $f\colon\mathcal{P}(X)\setminus\{\varnothing\}\to X$, $f(A)\in A$
+ch06-zermelo	此后每一步都由递归确定	after this every step is determined by recursion
+ch06-zermelo	$X$ 取尽，$\theta<\aleph(X)$	$X$ exhausted, $\theta<\aleph(X)$
+ch07-dc-vs-cc	可数选择公理	axiom of countable choice
+ch07-dc-vs-cc	集合事先全部给定，各次选取互不相干	the sets are all given in advance;\\the selections are independent of each other
+ch07-dc-vs-cc	依赖选择公理	axiom of dependent choice
+ch07-dc-vs-cc	每个方框由前一个选出的点确定，要等它选定之后才知道	each box is determined by the point selected before it\\and is known only once that point is selected
+ch07-dc-vs-cc	没有规则的选取	selection without a rule
+ch07-dc-vs-cc	由规则确定的集合	set determined by a rule
+ch07-implications	选择公理	axiom of choice
+ch07-implications	Krein–Milman 定理\\与超滤子引理	Krein–Milman theorem\\plus ultrafilter lemma
+ch07-implications	实数集\\可良序化	the set of reals\\is well-orderable
+ch07-implications	依赖选择公理	axiom of dependent choice
+ch07-implications	超滤子引理\\布尔素理想定理\\紧致性定理	ultrafilter lemma\\Boolean prime ideal theorem\\compactness theorem
+ch07-implications	Baire 纲定理	Baire category theorem
+ch07-implications	可数选择公理	axiom of countable choice
+ch07-implications	Hahn–Banach\\定理	Hahn–Banach\\theorem
+ch07-implications	线序原理	ordering principle
+ch07-implications	无穷集有可数\\无穷子集	every infinite set has a\\countably infinite subset
+ch07-implications	可数个可数集\\的并集可数	the union of countably many\\countable sets is countable
+ch07-implications	有限集的\\选择公理	axiom of choice\\for finite sets
+ch07-implications	二元集的\\选择公理	axiom of choice for\\two-element sets
+ch07-pairs-four	$M=\{a_3,a_4\}$，次数最少	$M=\{a_3,a_4\}$, taken fewest times
+ch07-pairs-four	2 次	2 times
+ch07-pairs-four	1 次	1 time
+ch07-pairs-four	箭头指向 $g$ 从这个二元集中取出的元素\\⏎   $g(M)=a_3$ 是从 $A$ 中取出的元素	each arrow points to the element $g$ takes\\from that two-element set\\⏎   $g(M)=a_3$ is the element taken from $A$
+ch08-dense-graph	$a,b$ 取 $\tfrac12$ 的整数倍	$a,b$ integer multiples of $\tfrac12$
+ch08-dense-graph	51 个点	51 points
+ch08-dense-graph	$a,b$ 取 $\tfrac18$ 的整数倍	$a,b$ integer multiples of $\tfrac18$
+ch08-dense-graph	747 个点	747 points
+ch08-extension	包含	inclusion
+ch08-extension	要求 $g$ 在 $A$ 上等于 $f$	$g$ must equal $f$ on $A$
+ch08-extension	$\mathbb{Q}/\mathbb{Z}$：$2e=\tfrac12$ 有两个解	$\mathbb{Q}/\mathbb{Z}$: $2e=\tfrac12$ has two solutions
+ch08-greedy-ideal	$\mathbb{Z}$ 的枚举，由规则给出	an enumeration of $\mathbb{Z}$, given by a rule
+ch08-greedy-ideal	青色下面是加进后的理想，灰色下面是跳过的理由。结果 $\mathfrak{m}=(2)$	under teal: the ideal after adding; under gray: the reason for skipping. Result: $\mathfrak{m}=(2)$
+ch08-hamel	$\mathbb{R}$ 的一个良序，由选择公理取定，图中只写出前六项	a well-order of $\mathbb{R}$, fixed by the axiom of choice; only the first six terms are written
+ch08-hamel	取进	taken
+ch08-hamel	其余的基元素取决于良序的其余部分，没有画出	the other basis elements depend on the rest\\of the well-order and are not drawn
+ch08-hamel	不是前面取进的数的有理组合：取进	not a rational combination of\\the numbers taken before: taken
+ch08-hamel	是它们的有理组合：跳过	a rational combination of them: skipped
+ch08-schreier	$H$：长度为偶数的字\\$Ha$：长度为奇数的字	$H$: words of even length\\$Ha$: words of odd length
+ch08-schreier	虚线：选定的生成树	dashed: the selected spanning tree
+ch08-schreier	青色：不在树中的边\\给出的基元素	teal: basis elements given by\\the edges not in the tree
+ch09-banach-limit	$L(x)=L(Sx)$，\ $L(x)+L(Sx)=L(\mathbf{1})=1$，\ 所以 \textcolor{acteal}{$L(x)=\tfrac12$}	$L(x)=L(Sx)$,\ $L(x)+L(Sx)=L(\mathbf{1})=1$,\ so \textcolor{acteal}{$L(x)=\tfrac12$}
+ch09-banach-limit	前 $n$ 项的平均	average of the first $n$ terms
+ch09-limits	Hausdorff 空间 $X_i$	Hausdorff space $X_i$
+ch09-limits	极限只有一个，由超滤子确定	only one limit, determined by the ultrafilter
+ch09-limits	Kelley 的空间 $Y_i=X_i\cup\{*\}$	Kelley's space $Y_i=X_i\cup\{*\}$
+ch09-limits	取一个	take one
+ch09-limits	$X_i$ 的每个点都是极限\\从中取一个要用选择公理	every point of $X_i$ is a limit\\taking one needs the axiom of choice
+ch09-one-step	$p_1(x,y)=|x|+|y|$\\$-1\le c\le 1$ 都可以	$p_1(x,y)=|x|+|y|$\\every $-1\le c\le 1$ works
+ch09-one-step	$p_2(x,y)=\sqrt{x^2+y^2}$\\只有 $c=0$ 可以	$p_2(x,y)=\sqrt{x^2+y^2}$\\only $c=0$ works
+ch09-product-point	点 $x$：对每个 $i$ 取 $x(i)\in X_i$，即一个选择函数\\[2pt]⏎     灰色：基本开集 $W=\{z: z(1)\in U_1,\ z(3)\in U_3\}$	point $x$: take $x(i)\in X_i$ for each $i$, that is, a choice function\\[2pt]⏎     gray: basic open set $W=\{z: z(1)\in U_1,\ z(3)\in U_3\}$
+ch10-bernstein	只在这里用选择公理：取定 $\mathbb{R}$ 的良序 $\prec$\\此后每一步取剩下的点里 $\prec$ 最小的一个	the axiom of choice is used only here: fix a well-order $\prec$ of $\mathbb{R}$\\after that, each step takes the $\prec$-least of the remaining points
+ch10-bernstein	$i_0=0$：$z_0$ 放进 $B$	$i_0=0$: $z_0$ goes into $B$
+ch10-bernstein	$P_1=$ Cantor 集	$P_1=$ Cantor set
+ch10-bernstein	$i_1=1$：$z_1$ 留在 $B$ 外	$i_1=1$: $z_1$ stays outside $B$
+ch10-bernstein	$i_2=1$：$z_2$ 留在 $B$ 外	$i_2=1$: $z_2$ stays outside $B$
+ch10-bernstein	$P_3=$ Cantor 集	$P_3=$ Cantor set
+ch10-bernstein	$i_3=0$：$z_3$ 放进 $B$	$i_3=0$: $z_3$ goes into $B$
+ch10-bernstein	$i_\alpha=0$ 时放进 $B$\\$i_\alpha=1$ 时留在 $B$ 外	into $B$ when $i_\alpha=0$\\outside $B$ when $i_\alpha=1$
+ch10-bernstein	灰色叉：此前各步取走的点，比 $\mathbb{R}$ 的点少\\盖不住与 $\mathbb{R}$ 等势的 $P_\alpha$	gray crosses: points taken at earlier steps, fewer than the points of $\mathbb{R}$\\they cannot cover $P_\alpha$, which is equinumerous with $\mathbb{R}$
+ch10-classes	每一行：一个等价类与 $[0,1)$ 的交，图中只画出其中几个点	each row: an equivalence class intersected with $[0,1)$;\\only a few of its points are drawn
+ch10-classes	还有无穷多行	infinitely many\\more rows
+ch10-classes	朱红色方点：$V$ 从每一行取出的一个点\\取法没有规则，位置只是示意	vermilion squares: the point $V$ takes from each row\\taken without a rule; the positions are only schematic
+ch10-translates	$q$ 取遍 $-1$ 与 $1$ 之间的有理数\\各行两两不相交	$q$ ranges over the rationals between $-1$ and $1$\\the rows are pairwise disjoint
+ch10-translates	$x=\sqrt2-1$ 与 $V$ 中的点 $\sqrt2-\tfrac12$ 同类，所以 $x$ 落在 $V-\tfrac12$ 这一行	$x=\sqrt2-1$ is in the same class as the point $\sqrt2-\tfrac12$ of $V$,\\so $x$ lies in the row $V-\tfrac12$
+ch10-translates	所有行都在 $[-1,2)$ 中	all rows lie in $[-1,2)$
+ch10-two-cases	$1\le\mu(U)\le 3$\\并集的测度必须落在这里	$1\le\mu(U)\le 3$\\the measure of the union must fall here
+ch10-two-cases	$a=0$\\{\footnotesize 部分和都是 $0$	$a=0$\\{\footnotesize partial sums all $0$
+ch10-two-cases	总和 $0<1$	total $0<1$
+ch10-two-cases	$a>0$\\{\footnotesize 部分和不断增大	$a>0$\\{\footnotesize partial sums keep growing
+ch10-two-cases	总和 $\infty>3$	total $\infty>3$
+ch11-absorb	$c_0$ 处空出	$c_0$ left empty
+ch11-absorb	$C$ 上用 $\rho$\\其余不动	$\rho$ on $C$\\the rest fixed
+ch11-dimensions	直线 $\mathbb{R}$	line $\mathbb{R}$
+ch11-dimensions	平面 $\mathbb{R}^2$	plane $\mathbb{R}^2$
+ch11-dimensions	空间 $\mathbb{R}^3$	space $\mathbb{R}^3$
+ch11-dimensions	等距变换群	isometry group
+ch11-dimensions	可解，可均	solvable, amenable
+ch11-dimensions	含 $F_2$ 那样的子群\\不可均	has a subgroup like $F_2$\\not amenable
+ch11-dimensions	有悖论分解的\\非空集合	nonempty set\\with a paradoxical\\decomposition
+ch11-dimensions	没有\\（定理 11.6）	none\\(Theorem 11.6)
+ch11-dimensions	有：Sierpiński–\\Mazurkiewicz 集	yes: Sierpiński–\\Mazurkiewicz set
+ch11-dimensions	有：球	yes: the ball
+ch11-dimensions	内部非空的\\有界集合	bounded set with\\nonempty interior
+ch11-dimensions	没有悖论分解	no paradoxical\\decomposition
+ch11-dimensions	有悖论分解\\（定理 11.5）	paradoxical decomposition\\(Theorem 11.5)
+ch11-dimensions	全体有界子集上\\等距不变的测度	isometry-invariant\\measure on all\\bounded subsets
+ch11-dimensions	存在（定理 11.8）	exists (Theorem 11.8)
+ch11-dimensions	不存在（Hausdorff）	does not exist (Hausdorff)
+ch11-dimensions	不用选择公理：定理 11.6，Sierpiński–Mazurkiewicz 集。证明中用到超滤子引理：第一行，定理 11.8，定理 11.5。	without the axiom of choice: Theorem 11.6, the Sierpiński–Mazurkiewicz set. The proofs use the ultrafilter lemma: the first row, Theorem 11.8, Theorem 11.5.
+ch11-free-tree	除 $W(a)$ 外的全部	everything\\except $W(a)$
+ch11-free-tree	四块：$W(a)$、$W(a^{-1})$、$W(b)$、$W(b^{-1})$	four pieces: $W(a)$, $W(a^{-1})$, $W(b)$, $W(b^{-1})$
+ch11-free-tree	左乘 $a$ 之后：$F_2=W(a)\cup aW(a^{-1})$	after left multiplication by $a$: $F_2=W(a)\cup aW(a^{-1})$
+ch11-free-tree	左乘 $a$，$W(a^{-1})$ 变成 $aW(a^{-1})$	\shortstack{left multiplication by $a$:\\$W(a^{-1})$ becomes $aW(a^{-1})$}
+ch11-free-tree	同样 $F_2=W(b)\cup bW(b^{-1})$	likewise $F_2=W(b)\cup bW(b^{-1})$
+ch11-orbits	$D$ 中的点	points of $D$
+ch11-orbits	每条轨道取一个点\\没有规则	one point taken\\from each orbit\\without a rule
+ch11-orbits	一条轨道 $F_2m$：一份 $F_2$，中心是代表元	an orbit $F_2m$: a copy of $F_2$, the representative at the center
+ch11-proof-steps	$F_2$ 有悖论分解（定理 11.1）	$F_2$ has a paradoxical decomposition (Theorem 11.1)
+ch11-proof-steps	$\sigma$、$\tau$ 生成的群 $H$ 与 $F_2$ 一样（引理 11.1）	$\sigma$, $\tau$ generate $H$, the same as $F_2$ (Lemma 11.1)
+ch11-proof-steps	不动点集 $D$ 可数，$H$ 在 $S^2\setminus D$ 上自由作用	fixed points $D$ countable; $H$ acts freely on $S^2\setminus D$
+ch11-proof-steps	从每条轨道取一个点，得到截面 $M$（定理 1.4）	take a point from each orbit: transversal $M$ (Theorem 1.4)
+ch11-proof-steps	把 $F_2$ 的分解搬到每条轨道上：$S^2\setminus D$ 有悖论分解（引理 11.2）	carry the decomposition of $F_2$ over to each orbit:\\$S^2\setminus D$ has a paradoxical decomposition (Lemma 11.2)
+ch11-proof-steps	补回 $D$：$S^2$ 有悖论分解（引理 11.3）	add $D$: $S^2$ has a paradoxical decomposition (Lemma 11.3)
+ch11-proof-steps	沿半径延伸：$B\setminus\{0\}$ 有悖论分解	extend radially: $B\setminus\{0\}$ has a paradoxical decomposition
+ch11-proof-steps	补回球心：$B$ 有悖论分解（引理 11.3，定理 11.5）	add the center back: $B$ has a paradoxical decomposition\\(Lemma 11.3, Theorem 11.5)
+ch11-proof-steps	选取	selection
+ch11-proof-steps	Pawlikowski：不取代表元，只用\\Hahn–Banach 定理也能得到第 5 步	\hspace*{1.7em}Pawlikowski: without taking representatives,\\\hspace*{1.7em}the Hahn–Banach theorem alone also gives step 5
+ch11-sm-set	常数项至少是 $1$：$T[E]$	constant term at least $1$: $T[E]$
+ch11-sm-set	常数项是 $0$：$R[E]$	constant term $0$: $R[E]$
+ch12-cofinite	\footnotesize\color{acmute}有限集，不属于 $\mathcal{U}$	\footnotesize\color{acmute}finite set, not in $\mathcal{U}$
+ch12-cofinite	\footnotesize\color{acteal}余有限集，属于 $\mathcal{U}$	\footnotesize\color{acteal}cofinite set, in $\mathcal{U}$
+ch12-cofinite	偶数集 $E$	even numbers $E$
+ch12-cofinite	奇数集 $O$	odd numbers $O$
+ch12-cofinite	$E$ 与 $O$ 恰有一个属于 $\mathcal{U}$，是哪一个没有规则决定	exactly one of $E$ and $O$ is in $\mathcal{U}$; no rule decides which
+ch12-derivative	比值 $2a+dx$，与 $2a$ 无穷接近\\灰线的斜率是 $2a$	quotient $2a+dx$, infinitely close to $2a$\\the gray line has slope $2a$
+ch12-filters	包含 $\{1,2\}$ 的子集\\组成滤子	the subsets containing $\{1,2\}$\\form a filter
+ch12-filters	$\{1\}$ 与 $\{2,3\}$ 都不在其中\\所以不是超滤子	neither $\{1\}$ nor $\{2,3\}$ is in it\\so it is not an ultrafilter
+ch12-filters	包含 $1$ 的子集\\组成超滤子	the subsets containing $1$\\form an ultrafilter
+ch12-filters	每个子集与它的补集\\恰有一个在其中	of each subset and its complement\\exactly one is in it
+ch12-hyperreal	比每个实数\\都大	larger than\\every real number
+ch12-hyperreal	实数轴	real line
+ch12-hyperreal	与 $0$ 无穷接近：无穷小	infinitely close to $0$:\\infinitesimals
+ch12-hyperreal	与 $1$ 无穷接近	infinitely close\\to $1$
+ch12-los-witness	一般的 $M_i$\\[-1pt]取法没有规则	arbitrary $M_i$\\[-1pt]taken without a rule
+ch12-los-witness	$M_i=\mathbb{N}$\\[-1pt]取最小的见证	$M_i=\mathbb{N}$\\[-1pt]take the least witness
+ch12-los-witness	见证	\hspace*{-2pt}\scalebox{0.92}[1]{witness}
+ch12-los-witness	无规则的选取	\shortstack[l]{selection\\without a rule}
+ch12-los-witness	由规则确定	\shortstack[l]{determined\\by a rule}
+ch12-los-witness	没有见证处取固定的元素	no witness: a fixed element is taken
+ch12-ultraproduct	指标 $n$	index $n$
+ch12-ultraproduct	每一列是 $\mathbb{N}$	each column is $\mathbb{N}$
+ch12-ultraproduct	$f$ 与 $h$ 取值相同的指标：$\{3,4,5,\dots\}$\\[1pt]⏎     {\footnotesize 余有限集，属于每个非主超滤子}	indices where $f$ and $h$ agree: $\{3,4,5,\dots\}$\\[1pt]⏎     {\footnotesize cofinite, in every nonprincipal ultrafilter}
+ch13-coloring-tree	$G_{\n}$ 的着色	colorings of $G_{\n}$
+ch13-coloring-tree	死路：不能延拓\\成 $G_3$ 的着色	dead end: does not extend\\to a coloring of $G_3$
+ch13-konig-tree	第 $\n$ 层	level $\n$
+ch13-konig-tree	伞形的树：没有枝	umbrella tree: no branch
+ch13-konig-tree	有限分支的树	finitely branching tree
+ch13-konig-tree	只有有限多个后代	\shortstack[l]{only finitely many\\descendants}
+ch13-konig-tree	按规则选出的枝	branch selected by the rule
+ch13-levels	每层的编号：\\唯一的选取	numbering of each level:\\the only selection
+ch13-levels	编号取定以后：顶点排成一列，按定理 13.1 的规则选出枝	\shortstack[l]{once the numberings are fixed: the vertices form one list,\\and the rule of Theorem 13.1 selects the branch}
+ch13-ramsey	$S_{n+1}$：$S_n$ 中大于 $a_n$、并且与 $a_n$ 配对的颜色是 $\rho_n$ 的数	$S_{n+1}$: the numbers of $S_n$ greater than $a_n$ whose pair with $a_n$ has color $\rho_n$
+ch13-ramsey	$n<m$ 时 $\{a_n,a_m\}$ 的颜色是 $\rho_n$；$H$ 由 $\rho_n$ 取同一个值的 $a_n$ 组成	for $n<m$ the color of $\{a_n,a_m\}$ is $\rho_n$; $H$ consists of the $a_n$ with the same value of $\rho_n$
+ch13-spanning-tree	$A$ 的元素	elements of $A$
+ch13-spanning-tree	$I$ 的元素	elements of $I$
+ch13-spanning-tree	生成树的边	\shortstack[l]{edges of the\\spanning tree}
+ch13-spanning-tree	其余的边	other edges
+ch13-spanning-tree	从 $i$ 到 $r$ 的路的第一步	first step of the path from $i$ to $r$
+ch14-defeat	唯一需要选择的地方：取定 $\{0,1\}^{\mathbb{N}}$ 的一个良序 $\prec$	the only place that needs choice: fix a well-order $\prec$ of $\{0,1\}^{\mathbb{N}}$
+ch14-defeat	此后第 $\alpha$ 步取服从 $\rho_\alpha$ 的对局中尚未取过的、在 $\prec$ 下最小的一个	then step $\alpha$ takes the $\prec$-least play following $\rho_\alpha$ not taken before
+ch14-defeat	\kind\ 的策略	strategy of \kind
+ch14-defeat	\ $A$ 之外：击败 I 的策略	\ outside $A$: defeats I's strategy
+ch14-defeat	\ $A$ 之中：击败 II 的策略	\ in $A$: defeats II's strategy
+ch14-defeat	此前各步取走的对局：它们能单射进 $\alpha$，比 $\{0,1\}^{\mathbb{N}}$ 少	plays taken at earlier steps: they inject into $\alpha$, fewer than $\{0,1\}^{\mathbb{N}}$
+ch14-defeat	服从 $\rho_\alpha$ 的全体对局：与 $\{0,1\}^{\mathbb{N}}$ 等势	all plays following $\rho_\alpha$: equinumerous with $\{0,1\}^{\mathbb{N}}$
+ch14-game-tree	\who\ 出招	\who\ moves
+ch14-game-tree	例 14.2 的规则：空局面写 $1$，否则写 II 刚写的数	the rule of Example 14.2: write $1$ at the empty position, otherwise the number II just wrote
+ch14-game-tree	左下的边写 $0$，右下的边写 $1$	an edge down to the left writes $0$, down to the right writes $1$
+ch14-hats	每个类中事先约定的代表元，取法没有规则	the representative fixed in advance in each class, taken without a rule
+ch14-hats	编号	place
+ch14-hats	帽子 $x$	hat $x$
+ch14-hats	猜测 $r(x)$	guess $r(x)$
+ch14-hats	结果	result
+ch14-hats	错	$\times$
+ch14-hats	对	$\checkmark$
+ch14-hats	$x$ 与 $r(x)$ 只在第 $0$、$2$、$3$ 项不同，此后各项全都相同	$x$ and $r(x)$ differ only at places $0$, $2$, $3$; all later places agree
+ch15-collapse	结构 $(M,E)$	structure $(M,E)$
+ch15-collapse	传递集 $N$	transitive set $N$
+ch15-inside-outside	论域可数的模型 $M$	model $M$ with countable domain
+ch15-inside-outside	$w$：在 $M$ 看来是 $\omega$	$w$: $\omega$ as seen in $M$
+ch15-inside-outside	$p$：在 $M$ 看来是 $\mathcal{P}(\omega)$	$p$: $\mathcal{P}(\omega)$ as seen in $M$
+ch15-inside-outside	$M$ 中没有把 $w$ 与 $p$ 的元素\\一一配对的元素	no element of $M$ pairs the elements\\of $w$ and $p$ one to one
+ch15-inside-outside	外面	outside
+ch15-inside-outside	$g$：把自然数与\\$p$ 的元素\\一一配对\\在 $M$ 中找不到	$g$: pairs the natural\\numbers one to one with\\the elements of $p$;\\not found in $M$
+ch15-transitive	传递集 $M=\{0,1,2,3\}$	transitive set $M=\{0,1,2,3\}$
+ch15-transitive	$\{1\}$：$2$ 的子集，不在 $M$ 中	$\{1\}$: a subset of $2$, not in $M$
+ch15-transitive	在 $A$ 中\\$1$ 没有元素	in $A$,\\$1$ has no\\elements
+ch15-transitive	$0$，不在 $A$ 中	$0$, not in $A$
+ch15-wellfounded	$\mathrm{WF}$：良基集\\正则公理在其中成立	$\mathrm{WF}$: well-founded sets\\the axiom of regularity holds here
+ch15-wellfounded	去掉正则公理后\\不能排除的集合	sets that cannot be excluded\\once the axiom of regularity is removed
+ch16-condensation	$L_\mu$：$T$ 的句子在其中成立	$L_\mu$: $T$ holds in it
+ch16-condensation	$M$：与 $\kappa$ 等势	$M$: of size $\kappa$
+ch16-condensation	加入的\\最小见证	least\\witnesses\\added
+ch16-condensation	Mostowski\\坍塌	Mostowski\\collapse
+ch16-condensation	$\gamma$ 与 $\kappa$ 等势，\\$L_\kappa$ 和 $x$ 不动	$\gamma$ equinumerous with $\kappa$;\\$L_\kappa$ and $x$ stay fixed
+ch16-definable	全体集合中	among all sets
+ch16-definable	$2$ 有两个元素 $0$、$1$	$2$ has two elements, $0$ and $1$
+ch16-definable	$1$，不属于 $A$	$1$, not in $A$
+ch16-definable	结构 $(A,\in)$ 中	in the structure $(A,\in)$
+ch16-definable	公式 $v$ 恰有一个元素\\定义的子集 $\{2\}$	the subset defined by the formula\\``$v$ has exactly one element'': $\{2\}$
+ch16-order	第 $1$ 层	level $1$
+ch16-order	第 $2$ 层	level $2$
+ch16-order	第 $3$ 层	level $3$
+ch16-order	第 $\beta+1$ 层新出现的集合	sets new at level $\beta+1$
+ch16-order	公式 $\varphi_2$，参数 $(a)$	$\varphi_2$, parameters $(a)$
+ch16-order	公式 $\varphi_2$，参数 $(b)$	$\varphi_2$, parameters $(b)$
+ch16-order	公式 $\varphi_5$，参数 $(a,b)$	$\varphi_5$, parameters $(a,b)$
+ch16-order	公式 $\varphi_5$，参数 $(b,a)$	$\varphi_5$, parameters $(b,a)$
+ch16-order	$a$、$b$ 在前面的层中，\\$a$ 排在 $b$ 之前	$a$, $b$ in earlier levels,\\$a$ before $b$
+ch16-order	同一个公式，\\比参数组	same formula:\\compare parameters
+ch16-order	先比层：层数小的在前	compare levels first: lower levels come first
+ch16-two-cones	$V_{\omega+1}$：不可数	$V_{\omega+1}$: uncountable
+ch16-two-cones	$L_{\omega+1}$：可数	$L_{\omega+1}$: countable
+ch16-two-cones	中轴：序数，\\两边相同	axis: the ordinals,\\the same on both sides
+ch16-two-cones	$\mathbf{V}$：全体集合	$\mathbf{V}$: all sets
+ch16-two-cones	$\mathbf{L}$：可构造集	$\mathbf{L}$: constructible sets
+ch16-two-cones	假设 ZF 相容，整个 $\mathbf{L}$\\是否等于 $\mathbf{V}$，ZF 不能判定	if ZF is consistent, ZF cannot decide\\whether all of $\mathbf{L}$ equals $\mathbf{V}$
+ch17-mostowski	保持顺序、不动 $E$ 的置换把 $s$ 移到 $t$	a permutation that keeps the order and fixes $E$ moves $s$ to $t$
+ch17-mostowski	$I_0$、$e_2$ 与 $I_2$ 的并，以 $E$ 为支撑	the union of $I_0$, $e_2$, and $I_2$, with support $E$
+ch17-socks	支撑 $E$ 只涉及这三双	the support $E$ involves only these three pairs
+ch17-socks	只有这一双不同	only this pair differs
+ch17-symmetric	原子	atoms
+ch17-symmetric	$\pi$ 不动 $E$ 中的原子	$\pi$ fixes the atoms in $E$
+ch17-symmetric	$a_0$ 以外的全体原子，$\pi S=S$	all atoms except $a_0$, $\pi S=S$
+ch17-symmetric	下标为偶数的原子；$\pi$ 把 $a_2$ 换成 $a_3$，$\pi T\neq T$	atoms with even index; $\pi$ sends $a_2$ to $a_3$, $\pi T\neq T$
+ch17-transfer	原子组成的集合 $A$	the set $A$ of atoms
+ch17-transfer	第 $\gamma$ 层	level $\gamma$
+ch17-transfer	置换模型 $U$（$\mathrm{ZFA}$）	permutation model $U$ ($\mathrm{ZFA}$)
+ch17-transfer	这以上\\可以不同	above this\\they may differ
+ch17-transfer	ZF 的模型 $N$	model $N$ of ZF
+ch17-transfer	这以上可以不同	above this they may differ
+ch17-transfer	$x\mapsto\hat x$\\双射，保持属于关系	$x\mapsto\hat x$\\bijection,\\preserves membership
+ch18-dense-generic	更强	stronger
+ch18-dense-generic	$E$：至少有一位是 $1$ 的条件	$E$: conditions with at least one $1$
+ch18-dense-generic	不在 $E$ 中	not in $E$
+ch18-dense-generic	一条枝，它确定滤子 $G$	a branch; it gives the filter $G$
+ch18-dense-generic	从任何一点补一位 $1$ 就进入 $E$	from any point, adding a $1$ enters $E$
+ch18-swap	支撑\\$e$	support\\$e$
+ch18-swap	列 $m$	column $m$
+ch18-swap	条件 $q$	condition $q$
+ch18-swap	青色是 $\pi q$ 从第 $2$ 行抄来的值	teal: values $\pi q$ copies from row $2$
+ch18-three-models	$\mathbb{P}$\\名称	$\mathbb{P}$\\names
+ch18-three-models	序数	ordinals
+ch18-three-models	三个模型的序数相同，高度相同	the three models have the same ordinals, hence the same height
+ch19-cofinal	青色圆点排成序型 $\omega$，每一点的右边都还有青色圆点；右端不在线上。	the teal dots have order type $\omega$, and every point has teal dots to its right; the right end is not on the line.
+ch19-feferman-levy	行	row
+ch19-feferman-levy	列 $i$	column $i$
+ch19-feferman-levy	第 $n$ 行的值\\小于 $\omega_n^M$	values in row $n$\\below $\omega_n^M$
+ch19-feferman-levy	每个 $f_n$ 都在 $N$ 中	each $f_n$ is in $N$
+ch19-feferman-levy	把它们排成一列的\\序列 $n\mapsto f_n$ 不在 $N$ 中	the sequence $n\mapsto f_n$ listing\\them is not in $N$
+ch19-feferman-levy	$R_n$ 的名称在 $M$ 中\\至多有 $\omega_{n+1}^M$ 个；\\$f_{n+1}$ 使 $R_n$ 在 $N$ 中可数	$R_n$ has at most $\omega_{n+1}^M$\\names in $M$;\\$f_{n+1}$ makes $R_n$ countable in $N$
+ch19-relations	ZF 相容	ZF is consistent
+ch19-relations	ZFC 加一个\\不可达基数相容	ZFC plus an inaccessible\\cardinal is consistent
+ch19-relations	ZFC 加一真类\\强紧基数相容	ZFC plus a proper class of\\strongly compact cardinals\\is consistent
+ch19-relations	基本 Cohen 模型	basic Cohen model
+ch19-relations	Shelah 的\\Baire 性质模型	Shelah's\\Baire property model
+ch19-relations	Feferman–Lévy\\模型	Feferman–Lévy\\model
+ch19-relations	Solovay 模型	Solovay model
+ch19-relations	Gitik 模型	Gitik model
+ch19-relations	都满足依赖选择公理\\每个实数集都有 Baire 性质	both satisfy the axiom of dependent choice;\\every set of reals has the Baire property
+ch19-relations	再要每个实数集都可测\\就需要不可达基数\\（Shelah）	making every set\\of reals measurable\\too needs an inaccessible\\cardinal (Shelah)
+ch19-relations	$\omega_1$ 奇异\\推广为所有\\不可数阿列夫\\都奇异	$\omega_1$ singular\\generalized to: all\\uncountable alephs\\singular
+ch19-relations	前者满足超滤子引理而可数选择公理不成立，后者相反	the former satisfies the ultrafilter lemma and fails the axiom of countable choice;\\the latter the reverse
+ch19-table	基本\\Cohen\\模型	basic\\Cohen\\model
+ch19-table	Feferman–\\Lévy\\模型	Feferman–\\Lévy\\model
+ch19-table	Solovay\\模型	Solovay\\model
+ch19-table	Shelah 的\\Baire 性质\\模型	Shelah's\\Baire\\property\\model
+ch19-table	Gitik\\模型	Gitik\\model
+ch19-table	所需的相容性假设	\scriptsize required consistency assumption
+ch19-table	不可达\\基数	\scriptsize inaccessible\\cardinal
+ch19-table	一真类\\强紧基数	\scriptsize proper class\\of strongly\\compacts
+ch19-table	依赖选择公理	\scriptsize axiom of dependent choice
+ch19-table	超滤子引理	\scriptsize ultrafilter lemma
+ch19-table	$\mathbb{R}$ 可以良序化	\scriptsize $\mathbb{R}$ is well-orderable
+ch19-table	$\mathbb{R}$ 是可数多个可数集的并	\scriptsize $\mathbb{R}=\bigcup_n A_n$, each $A_n$ countable
+ch19-table	$\omega_1$ 是正则基数	\scriptsize $\omega_1$ is a regular cardinal
+ch19-table	有不可数的正则阿列夫	\scriptsize an uncountable regular aleph
+ch19-table	$\omega_1$ 单射进 $\mathbb{R}$	\scriptsize $\omega_1$ injects into $\mathbb{R}$
+ch19-table	有无穷的 Dedekind 有限实数集	\scriptsize infinite Dedekind-finite $A\subseteq\mathbb{R}$
+ch19-table	每个实数集都 Lebesgue 可测	\scriptsize all $A\subseteq\mathbb{R}$ Lebesgue measurable
+ch19-table	每个实数集都有 Baire 性质	\scriptsize every $A\subseteq\mathbb{R}$ has Baire property
+ch19-table	存在 Vitali 集	\scriptsize a Vitali set exists
+ch19-table	Lebesgue 测度可数可加	\scriptsize Lebesgue measure $\sigma$-additive
+ch19-table	$\checkmark$ 成立，$\times$ 不成立，空白表示本章所引的来源和前面各章的结论都没有给出答案。第二行的 ZF 指只需假设 ZF 相容。	$\checkmark$ holds, $\times$ does not hold; a blank means that neither the sources cited in this chapter nor the results of earlier chapters give an answer. ZF in the second row means that only the consistency of ZF is assumed.
+ch20-blocks	$\mathcal{P}(\mathbb{N}\times\mathbb{N})$：$\mathbb{N}$ 上的全部二元关系	$\mathcal{P}(\mathbb{N}\times\mathbb{N})$: all binary relations on $\mathbb{N}$
+ch20-blocks	不是良序关系	not well-order relations
+ch20-blocks	每个单独成一块	each one a block of its own
+ch20-blocks	良序关系	well-order relations
+ch20-blocks	按序型分块	blocks by order type
+ch20-blocks	$\mathbb{N}$ 上的 $\le$	$\le$ on $\mathbb{N}$
+ch20-blocks	偶数上的 $\le$	$\le$ on evens
+ch20-blocks	$1,2,3,\dots$ 之后是 $0$	$1,2,3,\dots$, then $0$
+ch20-blocks	这样的块与 $\mathbb{R}$ 一样多	as many such blocks as $\mathbb{R}$
+ch20-blocks	每个可数序数一块，共 $\omega_1$ 块	one block per countable ordinal, $\omega_1$ blocks
+ch20-hotel	新客人	new guest
+ch20-hotel	房间是自然数，$n$ 号房的客人搬到 $n+1$ 号房	the rooms are the natural numbers; the guest in room $n$ moves to room $n+1$
+ch20-hotel	假设的安排 $h$ 依次确定 $d_0,d_1,d_2,\dots$，它们两两不同；\\⏎       $D$ 没有可数无穷子集，所以这样的 $h$ 不存在	the supposed arrangement $h$ determines $d_0,d_1,d_2,\dots$ in turn, pairwise distinct;\\⏎       $D$ has no countably infinite subset, so no such $h$ exists
+ch20-ladder	选择公理成立	axiom of choice holds
+ch20-ladder	每个集合的基数\\都在这条阶梯上	the cardinal of every set\\is on this ladder
+ch20-ladder	基本 Cohen 模型中	in the basic Cohen model
+ch20-ladder	与 $\aleph_0$ 不可比较	not comparable with $\aleph_0$
+ch20-ladder	与 $\aleph(\mathbb{R})$ 不可比较	not comparable with $\aleph(\mathbb{R})$
+ch20-sequential	$E$ 的点	points of $E$
+ch20-sequential	$y_n$ 收敛到 $x$，只有有限多项落在 $E$ 中，图中是最左边的一项	$y_n$ converges to $x$; only finitely many terms lie in $E$, here the leftmost one
+ch20-sequential	$x$ 的每个邻域里都有 $E$ 的点	every neighborhood of $x$\\contains points of $E$
+ch21-formulations	$\mathbb{R}\approx\omega_1$\\[1pt]即 $2^{\aleph_0}=\aleph_1$	$\mathbb{R}\approx\omega_1$\\[1pt]that is, $2^{\aleph_0}=\aleph_1$
+ch21-formulations	$\mathbb{R}$ 可以良序化	$\mathbb{R}$ is well-orderable
+ch21-formulations	$\omega_1$ 单射进 $\mathbb{R}$	$\omega_1$ injects into $\mathbb{R}$
+ch21-formulations	Cantor 的说法	Cantor's formulation
+ch21-formulations	$\mathrm{CH}$（定义 0.5.4）	$\mathrm{CH}$ (Definition 0.5.4)
+ch21-formulations	定理 21.2	Theorem 21.2
+ch21-formulations	定理 21.1	Theorem 21.1
+ch21-formulations	两者同时成立	both hold
+ch21-formulations	单独\\推不出	alone does\\not imply
+ch21-four-models	$\mathrm{CH}$ 成立	$\mathrm{CH}$ holds
+ch21-four-models	$\mathrm{CH}$ 不成立	$\mathrm{CH}$ fails
+ch21-four-models	选择公理\\成立	axiom of choice\\holds
+ch21-four-models	选择公理\\不成立	axiom of choice\\fails
+ch21-four-models	可构造宇宙 $\mathbf{L}$	constructible universe $\mathbf{L}$
+ch21-four-models	$\mathrm{GCH}$ 也成立\\第 16 章	$\mathrm{GCH}$ holds too\\Chapter 16
+ch21-four-models	在 $\mathbf{L}$ 上加入 $\aleph_2$ 个\\Cohen 实数的脱殊扩张	generic extension of $\mathbf{L}$ by\\$\aleph_2$ Cohen reals
+ch21-four-models	$\aleph_2$ 单射进 $\mathbb{R}$，第 18 章	$\aleph_2$ injects into $\mathbb{R}$, Chapter 18
+ch21-four-models	Solovay 模型	Solovay model, Chapter 19
+ch21-four-models	要假设存在不可达基数，第 19 章	needs an inaccessible cardinal
+ch21-four-models	$\mathrm{GCH}$ 在这里不能成立\\（定理 21.5）	$\mathrm{GCH}$ cannot hold here\\(Theorem 21.5)
+ch21-four-models	基本 Cohen 模型	basic Cohen model
+ch21-four-models	有无穷而没有可数无穷\\子集的实数集，第 18 章	an infinite set of reals\\with no countably infinite\\subset, Chapter 18
+ch21-ladder	$H=\aleph(M)$ 单射进 $M_3$	$H=\aleph(M)$ injects into $M_3$
+ch21-ladder	$Y_{\k}\approx M_{\kk}$：$M_{\kk}$ 单射进 $H$\\$X$ 可以良序化	$Y_{\k}\approx M_{\kk}$: $M_{\kk}$ injects into $H$\\$X$ is well-orderable
+ch21-ladder	$H$ 单射进 $M$：不可能	$H$ injects into $M$: impossible
+ch21-vertical-line	$\pi[S]$ 可数	$\pi[S]$ countable
+ch21-vertical-line	无理数	irrationals
+ch22-grid	命题	statement
+ch22-grid	可分的空间	\shortstack[l]{separable\\spaces}
+ch22-grid	任意的空间	\shortstack[l]{arbitrary\\spaces}
+ch22-grid	推不出	not proved
+ch22-grid	Baire 纲定理	Baire category theorem
+ch22-grid	依赖选择	dependent choice
+ch22-grid	一致有界原理	uniform boundedness principle
+ch22-grid	可数选择	countable choice
+ch22-grid	Hilbert 空间中的最近点与 Riesz 表示	nearest points and the Riesz\\representation in Hilbert space
+ch22-grid	Hahn–Banach 定理	Hahn–Banach theorem
+ch22-grid	非零的赋范空间上\\有非零的有界线性泛函	every nonzero normed space has\\a nonzero bounded linear functional
+ch22-grid	$\ell^\infty$ 上有 Banach 极限	$\ell^\infty$ has a Banach limit
+ch22-grid	无穷维 Banach 空间上\\有不连续的线性泛函	every infinite-dimensional\\Banach space has a discontinuous\\linear functional
+ch22-grid	依赖选择公理下成立，文字是证明所用的选择原理	holds under the axiom of dependent choice; the word names the choice principle the proof uses
+ch22-grid	依赖选择公理推不出，在 Solovay 模型中不成立	the axiom of dependent choice does not prove it; it fails in the Solovay model
+ch22-grid	不适用：Banach 极限只涉及不可分的 $\ell^\infty$	does not apply: a Banach limit concerns only the nonseparable $\ell^\infty$
+ch22-nested	$a_n$：与 $C_n$ 的距离小于 $2^{-n}$ 的格点中编号最小的一个	$a_n$: the grid point of least index at distance less than $2^{-n}$ from $C_n$
+ch23-critical	序数	ordinals
+ch23-critical	临界点	critical point
+ch23-ladder	存在不可达基数	\shortstack[l]{an inaccessible\\cardinal exists}
+ch23-ladder	存在可测基数	\shortstack[l]{a measurable\\cardinal exists}
+ch23-ladder	存在 Woodin 基数	a Woodin cardinal exists
+ch23-ladder	存在无穷多个 Woodin 基数	\shortstack[l]{infinitely many Woodin\\cardinals exist}
+ch23-ladder	Solovay 模型（第 19 章）	Solovay model (Chapter 19)
+ch23-ladder	$\mathbf{V}\neq\mathbf{L}$（Scott）	$\mathbf{V}\neq\mathbf{L}$ (Scott)
+ch23-ladder	ZF 加决定性公理的\\相容性（第 24 章）	consistency of ZF plus the\\axiom of determinacy (Chapter 24)
+ch23-ladder	选择公理之下到此为止（Kunen）	with the axiom of choice, the ladder stops here (Kunen)
+ch23-ladder	存在非平凡的 $j\colon\mathbf{V}\to\mathbf{V}$（Reinhardt 基数）	a nontrivial $j\colon\mathbf{V}\to\mathbf{V}$ exists (Reinhardt cardinal)
+ch23-ladder	不假设选择公理时是否相容，尚未解决	whether it is consistent without the axiom of choice is open
+ch23-ladder	越往上越强	stronger further up
+ch23-ulam-matrix	列由小于 $\omega_1$ 的序数 $\xi$ 编号	columns indexed by the ordinals $\xi$ below $\omega_1$
+ch23-ulam-matrix	行由自然数\\ $n$ 编号	rows indexed by the\\natural numbers $n$
+ch23-ulam-matrix	第 $n$ 行第 $\xi$ 列的格子是 $A^n_\xi$。$\alpha$ 放在第 $\xi$ 列（$\xi<\alpha$）、\\⏎     第 $f_\alpha(\xi)$ 行；$f_3$ 把 $0,1,2$ 映到 $1,2,0$，\\⏎     $f_4$ 把 $0,1,2,3$ 映到 $2,0,3,1$。	the cell in row $n$ and column $\xi$ is $A^n_\xi$.\\⏎     $\alpha$ goes into column $\xi$ ($\xi<\alpha$), row $f_\alpha(\xi)$;\\⏎     $f_3$ sends $0,1,2$ to $1,2,0$, $f_4$ sends $0,1,2,3$ to $2,0,3,1$.
+ch23-ulam-matrix	朱红方点：由选定的单射 $f_\alpha$ 放入，选取没有规则	vermilion squares: placed by the selected injections $f_\alpha$;\\selection without a rule
+ch24-banach-mazur	以 $s_0$ 开头	beginning with $s_0$
+ch24-banach-mazur	以 $s_0s_1$ 开头	beginning with $s_0s_1$
+ch24-banach-mazur	以 $s_0s_1s_2$ 开头	beginning with $s_0s_1s_2$
+ch24-banach-mazur	以 $s_0s_1s_2s_3$ 开头	beginning with $s_0s_1s_2s_3$
+ch24-banach-mazur	每一条包含在上一条里	each bar lies inside\\the one above
+ch24-countable-choice	$\tau$：II 的必胜策略	$\tau$: a winning strategy for II
+ch24-countable-choice	由决定性公理得到，用一次存在量词消去取定	from the axiom of determinacy, fixed by one existential elimination
+ch24-countable-choice	I 出 $(\n,0,0,\dots)$	I plays $(\n,0,0,\dots)$
+ch24-countable-choice	II 服从 $\tau$，得到 $f(\n)$	II follows $\tau$, giving $f(\n)$
+ch24-countable-choice	青色实心点 $f(n)\in X_n$ 由 $\tau$ 确定	the teal filled dots $f(n)\in X_n$\\are determined by $\tau$
+ch24-game-tree	I 出招	I moves
+ch24-game-tree	II 出招	II moves
+ch24-game-tree	其余的招 $2,3,\dots$ 未画出	the other moves $2,3,\dots$ are not drawn
+ch24-game-tree	粗线：服从 $\sigma$ 的一个对局	thick line: a play following $\sigma$
+ch24-game-tree	灰色：服从 $\sigma$ 的对局不经过	gray: no play following $\sigma$ passes here
+ch24-universe	$V_{\omega+1}$：已含全部自然数序列	$V_{\omega+1}$: already contains every\\sequence of natural numbers
+ch24-universe	序数	ordinals
+ch24-universe	$\mathbf{L}(\mathbb{R})$\\ ZF 加决定性公理	$\mathbf{L}(\mathbb{R})$\\ ZF plus\\the axiom of\\determinacy
+ch24-universe	$\mathbb{R}$ 的一个良序\\ 不属于 $\mathbf{L}(\mathbb{R})$	a well-order of $\mathbb{R}$\\ not in $\mathbf{L}(\mathbb{R})$
+ch25-hierarchy	Borel 层级，共 $\omega_1$ 层；框内是全体 Borel 集	Borel hierarchy, $\omega_1$ levels;\\the box holds all Borel sets
+ch25-hierarchy	$Q$：有枝的树	$Q$: trees\\with a branch
+ch25-hierarchy	$W$：没有枝的树	$W$: trees\\without a branch
+ch25-hierarchy	一个解析集\\是整个空间	an analytic set\\is the whole space
+ch25-hierarchy	$\mathbf{V}=\mathbf{L}$ 时实数的良序	well-order of the reals\\when $\mathbf{V}=\mathbf{L}$
+ch25-regularity	三条都成立	all three hold
+ch25-regularity	可测，有 Baire 性质	\scriptsize\begin{tabular}{@{}c@{}}measurable,\\[-1.5pt]Baire property\end{tabular}
+ch25-regularity	完全集性质不能判定	\scriptsize\begin{tabular}{@{}c@{}}perfect set property\\[-1.5pt]undecided\end{tabular}
+ch25-regularity	有不可数而不含\\完全集的集合	\footnotesize uncountable set with\\no perfect subset
+ch25-regularity	不能判定	undecided
+ch25-regularity	有不可测、没有\\Baire 性质的 $\boldsymbol{\Delta}^1_2$ 集	\footnotesize a nonmeasurable\\$\boldsymbol{\Delta}^1_2$ set without\\the Baire property
+ch25-regularity	Borel 集，解析集	Borel sets, analytic sets
+ch25-regularity	余解析集	coanalytic sets
+ch25-regularity	第二层和更高层\\的射影集	projective sets of the second\\and higher levels
+ch25-regularity	只用 ZF 加\\依赖选择公理	ZF plus the axiom of\\dependent choice only
+ch25-regularity	再加 $\mathbf{V}=\mathbf{L}$	adding $\mathbf{V}=\mathbf{L}$
+ch25-regularity	再加射影决定性	adding projective\\determinacy
+ch25-regularity	选择公理给出不可测集，所用的选取没有规则（第 10 章）	the axiom of choice gives nonmeasurable sets,\\by a selection without a rule (Chapter 10)
+ch25-regularity	全体实数集	all sets of reals
+ch25-rotation	$\lab$\,（$\col$）	$\lab$\,($\col$)
+ch25-rotation	\color{acink}（$1$）	\color{acink}($1$)
+ch25-trees	$T_x$，$x$ 属于 $A$	$T_x$, $x$ in $A$
+ch25-trees	$T_{x'}$，$x'$ 不属于 $A$	$T_{x'}$, $x'$ not in $A$
+ch26-approximation	半径 $1$	radius $1$
+ch26-approximation	半径 $1/2$	radius $1/2$
+ch26-approximation	半径 $1/4$	radius $1/4$
+ch27-hierarchy	灰色范围：ZFC 加 GCH 证明的，ZF 都能证明	gray range: what ZFC plus GCH proves, ZF proves
+ch27-hierarchy	可判定的命题	decidable
+ch27-hierarchy	$\Sigma^0_1$，$\Pi^0_1$	$\Sigma^0_1$, $\Pi^0_1$
+ch27-hierarchy	$\Sigma^0_n$，$\Pi^0_n$	$\Sigma^0_n$, $\Pi^0_n$
+ch27-hierarchy	$\Sigma^1_1$，$\Pi^1_1$	$\Sigma^1_1$, $\Pi^1_1$
+ch27-hierarchy	$\Sigma^1_2$，$\Pi^1_2$	$\Sigma^1_2$, $\Pi^1_2$
+ch27-hierarchy	$\Sigma^1_3$，$\Pi^1_3$	$\Sigma^1_3$, $\Pi^1_3$
+ch27-hierarchy	$2^{61}-1$ 是素数	$2^{61}-1$ is prime
+ch27-hierarchy	程序停机（$\Sigma^0_1$），Goldbach 猜想（$\Pi^0_1$）	a program halts ($\Sigma^0_1$),\\Goldbach's conjecture ($\Pi^0_1$)
+ch27-hierarchy	孪生素数猜想（$\Pi^0_2$）	twin prime conjecture ($\Pi^0_2$)
+ch27-hierarchy	例 27.2 的树 $D$ 没有无穷枝（$\Pi^1_1$）	the tree $D$ of Example 27.2 has\\no infinite branch ($\Pi^1_1$)
+ch27-hierarchy	每个可数交换环有极大理想（$\Pi^1_2$）	every countable commutative ring\\has a maximal ideal ($\Pi^1_2$)
+ch27-hierarchy	每个实数都可构造（$\Pi^1_3$）	every real is constructible ($\Pi^1_3$)
+ch27-hierarchy	可构造性公理证明它，ZF 不能（ZF 相容时）	$\mathbf{V}=\mathbf{L}$ proves it, ZF does not (if ZF is consistent)
+ch27-hierarchy	解析层级的更高层	higher levels of the analytical hierarchy
+ch27-hierarchy	算术命题\\定理 27.3	arithmetical statements\\Theorem 27.3
+ch27-hierarchy	前两层\\定理 27.5	first two levels\\Theorem 27.5
+ch27-hierarchy	解析层级之外：谈论任意实数集或不可数对象的命题	beyond the analytical hierarchy: statements about\\arbitrary sets of reals or uncountable objects
+ch27-hierarchy	存在不可测集\\{\footnotesize 要用选择公理	there is a\\nonmeasurable set\\{\footnotesize needs the axiom}\\{\footnotesize of choice
+ch27-hierarchy	连续统假设，Whitehead 问题，\\Calkin 代数的自同构\\{\footnotesize ZFC 相容时，ZFC 判定不了	continuum hypothesis, Whitehead\\problem, automorphisms of\\the Calkin algebra\\{\footnotesize undecided by ZFC if ZFC is consistent
+ch27-inner-model	ZF 的模型 $\mathcal{M}$	a model $\mathcal{M}$ of ZF
+ch27-inner-model	其余\\元素	other\\elements
+ch27-inner-model	$\mathbf{L}^{\mathcal{M}}$：ZFC 加 GCH 的模型	\shortstack[l]{$\mathbf{L}^{\mathcal{M}}$: a model\\of ZFC plus GCH}
+ch27-inner-model	$\mathcal{M}$ 的自然数	natural numbers of $\mathcal{M}$
+ch27-inner-model	加法和乘法也是同样的元素	addition and multiplication\\are the same elements too
+ch27-inner-model	ZFC 证明 $\sigma$	ZFC proves $\sigma$
+ch27-inner-model	$\sigma$ 在 $\mathbf{L}^{\mathcal{M}}$ 中成立	$\sigma$ holds in $\mathbf{L}^{\mathcal{M}}$
+ch27-inner-model	$\sigma$ 在 $\mathcal{M}$ 中成立	$\sigma$ holds in $\mathcal{M}$
+ch27-inner-model	可靠性定理	soundness theorem
+ch27-inner-model	定理 27.2	Theorem 27.2
+ch27-tree-rank	空序列	empty sequence
+ch27-tree-rank	秩 3	rank 3
+ch27-tree-rank	秩 0	0
+ch27-tree-rank	秩 1	1
+ch27-tree-rank	秩 2	2
+ch27-tree-rank	有秩函数	has a rank function
+ch27-tree-rank	无穷枝	infinite branch
+ch27-tree-rank	没有秩函数	no rank function
+ch28-ivt	$t>0$：唯一的零点在 $1/3$ 左边\\$t=0$：零点组成 $[1/3,2/3]$\\$t<0$：唯一的零点在 $2/3$ 右边	$t>0$: the only zero lies left of $1/3$\\$t=0$: the zeros form $[1/3,2/3]$\\$t<0$: the only zero lies right of $2/3$
+ch28-ladder	$\mathrm{RCA}_0$\\{\footnotesize $\Delta^0_1$ 概括，$\Sigma^0_1$ 归纳	$\mathrm{RCA}_0$\\{\footnotesize $\Delta^0_1$ comprehension,}\\{\footnotesize $\Sigma^0_1$ induction
+ch28-ladder	$\mathrm{WKL}_0$\\{\footnotesize 加上弱 Kőnig 引理	$\mathrm{WKL}_0$\\{\footnotesize adds weak}\\{\footnotesize Kőnig's lemma
+ch28-ladder	$\mathrm{ACA}_0$\\{\footnotesize 算术概括	$\mathrm{ACA}_0$\\{\footnotesize arithmetical}\\{\footnotesize comprehension
+ch28-ladder	$\mathrm{ATR}_0$\\{\footnotesize 加上算术超限递归	$\mathrm{ATR}_0$\\{\footnotesize adds arithmetical}\\{\footnotesize transfinite recursion
+ch28-ladder	$\Pi^1_1\text{-}\mathrm{CA}_0$\\{\footnotesize $\Pi^1_1$ 概括	$\Pi^1_1\text{-}\mathrm{CA}_0$\\{\footnotesize $\Pi^1_1$ comprehension
+ch28-ladder	越往上越强	stronger further up
+ch28-ladder	介值定理；可数域有代数闭包\\{\footnotesize\color{acmute}在 $\mathrm{RCA}_0$ 中可证	intermediate value theorem;\\countable fields have algebraic closures\\{\footnotesize\color{acmute}provable in $\mathrm{RCA}_0$
+ch28-ladder	Heine–Borel 覆盖引理；可数交换环有素理想\\可分 Banach 空间上的 Hahn–Banach 定理	Heine–Borel covering lemma;\\countable commutative rings have prime ideals;\\Hahn–Banach theorem on separable Banach spaces
+ch28-ladder	Bolzano–Weierstrass 定理；Kőnig 引理\\可数交换环有极大理想；可数向量空间有基	Bolzano–Weierstrass theorem; Kőnig's lemma;\\countable commutative rings have maximal ideals;\\countable vector spaces have bases
+ch28-ladder	任意两个可数良序可以比较\\不可数的闭集有非空的完全子集	any two countable well-orders are comparable\\every uncountable closed set has a nonempty perfect subset
+ch28-ladder	Cantor–Bendixson 定理：\\每个闭集是可数集与完全集的并	Cantor–Bendixson theorem:\\every closed set is the union of\\a countable set and a perfect set
+ch28-ladder	右边的定理在 $\mathrm{RCA}_0$ 上与左边的系统等价	the theorems on the right are equivalent over $\mathrm{RCA}_0$\\to the system on the left
+ch28-tree	根	root
+ch28-tree	回答 $\i$ 是否为值	whether $\i$ is a value
+ch28-tree	说 $0$ 不是值，\\$f(1)=0$，无子顶点	says $0$ is not a value,\\$f(1)=0$: no children
+ch28-tree	说 $1$ 不是值，\\$f(3)=1$，无子顶点	says $1$ is not a value,\\$f(3)=1$: no children
+ch28-tree	$f(0)=2$，$f(1)=0$\\$f(2)=4$，$f(3)=1$\\$3$ 不是 $f$ 的值	$f(0)=2$, $f(1)=0$\\$f(2)=4$, $f(3)=1$\\$3$ is not a value of $f$
+ch28-tree	边上的数是新添的一项：\\$0$ 表示它不是值，\\$m+1$ 表示 $f(m)$ 等于它	the number on an edge is the new term:\\$0$ means it is not a value,\\$m+1$ means $f(m)$ equals it
+ch28-tree	唯一的枝：$2,4,1,0,\dots$	the only branch: $2,4,1,0,\dots$
+ch28-weihrauch	$f$ 的实例\\的名字 $p$	name $p$ of an\\instance of $f$
+ch28-weihrauch	$f$ 的这个实例\\的一个解的名字	name of a solution of\\this instance of $f$
+ch28-weihrauch	$g$ 的实例\\的名字	name of an\\instance of $g$
+ch28-weihrauch	任何一个解\\的名字 $q$	name $q$ of\\any solution
+ch28-weihrauch	$H$ 同时读入原来的 $p$	$H$ also reads the original $p$
+ch28-weihrauch	只问一次 $g$	$g$ is asked only once
+ch29-chain	ZF 的公理	axioms of ZF
+ch29-chain	$\mathbb{N}$：最小的归纳集	$\mathbb{N}$: the smallest inductive set
+ch29-chain	$\mathbb{Z}$：自然数对的等价类	$\mathbb{Z}$: classes of pairs of natural numbers
+ch29-chain	$\mathbb{Q}$：整数对的等价类	$\mathbb{Q}$: classes of pairs of integers
+ch29-chain	$\mathbb{R}$：Dedekind 分割	$\mathbb{R}$: Dedekind cuts
+ch29-chain	序列与部分和	sequences and partial sums
+ch29-chain	级数的和	sums of series
+ch29-chain	$\exp$、$\log$、$x^{-s}$	$\exp$, $\log$, $x^{-s}$
+ch29-chain	$\zeta(s)$，$\operatorname{Re}s>1$	$\zeta(s)$, $\operatorname{Re}s>1$
+ch29-chain	$\zeta$ 函数，$\mathbb{C}\setminus\{1\}$	the $\zeta$ function, $\mathbb{C}\setminus\{1\}$
+ch29-chain	黎曼猜想	Riemann hypothesis
+ch29-chain	无穷公理、分离模式	axiom of infinity, separation schema
+ch29-chain	乘积与商集	products and quotient sets
+ch29-chain	幂集与分离	power set and separation
+ch29-chain	有序对	ordered pairs
+ch29-chain	递归定理	\scalebox{0.9}[1]{\scriptsize recursion theorem}
+ch29-chain	极限，$\mathbb{C}$ 完备	limits, $\mathbb{C}$ complete
+ch29-chain	幂级数，上确界	power series, suprema
+ch29-chain	定理 29.1	Theorem 29.1
+ch29-chain	定理 29.3、29.4	Theorems 29.3, 29.4
+ch29-chain	定义 29.5	Definition 29.5
+ch29-chain	定理 29.2	Theorem 29.2
+ch29-chain	命题 29.1	Proposition 29.1
+ch29-chain	除公理和猜想外，每个方框都是由公式确定的集合；每一步都在 ZF 中完成	except for the axioms and the hypothesis, every box is a set given by a formula;\\every step is carried out in ZF
+ch29-lagarias	黑点：$\sigma(n)$	black dots: $\sigma(n)$
+ch29-plane	实部	real part
+ch29-plane	虚部	\shortstack{imaginary\\part}
+ch29-plane	$\zeta$ 在这三点为 $0$	$\zeta$ is $0$ at these three points
+ch29-plane	$\operatorname{Re}s>1$\\$\zeta$ 的级数绝对收敛	$\operatorname{Re}s>1$\\the series of $\zeta$\\converges absolutely
+ch29-plane	$\operatorname{Re}s>0$：$\eta$ 的交错级数收敛	$\operatorname{Re}s>0$: the alternating series of $\eta$ converges
+ch29-plane	实部为 $\tfrac12$\\的直线	the line with\\real part $\tfrac12$
+ch29-plane	带形\\$0<\operatorname{Re}s<1$	strip\\$0<\operatorname{Re}s<1$
+ch30-proof	(1) $A=\{x\in 2: x=0\vee\varphi\}$，$B=\{x\in 2: x=1\vee\varphi\}$；$0\in A$，$1\in B$	(1) $A=\{x\in 2: x=0\vee\varphi\}$, $B=\{x\in 2: x=1\vee\varphi\}$; $0\in A$, $1\in B$
+ch30-proof	(2) $X=\{A,B\}$，它的元素都非空	(2) $X=\{A,B\}$, whose elements are all nonempty
+ch30-proof	(3) 选择函数 $f$：$f(A)\in A$，$f(B)\in B$	(3) choice function $f$: $f(A)\in A$, $f(B)\in B$
+ch30-proof	(4) $f(A)=0$ 或 $\varphi$；$f(B)=1$ 或 $\varphi$\\所以：$\varphi$，或者 $f(A)=0$ 且 $f(B)=1$	(4) $f(A)=0$ or $\varphi$; $f(B)=1$ or $\varphi$\\so: $\varphi$, or $f(A)=0$ and $f(B)=1$
+ch30-proof	(6) $f(A)=0$，$f(B)=1$；假设 $\varphi$	(6) $f(A)=0$, $f(B)=1$; assume $\varphi$
+ch30-proof	$f(A)=f(B)$，即 $0=1$，矛盾	$f(A)=f(B)$, that is, $0=1$: a contradiction
+ch30-proof	撤去假设，得 $\neg\varphi$	discharge the assumption: $\neg\varphi$
+ch30-proof	分离模式	separation schema
+ch30-proof	配对公理	axiom of pairing
+ch30-proof	选择公理	axiom of choice
+ch30-proof	逻辑	logic
+ch30-proof	外延公理	axiom of extensionality
+ch30-proof	单值性	single-valuedness
+ch30-proof	否定引入	negation introduction
+ch30-two-sets	$\varphi$ 成立	$\varphi$ holds
+ch30-two-sets	$\{A,B\}$ 有一个元素	$\{A,B\}$ has one element
+ch30-two-sets	$\varphi$ 不成立	$\varphi$ does not hold
+ch30-two-sets	$\{A,B\}$ 有两个元素	$\{A,B\}$ has two elements
+ch31-fractions	$\tfrac12$ 的表示	representations of $\tfrac12$
+ch31-fractions	$\tfrac13$ 的表示	representations of $\tfrac13$
+ch31-fractions	整数	integers
+ch31-pi-sigma	依赖积的一个项 $\lambda n.\,n$\\每一列取一个点	a term of the dependent product $\lambda n.\,n$\\one point from each column
+ch31-pi-sigma	依赖和：全部的点\\一个项是其中一个点	dependent sum: all the points\\a term is one of them
+ch31-witness-truncation	带见证的存在	existence with a witness
+ch31-witness-truncation	前提的项在每一列\\指定一个因数；\\第一投影给出函数	the term of the premise\\names a divisor in each column;\\the first projection gives a function
+ch31-witness-truncation	截断	truncation
+ch31-witness-truncation	截断后的存在	truncated existence
+ch31-witness-truncation	前提只知道\\每一列非空	the premise only says\\each column is nonempty
+ch31-witness-truncation	逐个检查，取最小的\\因数：仍是规则	check one by one, take the least\\divisor: still a rule
+ch31-witness-truncation	袜子，没有规则	socks, no rule
+ch31-witness-truncation	前提只知道\\每一双非空	the premise only says\\each pair is nonempty
+ch31-witness-truncation	从每一双各取一只，\\要靠可数选择公理	taking one from each pair\\needs the axiom of countable choice
+ch31-witness-truncation	第 $n$ 双袜子，$n=0,1,2,\dots$	pair $n$ of socks, $n=0,1,2,\dots$
+ch32-diaconescu	现在	now
+ch32-diaconescu	以后	later
+ch32-diaconescu	灰色箭头：现在的东西以后变成什么。\\⏎   $U$ 现在不成立，$a'$ 与 $b'$ 不粘；以后成立，粘成一点 $*$。\\⏎   $s$ 在现在必须是 $q$ 的逆，于是 $s(*)$ 既要是 $a$，又要是 $b$。	gray arrows: what things now become later.\\⏎   $U$ does not hold now, and $a'$ and $b'$ are not glued;\\later it holds, and they are glued into one point $*$.\\⏎   $s$ must be an inverse of $q$ now,\\so $s(*)$ would have to be both $a$ and $b$.
+ch32-epi-section	集合范畴	category of sets
+ch32-epi-section	阿贝尔群范畴	category of abelian groups
+ch32-epi-section	偶数	even
+ch32-epi-section	奇数	odd
+ch32-equivalence	$F(G(h))=\varepsilon_{b'}^{-1}\circ h\circ\varepsilon_b$，\\⏎   $F$ 完全而且忠实，所以 $G(h)$ 存在而且唯一	$F(G(h))=\varepsilon_{b'}^{-1}\circ h\circ\varepsilon_b$;\\⏎   $F$ is full and faithful, so $G(h)$ exists and is unique
+ch32-gsets	没有右逆	no right inverse
+ch32-gsets	拉回之后的右逆	a right inverse after pullback
+ch32-two-stage	现在	now
+ch32-two-stage	以后	later
+ch32-two-stage	终对象 $1$	terminal object $1$
+ch32-two-stage	子对象分类子 $\Omega$	subobject classifier $\Omega$
+ch32-two-stage	$1$：现在已成立\\$\tfrac12$：现在不成立，以后成立\\$0$：以后也不成立	$1$: holds already now\\$\tfrac12$: does not hold now, holds later\\$0$: does not hold later either
+ch33-kelley	空间 $Y=X_0\cup\{*\}$	space $Y=X_0\cup\{*\}$
+ch33-kelley	开集排成的链	chain of open sets
+ch33-kelley	$x,y,z$ 合成\\locale 的一个点	$x,y,z$ merge into\\one point of the locale
+ch33-points-lattice	空间 $X$ 的点	points of the space $X$
+ch33-points-lattice	开集按包含关系排列	open sets ordered by inclusion
+ch33-stone-cofinite	超滤子	ultrafilters
+ch33-stone-cofinite	全体有限集组成的理想对应的开集：含有每个 $n$，不含 $\infty$	the open set of the ideal of all finite sets: contains every $n$, not $\infty$
+ch34-stratify	第 \l 层	level \l
+ch34-stratify	能补上层次	can be stratified
+ch34-stratify	补不上	cannot be stratified
+ch35-levels	只知道存在，没有显式构造	only known to exist, no explicit construction
+ch35-levels	Hamel 基（例 35.1）	Hamel basis (Example 35.1)
+ch35-levels	Vitali 集（第 10 章）	Vitali set (Chapter 10)
+ch35-levels	有显式构造，无法确定是哪一个	explicit construction, cannot tell which one
+ch35-levels	例 35.3 的数 $n$：$0$ 还是 $1$	the number $n$ of Example 35.3: $0$ or $1$
+ch35-levels	算得出	computable
+ch35-levels	例 35.1 中由 $f$ 定义的集合 $D$	$D$ defined by $f$ (Example 35.1)
+ch35-levels	$\sqrt2$ 和 $\log_2 9$（命题 35.1）	\shortstack[l]{$\sqrt2$ and $\log_2 9$\\(Proposition 35.1)}
+ch35-levels	例 35.2 中实际满足要求的一对数 $(\sqrt2^{\sqrt2},\sqrt2)$	the pair that actually works in Example 35.2, $(\sqrt2^{\sqrt2},\sqrt2)$
+ch35-levels	排中律	law of excluded middle
+ch35-levels	选择公理	axiom of choice
+ch35-sqrt2	$\sqrt2^{\sqrt2}$ 是有理数吗？	is $\sqrt2^{\sqrt2}$ rational?
+ch35-sqrt2	⏎  取 $a=b=\sqrt2$\\[2pt]⏎  $a^b=\sqrt2^{\sqrt2}$ 是有理数	⏎  take $a=b=\sqrt2$\\[2pt]⏎  $a^b=\sqrt2^{\sqrt2}$ is rational
+ch35-sqrt2	⏎  取 $a=\sqrt2^{\sqrt2}$，$b=\sqrt2$\\[2pt]⏎  $a^b=\sqrt2^{\,2}=2$	⏎  take $a=\sqrt2^{\sqrt2}$, $b=\sqrt2$\\[2pt]⏎  $a^b=\sqrt2^{\,2}=2$
+ch35-sqrt2	是	yes
+ch35-sqrt2	否	no
+ch35-sqrt2	存在无理数 $a$、$b$，使 $a^b$ 是有理数	there are irrational $a$, $b$ with $a^b$ rational
+ch35-sqrt2	由排中律，两支中有一支成立；论证不说是哪一支	by the law of excluded middle one of the branches holds;\\the argument does not say which
+ch36-avoid	对任意对象的问法	asked of arbitrary objects
+ch36-avoid	加上条件的问法	asked with a condition added
+ch36-avoid	每个可加函数都形如 $cx$ 吗？\\{\footnotesize 选择公理下不是；有的模型中是	\footnotesize is every additive function\\[-1pt]of the form $cx$?\\[-1pt]{\scriptsize not under the axiom of choice;}\\[-1pt]{\scriptsize yes in some models
+ch36-avoid	在某个区间上有上界的\\可加函数都形如 $cx$\\{\footnotesize ZF，命题 8.4	\footnotesize an additive function bounded above\\on some interval is of the form $cx$\\{\scriptsize ZF, Proposition 8.4
+ch36-avoid	每个含单位元、$1\neq0$ 的\\交换环都有极大理想\\{\footnotesize 与选择公理等价，定理 6.9	\footnotesize every commutative ring with unit\\and $1\neq0$ has a maximal ideal\\{\scriptsize equivalent to the axiom of choice,}\\{\scriptsize Theorem 6.9
+ch36-avoid	可数的含单位元、$1\neq0$ 的\\交换环都有极大理想\\{\footnotesize ZF，定理 8.18	\footnotesize every countable commutative ring\\with unit and $1\neq0$\\has a maximal ideal\\{\scriptsize ZF, Theorem 8.18
+ch36-avoid	子空间上的泛函能保范扩张\\{\footnotesize 超滤子引理够用，依赖选择不够	\footnotesize functionals on subspaces extend\\preserving the norm\\{\scriptsize the ultrafilter lemma suffices,}\\{\scriptsize dependent choice does not
+ch36-avoid	可分赋范空间中，子空间上的\\泛函能保范扩张\\{\footnotesize ZF，命题 9.2	\footnotesize in a separable normed space,\\functionals on subspaces extend\\preserving the norm\\{\scriptsize ZF, Proposition 9.2
+ch36-avoid	1/有界, 2/可数, 3/可分	1/boundedness, 2/countability, 3/separability
+ch36-avoid	加上\lab	\shortstack{add\\\lab}
+ch36-two-reasons	公理所谈论的对象的图景\\{\footnotesize 例：集合沿累积层级一层一层形成	a picture of the objects the axiom speaks of\\{\footnotesize example: sets formed level by level along the cumulative hierarchy
+ch36-two-reasons	公理	axiom
+ch36-two-reasons	不用这条公理也能证明、\\用它证明却简单得多的推论	consequences provable without\\the axiom but much more\\simply with it
+ch36-two-reasons	没有这条公理\\就证明不了的推论\\{\footnotesize 例：无穷公理之于实数	consequences that cannot be\\proved without the axiom\\{\footnotesize example: the axiom of infinity}\\{\footnotesize for the real numbers
+ch36-two-reasons	由图景说明公理成立\\例：配对公理	the picture shows the axiom holds\\example: the axiom of pairing
+ch36-two-reasons	由推论的成功支持公理	the success of the consequences supports the axiom
+ch37-levels	第 $\omega$ 层\\ 自然数	level $\omega$\\ natural numbers
+ch37-levels	第 $\omega+1$ 层\\ 实数	level $\omega+1$\\ real numbers
+ch37-levels	第 $\omega+2$ 层\\ 实数集	level $\omega+2$\\ sets of reals
+ch37-levels	$\mathrm{Con}(\mathrm{ZFC})$，算术命题\\ {\footnotesize\color{acmute}选择公理和力迫法都不改变它的真假}	$\mathrm{Con}(\mathrm{ZFC})$, an arithmetical statement\\ {\footnotesize\color{acmute}neither the axiom of choice nor forcing}\\ {\footnotesize\color{acmute}changes its truth value}
+ch37-levels	每个射影集都 Lebesgue 可测\\ {\footnotesize\color{acmute}ZFC 不能判定（假设不可达基数相容）；大基数公理判定它成立}	every projective set is Lebesgue measurable\\ {\footnotesize\color{acmute}ZFC cannot decide it (if inaccessible cardinals}\\ {\footnotesize\color{acmute}are consistent); large cardinal axioms decide it true}
+ch37-levels	\footnotesize\color{acmute}ZFC 不能判定；大基数公理也不能判定（假设它们相容）	\footnotesize\color{acmute}ZFC cannot decide it; large cardinal}\\ {\footnotesize\color{acmute}axioms cannot either (if they are consistent)
+ch37-levels	选择公理\\ {\footnotesize\color{acmute}谈论全体集合}	axiom of choice\\ {\footnotesize\color{acmute}speaks of all sets}
+ch37-multiverse	Hamkins 的多宇宙：也收入 ZF 的模型	Hamkins's multiverse: models of ZF are included too
+ch37-multiverse	由 $M$ 生成的脱殊多宇宙：每个宇宙都满足 ZFC	generic multiverse generated by $M$:\\every universe satisfies ZFC
+ch37-multiverse	\footnotesize 加入一个 Cohen 实数	\footnotesize one Cohen real added
+ch37-multiverse	\footnotesize 加入 $\aleph_2$ 个 Cohen 实数，$\mathrm{CH}$ 不成立	\footnotesize $\aleph_2$ Cohen reals added, $\mathrm{CH}$ fails
+ch37-multiverse	\footnotesize 加入可数无穷多个 Cohen 实数	\footnotesize countably infinitely many}\\ {\footnotesize Cohen reals added
+ch37-multiverse	力迫	forcing
+ch37-multiverse	基本 Cohen 模型 $N$\\ {\footnotesize 选择公理不成立}	basic Cohen model $N$\\ {\footnotesize axiom of choice fails}
+ch37-strength	ZFC 加\\ 存在不可达基数	ZFC plus an\\ inaccessible cardinal
+ch37-strength	ZFC 加\\ 存在可测基数	ZFC plus a\\ measurable cardinal
+ch37-strength	ZFC 加存在无穷多个\\ Woodin 基数	ZFC plus\\ infinitely many\\ Woodin cardinals
+ch37-strength	越往上越强	stronger further up
+ch37-strength	ZF 加选择\\ 公理的否定	ZF plus the\\ negation of the\\ axiom of choice
+ch37-strength	ZFC 加 $\mathrm{CH}$	ZFC plus $\mathrm{CH}$
+ch37-strength	ZFC 加 $\mathrm{CH}$\\ 的否定	ZFC plus the\\ negation of $\mathrm{CH}$
+ch37-strength	矛盾	\scriptsize contradictory
+ch37-strength	ZF 加依赖选择公理加\\ 每个实数集都 Lebesgue 可测	ZF plus the axiom of\\ dependent choice plus\\ every set of reals\\ Lebesgue measurable
+ch37-strength	ZFC 加每个射影集\\ 都 Lebesgue 可测	ZFC plus every\\ projective set\\ Lebesgue measurable
+ch37-strength	ZFC 加 Lebesgue 测度可以\\ 可数可加地扩张到全体子集	ZFC plus Lebesgue measure extends\\ countably additively to all subsets
+ch37-strength	ZF 加决定性公理	ZF plus\\ the axiom of\\ determinacy
+ch37-strength	同一行的理论同时相容或同时不相容	theories on one row are consistent together\\or inconsistent together
+ch38-list	前面\\的个数	number\\before
+ch38-list	后面的个数	number after
+ch38-list	按行：$0+1+\dots+5=15$；按列：$5+4+\dots+0=15$	by rows: $0+1+\dots+5=15$; by columns: $5+4+\dots+0=15$
+ch38-list	有限的一列	a finite list
+ch38-list	水平线上：排在 $y$ 前面的点\\只有可数多个，长度 $0$	on a horizontal line: the points\\before $y$ are only countably many,\\length $0$
+ch38-list	竖线上：排在 $x$ 后面的点\\只缺可数多个，长度 $1$	on a vertical line: the points\\after $x$ miss only countably many,\\length $1$
+ch38-list	实数的良序（只是示意）	a well-order of the reals (schematic only)
+ch38-squares	自然数	natural numbers
+ch38-squares	0 到 25\\的数	numbers\\0 to 25
+ch38-squares	平方数越来越稀疏：\\$0$ 到 $25$ 中只有 $6$ 个	the squares thin out:\\only $6$ from $0$ to $25$
+ch39-fork	%⏎    {\bfseries 共同的出发点：ZF 加依赖选择公理}\\[2pt]⏎    可分空间上的分析（第 22 章）\\⏎    Borel 集与解析集的正则性质（第 25 章）\\⏎    可数的环和域：极大理想、代数闭包（第 8 章）	%⏎    {\bfseries common starting point: ZF plus the axiom of dependent choice}\\[2pt]⏎    \footnotesize analysis on separable spaces (Chapter 22)\\⏎    regularity of Borel and analytic sets (Chapter 25)\\⏎    countable rings and fields: maximal ideals, algebraic closures (Chapter 8)
+ch39-fork	%⏎    {\bfseries 第一种取舍：ZFC}\\[2pt]⏎    关于任意结构的一般定理：\\⏎    每个向量空间都有基，每个含单位元、\\⏎    $1\neq0$ 的交换环都有极大理想，\\⏎    Tychonoff 定理，Hahn--Banach 定理，\\⏎    非主超滤子\\[3pt]⏎    {\color{acmute}代价：不可测集，没有 Baire 性质\\⏎    的集合，球的悖论分解}	%⏎    {\bfseries first option: ZFC}\\[2pt]⏎    \footnotesize general theorems about arbitrary structures:⏎    every vector space has a basis, every commutative ring with unit and $1\neq0$ has a maximal ideal,⏎    Tychonoff's theorem, the Hahn--Banach theorem,⏎    nonprincipal ultrafilters\\[3pt]⏎    {\color{acmute}cost: nonmeasurable sets, sets without the Baire property, a paradoxical decomposition of the ball}
+ch39-fork	%⏎    {\bfseries 第二种取舍}\\[2pt]⏎    每个实数集都可测，都有 Baire 性质\\⏎    和完全集性质；形式 (b) 中以自然数\\⏎    为招的每个无穷博弈都有一方必胜；\\⏎    可加函数都是线性的\\[3pt]⏎    {\color{acmute}代价：选择公理、超滤子引理、\\⏎    Hahn--Banach 定理都不成立}	%⏎    {\bfseries second option}\\[2pt]⏎    \footnotesize every set of reals is measurable and has the Baire property and the perfect set property; in form (b), one player has a winning strategy in every infinite game with natural numbers as moves;⏎    additive functions are linear\\[3pt]⏎    {\color{acmute}cost: the axiom of choice, the ultrafilter lemma, and the Hahn--Banach theorem fail}
+ch39-fork	加选择公理	add the axiom of choice
+ch39-fork	加上实数集都有\\正则性质的假设\\或决定性公理	add: regularity of all sets of reals,\\or the axiom of determinacy
+ch39-fork	互相\\矛盾	contradict\\each other
+ch39-table	命题	statement
+ch39-table	ZF 加\\依赖选择公理	ZF plus\\the axiom of\\dependent choice
+ch39-table	第一种取舍\\ZFC	first option\\ZFC
+ch39-table	第二种取舍	second option
+ch39-table	可证	provable
+ch39-table	可否证	refutable
+ch39-table	\color{acmute}不能判定	\color{acmute}undecided
+ch39-table	关于任意结构的一般定理	general theorems about arbitrary structures
+ch39-table	每个向量空间都有基	\footnotesize every vector space has a basis
+ch39-table	每个含单位元、$1\neq0$ 的交换环都有极大理想	\footnotesize\mbox{commutative rings with $1\neq0$ have maximal ideals}
+ch39-table	Tychonoff 定理	\footnotesize Tychonoff's theorem
+ch39-table	Hahn--Banach 定理	\footnotesize Hahn--Banach theorem
+ch39-table	$\mathbb{N}$ 上有非主超滤子	\footnotesize $\mathbb{N}$ has a nonprincipal ultrafilter
+ch39-table	$\mathbb{R}$ 可以良序化	\footnotesize $\mathbb{R}$ is well-orderable
+ch39-table	关于实数集的命题	statements about sets of reals
+ch39-table	每个实数集都 Lebesgue 可测	\footnotesize every set of reals is Lebesgue measurable
+ch39-table	每个实数集都有 Baire 性质	\footnotesize every set of reals has the Baire property
+ch39-table	从 $\mathbb{R}$ 到 $\mathbb{R}$ 的可加函数都连续	\footnotesize additive functions from $\mathbb{R}$ to $\mathbb{R}$ are continuous
+ch39-table	连续统假设	\footnotesize continuum hypothesis
+ch39-table	两种取舍一致的命题，以及 ZFC 的相容性	statements on which the two options agree, and the consistency of ZFC
+ch39-table	每个可数的含单位元、$1\neq0$ 的交换环\\都有极大理想	\footnotesize every countable commutative ring\\with unit and $1\neq0$ has a maximal ideal
+ch39-table	完备度量空间的 Baire 纲定理	\footnotesize Baire category theorem for complete\\metric spaces
+ch39-table	ZFC 证明的每个算术句子	\footnotesize every arithmetical sentence ZFC proves
+ch39-table	ZFC 相容	\footnotesize ZFC is consistent
+ch39-table	相容的充分条件	\footnotesize sufficient condition for consistency
+ch39-table	ZF 相容	ZF is consistent
+ch39-table	(a) ZFC 加一个不可达\\基数相容\\(b) ZFC 加 $\omega$ 个 Woodin\\基数和其上的可测基数\\相容	(a) ZFC plus an inaccessible\\cardinal is consistent\\(b) ZFC plus $\omega$ Woodin\\cardinals and a measurable\\above them is consistent
+ch40-chsh	黑色：第一台仪器的方向	black: directions of the first instrument
+ch40-chsh	灰色：第二台仪器的方向	gray: directions of the second instrument
+ch40-chsh	点线：$a'$ 与 $b'$ 的夹角	dotted: the angle between $a'$ and $b'$
+ch40-layers	实验记录：有限多次测量，有限位小数	experimental records: finitely many measurements,\\finitely many decimal places
+ch40-layers	算术命题：ZFC 证明的，ZF 都能证明（第 27 章）	arithmetical statements:\\what ZFC proves, ZF proves (Chapter 27)
+ch40-layers	可分空间中的计算：ZF，至多依赖选择公理（40.1 节、40.2 节）	computations in separable spaces: ZF,\\at most dependent choice (Sections 40.1, 40.2)
+ch40-layers	不可分空间的一般理论：全部扇区、一般的基、一般的表示\\ 需要选择公理（40.3 节）	general theory of nonseparable spaces: all sectors,\\general bases, general representations;\\ needs the axiom of choice (Section 40.3)
+ch40-layers	Pitowsky 的自旋 1/2 函数：还需要 CH 一类的公理（40.4 节）	Pitowsky's spin 1/2 functions:\\also need axioms like CH (Section 40.4)
+ch40-layers	物理预测\\经过的层	layers that physical\\predictions pass through
+ch40-number-operator	例 40.1 的状态：$c_n=2^{-(n+1)/2}$	state of Example 40.1: $c_n=2^{-(n+1)/2}$
+ch40-number-operator	第 $n$ 项是 $\frac{1}{n+1}$ 的序列	the sequence with $n$-th term $\frac{1}{n+1}$
+ch40-number-operator	各项 $c_n$	terms $c_n$
+ch40-number-operator	乘以编号：$n\,c_n$	times the index: $n\,c_n$
+ch40-number-operator	各项 $x_n$	terms $x_n$
+ch40-number-operator	乘以编号：$n\,x_n$，趋于 $1$	times the index: $n\,x_n$, tends to $1$
+ch40-spin-sectors	位置	position
+ch40-spin-sectors	全部朝上	all up
+ch40-spin-sectors	翻转第 2 个	flip 2
+ch40-spin-sectors	翻转第 0 个和第 3 个	flip 0 and 3
+ch40-spin-sectors	朝上朝下交替	up and down in turn
+ch40-spin-sectors	全部朝下	all down
+ch40-spin-sectors	同一框内：只在有限多个位置不同；不同的框：在无穷多个位置不同，所在的子空间互相正交。	same box: differ in only finitely many positions;\\different boxes: differ in infinitely many positions; their subspaces are mutually orthogonal.
+ch41-density	偶数集	evens
+ch41-density	集合 $W$	set $W$
+ch41-flip	戴法 $x$	hats $x$
+ch41-flip	第 $n$ 项改掉	term $n$ changed
+ch41-flip	第 $n$ 格	cell $n$
+ch41-flip	第 $n$ 号猜 $1$，\ 猜对	prisoner $n$ guesses $1$,\ right
+ch41-flip	第 $n$ 号猜 $1$，\ 猜错	prisoner $n$ guesses $1$,\ wrong
+ch41-flip	灰色的格子是第 $n$ 号看得见的部分，两行完全相同，所以他两次猜的颜色相同	the gray cells are what prisoner $n$ sees; the two rows agree there,\\so he guesses the same color both times
+ch41-rotations	从 $0$ 起顺时针量出弧长 $x$	arc length $x$ measured clockwise from $0$
+ch41-rotations	$q$ 取遍 $0$ 与 $1$ 之间的有理数时，各副本两两不相交，合起来是整个圆周	as $q$ ranges over the rationals between $0$ and $1$, the copies\\are pairwise disjoint and together make up the whole circle
+ch42-condorcet	选民 \i	voter \i
+ch42-condorcet	从优\\到劣	best\\to worst
+ch42-condorcet	箭头从多数认为较优的选项指向较劣的选项	each arrow points from the option\\the majority prefers to the other
+ch42-intersection	其余选民	other voters
+ch42-intersection	$C_1$：都认为 $x$ 优于 $y$	$C_1$: all prefer $x$ to $y$
+ch42-intersection	$C_2$：都认为 $z$ 优于 $x$	$C_2$: all prefer $z$ to $x$
+ch42-intersection	只有这一块\\认为 $z$ 优于 $y$	only this block\\prefers $z$ to $y$
+ch42-partial-sums	部分和	partial sums
+ch42-partial-sums	第一个世界：部分和都是 0	first world: all partial sums are 0
+ch42-partial-sums	余 0：大于 0	remainder 0: greater than 0
+ch42-partial-sums	余 2：等于 0	remainder 2: equal to 0
+ch42-partial-sums	余 1：小于 0	remainder 1: less than 0
+ch42-partial-sums	三类下标恰有一类属于超滤子，是哪一类没有规则可依	\shortstack{exactly one of the three classes of indices is in the ultrafilter;\\no rule says which}
+ch42-ultrafilter	选民	voters
+ch42-ultrafilter	\footnotesize\color{acmute}有限，不起决定作用	\footnotesize\color{acmute}finite, not decisive
+ch42-ultrafilter	补集有限，	cofinite,
+ch42-ultrafilter	起决定作用	decisive
+ch42-ultrafilter	偶数号选民	even-numbered
+ch42-ultrafilter	奇数号选民	odd-numbered
+ch42-ultrafilter	两者恰有一个起决定作用，是哪一个没有规则指定	exactly one of the two is decisive; no rule says which
+ch43-bar	长度 \l	length \l
+ch43-diagonal	第 $e$ 个程序在输入 $e$ 上	program $e$ on input $e$
+ch43-diagonal	0/1/a/输出 $1$, 1/n/a/不停机, 2/0/b/输出 $0$, 3/n/a/输出 $7$, 4/0/b/输出 $0$, 5/1/a/输出 $1$	0/1/a/outputs $1$, 1/n/a/does not halt, 2/0/b/outputs $0$, 3/n/a/outputs $7$, 4/0/b/outputs $0$, 5/1/a/outputs $1$
+ch43-diagonal	假如 $f$ 是第 $e_0$ 个程序，	if $f$ is program $e_0$,
+ch43-diagonal	它在这一行取的 $f(e_0)$ 恰被划去	the $f(e_0)$ it takes in this row is crossed out
+ch43-skolem	论域是自然数	the domain is the natural numbers
+ch43-skolem	从每个点取终点最小的箭头：规则	from each point take the arrow\\with the least endpoint: a rule
+ch43-skolem	论域没有给定的顺序	the domain has no given order
+ch43-skolem	每个点各取一支箭头：要靠选择	take one arrow from each point:\\needs choice
+ch44-compression	样本 $S=\{2,5,9\}$	sample $S=\{2,5,9\}$
+ch44-compression	Alice 交出 $(9)$	Alice hands over $(9)$
+ch44-compression	Bob 写出 $\{0,1,\dots,9\}$	Bob writes $\{0,1,\dots,9\}$
+ch44-compression	命题 44.4 第 3 条	item 3 of Proposition 44.4
+ch44-compression	$x$：样本在良序下的最大元	\shortstack[l]{$x$: the greatest sample\\point in the well-order}
+ch44-compression	Alice 交出 $(x,y)$	Alice hands over $(x,y)$
+ch44-compression	$x$ 前面的点按编号 $e_x(0),e_x(1),\dots$ 排成一列	the points before $x$, listed by their numbers $e_x(0),e_x(1),\dots$
+ch44-compression	Bob 写出 $x$ 和这一段的全部点	Bob writes $x$ and all points of this segment
+ch44-overview	可测性\\（44.1 节、44.2 节）	measurability\\(Sections 44.1, 44.2)
+ch44-overview	EMX 可学习性\\（44.3 节）	EMX learnability\\(Section 44.3)
+ch44-overview	形式化数学库\\（44.4 节）	libraries of\\formalized mathematics\\(Section 44.4)
+ch44-overview	偏好聚合\\（44.5 节）	preference aggregation\\(Section 44.5)
+ch44-overview	去掉可测性条件的反例：$\mathbb{R}\approx\omega_1$ 或 Martin 公理（命题 44.2）	counterexample without measurability: $\mathbb{R}\approx\omega_1$ or Martin's axiom (Proposition 44.2)
+ch44-overview	$[[0,1]]^{<\omega}$ 能否 EMX 学会：等价于 $2^{\aleph_0}<\aleph_\omega$，ZF 相容时独立于 ZFC（定理 44.2，推论 44.1）	whether $[[0,1]]^{<\omega}$ is EMX-learnable: equivalent to $2^{\aleph_0}<\aleph_\omega$, independent of ZFC if ZF is consistent (Theorem 44.2, Corollary 44.1)
+ch44-overview	set.mm、mathlib：选择公理和排中律是默认的基础	set.mm, mathlib: the axiom of choice and the law of excluded middle are the default foundation
+ch44-overview	无穷多个参与者：非主超滤子，超滤子引理（第 42 章）	infinitely many participants: nonprincipal ultrafilters, ultrafilter lemma (Chapter 42)
+ch44-overview	可测条件下的基本定理：可数选择公理就够（定理 44.1）	fundamental theorem under measurability: countable choice suffices (Theorem 44.1)
+ch44-overview	Rocq 的标准库：经典公理要用时才导入	Rocq's standard library: classical axioms imported only when needed
+ch44-overview	有限多个参与者：Arrow 不可能定理，ZF	finitely many participants: Arrow's impossibility theorem, ZF
+ch44-overview	学习的程序：有限的数据和有限的计算，ZF 即可（推论 27.3）	learning programs: finite data and finite computation, ZF suffices (Corollary 27.3)
+ch44-threshold	判断错的部分	misjudged part
+ch44-threshold	硬度	hardness
+ch44-threshold	师傅的界线 $t$	\shortstack{master's\\boundary $t$}
+ch44-threshold	徒弟的界线 $s$	\shortstack{apprentice's\\boundary $s$}
+ch44-threshold	规则给出的集合 $[0,s]$	set given by the rule, $[0,s]$
+ch44-threshold	标为熟（标签 $1$）	labeled ripe (label $1$)
+ch44-threshold	标为不熟（标签 $0$）	labeled unripe (label $0$)
+ch44-wellorder-segments	通常的次序	usual order
+ch44-wellorder-segments	良序 $\prec$\\（示意）	well-order $\prec$\\(schematic)
+ch44-wellorder-segments	$z$ 前面的部分 $I_z$：包含全部样本点\\可数，外测度 $0$	the part $I_z$ before $z$: contains all sample points\\countable, outer measure $0$
+ch44-wellorder-segments	从 $z$ 起的其余部分\\外测度 $1$	the rest, from $z$ on\\outer measure $1$
+ch45-closure	窄辖域：存在封闭在岛内	\shortstack{narrow scope:\\existential closure inside the island}
+ch45-closure	如果从句（辖域岛）	if-clause (scope island)
+ch45-closure	$f(Q)$ 去世	$f(Q)$ dies
+ch45-closure	我就会继承\\一座房子	I will inherit\\a house
+ch45-closure	宽辖域：存在封闭在整句话前面	\shortstack{wide scope:\\existential closure before the whole sentence}
+ch45-epsilon-structure	论域 $M$	domain $M$
+ch45-epsilon-structure	$\varphi$ 定义的子集	subset defined by $\varphi$
+ch45-epsilon-structure	$\psi$ 定义的子集	subset defined by $\psi$
+ch45-epsilon-structure	$\varepsilon x\,\varphi(x)$ 的值	value of $\varepsilon x\,\varphi(x)$
+ch45-epsilon-structure	$\varepsilon x\,\psi(x)$ 的值	value of $\varepsilon x\,\psi(x)$
+ch45-epsilon-structure	$x\neq x$ 定义空集	$x\neq x$ defines the empty set
+ch46-holism	月球运动的方程	equations of the Moon's motion
+ch46-holism	分析：实数、函数、极限	analysis: real numbers, functions, limits
+ch46-holism	集合论 ZFC	set theory ZFC
+ch46-holism	选择公理	axiom of choice
+ch46-holism	[font=\small]above:最好的科学理论	[font=\small]above:the best scientific theory
+ch46-holism	观测：日食在预报的时刻发生	observation: the eclipse occurs at the predicted time
+ch46-holism	确证整个理论	confirms the whole theory
+ch46-holism	%⏎    (P1) 应当对恰好那些对最好的科学理论不可缺少的对象有本体论承诺\\[5pt]⏎    (P2) 数学对象对最好的科学理论不可缺少\\[5pt]⏎    (C) 所以应当对数学对象有本体论承诺	%⏎    (P1) one should have ontological commitment to exactly the objects indispensable to the best scientific theory\\[5pt]⏎    (P2) mathematical objects are indispensable to the best scientific theory\\[5pt]⏎    (C) so one should have ontological commitment to mathematical objects
+ch46-ladder	关于有限计算的算术句子	arithmetical sentences about finite computations
+ch46-ladder	Peano 算术 $\mathrm{PA}$	Peano arithmetic $\mathrm{PA}$
+ch46-ladder	系统 W	system W
+ch46-ladder	二阶算术 $\mathrm{Z}_2$	second-order arithmetic $\mathrm{Z}_2$
+ch46-ladder	ZF 加依赖选择公理	ZF plus the axiom\\of dependent choice
+ch46-ladder	ZFC：再加选择公理	ZFC: adding the\\axiom of choice
+ch46-ladder	越往上越强	stronger further up
+ch46-ladder	关于算术句子和\\第二层句子保守	conservative for\\arithmetical and\\second-level sentences
+ch46-ladder	左边两个系统证明的算术句子，$\mathrm{PA}$ 都能证明；据 Feferman，在 W 中\\能展开 19 世纪的分析，Lebesgue 积分，可分 Banach 空间和\\Hilbert 空间上的基本定理，有界自伴算子的谱理论	every arithmetical sentence the two systems on the left prove, $\mathrm{PA}$ proves;\\according to Feferman, in W one can develop nineteenth-century analysis,\\the Lebesgue integral, the basic theorems on separable Banach and\\Hilbert spaces, the spectral theory of bounded self-adjoint operators
+ch46-ladder	可数和可分的对象（第 28 章）	countable and separable objects (Chapter 28)
+ch46-ladder	可分 Hilbert 空间（定理 40.1）	separable Hilbert spaces (Theorem 40.1)
+ch46-ladder	完备度量空间上的分析，Lebesgue 测度（定理 22.3）	analysis on complete metric spaces, Lebesgue measure (Theorem 22.3)
+ch46-ladder	关于任意结构的一般定理：\\每个向量空间有基，Tychonoff 定理	general theorems about arbitrary structures:\\every vector space has a basis, Tychonoff's theorem
+ch46-same-predictions	定律和观测记录 $\Phi$	laws and observation records $\Phi$
+ch46-same-predictions	选择公理	axiom of choice
+ch46-same-predictions	算术句子，解析层级前两层的句子	arithmetical sentences, sentences of the first two levels of the analytical hierarchy
+ch46-same-predictions	证明	proves
+ch46-same-predictions	两边证明的这类句子\\完全相同（定理 46.1）	the two sides prove exactly\\the same such sentences (Theorem 46.1)
+ch46-same-predictions	右边与观测矛盾时，左边已经与观测矛盾	if the right side contradicts observation, the left side already does
+sec01-membership-graphs	没有元素	no elements
+sec01-membership-graphs	表示 $p$ 属于 $q$	means $p$ belongs to $q$
+sec01-parse-tree	约束	bound
+sec01-parse-tree	自由	free
+sec01-two-models	前面没有点	no point before it
+sec01-two-models	$\sigma_{\min}$ 成立	$\sigma_{\min}$ holds
+sec01-two-models	每个点前面都还有点	every point has a point before it
+sec01-two-models	$\sigma_{\min}$ 不成立	$\sigma_{\min}$ does not hold
+sec02-regularity	$\varnothing$ 没有从框内\\指来的箭头\\$\varnothing$ 是要求的元素	no arrow comes to $\varnothing$\\from inside the frame\\$\varnothing$ is the required element
+sec02-regularity	每个点都有从框内\\指来的箭头\\正则公理不成立	every point gets an arrow\\from inside the frame\\the axiom of regularity\\does not hold
+sec02-successors	箭头表示前者属于后者	an arrow means the former belongs to the latter
+sec04-cuts	小于 $1$ 的有理数	rationals less than $1$
+sec04-cuts	$1$ 不在其中	$1$ is not in it
+sec04-cuts	负数和平方小于 $2$ 的有理数	negative or with square $<2$
+sec04-cuts	切口处没有有理数	no rational number\\at the cut
+sec04-integers	第一个分量	first component
+sec04-integers	第二个分量	second component
+sec05-diagonal	⏎      0/{1,0,1,0,1,0}/偶数集,⏎      1/{0,0,0,0,0,0}/空集,⏎      2/{0,1,1,1,0,0}/{$\{1,2,3\}$},⏎      3/{1,1,1,1,1,1}/全体自然数,⏎      4/{0,1,0,1,0,1}/奇数集,⏎      5/{1,0,0,0,0,1}/{$\{0,5\}$}	⏎      0/{1,0,1,0,1,0}/even numbers,⏎      1/{0,0,0,0,0,0}/empty set,⏎      2/{0,1,1,1,0,0}/{$\{1,2,3\}$},⏎      3/{1,1,1,1,1,1}/all natural numbers,⏎      4/{0,1,0,1,0,1}/odd numbers,⏎      5/{1,0,0,0,0,1}/{$\{0,5\}$}
+sec06-cantor	总长 $8/27$	total length $8/27$
+sec06-free-group	空字	empty word
+sec06-free-group	写 $a$	write $a$
+sec06-free-group	写 $a^{-1}$	write $a^{-1}$
+sec06-free-group	写 $b$	write $b$
+sec06-free-group	写 $b^{-1}$	write $b^{-1}$

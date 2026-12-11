@@ -1,0 +1,1148 @@
+# The principles the book compares and the implications it proves among them,
+# each with the theorem that states it. The graphs of 附录一 (the implication
+# graph; their data is figures/data/app01-*.toml) are drawn after this register.
+# `proof` is "full" when the unit writes the proof
+# out and "idea" when it gives the idea and a reference. Strings holding TeX
+# are literal strings ('...').
+
+[[principle]]
+id = "CC"
+name = '基数可比较'
+unit = "6"
+
+[[principle]]
+id = "HM"
+name = 'Hausdorff 极大原理'
+unit = "6"
+
+[[principle]]
+id = "SQ"
+name = '$X\times X\approx X$'
+unit = "6"
+
+[[principle]]
+id = "WO"
+name = '良序定理'
+unit = "6"
+
+[[principle]]
+id = "ZL"
+name = 'Zorn 引理'
+unit = "6"
+
+[[principle]]
+id = "RI"
+name = '满射有右逆'
+unit = "6"
+
+[[principle]]
+id = "AC"
+name = '选择公理'
+unit = "1"
+
+[[principle]]
+id = "TY"
+name = 'Tychonoff 定理'
+unit = "6"
+
+[[principle]]
+id = "TK"
+name = 'Tukey 引理'
+unit = "6"
+
+[[principle]]
+id = "MI"
+name = '极大理想'
+unit = "6"
+
+[[principle]]
+id = "VB"
+name = '向量空间有基'
+unit = "6"
+
+[[implication]]
+from = "AC"
+to = "WO"
+over = "ZF"
+label = "定理 6.1"
+proof = "full"
+
+[[implication]]
+from = "WO"
+to = "ZL"
+over = "ZF"
+label = "定理 6.2"
+proof = "full"
+
+[[implication]]
+from = "ZL"
+to = "AC"
+over = "ZF"
+label = "定理 6.2"
+proof = "full"
+
+[[implication]]
+from = "WO"
+to = "AC"
+over = "ZF"
+label = "定理 6.1"
+proof = "full"
+
+[[implication]]
+from = "AC"
+to = "RI"
+over = "ZF"
+label = "定理 6.3"
+proof = "full"
+
+[[implication]]
+from = "RI"
+to = "AC"
+over = "ZF"
+label = "定理 6.3"
+proof = "full"
+
+[[implication]]
+from = "WO"
+to = "CC"
+over = "ZF"
+label = "定理 6.4"
+proof = "full"
+
+[[implication]]
+from = "CC"
+to = "WO"
+over = "ZF"
+label = "定理 6.4"
+proof = "full"
+
+[[implication]]
+from = "SQ"
+to = "WO"
+over = "ZF"
+label = "定理 6.5"
+proof = "full"
+
+[[implication]]
+from = "ZL"
+to = "HM"
+over = "ZF"
+label = "定理 6.6"
+proof = "full"
+
+[[implication]]
+from = "HM"
+to = "ZL"
+over = "ZF"
+label = "定理 6.6"
+proof = "full"
+
+[[implication]]
+from = "ZL"
+to = "TK"
+over = "ZF"
+label = "定理 6.7"
+proof = "full"
+
+[[implication]]
+from = "TK"
+to = "AC"
+over = "ZF"
+label = "定理 6.7"
+proof = "full"
+
+[[implication]]
+from = "TK"
+to = "VB"
+over = "ZF"
+label = "定理 6.8"
+proof = "full"
+
+[[implication]]
+from = "ZL"
+to = "MI"
+over = "ZF"
+label = "定理 6.9"
+proof = "full"
+
+[[implication]]
+from = "TY"
+to = "AC"
+over = "ZF"
+label = "定理 6.10"
+proof = "full"
+
+[[implication]]
+from = "WO"
+to = "SQ"
+over = "ZF"
+label = "定理 6.5"
+proof = "full"
+
+[[implication]]
+from = "VB"
+to = "AC"
+over = "ZF"
+label = "定理 6.8"
+proof = "idea"
+
+[[implication]]
+from = "MI"
+to = "TK"
+over = "ZF"
+label = "定理 6.9"
+proof = "idea"
+
+[[implication]]
+from = "AC"
+to = "TY"
+over = "ZF"
+label = "定理 6.10"
+proof = "idea"
+
+[[principle]]
+id = "PN"
+name = '非空集合的乘积非空'
+unit = "1"
+
+[[principle]]
+id = "TR"
+name = '不相交的非空集合有截面'
+unit = "1"
+
+[[implication]]
+from = "AC"
+to = "PN"
+over = "ZF"
+label = "定理 1.3"
+proof = "full"
+
+[[implication]]
+from = "PN"
+to = "AC"
+over = "ZF"
+label = "定理 1.3"
+proof = "full"
+
+[[implication]]
+from = "AC"
+to = "TR"
+over = "ZF"
+label = "定理 1.4"
+proof = "full"
+
+[[implication]]
+from = "TR"
+to = "AC"
+over = "ZF"
+label = "定理 1.4"
+proof = "full"
+
+[[principle]]
+id = "AL"
+name = '每个无穷集与某个 $\omega_\alpha$ 等势'
+unit = "5"
+
+[[implication]]
+from = "WO"
+to = "AL"
+over = "ZF"
+label = "定理 5.17"
+proof = "full"
+
+[[implication]]
+from = "AL"
+to = "WO"
+over = "ZF"
+label = "定理 5.17"
+proof = "full"
+
+[[principle]]
+id = "ACW"
+name = '可数选择公理'
+unit = "7"
+
+[[principle]]
+id = "ACWR"
+name = '$\mathrm{AC}_\omega(\mathbb{R})$'
+unit = "7"
+
+[[principle]]
+id = "DC"
+name = '依赖选择公理'
+unit = "7"
+
+[[principle]]
+id = "INFS"
+name = '每个无穷集都有可数无穷子集'
+unit = "7"
+
+[[principle]]
+id = "CUC"
+name = '可数多个可数集的并集可数'
+unit = "7"
+
+[[principle]]
+id = "BAIRE"
+name = 'Baire 纲定理'
+unit = "0.6"
+
+[[principle]]
+id = "UL"
+name = '超滤子引理'
+unit = "7"
+
+[[principle]]
+id = "BPI"
+name = '布尔素理想定理'
+unit = "7"
+
+[[principle]]
+id = "CMPL"
+name = '任意语言的完备性定理'
+unit = "0.1"
+
+[[principle]]
+id = "CMPT"
+name = '任意语言的紧致性定理'
+unit = "0.1"
+
+[[principle]]
+id = "TYH"
+name = '紧 Hausdorff 空间的乘积是紧的'
+unit = "7"
+
+[[principle]]
+id = "HB"
+name = 'Hahn–Banach 定理'
+unit = "7"
+
+[[principle]]
+id = "ACL"
+name = '每个域有代数闭包，并且两个代数闭包同构'
+unit = "7"
+
+[[principle]]
+id = "KMUL"
+name = 'Krein–Milman 定理与超滤子引理同时成立'
+unit = "7"
+
+[[principle]]
+id = "OP"
+name = '线序原理'
+unit = "7"
+
+[[principle]]
+id = "ACFIN"
+name = '有限集的选择公理'
+unit = "7"
+
+[[principle]]
+id = "C2"
+name = '二元集的选择公理'
+unit = "7"
+
+[[principle]]
+id = "C4"
+name = '四元集的选择公理'
+unit = "7"
+
+[[principle]]
+id = "WOR"
+name = '实数集可良序化'
+unit = "7"
+
+[[implication]]
+from = "ACW"
+to = "INFS"
+over = "ZF"
+label = "定理 7.1"
+proof = "full"
+
+[[implication]]
+from = "ACW"
+to = "CUC"
+over = "ZF"
+label = "定理 7.2"
+proof = "full"
+
+[[implication]]
+from = "AC"
+to = "DC"
+over = "ZF"
+label = "定理 7.3"
+proof = "full"
+
+[[implication]]
+from = "DC"
+to = "ACW"
+over = "ZF"
+label = "定理 7.4"
+proof = "full"
+
+[[implication]]
+from = "DC"
+to = "BAIRE"
+over = "ZF"
+label = "定理 7.6"
+proof = "full"
+
+[[implication]]
+from = "BAIRE"
+to = "DC"
+over = "ZF"
+label = "定理 7.7"
+proof = "full"
+
+[[implication]]
+from = "AC"
+to = "UL"
+over = "ZF"
+label = "定理 7.8"
+proof = "full"
+
+[[implication]]
+from = "BPI"
+to = "UL"
+over = "ZF"
+label = "定理 7.9"
+proof = "full"
+
+[[implication]]
+from = "UL"
+to = "BPI"
+over = "ZF"
+label = "定理 7.10"
+proof = "idea"
+
+[[implication]]
+from = "UL"
+to = "CMPL"
+over = "ZF"
+label = "定理 7.11"
+proof = "idea"
+
+[[implication]]
+from = "UL"
+to = "CMPT"
+over = "ZF"
+label = "定理 7.11"
+proof = "idea"
+
+[[implication]]
+from = "CMPT"
+to = "UL"
+over = "ZF"
+label = "定理 7.12"
+proof = "full"
+
+[[implication]]
+from = "UL"
+to = "TYH"
+over = "ZF"
+label = "定理 7.13"
+proof = "idea"
+
+[[implication]]
+from = "TYH"
+to = "UL"
+over = "ZF"
+label = "定理 7.13"
+proof = "idea"
+
+[[implication]]
+from = "UL"
+to = "HB"
+over = "ZF"
+label = "定理 7.14"
+proof = "idea"
+
+[[implication]]
+from = "UL"
+to = "ACL"
+over = "ZF"
+label = "定理 7.15"
+proof = "idea"
+
+[[implication]]
+from = "AC"
+to = "KMUL"
+over = "ZF"
+label = "定理 7.16"
+proof = "idea"
+
+[[implication]]
+from = "KMUL"
+to = "AC"
+over = "ZF"
+label = "定理 7.16"
+proof = "idea"
+
+[[implication]]
+from = "CMPT"
+to = "OP"
+over = "ZF"
+label = "定理 7.17"
+proof = "full"
+
+[[implication]]
+from = "OP"
+to = "ACFIN"
+over = "ZF"
+label = "定理 7.18"
+proof = "full"
+
+[[implication]]
+from = "C2"
+to = "C4"
+over = "ZF"
+label = "定理 7.19"
+proof = "full"
+
+[[implication]]
+from = "ACW"
+to = "ACWR"
+over = "ZF"
+label = "命题 7.1"
+proof = "full"
+
+[[implication]]
+from = "AC"
+to = "WOR"
+over = "ZF"
+label = "命题 7.1"
+proof = "full"
+
+[[implication]]
+from = "WOR"
+to = "ACWR"
+over = "ZF"
+label = "命题 7.1"
+proof = "full"
+
+[[implication]]
+from = "ACFIN"
+to = "C2"
+over = "ZF"
+label = "命题 7.1"
+proof = "full"
+
+[[implication]]
+from = "ACFIN"
+to = "C4"
+over = "ZF"
+label = "命题 7.1"
+proof = "full"
+
+[[implication]]
+from = "C4"
+to = "C2"
+over = "ZF"
+label = "命题 7.1"
+proof = "full"
+
+
+[[principle]]
+id = "KL"
+name = 'Kőnig 引理'
+unit = "13"
+
+[[principle]]
+id = "ACWFIN"
+name = '有限集的可数选择公理'
+unit = "13"
+
+[[principle]]
+id = "RT"
+name = '任意无穷集上的 Ramsey 定理'
+unit = "13"
+
+[[principle]]
+id = "DBE"
+name = 'de Bruijn–Erdős 定理'
+unit = "13"
+
+[[principle]]
+id = "HALL"
+name = '有限集组成的族的 Hall 婚姻定理'
+unit = "13"
+
+[[principle]]
+id = "ST"
+name = '每个连通图都有生成树'
+unit = "13"
+
+[[implication]]
+from = "ACWFIN"
+to = "KL"
+over = "ZF"
+label = "命题 13.1"
+proof = "full"
+
+[[implication]]
+from = "KL"
+to = "ACWFIN"
+over = "ZF"
+label = "命题 13.1"
+proof = "full"
+
+[[implication]]
+from = "INFS"
+to = "RT"
+over = "ZF"
+label = "定理 13.5"
+proof = "full"
+
+[[implication]]
+from = "RT"
+to = "ACWFIN"
+over = "ZF"
+label = "命题 13.2"
+proof = "full"
+
+[[implication]]
+from = "CMPT"
+to = "DBE"
+over = "ZF"
+label = "定理 13.7"
+proof = "full"
+
+[[implication]]
+from = "DBE"
+to = "UL"
+over = "ZF"
+label = "定理 13.8"
+proof = "idea"
+
+[[implication]]
+from = "CMPT"
+to = "HALL"
+over = "ZF"
+label = "定理 13.10"
+proof = "idea"
+
+[[implication]]
+from = "ZL"
+to = "ST"
+over = "ZF"
+label = "定理 13.11"
+proof = "full"
+
+[[implication]]
+from = "ST"
+to = "AC"
+over = "ZF"
+label = "定理 13.11"
+proof = "full"
+
+[[principle]]
+id = "GCH"
+name = '广义连续统假设'
+unit = "16"
+
+[[implication]]
+from = "GCH"
+to = "WO"
+over = "ZF"
+label = "定理 21.5"
+proof = "full"
+
+[[principle]]
+id = "CCS"
+name = '任意两个集合在 $\le^*$ 下可比较'
+unit = "20"
+
+[[principle]]
+id = "PP"
+name = '划分原理'
+unit = "20"
+
+[[principle]]
+id = "DCB"
+name = '对偶 Cantor–Bernstein 定理'
+unit = "20"
+
+[[principle]]
+id = "WPP"
+name = '没有划分的块多于点'
+unit = "20"
+
+[[implication]]
+from = "CC"
+to = "CCS"
+over = "ZF"
+label = "定理 20.7"
+proof = "full"
+
+[[implication]]
+from = "CCS"
+to = "WO"
+over = "ZF"
+label = "定理 20.7"
+proof = "full"
+
+[[implication]]
+from = "AC"
+to = "PP"
+over = "ZF"
+label = "定理 20.8"
+proof = "full"
+
+[[implication]]
+from = "PP"
+to = "DCB"
+over = "ZF"
+label = "定理 20.9"
+proof = "full"
+
+[[implication]]
+from = "DCB"
+to = "WPP"
+over = "ZF"
+label = "定理 20.9"
+proof = "full"
+
+[[principle]]
+id = "HAMEL"
+name = '$\mathbb{R}$ 有 Hamel 基'
+unit = "8"
+
+[[principle]]
+id = "DAF"
+name = '存在不连续的可加函数'
+unit = "8"
+
+[[principle]]
+id = "NS"
+name = 'Nielsen–Schreier 定理'
+unit = "8"
+
+[[principle]]
+id = "DI"
+name = '可除阿贝尔群都是内射的'
+unit = "8"
+
+[[implication]]
+from = "WOR"
+to = "HAMEL"
+over = "ZF"
+label = "定理 8.2"
+proof = "full"
+
+[[implication]]
+from = "HAMEL"
+to = "DAF"
+over = "ZF"
+label = "定理 8.5"
+proof = "full"
+
+[[implication]]
+from = "AC"
+to = "NS"
+over = "ZF"
+label = "定理 8.8"
+proof = "idea"
+
+[[implication]]
+from = "NS"
+to = "C2"
+over = "ZF"
+label = "命题 8.10"
+proof = "full"
+
+[[implication]]
+from = "ZL"
+to = "DI"
+over = "ZF"
+label = "定理 8.14"
+proof = "full"
+
+[[implication]]
+from = "DI"
+to = "AC"
+over = "ZF"
+label = "定理 8.14"
+proof = "idea"
+
+[[principle]]
+id = "NPU"
+name = 'ℕ 上存在非主超滤子'
+unit = "12"
+
+[[principle]]
+id = "LOS"
+name = 'Łoś 定理'
+unit = "12"
+
+[[principle]]
+id = "LOSW"
+name = 'Łoś 定理（指标集为 ℕ）'
+unit = "12"
+
+[[principle]]
+id = "ULS"
+name = '向上的 Löwenheim–Skolem 定理'
+unit = "12"
+
+[[implication]]
+from = "UL"
+to = "NPU"
+over = "ZF"
+label = "定理 12.2"
+proof = "full"
+
+[[implication]]
+from = "AC"
+to = "LOS"
+over = "ZF"
+label = "定理 12.3"
+proof = "full"
+
+[[implication]]
+from = "LOS"
+to = "LOSW"
+over = "ZF"
+label = "定理 12.3"
+proof = "full"
+
+[[implication]]
+from = "ACW"
+to = "LOSW"
+over = "ZF"
+label = "定理 12.4"
+proof = "full"
+
+[[implication]]
+from = "UL"
+to = "ULS"
+over = "ZF"
+label = "定理 12.6"
+proof = "idea"
+
+[[implication]]
+from = "ULS"
+to = "NPU"
+over = "ZF"
+label = "命题 12.4"
+proof = "full"
+
+[[principle]]
+id = "AD"
+name = '决定性公理'
+unit = "24"
+
+[[implication]]
+from = "AD"
+to = "ACWR"
+over = "ZF"
+label = "定理 24.4"
+proof = "full"
+
+[[principle]]
+id = "SC"
+name = '每个拓扑空间都有 Stone–Čech 紧化'
+unit = "9"
+
+[[principle]]
+id = "BL"
+name = '存在 Banach 极限'
+unit = "9"
+
+[[principle]]
+id = "UBP"
+name = '一致有界原理'
+unit = "9"
+
+[[principle]]
+id = "OMT"
+name = '开映射定理'
+unit = "9"
+
+[[principle]]
+id = "CGT"
+name = '闭图像定理'
+unit = "9"
+
+[[implication]]
+from = "UL"
+to = "TYH"
+over = "ZF"
+label = "定理 9.1"
+proof = "full"
+
+[[implication]]
+from = "TYH"
+to = "SC"
+over = "ZF"
+label = "定理 9.2"
+proof = "full"
+
+[[implication]]
+from = "ZL"
+to = "HB"
+over = "ZF"
+label = "定理 9.3"
+proof = "full"
+
+[[implication]]
+from = "HB"
+to = "BL"
+over = "ZF"
+label = "定理 9.4"
+proof = "full"
+
+[[implication]]
+from = "BAIRE"
+to = "UBP"
+over = "ZF"
+label = "定理 9.5"
+proof = "full"
+
+[[implication]]
+from = "ACW"
+to = "UBP"
+over = "ZF"
+label = "定理 9.5"
+proof = "idea"
+
+[[implication]]
+from = "BAIRE"
+to = "OMT"
+over = "ZF"
+label = "定理 9.6"
+proof = "idea"
+
+[[implication]]
+from = "OMT"
+to = "CGT"
+over = "ZF"
+label = "定理 9.7"
+proof = "full"
+
+[[implication]]
+from = "ACW"
+to = "CGT"
+over = "ZF"
+label = "定理 9.7"
+proof = "full"
+
+[[implication]]
+from = "CGT"
+to = "OMT"
+over = "ZF"
+label = "定理 9.6"
+proof = "idea"
+
+[[principle]]
+id = "VHOD"
+name = '$\mathbf{V}=\mathrm{HOD}$'
+unit = "23"
+
+[[implication]]
+from = "VHOD"
+to = "WO"
+over = "ZF"
+label = "推论 23.2"
+proof = "full"
+
+[[principle]]
+id = "VL"
+name = '可构造性公理'
+unit = "16"
+
+[[implication]]
+from = "VL"
+to = "AC"
+over = "ZF"
+label = "定理 16.5"
+proof = "full"
+
+[[implication]]
+from = "VL"
+to = "GCH"
+over = "ZF"
+label = "定理 16.6"
+proof = "idea"
+
+[[principle]]
+id = "FFES"
+name = '小范畴之间完全、忠实、本质满的函子有拟逆'
+unit = "32"
+
+[[implication]]
+from = "AC"
+to = "FFES"
+over = "ZF"
+label = "定理 32.3"
+proof = "full"
+
+[[implication]]
+from = "FFES"
+to = "RI"
+over = "ZF"
+label = "定理 32.3"
+proof = "full"
+
+[[principle]]
+id = "STR"
+name = 'Stone 表示定理'
+unit = "33"
+
+[[principle]]
+id = "CRS"
+name = '框架正则的紧 locale 都是空间式的'
+unit = "33"
+
+[[implication]]
+from = "UL"
+to = "CRS"
+over = "ZF"
+label = "定理 33.4"
+proof = "full"
+
+[[implication]]
+from = "CRS"
+to = "STR"
+over = "ZF"
+label = "定理 33.4"
+proof = "full"
+
+[[implication]]
+from = "STR"
+to = "BPI"
+over = "ZF"
+label = "定理 33.4"
+proof = "full"
+
+[[principle]]
+id = "W1REG"
+name = '$\omega_1$ 是正则基数'
+unit = "19"
+
+[[principle]]
+id = "RNCU"
+name = '$\mathbb{R}$ 不是可数多个可数集的并'
+unit = "19"
+
+[[implication]]
+from = "ACWR"
+to = "W1REG"
+over = "ZF"
+label = "定理 19.2"
+proof = "full"
+
+[[implication]]
+from = "CUC"
+to = "W1REG"
+over = "ZF"
+label = "定理 19.2"
+proof = "full"
+
+[[implication]]
+from = "W1REG"
+to = "RNCU"
+over = "ZF"
+label = "推论 19.1"
+proof = "full"
+
+[[principle]]
+id = "FAPN"
+name = 'ℕ 上存在在有限集上取 0 的有限可加概率测度'
+unit = "41"
+
+[[implication]]
+from = "NPU"
+to = "FAPN"
+over = "ZF"
+label = "定理 41.4"
+proof = "full"
+
+[[implication]]
+from = "BL"
+to = "FAPN"
+over = "ZF"
+label = "定理 41.4 之后"
+proof = "full"
+
+[[principle]]
+id = "SKX"
+name = '每个模型都能扩张成它的 Skolem 化的模型'
+unit = "43"
+
+[[implication]]
+from = "AC"
+to = "SKX"
+over = "ZF"
+label = "定理 43.3"
+proof = "full"
+
+[[implication]]
+from = "SKX"
+to = "AC"
+over = "ZF"
+label = "定理 43.3"
+proof = "full"
+
+[[principle]]
+id = "ECF"
+name = '每个非空集合上都有外延选择函数'
+unit = "45"
+
+[[implication]]
+from = "AC"
+to = "ECF"
+over = "ZF"
+label = "定理 45.5"
+proof = "full"
+
+[[implication]]
+from = "ECF"
+to = "AC"
+over = "ZF"
+label = "定理 45.5"
+proof = "full"
+
+[[implication]]
+from = "AC"
+to = "TY"
+over = "ZF"
+label = "9.1 节"
+proof = "full"
+
+[[implication]]
+from = "CMPL"
+to = "CMPT"
+over = "ZF"
+label = "定理 0.1.5"
+proof = "idea"
+
+[[principle]]
+id = "KM"
+name = 'Krein–Milman 定理'
+unit = "7"
+
+[[implication]]
+from = "AC"
+to = "KM"
+over = "ZF"
+label = "定理 7.16"
+proof = "idea"
+
+[[principle]]
+id = "GSET"
+name = '每个群 $G$ 的 $G\text{-}\mathbf{Set}$ 满足内部选择公理'
+unit = "32"
+
+[[implication]]
+from = "RI"
+to = "GSET"
+over = "ZF"
+label = "定理 32.5"
+proof = "full"
+
+[[implication]]
+from = "GSET"
+to = "RI"
+over = "ZF"
+label = "定理 32.5"
+proof = "full"

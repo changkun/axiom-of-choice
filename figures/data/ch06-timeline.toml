@@ -1,0 +1,77 @@
+# Chapter 6: who stated or proved which equivalent of the axiom of choice, and
+# when. tools/timeline.py turns it into gen/ch06-timeline.tex.
+#
+# The order in this file
+# does not matter; the figure sorts by year, and entries of the same
+# year keep their order here. Strings holding TeX are literal strings ('...').
+kind = "timeline"
+
+[[event]]
+year = 1904
+person = "Zermelo"
+label = '良序定理'
+
+[[event]]
+year = 1909
+person = "Hausdorff"
+label = '极大原理'
+
+[[event]]
+year = 1914
+person = "Hausdorff"
+label = '极大链'
+
+[[event]]
+year = 1915
+person = "Hartogs"
+label = '可比较性推出良序定理'
+
+[[event]]
+year = 1922
+person = "Kuratowski"
+label = '极大原理'
+
+[[event]]
+year = 1924
+person = "Tarski"
+label = '$\mathfrak{m}=\mathfrak{m}^2$ 推出选择公理'
+
+[[event]]
+year = 1929
+person = "Krull"
+label = '极大理想'
+
+[[event]]
+year = 1935
+person = "Zorn"
+label = '极大原理用于代数'
+
+[[event]]
+year = 1935
+person = "Tychonoff"
+label = '紧空间的乘积'
+
+[[event]]
+year = 1939
+person = "Teichmüller"
+label = '有限特征'
+
+[[event]]
+year = 1940
+person = "Tukey"
+label = '“Zorn 引理”一词见于印刷'
+
+[[event]]
+year = 1950
+person = "Kelley"
+label = 'Tychonoff 定理推出选择公理'
+
+[[event]]
+year = 1979
+person = "Hodges"
+label = '极大理想推出选择公理'
+
+[[event]]
+year = 1984
+person = "Blass"
+label = '基的存在推出选择公理'

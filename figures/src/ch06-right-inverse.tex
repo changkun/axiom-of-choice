@@ -1,0 +1,52 @@
+\input{preamble.tex}
+% A surjection g: X -> Y and a right inverse h: Y -> X. The fibres of g hold
+% 3, 1 and 2 points. h picks one point in each fibre: in the fibres with more
+% than one point that is a selection without a rule (vermilion, dashed); in
+% the one-point fibre the value is forced (teal, solid).
+\begin{document}
+\begin{tikzpicture}[
+  garrow/.style={->, draw=acink},
+  harrow/.style={->, pick},
+  hforced/.style={->, rule},
+  fibre/.style={setbox, minimum width=2.0cm, minimum height=1.7cm},
+  lab/.style={font=\small, inner sep=1.5pt},
+]
+  % fibres
+  \foreach \i/\x in {1/0, 2/3.2, 3/6.4} {
+    \node[fibre] (F\i) at (\x,3.3) {};
+    \node[anchor=south] at (F\i.north) {$g^{-1}[\{y_{\i}\}]$};
+    \node[pt] (y\i) at (\x,0) {};
+    \node[anchor=north] at ([yshift=-2pt]y\i.south) {$y_{\i}$};
+  }
+  % points of the fibres
+  \node[pt]      at (-0.5,3.85) {};
+  \node[pt]      at (-0.45,2.8) {};
+  \node[pickpt] (c1) at (0.45,3.3) {};
+  \node[rulept] (c2) at (3.6,3.3) {};
+  \node[pt]      at (6.0,3.75) {};
+  \node[pickpt] (c3) at (6.85,2.95) {};
+  % g, down
+  \foreach \i/\x in {1/0, 2/3.2, 3/6.4} {
+    \draw[garrow] (\x-0.45,2.45) -- (y\i.north west)
+      node[lab, midway, left] {$g$};
+  }
+  % h, up
+  \draw[harrow] (y1.north east) -- (c1.south)
+    node[lab, pos=0.42, right] {$h$};
+  \draw[hforced] (y2.north east) -- (c2.south)
+    node[lab, pos=0.42, right] {$h$};
+  \draw[harrow] (y3.north east) -- (c3.south)
+    node[lab, pos=0.42, right] {$h$};
+  % the sets X and Y
+  \node[setbox, draw=acmute, fit=(F1) (F3), inner sep=8pt, yshift=6pt,
+    minimum height=2.6cm] (X) {};
+  \node[anchor=east] at ([xshift=-4pt]X.west) {$X$};
+  \node[setbox, draw=acmute, fit=(y1) (y3), inner sep=8pt, minimum height=1.0cm,
+    yshift=-5pt] (Y) {};
+  \node[anchor=east] at ([xshift=-4pt]Y.west) {$Y$};
+  % notes
+  \node[anchor=north] at ([yshift=-6pt]Y.south) {$g\circ h=\mathrm{id}_Y$};
+  \node[note, anchor=north, align=left] at ([yshift=-26pt]Y.south)
+    {虚线：原像有多个点，$h$ 从中选取一个\\实线：原像只有一个点，$h$ 的值是确定的};
+\end{tikzpicture}
+\end{document}

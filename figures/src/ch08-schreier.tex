@@ -1,0 +1,36 @@
+\input{preamble.tex}
+% The coset graph of H = words of even length in F({a,b}) (Example 8.4). Two
+% vertices H and Ha; from each vertex one a-edge and one b-edge. The spanning
+% tree (one edge, H --a--> Ha) is the step that needs the axiom of choice in
+% general: vermilion dashed. Each of the other three edges gives one basis
+% element of H, determined by the tree: teal labels.
+\begin{document}
+\begin{tikzpicture}[
+  coset/.style={circle, draw=acink, line width=0.9pt, minimum size=30pt, inner sep=0pt, font=\small},
+  edge/.style={->, draw=acink, line width=0.8pt},
+  tree/.style={->, draw=acred, dashed, line width=1.5pt},
+  lab/.style={font=\small, fill=white, inner sep=1.5pt},
+  gen/.style={font=\small, text=acteal, fill=white, inner sep=1.5pt},
+]
+  \node[coset] (H) at (0,0) {$H$};
+  \node[coset] (Ha) at (5.2,0) {$Ha$};
+  % the spanning tree: H --a--> Ha
+  \draw[tree] (H) -- node[lab, text=acred] {$a$} (Ha);
+  % H --b--> Ha, above
+  \draw[edge] (H) to[bend left=38] node[lab] (eb) {$b$} (Ha);
+  % Ha --a--> H and Ha --b--> H, below
+  \draw[edge] (Ha) to[bend left=30] node[lab] (ea) {$a$} (H);
+  \draw[edge] (Ha) to[bend left=62] node[lab] (ebb) {$b$} (H);
+  % the basis elements given by the three edges outside the tree
+  \node[gen, anchor=south] at ([yshift=3pt]eb.north) {$ba^{-1}$};
+  \node[gen, anchor=west] at ([xshift=10pt]ea.east) {$a^2$};
+  \node[gen, anchor=west] at ([xshift=10pt]ebb.east) {$ab$};
+  % notes
+  \node[note, anchor=north west, align=left] at (6.5,1.1)
+    {$H$：长度为偶数的字\\$Ha$：长度为奇数的字};
+  \node[note, anchor=north west, align=left, text=acred] at (6.5,-0.1)
+    {虚线：选定的生成树};
+  \node[note, anchor=north west, align=left, text=acteal] at (6.5,-0.7)
+    {青色：不在树中的边\\给出的基元素};
+\end{tikzpicture}
+\end{document}

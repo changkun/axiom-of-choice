@@ -1,0 +1,68 @@
+# The fixed words of the English edition: what the Chinese writes, what the English writes.
+# tools/en/parity.py, tools/en/check_text.py and tools/en/glossary.py read this file, and
+# docs/en/STYLE.md explains each kind. One row per line: kind, Chinese, English, a note.
+# Lines that start with # are comments. Columns are separated by one tab.
+#
+# label      the word before the number in a block's label="..." and in a reference
+# axiom      the whole label of an axiom block (ch01, ch24)
+# tag        the choice label at the end of a theorem's title
+# exercise   the title of an exercise block
+# runin      a bold run-in label that opens a paragraph
+# heading    a fixed level-2 heading of a chapter (and 文献注记 of the other units)
+# lead       fixed words that open a line
+# leanhead   the header row of the table of a section on formalization
+# report     a value of the column 公理报告 of that table (and of 文件, Lean 声明 when 无). The values
+#            are short: the first and last columns do not wrap, and the table must fit the column
+label	定理	Theorem
+label	引理	Lemma
+label	命题	Proposition
+label	推论	Corollary
+label	定义	Definition
+label	例	Example
+label	习题	Exercise
+label	图	Figure
+axiom	选择公理	Axiom of choice
+axiom	决定性公理	Axiom of determinacy
+tag	〔ZF〕	[ZF]
+tag	〔可数选择〕	[countable choice]
+tag	〔依赖选择〕	[dependent choice]
+tag	〔超滤子引理〕	[ultrafilter lemma]
+tag	〔选择公理〕	[axiom of choice]
+tag	〔选择公理 · 等价〕	[axiom of choice · equivalent]
+exercise	概念题	Conceptual
+exercise	证明题	Proof
+exercise	Lean 题	Lean
+runin	证明思路	Proof idea	the proof of a hard theorem in outline, after the theorem
+runin	反方向	Converse	the paragraph that derives the axiom of choice back from an equivalent
+runin	证明	Proof	a proof written as a paragraph, outside a proof block
+runin-lean	证明	Proofs	in a section on formalization: which proofs follow the text
+runin	命题怎样写	How the statements are written	section on formalization
+runin	公理报告	Axiom reports	section on formalization
+runin	哪些证明沿用正文	Which proofs follow the text	section on formalization
+runin	只有陈述的定理	Theorems with a statement only	section on formalization
+runin	只有数学陈述的定理	Theorems with a mathematical statement only	section on formalization
+runin	证明依赖什么	What the proofs rely on	section on formalization
+runin	写法上的差别	Differences in formulation	section on formalization
+runin	说明	Explanation	appendix on misconceptions
+runin	正确的说法	The correct statement	appendix on misconceptions
+runin	所在章节	Where in the book	appendices on misconceptions and open problems
+runin	问题	The problem	appendix on open problems
+runin	现状	Status	appendix on open problems
+runin	已知的结果	Known results	appendix on open problems
+runin	入门	Introductory	reading list
+runin	进阶	Advanced	reading list
+runin	专门	Specialized	reading list
+heading	引入	Introduction
+heading	正文	Main text
+heading	Lean 形式化	Lean formalization
+heading	历史注记	Historical notes
+heading	小结	Summary
+heading	习题	Exercises
+heading	文献注记	Bibliographic notes
+lead	引文出处：	Source of the quotation:
+leanhead	| 正文 | Lean 声明 | 文件 | 公理报告 |	| Text | Lean declaration | File | Axiom report |
+report	不依赖任何公理	no axioms
+report	含 `Classical.choice`	has `Classical.choice`
+report	尚无 Lean 形式化证明	no Lean proof yet
+report	只有数学陈述	no Lean statement
+report	无	none

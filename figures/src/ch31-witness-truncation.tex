@@ -1,0 +1,90 @@
+% Existence with a witness against truncated existence.
+% Top: the numbers 4, 6, 9 and their divisors greater than 1 (4: 2, 4;
+% 6: 2, 3, 6; 9: 3, 9). A term of the premise (the proof "take y = x") names
+% one divisor in each column; the first projection gives the function, a rule,
+% so teal and solid.
+% Middle: the same columns wrapped in gray boxes: the truncated premise only
+% says that each column is nonempty. The divisors can be checked one by one,
+% so taking the least one is still a rule: teal and solid, no choice.
+% Bottom: countably many pairs of socks, the two socks of a pair alike. The
+% truncated premise says only that each pair is nonempty and there is no rule;
+% picking one sock from each pair is what the axiom of choice asserts, so
+% vermilion, dashed, squares.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  num/.style={font=\footnotesize, inner sep=1pt},
+  colbox/.style={draw=acmute, rounded corners=4pt},
+  small/.style={circle, fill=acmute, inner sep=1.1pt},
+]
+  \def\cx{1.3}\def\cxx{2.8}\def\cxxx{4.3}
+  \def\lx{5.25}   % x of the labels on the right
+
+  % ---------- the divisor columns ----------
+  % #1: y shift, #2: style of the column boxes
+  \newcommand{\columns}[2]{
+    \begin{scope}[yshift=#1 cm]
+      \foreach \x/\lo/\hi in {\cx/0.6/1.7, \cxx/0.6/2.25, \cxxx/1.15/2.8}
+        \draw[#2] (\x-0.3,\lo-0.27) rectangle (\x+0.3,\hi+0.27);
+      \foreach \v/\y in {2/0.6, 3/1.15, 4/1.7, 6/2.25, 9/2.8}
+        \node[num, text=acmute] at (0.35,\y) {$\v$};
+      \foreach \x/\n in {\cx/4, \cxx/6, \cxxx/9} {
+        \node[pt] at (\x,-0.15) {};
+        \node[num, below=3pt] at (\x,-0.15) {$\n$};
+      }
+    \end{scope}
+  }
+
+  % ================= top: existence with a witness =================
+  \columns{9.4}{colbox}
+  \begin{scope}[yshift=9.4cm]
+    \foreach \x/\y in {\cx/0.6, \cxx/0.6, \cxx/1.15, \cxxx/1.15}
+      \node[pt] at (\x,\y) {};
+    \draw[rule, line width=1pt] (\cx,1.7) -- (\cxx,2.25) -- (\cxxx,2.8);
+    \foreach \x/\y in {\cx/1.7, \cxx/2.25, \cxxx/2.8}
+      \node[rulept] at (\x,\y) {};
+    \node[anchor=west] at (\lx,2.55) {带见证的存在};
+    \node[note, anchor=west, align=left, text=acteal] at (\lx,1.45)
+      {前提的项在每一列\\指定一个因数；\\第一投影给出函数};
+  \end{scope}
+
+  \draw[mute, ->, line width=0.9pt] (6.4,8.9) -- node[right, note] {截断} (6.4,8.3);
+
+  % ================= middle: truncated, but a rule remains =================
+  \columns{4.9}{graybox}
+  \begin{scope}[yshift=4.9cm]
+    \foreach \x/\y in {\cx/1.7, \cxx/1.15, \cxx/2.25, \cxxx/2.8}
+      \node[small] at (\x,\y) {};
+    \draw[rule, line width=1pt] (\cx,0.6) -- (\cxx,0.6) -- (\cxxx,1.15);
+    \foreach \x/\y in {\cx/0.6, \cxx/0.6, \cxxx/1.15}
+      \node[rulept] at (\x,\y) {};
+    \node[anchor=west] at (\lx,2.55) {截断后的存在};
+    \node[note, anchor=west, align=left] at (\lx,1.85) {前提只知道\\每一列非空};
+    \node[note, anchor=west, align=left, text=acteal] at (\lx,0.75)
+      {逐个检查，取最小的\\因数：仍是规则};
+  \end{scope}
+
+  \draw[mute] (0.1,3.7) -- (7.6,3.7);
+
+  % ================= bottom: socks, no rule =================
+  \begin{scope}[yshift=0.45cm]
+    \foreach \i/\x in {0/0.9, 1/1.9, 2/2.9, 3/3.9} {
+      \draw[graybox] (\x-0.3,0.33) rectangle (\x+0.3,1.42);
+      \node[small] at (\x,0.6) {};
+      \node[small] at (\x,1.15) {};
+      \node[pt] at (\x,-0.15) {};
+      \node[num, below=3pt] at (\x,-0.15) {$\i$};
+    }
+    \node at (4.6,0.875) {$\cdots$};
+    \node at (4.6,-0.15) {$\cdots$};
+    \draw[pick, line width=1pt] (0.9,1.15) -- (1.9,0.6) -- (2.9,0.6) -- (3.9,1.15) -- (4.3,0.95);
+    \foreach \x/\y in {0.9/1.15, 1.9/0.6, 2.9/0.6, 3.9/1.15}
+      \node[pickpt] at (\x,\y) {};
+    \node[anchor=west] at (\lx,2.55) {袜子，没有规则};
+    \node[note, anchor=west, align=left] at (\lx,1.85) {前提只知道\\每一双非空};
+    \node[note, anchor=west, align=left, text=acred] at (\lx,0.75)
+      {从每一双各取一只，\\要靠可数选择公理};
+    \node[note, anchor=west] at (0.55,2.55) {第 $n$ 双袜子，$n=0,1,2,\dots$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,31 @@
+% Two kinds of reasons for an axiom (Definition 36.1). Middle: the axiom.
+% Top: the picture of the objects the axiom speaks about (sets formed stage by
+% stage); the downward arrow is the first kind of reason, pairing is the
+% example. Bottom: the consequences, split into those provable without the
+% axiom but more simply with it (Goedel's verifiable consequences) and those
+% not provable without it (infinity and the real numbers); the upward arrows
+% are the second kind of reason. No choice is drawn, so only ink and gray.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  box/.style={rounded corners=5pt, align=center, inner xsep=8pt, inner ysep=6pt},
+]
+  % top: the picture
+  \node[box, draw=acmute, fill=acgraysoft, minimum width=7.4cm] (top) at (0,3.3)
+    {公理所谈论的对象的图景\\{\footnotesize 例：集合沿累积层级一层一层形成}};
+  % middle: the axiom
+  \node[box, draw=acink, line width=1.2pt, minimum width=3.2cm, minimum height=0.9cm] (ax) at (0,1.2)
+    {公理};
+  % bottom: consequences
+  \node[box, draw=acmute, fill=acgraysoft, minimum width=4.9cm, minimum height=1.5cm] (left) at (-2.85,-1.15)
+    {不用这条公理也能证明、\\用它证明却简单得多的推论};
+  \node[box, draw=acmute, fill=acgraysoft, minimum width=4.9cm, minimum height=1.5cm] (right) at (2.85,-1.15)
+    {没有这条公理\\就证明不了的推论\\{\footnotesize 例：无穷公理之于实数}};
+  % arrows
+  \draw[->, line width=1pt] (top.south) -- (ax.north)
+    node[midway, right=4pt, font=\footnotesize, align=left] {由图景说明公理成立\\例：配对公理};
+  \draw[->, line width=1pt] (left.north) -- (ax.south west);
+  \draw[->, line width=1pt] (right.north) -- (ax.south east);
+  \node[font=\footnotesize, align=center, fill=white, inner sep=2pt] at (0,0.05) {由推论的成功支持公理};
+\end{tikzpicture}
+\end{document}

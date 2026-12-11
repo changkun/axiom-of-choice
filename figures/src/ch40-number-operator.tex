@@ -1,0 +1,43 @@
+% Figure 40.1: two sequences before and after multiplication by the index n.
+% Left: the state of Example 40.1, c_n = 2^{-(n+1)/2} (teal) and n c_n (ink);
+% both tend to 0. Right: x_n = 1/(n+1) (teal) and n x_n = n/(n+1) (ink), which
+% tends to 1 (gray line), so the sequence is outside the domain of N.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[xscale=0.42, yscale=3.0]
+  \foreach \dx/\title in {0/{例 40.1 的状态：$c_n=2^{-(n+1)/2}$}, 17/{第 $n$ 项是 $\frac{1}{n+1}$ 的序列}} {
+    \begin{scope}[xshift=\dx cm]
+      \draw[->, acmute] (-0.5,0) -- (13.6,0) node[anchor=west, text=acink] {$n$};
+      \draw[->, acmute] (0,-0.03) -- (0,1.22);
+      \foreach \y in {0.5,1} {
+        \draw[acmute] (-0.2,\y) -- (0,\y) node[anchor=east, xshift=-2pt, text=acmute, font=\footnotesize] {$\y$};
+      }
+      \foreach \x in {0,4,8,12} {
+        \draw[acmute] (\x,0) -- (\x,-0.03) node[anchor=north, text=acmute, font=\footnotesize] {$\x$};
+      }
+      \node[anchor=south, font=\small] at (6.5,1.25) {\title};
+    \end{scope}
+  }
+  % left panel: c_n and n c_n
+  \foreach \n in {0,...,12} {
+    \pgfmathsetmacro{\c}{2^(-(\n+1)/2)}
+    \pgfmathsetmacro{\nc}{\n*2^(-(\n+1)/2)}
+    \node[pt] at (\n,\nc) {};
+    \node[rulept] at (\n,\c) {};
+  }
+  \node[tealtext, anchor=west, font=\footnotesize] at (5.0,0.21) {各项 $c_n$};
+  \node[anchor=west, font=\footnotesize] at (4.6,0.86) {乘以编号：$n\,c_n$};
+  % right panel: x_n and n x_n
+  \begin{scope}[xshift=17cm]
+    \draw[acmute, dashed, line width=0.5pt] (0,1) -- (13.2,1);
+    \foreach \n in {0,...,12} {
+      \pgfmathsetmacro{\c}{1/(\n+1)}
+      \pgfmathsetmacro{\nc}{\n/(\n+1)}
+      \node[pt] at (\n,\nc) {};
+      \node[rulept] at (\n,\c) {};
+    }
+    \node[tealtext, anchor=west, font=\footnotesize] at (2.4,0.36) {各项 $x_n$};
+    \node[anchor=west, font=\footnotesize] at (5.0,0.72) {乘以编号：$n\,x_n$，趋于 $1$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

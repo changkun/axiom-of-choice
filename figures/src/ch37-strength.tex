@@ -1,0 +1,51 @@
+% The chain of consistency strength. Left: ZFC and three large cardinal
+% axioms, stronger upwards. Right: theories from other areas, each on the rung
+% with which it is equiconsistent (Example 37.3 and chapter 23): ZF + not AC,
+% ZFC + CH, ZFC + not CH at ZFC; ZF + DC + all sets of reals measurable and
+% ZFC + all projective sets measurable at the inaccessible; ZFC + Lebesgue
+% measure extends to all subsets at the measurable; ZF + AD at infinitely many
+% Woodin cardinals. Lines marked 矛盾 join contradictory theories on one rung.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  rung/.style={draw=acink, fill=white, line width=1.1pt, rounded corners=2pt, align=center, inner sep=4pt, font=\small, minimum width=3.3cm},
+  th/.style={draw=acink, fill=white, rounded corners=2pt, align=center, inner sep=3pt, font=\footnotesize},
+  eq/.style={draw=acmute},
+  clash/.style={draw=acink, <->},
+]
+  \def\ya{0}
+  \def\yb{1.75}
+  \def\yc{3.35}
+  \def\yd{4.85}
+  % ---------- the ladder ----------
+  \node[rung] (r0) at (0,\ya) {ZFC};
+  \node[rung] (r1) at (0,\yb) {ZFC 加\\ 存在不可达基数};
+  \node[rung] (r2) at (0,\yc) {ZFC 加\\ 存在可测基数};
+  \node[rung] (r3) at (0,\yd) {ZFC 加存在无穷多个\\ Woodin 基数};
+  \draw[line width=1.1pt] (r0) -- (r1) -- (r2) -- (r3);
+  \draw[mute, ->] (-2.25,\ya) -- (-2.25,\yd+0.3);
+  \node[note, anchor=south, rotate=90] at (-2.35,0.5*\yd) {越往上越强};
+  % ---------- rung ZFC ----------
+  \node[th] (a1) at (3.55,\ya) {ZF 加选择\\ 公理的否定};
+  \node[th] (a2) at (6.0,\ya) {ZFC 加 $\mathrm{CH}$};
+  \node[th] (a3) at (8.65,\ya) {ZFC 加 $\mathrm{CH}$\\ 的否定};
+  \begin{scope}[on background layer]
+    \draw[eq] (r0.east) -- (a3.west);
+  \end{scope}
+  \draw[clash] ($(a2.south)+(0,-0.05)$) to[out=-30, in=-150] node[below, font=\footnotesize] {矛盾} ($(a3.south)+(0,-0.05)$);
+  % ---------- rung inaccessible ----------
+  \node[th] (b1) at (4.25,\yb) {ZF 加依赖选择公理加\\ 每个实数集都 Lebesgue 可测};
+  \node[th] (b2) at (8.0,\yb) {ZFC 加每个射影集\\ 都 Lebesgue 可测};
+  \begin{scope}[on background layer]
+    \draw[eq] (r1.east) -- (b2.west);
+  \end{scope}
+  % ---------- rung measurable ----------
+  \node[th] (c1) at (4.75,\yc) {ZFC 加 Lebesgue 测度可以\\ 可数可加地扩张到全体子集};
+  \draw[eq] (r2.east) -- (c1.west);
+  % ---------- rung Woodin ----------
+  \node[th] (d1) at (4.3,\yd) {ZF 加决定性公理};
+  \draw[clash] (r3.east) -- node[above, font=\footnotesize] {矛盾} (d1.west);
+  % ---------- legend ----------
+  \node[note, anchor=west] at (6.2,\yd) {同一行的理论同时相容或同时不相容};
+\end{tikzpicture}
+\end{document}

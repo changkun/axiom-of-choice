@@ -1,0 +1,36 @@
+% The universe V (ink cone, ZFC) and the inner model L(R) (teal, built from all
+% reals by definable steps). The two coincide up to the level V_{omega+1},
+% which already contains every sequence of natural numbers. A well-ordering of
+% the reals exists in V (vermilion square: chosen without a rule) but not in
+% L(R), where the axiom of determinacy holds under the hypotheses of Theorem 24.9.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}
+  \def\H{6.5}   % height of the cones
+  \def\W{3.6}   % half-width of V at the top
+  \def\Lw{1.6}  % half-width of L(R) at the top
+  \def\yl{1.4}  % the level V_{omega+1}
+  \pgfmathsetmacro{\wl}{\W*\yl/\H}
+  % ---------- L(R) ----------
+  \fill[actealsoft] (0,0) -- (-\wl,\yl) -- (-\Lw,\H) -- (\Lw,\H) -- (\wl,\yl) -- cycle;
+  \draw[rule, line width=1pt] (-\wl,\yl) -- (-\Lw,\H);
+  \draw[rule, line width=1pt] (\wl,\yl) -- (\Lw,\H);
+  % ---------- V ----------
+  \draw[line width=1pt] (-\W,\H) -- (0,0) -- (\W,\H);
+  \draw[mute, dashed] (-\W,\H) -- (\W,\H);
+  % ---------- the level V_{omega+1} ----------
+  \draw[line width=0.8pt] (-\wl,\yl) -- (\wl,\yl);
+  \draw[mute] (\wl,\yl) -- (2.4,\yl-0.35);
+  \node[note, anchor=west] at (2.45,\yl-0.35) {$V_{\omega+1}$：已含全部自然数序列};
+  % ---------- ordinals ----------
+  \draw[mute, ->] (-4.4,0) -- (-4.4,\H+0.3);
+  \node[note, anchor=south] at (-4.4,\H+0.35) {序数};
+  % ---------- labels ----------
+  \node[tealtext, align=center] at (0,\H-0.9) {$\mathbf{L}(\mathbb{R})$\\ ZF 加决定性公理};
+  \node[align=center] at (-2.3,\H-0.85) {$\mathbf{V}$\\ ZFC};
+  % ---------- a well-ordering of the reals ----------
+  \node[pickpt] (wo) at (2.05,4.9) {};
+  \draw[pick] (wo) -- (3.85,5.55);
+  \node[redtext, anchor=west, align=left] at (3.9,5.55) {$\mathbb{R}$ 的一个良序\\ 不属于 $\mathbf{L}(\mathbb{R})$};
+\end{tikzpicture}
+\end{document}

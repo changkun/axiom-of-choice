@@ -1,0 +1,64 @@
+% The classes x+Q of the relation "the difference is rational", each drawn as
+% a row: its intersection with [0,1), of which a few points are shown as teal
+% dots (each is x plus a rational, given by a formula). Three rows are drawn:
+% Q, sqrt2+Q, sqrt3+Q. A Vitali set V takes one point from each row, a
+% selection without a rule: vermilion squares joined by dashed lines to the
+% axis below. V itself is not drawn as a shape; only the three chosen points
+% appear on the axis.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  row/.style={draw=acmute, line width=0.6pt},
+  drop/.style={pick, line width=0.6pt},
+  lab/.style={anchor=east, inner sep=2pt},
+  num/.style={font=\footnotesize, text=acmute, anchor=north, inner sep=1pt},
+]
+  \def\U{8.0}      % cm per unit
+  \def\yA{0}       % row Q
+  \def\yB{-1.0}    % row sqrt2+Q
+  \def\yC{-2.0}    % row sqrt3+Q
+  \def\yX{-3.6}    % the axis
+
+  % ---------- the rows ----------
+  \foreach \y/\l in {\yA/{$\mathbb{Q}$}, \yB/{$\sqrt2+\mathbb{Q}$}, \yC/{$\sqrt3+\mathbb{Q}$}} {
+    \draw[row] (0,\y) -- (\U,\y);
+    \node[lab] at (-0.15,\y) {\l};
+  }
+  \node[note, anchor=south west] at (0,\yA+0.25) {每一行：一个等价类与 $[0,1)$ 的交，图中只画出其中几个点};
+  % row Q: 0, 1/5, 1/2, 3/4, 9/10; the pick 1/3
+  \foreach \v in {0, 0.2, 0.5, 0.75, 0.9}
+    \node[rulept] at (\v*\U,\yA) {};
+  % row sqrt2+Q: sqrt2-11/8, sqrt2-5/4, sqrt2-1, sqrt2-3/4; the pick sqrt2-1/2
+  \foreach \v in {0.0392, 0.1642, 0.4142, 0.6642}
+    \node[rulept] at (\v*\U,\yB) {};
+  % row sqrt3+Q: sqrt3-8/5, sqrt3-5/4, sqrt3-6/5, sqrt3-1, sqrt3-9/10; the pick sqrt3-3/2
+  \foreach \v in {0.1321, 0.4821, 0.5321, 0.7321, 0.8321}
+    \node[rulept] at (\v*\U,\yC) {};
+  % labels of two points
+  \node[num, text=acteal] at (0,\yA-0.13) {$0$};
+  \node[num, text=acteal] at (0.4142*\U,\yB-0.13) {$\sqrt2-1$};
+  \node[num, text=acteal, anchor=south] at (0.7321*\U,\yC+0.13) {$\sqrt3-1$};
+  % more rows
+  \node at (0.5*\U,\yC-0.62) {$\vdots$};
+  \node[note, anchor=west] at (0.5*\U+0.3,\yC-0.62) {还有无穷多行};
+
+  % ---------- the picks of V: one per row ----------
+  \foreach \v/\y in {0.3333/\yA, 0.9142/\yB, 0.2321/\yC} {
+    \draw[drop] (\v*\U,\y) -- (\v*\U,\yX);
+    \node[pickpt] at (\v*\U,\y) {};
+    \node[pickpt] at (\v*\U,\yX) {};
+  }
+
+  % ---------- the axis [0,1) ----------
+  \draw[draw=acink, line width=0.7pt] (0,\yX) -- (\U,\yX);
+  \draw[draw=acink] (0,\yX-0.12) -- (0,\yX+0.12);
+  \node[anchor=north, inner sep=2pt] at (0,\yX-0.14) {$0$};
+  \draw[draw=acink] (0.5*\U,\yX-0.08) -- (0.5*\U,\yX+0.08);
+  \node[anchor=north, inner sep=2pt] at (0.5*\U,\yX-0.14) {$\tfrac12$};
+  \draw[draw=acink] (\U,\yX-0.12) -- (\U,\yX+0.12);
+  \node[anchor=north, inner sep=2pt] at (\U,\yX-0.14) {$1$};
+  \node[lab] at (-0.15,\yX) {$[0,1)$};
+  \node[redtext, anchor=north, align=center] at (0.5*\U,\yX-0.55)
+    {朱红色方点：$V$ 从每一行取出的一个点\\取法没有规则，位置只是示意};
+\end{tikzpicture}
+\end{document}

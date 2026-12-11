@@ -1,0 +1,713 @@
+# The units of the book, in reading order: the six sections of part zero, the
+# 46 chapters, the eleven appendices, and before the first unit of each of the
+# ten parts its opening page. Which units are finished is recorded in
+# PROGRESS.md, which lists the same units in the same order.
+#
+#   id       0.1 to 0.6 for the sections of part zero, 1 to 46 for the chapters,
+#            A1 to A11 for 附录一 to 附录十一, P0 to P9 for the opening pages of
+#            第零部分 to 第九部分
+#   kind     section, chapter, appendix, or part (an opening page)
+#   file     the unit's page is book/FILE.md
+#   title    the title of the unit; the title of an opening page is the title of
+#            its part, which heads the part in the table of contents
+#   part     0 to 9, or 10 for the appendices
+#   planned  the figures planned for the unit, each with what it shows
+#            (`desc`); the check requires the unit to have at least as many
+#            figures
+
+[[unit]]
+id = "P0"
+kind = "part"
+file = "part0"
+title = '预备知识'
+part = 0
+planned = []
+
+[[unit]]
+id = "0.1"
+kind = "section"
+file = "sec01"
+title = '一阶逻辑'
+part = 0
+planned = []
+
+[[unit]]
+id = "0.2"
+kind = "section"
+file = "sec02"
+title = 'ZF 公理'
+part = 0
+planned = []
+
+[[unit]]
+id = "0.3"
+kind = "section"
+file = "sec03"
+title = '关系、函数与序'
+part = 0
+planned = [
+  { desc = '偏序、线序、良序的对比' },
+  { desc = '极大元与最大元的区别' },
+]
+
+[[unit]]
+id = "0.4"
+kind = "section"
+file = "sec04"
+title = '数系的构造'
+part = 0
+planned = []
+
+[[unit]]
+id = "0.5"
+kind = "section"
+file = "sec05"
+title = '集合的大小'
+part = 0
+planned = [
+  { desc = 'Cantor 对角线' },
+  { desc = 'Cantor–Bernstein 定理中的来回映射' },
+]
+
+[[unit]]
+id = "0.6"
+kind = "section"
+file = "sec06"
+title = '后面各章用到的其他学科背景'
+part = 0
+planned = []
+
+[[unit]]
+id = "P1"
+kind = "part"
+file = "part1"
+title = '选择公理的陈述与历史'
+part = 1
+planned = []
+
+[[unit]]
+id = "1"
+kind = "chapter"
+file = "ch01"
+title = '选择公理的陈述'
+part = 1
+planned = [
+  { desc = '集合族与选择函数' },
+  { desc = '鞋与袜子的对比' },
+  { desc = '有限次选择的证明为什么到不了无穷' },
+]
+
+[[unit]]
+id = "2"
+kind = "chapter"
+file = "ch02"
+title = '选择公理的隐含使用（1874 至 1902）'
+part = 1
+planned = [
+  { desc = '可数并的枚举表，标出预先固定的那些枚举' },
+  { desc = '从"每个 n 有一个点"到"有一个序列"的过渡' },
+]
+
+[[unit]]
+id = "3"
+kind = "chapter"
+file = "ch03"
+title = '良序定理'
+part = 1
+planned = [
+  { desc = '沿序数逐个选取得到良序' },
+  { desc = '区间 (0,1) 没有最小元' },
+]
+
+[[unit]]
+id = "4"
+kind = "chapter"
+file = "ch04"
+title = 'Zermelo–Fraenkel 公理系统'
+part = 1
+planned = [
+  { desc = '各条公理的输入与输出，选择公理的输出不由输入确定' },
+  { desc = 'ZF 形成过程的时间线' },
+]
+
+[[unit]]
+id = "P2"
+kind = "part"
+file = "part2"
+title = '等价命题与弱选择原理'
+part = 2
+planned = []
+
+[[unit]]
+id = "5"
+kind = "chapter"
+file = "ch05"
+title = '序数、基数与超限递归'
+part = 2
+planned = [
+  { desc = '序数的排列，从有限序数到 ω、ω+1、ω·2、ω₁' },
+  { desc = '超限递归的三种情形' },
+  { desc = 'Hartogs 数' },
+]
+
+[[unit]]
+id = "6"
+kind = "chapter"
+file = "ch06"
+title = '选择公理的等价命题'
+part = 2
+planned = [
+  { desc = '等价命题的蕴含环，标出书中给出证明的箭头' },
+  { desc = 'Zorn 引理中的链与上界' },
+  { desc = '部分选择函数按延拓排成的偏序' },
+]
+
+[[unit]]
+id = "7"
+kind = "chapter"
+file = "ch07"
+title = '弱选择原理'
+part = 2
+planned = [
+  { desc = '弱选择原理的蕴含关系图' },
+  { desc = '依赖选择与可数选择的区别' },
+]
+
+[[unit]]
+id = "P3"
+kind = "part"
+file = "part3"
+title = '选择公理的推论'
+part = 3
+planned = []
+
+[[unit]]
+id = "8"
+kind = "chapter"
+file = "ch08"
+title = '代数中的推论'
+part = 3
+planned = [
+  { desc = 'Hamel 基' },
+  { desc = '不连续可加函数的图像在平面上稠密' },
+]
+
+[[unit]]
+id = "9"
+kind = "chapter"
+file = "ch09"
+title = '拓扑与泛函分析中的推论'
+part = 3
+planned = [
+  { desc = '乘积空间中的一个点就是一个选择函数' },
+  { desc = 'Banach 极限在序列 (1,0,1,0,…) 上取值 1/2' },
+]
+
+[[unit]]
+id = "10"
+kind = "chapter"
+file = "ch10"
+title = '不可测集'
+part = 3
+planned = [
+  { desc = '等价类 x+ℚ 与 Vitali 集' },
+  { desc = '有理平移的副本铺满 [0,1)' },
+  { desc = '两种情形下总和都不等于 1' },
+]
+
+[[unit]]
+id = "11"
+kind = "chapter"
+file = "ch11"
+title = '悖论分解与 Banach–Tarski 定理'
+part = 3
+planned = [
+  { desc = '自由群的四叉树和四块分解' },
+  { desc = '球面上的轨道与代表元集' },
+  { desc = '一维、二维、三维的对比' },
+]
+
+[[unit]]
+id = "12"
+kind = "chapter"
+file = "ch12"
+title = '超滤子、超积与非标准分析'
+part = 3
+planned = [
+  { desc = '滤子与超滤子' },
+  { desc = '超积的构造' },
+]
+
+[[unit]]
+id = "13"
+kind = "chapter"
+file = "ch13"
+title = '组合学与图论中的推论'
+part = 3
+planned = [
+  { desc = 'König 引理中的树与无穷枝' },
+  { desc = '从有限子图的着色到整个图的着色' },
+]
+
+[[unit]]
+id = "14"
+kind = "chapter"
+file = "ch14"
+title = '超限递归构造与代表元的选取'
+part = 3
+planned = [
+  { desc = 'Gale–Stewart 构造中逐个击败每个策略' },
+  { desc = '帽子问题中的等价类与代表元' },
+]
+
+[[unit]]
+id = "P4"
+kind = "part"
+file = "part4"
+title = '相容性与独立性'
+part = 4
+planned = []
+
+[[unit]]
+id = "15"
+kind = "chapter"
+file = "ch15"
+title = '集合论的模型与相对相容性'
+part = 4
+planned = [
+  { desc = '从模型内部和外部看同一个集合是否可数' },
+  { desc = '传递模型' },
+]
+
+[[unit]]
+id = "16"
+kind = "chapter"
+file = "ch16"
+title = '可构造宇宙'
+part = 4
+planned = [
+  { desc = '集合宇宙与可构造宇宙的两个锥形' },
+]
+
+[[unit]]
+id = "17"
+kind = "chapter"
+file = "ch17"
+title = '置换模型'
+part = 4
+planned = [
+  { desc = '原子的置换与对称的集合' },
+]
+
+[[unit]]
+id = "18"
+kind = "chapter"
+file = "ch18"
+title = '力迫法与对称扩张'
+part = 4
+planned = [
+  { desc = '基础模型、对称子模型、脱殊扩张三者的包含关系' },
+  { desc = '稠密集与脱殊滤子' },
+  { desc = '新实数的置换' },
+]
+
+[[unit]]
+id = "19"
+kind = "chapter"
+file = "ch19"
+title = '选择公理不成立的模型'
+part = 4
+planned = [
+  { desc = '模型与命题的对照表' },
+  { desc = '各模型之间的关系' },
+]
+
+[[unit]]
+id = "P5"
+kind = "part"
+file = "part5"
+title = '不含选择公理的集合论与分析'
+part = 5
+planned = []
+
+[[unit]]
+id = "20"
+kind = "chapter"
+file = "ch20"
+title = 'ZF 中的基数理论'
+part = 5
+planned = [
+  { desc = '阿列夫的阶梯与没有选择公理时的偏序' },
+  { desc = 'Hilbert 旅馆在 Dedekind 有限集上失效' },
+  { desc = '块数多于点数' },
+]
+
+[[unit]]
+id = "21"
+kind = "chapter"
+file = "ch21"
+title = '连续统假设与选择公理'
+part = 5
+planned = [
+  { desc = '连续统假设两种表述之间的蕴含关系' },
+  { desc = '选择公理与连续统假设四种组合各自对应的模型' },
+]
+
+[[unit]]
+id = "22"
+kind = "chapter"
+file = "ch22"
+title = '依赖选择公理下的分析'
+part = 5
+planned = [
+  { desc = '可分情形与非可分情形下各定理是否保留' },
+]
+
+[[unit]]
+id = "23"
+kind = "chapter"
+file = "ch23"
+title = '大基数与选择公理'
+part = 5
+planned = [
+  { desc = '大基数的阶梯，标出本书用到的三处' },
+]
+
+[[unit]]
+id = "24"
+kind = "chapter"
+file = "ch24"
+title = '决定性公理'
+part = 5
+planned = [
+  { desc = '无穷博弈的博弈树与策略' },
+  { desc = '选择公理在整个宇宙成立、决定性公理在 L(ℝ) 中成立的嵌套关系' },
+]
+
+[[unit]]
+id = "25"
+kind = "chapter"
+file = "ch25"
+title = '描述集合论'
+part = 5
+planned = [
+  { desc = 'Borel 集、解析集、射影层级' },
+  { desc = '各层的正则性质由什么假设决定' },
+]
+
+[[unit]]
+id = "26"
+kind = "chapter"
+file = "ch26"
+title = '一致化与可测选择定理'
+part = 5
+planned = [
+  { desc = '平面集合、它的竖直截线、一致化函数的图像' },
+]
+
+[[unit]]
+id = "P6"
+kind = "part"
+file = "part6"
+title = '绝对性、保守性与反推数学'
+part = 6
+planned = []
+
+[[unit]]
+id = "27"
+kind = "chapter"
+file = "ch27"
+title = '绝对性定理与保守性'
+part = 6
+planned = [
+  { desc = '命题的复杂度层级，标出选择公理不起作用的范围' },
+]
+
+[[unit]]
+id = "28"
+kind = "chapter"
+file = "ch28"
+title = '反推数学'
+part = 6
+planned = [
+  { desc = '二阶算术子系统的阶梯与各级对应的定理' },
+]
+
+[[unit]]
+id = "29"
+kind = "chapter"
+file = "ch29"
+title = '黎曼猜想在 ZFC 中的形式陈述'
+part = 6
+planned = [
+  { desc = '从自然数到 ζ 函数的定义依赖图' },
+]
+
+[[unit]]
+id = "P7"
+kind = "part"
+file = "part7"
+title = '其他基础理论中的选择公理'
+part = 7
+planned = []
+
+[[unit]]
+id = "30"
+kind = "chapter"
+file = "ch30"
+title = '构造性数学'
+part = 7
+planned = [
+  { desc = 'Diaconescu 证明的结构' },
+]
+
+[[unit]]
+id = "31"
+kind = "chapter"
+file = "ch31"
+title = '类型论'
+part = 7
+planned = [
+  { desc = '带见证的存在与截断后的存在' },
+]
+
+[[unit]]
+id = "32"
+kind = "chapter"
+file = "ch32"
+title = '范畴论与 topos 理论'
+part = 7
+planned = [
+  { desc = '满态射与它的右逆' },
+]
+
+[[unit]]
+id = "33"
+kind = "chapter"
+file = "ch33"
+title = '无点拓扑与不依赖选择公理的表述'
+part = 7
+planned = [
+  { desc = '空间的点与开集格的对应' },
+]
+
+[[unit]]
+id = "34"
+kind = "chapter"
+file = "ch34"
+title = '新基础系统与正集合论'
+part = 7
+planned = []
+
+[[unit]]
+id = "P8"
+kind = "part"
+file = "part8"
+title = '数学哲学问题'
+part = 8
+planned = []
+
+[[unit]]
+id = "35"
+kind = "chapter"
+file = "ch35"
+title = '非构造性存在证明'
+part = 8
+planned = []
+
+[[unit]]
+id = "36"
+kind = "chapter"
+file = "ch36"
+title = '公理的辩护'
+part = 8
+planned = []
+
+[[unit]]
+id = "37"
+kind = "chapter"
+file = "ch37"
+title = '集合论多宇宙观与实在论'
+part = 8
+planned = []
+
+[[unit]]
+id = "38"
+kind = "chapter"
+file = "ch38"
+title = '不可数集合与正则性质'
+part = 8
+planned = []
+
+[[unit]]
+id = "39"
+kind = "chapter"
+file = "ch39"
+title = '选择原理的比较'
+part = 8
+planned = [
+  { desc = '两种取舍的对照表' },
+]
+
+[[unit]]
+id = "P9"
+kind = "part"
+file = "part9"
+title = '与其他学科的联系'
+part = 9
+planned = []
+
+[[unit]]
+id = "40"
+kind = "chapter"
+file = "ch40"
+title = '物理学'
+part = 9
+planned = []
+
+[[unit]]
+id = "41"
+kind = "chapter"
+file = "ch41"
+title = '概率论与统计学'
+part = 9
+planned = []
+
+[[unit]]
+id = "42"
+kind = "chapter"
+file = "ch42"
+title = '经济学与社会选择理论'
+part = 9
+planned = [
+  { desc = '无穷多个选民时，起决定作用的选民集合构成超滤子' },
+]
+
+[[unit]]
+id = "43"
+kind = "chapter"
+file = "ch43"
+title = '计算机科学'
+part = 9
+planned = []
+
+[[unit]]
+id = "44"
+kind = "chapter"
+file = "ch44"
+title = '人工智能与机器学习'
+part = 9
+planned = []
+
+[[unit]]
+id = "45"
+kind = "chapter"
+file = "ch45"
+title = '语言学与语言哲学'
+part = 9
+planned = []
+
+[[unit]]
+id = "46"
+kind = "chapter"
+file = "ch46"
+title = '科学中的不可或缺性论证'
+part = 9
+planned = []
+
+[[unit]]
+id = "A1"
+kind = "appendix"
+file = "app01"
+title = '蕴含关系图'
+part = 10
+planned = [
+  { desc = '蕴含关系总图' },
+]
+
+[[unit]]
+id = "A2"
+kind = "appendix"
+file = "app02"
+title = '模型对照表'
+part = 10
+planned = [
+  { desc = '模型对照表' },
+]
+
+[[unit]]
+id = "A3"
+kind = "appendix"
+file = "app03"
+title = '常用定理所需选择原理一览表'
+part = 10
+planned = []
+
+[[unit]]
+id = "A4"
+kind = "appendix"
+file = "app04"
+title = '常见误解'
+part = 10
+planned = []
+
+[[unit]]
+id = "A5"
+kind = "appendix"
+file = "app05"
+title = '未解决的问题'
+part = 10
+planned = []
+
+[[unit]]
+id = "A6"
+kind = "appendix"
+file = "app06"
+title = '年表'
+part = 10
+planned = [
+  { desc = '年表' },
+  { desc = '六条历史线索的时间线' },
+]
+
+[[unit]]
+id = "A7"
+kind = "appendix"
+file = "app07"
+title = '中英文术语对照表'
+part = 10
+planned = []
+
+[[unit]]
+id = "A8"
+kind = "appendix"
+file = "app08"
+title = '记号表'
+part = 10
+planned = []
+
+[[unit]]
+id = "A9"
+kind = "appendix"
+file = "app09"
+title = 'Lean 说明'
+part = 10
+planned = []
+
+[[unit]]
+id = "A10"
+kind = "appendix"
+file = "app10"
+title = '章节依赖图'
+part = 10
+planned = [
+  { desc = '章节依赖图' },
+]
+
+[[unit]]
+id = "A11"
+kind = "appendix"
+file = "app11"
+title = '阅读书目'
+part = 10
+planned = []

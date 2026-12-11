@@ -1,0 +1,64 @@
+% Figure for chapter 11, theorem 11.3: the Sierpinski-Mazurkiewicz set
+% E = { p(u) : p has natural-number coefficients }, u = e^i, drawn for the
+% 27 polynomials of degree at most 2 with coefficients at most 2.
+% Teal circles: constant term at least 1, the image of the translation T.
+% Ink diamonds: constant term 0, the image of the rotation R. Both are given
+% by a rule. Point coordinates were computed by a short script.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[x=2.4cm, y=2.4cm,
+  tpt/.style={circle, fill=acteal, draw=acteal, inner sep=1.25pt},
+  rpt/.style={diamond, fill=acink, draw=acink, inner sep=1.1pt},
+  lab/.style={font=\small, inner sep=1pt},
+]
+% axes
+\draw[mute, ->, line width=0.5pt] (-1.05,0) -- (3.35,0);
+\draw[mute, ->, line width=0.5pt] (0,-0.25) -- (0,3.75);
+% the move by T and by R
+\draw[rule, ->, line width=0.7pt, shorten <=3pt, shorten >=3pt] (0.5403,0.8415) -- (1.5403,0.8415);
+\node[lab, tealtext, below] at (1.04,0.83) {$T$};
+\draw[->, line width=0.7pt, shorten <=3pt, shorten >=3pt] (1,0) arc[start angle=0, end angle=57.2958, radius=1];
+\node[lab] at (0.98,0.42) {$R$};
+\node[rpt] at (0.0000,0.0000) {}; % (0, 0, 0)
+\node[rpt] at (-0.4161,0.9093) {}; % (0, 0, 1)
+\node[rpt] at (-0.8323,1.8186) {}; % (0, 0, 2)
+\node[rpt] at (0.5403,0.8415) {}; % (0, 1, 0)
+\node[rpt] at (0.1242,1.7508) {}; % (0, 1, 1)
+\node[rpt] at (-0.2920,2.6601) {}; % (0, 1, 2)
+\node[rpt] at (1.0806,1.6829) {}; % (0, 2, 0)
+\node[rpt] at (0.6645,2.5922) {}; % (0, 2, 1)
+\node[rpt] at (0.2483,3.5015) {}; % (0, 2, 2)
+\node[tpt] at (1.0000,0.0000) {}; % (1, 0, 0)
+\node[tpt] at (0.5839,0.9093) {}; % (1, 0, 1)
+\node[tpt] at (0.1677,1.8186) {}; % (1, 0, 2)
+\node[tpt] at (1.5403,0.8415) {}; % (1, 1, 0)
+\node[tpt] at (1.1242,1.7508) {}; % (1, 1, 1)
+\node[tpt] at (0.7080,2.6601) {}; % (1, 1, 2)
+\node[tpt] at (2.0806,1.6829) {}; % (1, 2, 0)
+\node[tpt] at (1.6645,2.5922) {}; % (1, 2, 1)
+\node[tpt] at (1.2483,3.5015) {}; % (1, 2, 2)
+\node[tpt] at (2.0000,0.0000) {}; % (2, 0, 0)
+\node[tpt] at (1.5839,0.9093) {}; % (2, 0, 1)
+\node[tpt] at (1.1677,1.8186) {}; % (2, 0, 2)
+\node[tpt] at (2.5403,0.8415) {}; % (2, 1, 0)
+\node[tpt] at (2.1242,1.7508) {}; % (2, 1, 1)
+\node[tpt] at (1.7080,2.6601) {}; % (2, 1, 2)
+\node[tpt] at (3.0806,1.6829) {}; % (2, 2, 0)
+\node[tpt] at (2.6645,2.5922) {}; % (2, 2, 1)
+\node[tpt] at (2.2483,3.5015) {}; % (2, 2, 2)
+% labels
+\node[lab, below] at (0,-0.05) {$0$};
+\node[lab, below, tealtext] at (1,-0.05) {$1$};
+\node[lab, below, tealtext] at (2,-0.05) {$2$};
+\node[lab, anchor=north east] at (0.52,0.82) {$u$};
+\node[lab, anchor=south, tealtext] at (0.60,0.95) {$1+u^2$};
+\node[lab, anchor=north west, tealtext] at (1.56,0.82) {$1+u$};
+\node[lab, anchor=east] at (-0.46,0.91) {$u^2$};
+\node[lab, anchor=north west] at (1.09,1.67) {$2u$};
+% legend
+\node[tpt] at (2.45,3.45) {};
+\node[lab, anchor=west] at (2.52,3.45) {常数项至少是 $1$：$T[E]$};
+\node[rpt] at (2.45,3.2) {};
+\node[lab, anchor=west] at (2.52,3.2) {常数项是 $0$：$R[E]$};
+\end{tikzpicture}
+\end{document}

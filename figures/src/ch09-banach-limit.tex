@@ -1,0 +1,55 @@
+% Every Banach limit takes 1/2 on x = (1,0,1,0,...). Top row x, middle row the
+% shift Sx = (0,1,0,1,...), their sum is the constant sequence 1. A Banach
+% limit L has L(x) = L(Sx) and L(x) + L(Sx) = L(1) = 1, so both are 1/2 (teal,
+% determined). Bottom: the averages of the first n terms of x, which also tend
+% to 1/2.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  bar/.style={fill=acink, draw=acink},
+  nobar/.style={draw=acmute},
+]
+  \def\w{0.62}   % horizontal step
+  \def\h{0.55}   % height of a bar of value 1
+  \def\bw{0.34}  % bar width
+  % one row of bars: #1 = y of the base line, values of the sequence
+  \newcommand{\seqrow}[2]{%
+    \draw[mute] (-0.2,#1) -- ({10*\w+0.1},#1);
+    \foreach \v [count=\k from 0] in {#2} {
+      \ifnum\v=1
+        \draw[bar] ({\k*\w-\bw/2},#1) rectangle ({\k*\w+\bw/2},{#1+\h});
+      \else
+        \draw[nobar] ({\k*\w-\bw/2},#1) -- ({\k*\w+\bw/2},#1);
+      \fi
+    }
+    \node at ({10*\w+0.45},{#1+\h/2}) {$\cdots$};
+  }
+  \seqrow{2.6}{1,0,1,0,1,0,1,0,1,0}
+  \seqrow{1.5}{0,1,0,1,0,1,0,1,0,1}
+  \seqrow{0.4}{1,1,1,1,1,1,1,1,1,1}
+  \node[anchor=east] at (-0.35,{2.6+\h/2}) {$x$};
+  \node[anchor=east] at (-0.35,{1.5+\h/2}) {$Sx$};
+  \node[anchor=east] at (-0.35,{0.4+\h/2}) {$x+Sx=\mathbf{1}$};
+  \foreach \k in {0,...,9} \node[note, anchor=north] at ({\k*\w},2.6) {\k};
+  % the conclusion
+  \node[anchor=west] at (-0.2,-0.35)
+    {$L(x)=L(Sx)$，\ $L(x)+L(Sx)=L(\mathbf{1})=1$，\ 所以 \textcolor{acteal}{$L(x)=\tfrac12$}};
+  % averages of the first n terms of x
+  \begin{scope}[yshift=-3.35cm]
+    \def\sy{2.0} % vertical scale: value 1 -> 2.0 cm
+    \draw[mute, ->] (0.3,0) -- ({12*\w+0.6},0) node[anchor=west, text=acmute] {$n$};
+    \draw[mute, ->] (0.3,0) -- (0.3,{1.1*\sy});
+    \node[note, anchor=east] at (0.3,\sy) {1};
+    \draw[mute] (0.24,\sy) -- (0.36,\sy);
+    \node[note, anchor=east] at (0.3,0) {0};
+    \draw[rule, line width=1pt] (0.3,{0.5*\sy}) -- ({12*\w+0.4},{0.5*\sy});
+    \node[tealtext, anchor=east] at (0.3,{0.5*\sy}) {$\tfrac12$};
+    \foreach \n in {1,...,12} {
+      \pgfmathsetmacro{\a}{(ceil(\n/2))/\n}
+      \node[pt] at ({\n*\w},{\a*\sy}) {};
+    }
+    \foreach \n in {1,2,4,8,12} \node[note, anchor=north] at ({\n*\w},0) {\n};
+    \node[anchor=west, note] at ({4*\w},{0.95*\sy}) {前 $n$ 项的平均};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

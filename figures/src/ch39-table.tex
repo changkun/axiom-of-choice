@@ -1,0 +1,70 @@
+% Figure 39.2: the two choices compared. One row per statement; columns:
+% ZF + DC (the common part), the first choice (ZFC), the second choice
+% (ZF + DC + regularity of all sets of reals, or + AD). Each cell says
+% whether the theory proves the statement, refutes it, or does neither
+% (the last under the relevant consistency assumptions). Row groups: general
+% theorems about arbitrary structures; statements about sets of reals;
+% statements on which the choices agree, and Con(ZFC); last row: the
+% consistency assumption each theory needs. Ink and gray only: the cells
+% state facts, not selections.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  stmt/.style={anchor=west, align=left, text width=6.3cm, font=\small},
+  head/.style={font=\small\bfseries, align=center},
+  grp/.style={anchor=west, font=\footnotesize, text=acmute},
+  yes/.style={font=\small},
+  no/.style={font=\small},
+  open/.style={font=\small, text=acmute},
+  cond/.style={font=\footnotesize, align=center},
+]
+  \def\cA{7.9}   % centre of column ZF + DC
+  \def\cB{10.6}  % centre of column ZFC
+  \def\cC{13.4}  % centre of column second choice
+  \def\h{0.56}   % row height
+  \def\R{15.3}   % right edge of the rules
+  % header
+  \node[head, anchor=west] at (0,0.1) {命题};
+  \node[head] at (\cA,0.1) {ZF 加\\依赖选择公理};
+  \node[head] at (\cB,0.1) {第一种取舍\\ZFC};
+  \node[head] at (\cC,0.1) {第二种取舍};
+  \draw[acmute] (0,-0.5) -- (\R,-0.5);
+  % #1 row (may be fractional), #2 statement, #3 #4 #5 the three cells
+  \newcommand{\row}[5]{%
+    \node[stmt] at (0,{-#1*\h-0.45}) {#2};
+    \node at (\cA,{-#1*\h-0.45}) {#3};
+    \node at (\cB,{-#1*\h-0.45}) {#4};
+    \node at (\cC,{-#1*\h-0.45}) {#5};}
+  \newcommand{\Y}{\textnormal{可证}}
+  \newcommand{\N}{\textnormal{可否证}}
+  \newcommand{\U}{{\color{acmute}不能判定}}
+  % group 1
+  \node[grp] at (0,{-0.75*\h-0.45}) {关于任意结构的一般定理};
+  \row{1.75}{每个向量空间都有基}{\U}{\Y}{\N}
+  \row{2.75}{每个含单位元、$1\neq0$ 的交换环都有极大理想}{\U}{\Y}{\N}
+  \row{3.75}{Tychonoff 定理}{\U}{\Y}{\N}
+  \row{4.75}{Hahn--Banach 定理}{\U}{\Y}{\N}
+  \row{5.75}{$\mathbb{N}$ 上有非主超滤子}{\U}{\Y}{\N}
+  \row{6.75}{$\mathbb{R}$ 可以良序化}{\U}{\Y}{\N}
+  \draw[acmute, line width=0.3pt] (0,{-7.35*\h-0.45}) -- (\R,{-7.35*\h-0.45});
+  % group 2
+  \node[grp] at (0,{-7.95*\h-0.45}) {关于实数集的命题};
+  \row{8.95}{每个实数集都 Lebesgue 可测}{\U}{\N}{\Y}
+  \row{9.95}{每个实数集都有 Baire 性质}{\U}{\N}{\Y}
+  \row{10.95}{从 $\mathbb{R}$ 到 $\mathbb{R}$ 的可加函数都连续}{\U}{\N}{\Y}
+  \row{11.95}{连续统假设}{\U}{\U}{\Y}
+  \draw[acmute, line width=0.3pt] (0,{-12.55*\h-0.45}) -- (\R,{-12.55*\h-0.45});
+  % group 3
+  \node[grp] at (0,{-13.15*\h-0.45}) {两种取舍一致的命题，以及 ZFC 的相容性};
+  \row{14.4}{每个可数的含单位元、$1\neq0$ 的交换环\\都有极大理想}{\Y}{\Y}{\Y}
+  \row{15.65}{完备度量空间的 Baire 纲定理}{\Y}{\Y}{\Y}
+  \row{16.65}{ZFC 证明的每个算术句子}{\Y}{\Y}{\Y}
+  \row{17.65}{ZFC 相容}{\U}{\U}{\Y}
+  \draw[acmute] (0,{-18.25*\h-0.45}) -- (\R,{-18.25*\h-0.45});
+  % consistency row
+  \node[stmt] at (0,{-20.25*\h-0.45}) {相容的充分条件};
+  \node[cond] at (\cA,{-20.25*\h-0.45}) {ZF 相容};
+  \node[cond] at (\cB,{-20.25*\h-0.45}) {ZF 相容};
+  \node[cond] at (\cC,{-20.25*\h-0.45}) {(a) ZFC 加一个不可达\\基数相容\\(b) ZFC 加 $\omega$ 个 Woodin\\基数和其上的可测基数\\相容};
+\end{tikzpicture}
+\end{document}

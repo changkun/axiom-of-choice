@@ -1,0 +1,57 @@
+% Dependent product and dependent sum over the family B(n) of the numbers not
+% exceeding n, for n = 0, 1, 2. Left: a term of the dependent product picks one
+% point in each column; the function n |-> n is a rule, drawn teal and solid.
+% Right: the dependent sum is the whole of the columns; one term (2,1) is a
+% single point, and its first projection is the column it lies in.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  col/.style={draw=acmute, rounded corners=4pt, minimum width=0.62cm, inner sep=0pt},
+  num/.style={font=\footnotesize, inner sep=1pt},
+  lab/.style={inner sep=2pt},
+]
+  \def\dx{1.25}   % distance between columns
+  \def\dy{0.62}   % distance between points of a column
+  % ---------- one panel: base row and columns ----------
+  % #1 x shift, #2 1 for the product panel, 0 for the sum panel
+  \newcommand{\panel}[1]{
+    \begin{scope}[xshift=#1 cm]
+      \foreach \n in {0,1,2} {
+        \node[pt] (b\n-#1) at (\n*\dx,-0.35) {};
+        \node[num, below=3pt] at (b\n-#1) {$\n$};
+        \pgfmathtruncatemacro{\maxk}{\n}
+        \draw[col] (\n*\dx-0.31,0.55) rectangle (\n*\dx+0.31,0.55+\n*\dy+0.58);
+        \node[num, above=1pt] at (\n*\dx,0.55+\n*\dy+0.58) {$B(\n)$};
+        \foreach \k in {0,...,\maxk}
+          \coordinate (p\n\k-#1) at (\n*\dx,0.84+\k*\dy);
+      }
+      \node[num, anchor=east] at (-0.45,-0.35) {$\mathbb{N}$};
+    \end{scope}
+  }
+
+  % ================= left: dependent product =================
+  \panel{0}
+  % the ink points that the term does not pick
+  \foreach \n/\k in {1/0, 2/0, 2/1}
+    \node[pt] at (p\n\k-0) {};
+  \foreach \n/\k in {0/0, 1/0, 1/1, 2/0, 2/1, 2/2}
+    \node[num, right=9pt] at (p\n\k-0) {$\k$};
+  % the term n |-> n
+  \draw[rule, line width=1pt] (p00-0) -- (p11-0) -- (p22-0);
+  \foreach \n in {0,1,2}
+    \node[rulept] at (p\n\n-0) {};
+  \node[tealtext, align=center] at (1.25,3.65) {依赖积的一个项 $\lambda n.\,n$\\每一列取一个点};
+
+  % ================= right: dependent sum =================
+  \panel{5}
+  \begin{scope}[xshift=5cm]
+    \draw[graybox, fill=none] (-0.5,0.42) rectangle (2*\dx+1.25,2.98);
+    \foreach \n/\k in {0/0, 1/0, 1/1, 2/0, 2/2}
+      \node[pt] at (p\n\k-5) {};
+    \node[rulept] (s) at (p21-5) {};
+    \node[tealtext, lab, anchor=west] (sl) at ($(s)+(0.36,0)$) {$(2,1)$};
+    \draw[rule, ->, shorten <=1pt, shorten >=3pt] (sl.south) to[bend left=25] node[right, lab, pos=0.75] {$\mathrm{pr}_1$} (b2-5);
+    \node[align=center] at (1.6,3.65) {依赖和：全部的点\\一个项是其中一个点};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,47 @@
+% Example 33.2. Left: Kelley's space Y = X_0 + {*} with the open sets {}, {*},
+% Y; X_0 has three points x, y, z. Right: the three open sets form a chain.
+% Gray arrows from each point to the least open set containing it: x, y, z
+% all go to Y, so they become one point of the locale; * goes to {*}.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  op/.style={draw=acink, rounded corners=3pt, fill=white, inner sep=3pt,
+    minimum height=16pt, minimum width=24pt},
+  edge/.style={draw=acink},
+  arr/.style={mute, ->, line width=0.6pt},
+  reg/.style={draw=acmute, line width=0.6pt},
+  rlab/.style={font=\footnotesize, text=acmute, inner sep=1pt},
+]
+  % ---------------- left: the space ----------------
+  \node[anchor=south] at (0,1.85) {空间 $Y=X_0\cup\{*\}$};
+  \draw[setbox] (-1.8,-1.7) rectangle (1.8,1.7);
+  \node[rlab, anchor=north west] at (-1.75,1.65) {$Y$};
+  \draw[reg, rounded corners=8pt] (-1.3,0.0) rectangle (1.3,1.2);
+  \node[rlab, anchor=north west] at (-1.25,1.15) {$X_0$};
+  \node[pt] (x) at (-0.6,0.45) {};
+  \node[pt] (y) at (0.0,0.45) {};
+  \node[pt] (z) at (0.6,0.45) {};
+  \node[anchor=north, inner sep=3pt] at (x.south) {$x$};
+  \node[anchor=north, inner sep=3pt] at (y.south) {$y$};
+  \node[anchor=north, inner sep=3pt] at (z.south) {$z$};
+  \draw[reg] (0,-0.95) circle (0.4);
+  \node[pt] (s) at (0,-0.95) {};
+  \node[anchor=east, inner sep=3pt] at (s.west) {$*$};
+  \node[rlab, anchor=west] at (0.45,-0.95) {$\{*\}$};
+  % ---------------- right: the chain of open sets ----------------
+  \begin{scope}[xshift=5.4cm]
+    \node[anchor=south] at (0,1.85) {开集排成的链};
+    \node[op] (Y) at (0,1.05)  {$Y$};
+    \node[op] (S) at (0,-0.15) {$\{*\}$};
+    \node[op] (E) at (0,-1.35) {$\varnothing$};
+    \draw[edge] (E) -- (S);
+    \draw[edge] (S) -- (Y);
+    \node[note, anchor=west] at ([xshift=6pt]Y.east) {$x,y,z$ 合成\\locale 的一个点};
+  \end{scope}
+  % ---------------- arrows ----------------
+  \draw[arr] (x) to[out=60, in=180] (Y.west);
+  \draw[arr] (y) to[out=40, in=185] (Y.west);
+  \draw[arr] (z) to[out=20, in=190] (Y.west);
+  \draw[arr] (s) to[out=10, in=180] (S.west);
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,179 @@
+# The implications among the equivalents of the axiom of choice in chapter 6.
+# tools/relgraph.py lays it out with Graphviz and writes gen/ch06-implications.tex.
+# Strings holding TeX are literal strings ('...'): in "..." a backslash is an escape.
+kind = "relgraph"
+
+[graph]
+nodesep = 0.8    # cm between neighbouring nodes of a rank
+ranksep = 0.75   # cm between ranks
+
+# Nodes with the same rank sit on one row; rank 0 is the top row.
+[[node]]
+id = "CC"
+label = '基数可比较'
+theorem = "6.4"
+rank = 0
+
+[[node]]
+id = "HM"
+label = 'Hausdorff 极大原理'
+theorem = "6.6"
+rank = 0
+
+[[node]]
+id = "SQ"
+label = '$X\times X\approx X$'
+theorem = "6.5"
+rank = 1
+
+[[node]]
+id = "WO"
+label = '良序定理'
+theorem = "6.1"
+rank = 1
+
+[[node]]
+id = "ZL"
+label = 'Zorn 引理'
+theorem = "6.2"
+rank = 1
+
+[[node]]
+id = "RI"
+label = '满射有右逆'
+theorem = "6.3"
+rank = 2
+
+[[node]]
+id = "AC"
+label = '选择公理'
+rank = 2
+
+[[node]]
+id = "TY"
+label = 'Tychonoff 定理'
+theorem = "6.10"
+rank = 3
+
+[[node]]
+id = "TK"
+label = 'Tukey 引理'
+theorem = "6.7"
+rank = 3
+
+[[node]]
+id = "MI"
+label = '极大理想'
+theorem = "6.9"
+rank = 3
+
+[[node]]
+id = "VB"
+label = '向量空间有基'
+theorem = "6.8"
+rank = 4
+
+# proof = "full": the chapter proves it. proof = "idea": the chapter gives the
+# idea and a reference. main = true: the cycle the chapter proves first.
+[[edge]]
+from = "AC"
+to = "WO"
+proof = "full"
+main = true
+
+[[edge]]
+from = "WO"
+to = "ZL"
+proof = "full"
+main = true
+
+[[edge]]
+from = "ZL"
+to = "AC"
+proof = "full"
+main = true
+
+[[edge]]
+from = "WO"
+to = "AC"
+proof = "full"
+
+[[edge]]
+from = "AC"
+to = "RI"
+proof = "full"
+
+[[edge]]
+from = "RI"
+to = "AC"
+proof = "full"
+
+[[edge]]
+from = "WO"
+to = "CC"
+proof = "full"
+
+[[edge]]
+from = "CC"
+to = "WO"
+proof = "full"
+
+[[edge]]
+from = "SQ"
+to = "WO"
+proof = "full"
+
+[[edge]]
+from = "ZL"
+to = "HM"
+proof = "full"
+
+[[edge]]
+from = "HM"
+to = "ZL"
+proof = "full"
+
+[[edge]]
+from = "ZL"
+to = "TK"
+proof = "full"
+
+[[edge]]
+from = "TK"
+to = "AC"
+proof = "full"
+
+[[edge]]
+from = "TK"
+to = "VB"
+proof = "full"
+
+[[edge]]
+from = "ZL"
+to = "MI"
+proof = "full"
+
+[[edge]]
+from = "TY"
+to = "AC"
+proof = "full"
+
+[[edge]]
+from = "AC"
+to = "SQ"
+proof = "full"
+
+[[edge]]
+from = "VB"
+to = "AC"
+proof = "idea"
+
+[[edge]]
+from = "MI"
+to = "AC"
+proof = "idea"
+
+[[edge]]
+from = "AC"
+to = "TY"
+proof = "idea"

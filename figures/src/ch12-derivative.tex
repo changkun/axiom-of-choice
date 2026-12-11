@@ -1,0 +1,54 @@
+% The derivative of x^2 with infinitesimals. Left: the parabola y = x^2 with
+% the point P at x = a (here a = 1), marked by a small circle. Right: a
+% magnifying circle around P. Inside, the curve (ink) and the line of slope 2a
+% through P (gray) almost coincide. A right triangle from P to the point Q of
+% the curve at a + dx: run dx, rise 2a dx + dx^2; the quotient is 2a + dx.
+\input{preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  axis/.style={draw=acink, line width=0.6pt, ->},
+  curve/.style={draw=acink, line width=1.1pt},
+  tang/.style={draw=acmute, line width=0.8pt},
+  zoom/.style={draw=acmute, line width=0.45pt},
+  lens/.style={draw=acmute, line width=0.8pt, fill=white},
+  lab/.style={font=\footnotesize, inner sep=1.5pt},
+]
+  \def\X{1.5}   % cm per unit, horizontal
+  \def\Y{1.0}   % cm per unit, vertical
+  % ---------- the parabola ----------
+  \draw[axis] (-1.0,0) -- (2.75,0) node[lab, anchor=north west] {$x$};
+  \draw[axis] (0,-0.3) -- (0,3.2) node[lab, anchor=south east] {$y$};
+  \draw[curve, domain=-0.62:1.72, samples=60] plot ({\X*\x},{\Y*\x*\x});
+  \node[lab, anchor=west] at (\X*1.72+0.05,\Y*2.96) {$y=x^2$};
+  \draw[acmute, line width=0.4pt] (\X,0) -- (\X,\Y);
+  \node[lab, anchor=north] at (\X,-0.05) {$a$};
+  \node[pt] at (\X,\Y) {};
+  \draw[zoom] (\X,\Y) circle (0.2);
+
+  % ---------- the magnifying circle ----------
+  \def\cx{5.7}\def\cy{1.55}\def\R{1.9}
+  \draw[zoom] (\X+0.1,\Y+0.17) -- (\cx-\R*0.55,\cy+\R*0.835);
+  \draw[zoom] (\X+0.12,\Y-0.16) -- (\cx-\R*0.55,\cy-\R*0.835);
+  \draw[lens] (\cx,\cy) circle (\R);
+  \coordinate (P) at (\cx-1.25,\cy-0.8);
+  \coordinate (Q) at (\cx+0.15,\cy+0.4);
+  \begin{scope}
+    \clip (\cx,\cy) circle (\R-0.02);
+    % the line of slope 2a through P (gray), and the curve through P and Q,
+    % which bends a little away from the line
+    \draw[tang] ($(P)+(-1.0,-0.7)$) -- ($(P)+(3.6,2.52)$);
+    \draw[curve] ($(P)+(-0.9,-0.58)$) .. controls ($(P)+(0.55,0.36)$) and ($(Q)+(-0.45,-0.48)$) .. (Q)
+      .. controls ($(Q)+(0.35,0.42)$) .. ($(Q)+(0.75,1.05)$);
+    % the triangle
+    \draw[acink, line width=0.6pt] (P) -- (P -| Q) -- (Q);
+  \end{scope}
+  \node[pt] at (P) {};
+  \node[pt] at (Q) {};
+  \node[lab, anchor=south east] at (P) {$a$};
+  \node[lab, anchor=south east] at (Q) {$a+dx$};
+  \node[lab, anchor=north] at ($(P)!0.5!(P -| Q)$) {$dx$};
+  \node[lab, anchor=west] at ($(P -| Q)!0.5!(Q)$) {$2a\,dx+dx^2$};
+  \node[note, anchor=north, align=center] at (\cx,\cy-\R-0.08)
+    {比值 $2a+dx$，与 $2a$ 无穷接近\\灰线的斜率是 $2a$};
+\end{tikzpicture}
+\end{document}

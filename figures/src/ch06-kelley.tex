@@ -1,0 +1,56 @@
+\input{preamble.tex}
+% Kelley: the product theorem gives a choice function. Y_i = X_i + {*} is
+% compact; Z_i = {y : y_i in X_i}. For the finite set {1,2}: pick a point in
+% X_1 and in X_2 (finitely many picks, open rings), take * in every other
+% coordinate (teal). That is a point of Z_1 n Z_2. Compactness then gives a
+% point in the intersection of all Z_i, which is the product of the X_i.
+\begin{document}
+\begin{tikzpicture}[
+  xbox/.style={setbox, minimum width=1.5cm, minimum height=1.6cm},
+  star/.style={font=\small, inner sep=1pt},
+  thread/.style={draw=acink, line width=0.9pt, rounded corners=2pt},
+]
+  \def\ys{2.45}  % height of the * row
+  % ---------- columns ----------
+  \foreach \i/\x in {1/0, 2/2.5, 3/5.0} {
+    \node at (\x,3.35) {$i=\i$};
+    \node[xbox] (X\i) at (\x,0.8) {};
+    \node[anchor=north] at (X\i.south) {$X_{\i}$};
+  }
+  \node at (7.0,3.35) {$\cdots$};
+  \node at (7.0,0.8) {$\cdots$};
+  % points of the X_i
+  \foreach \p in {(-0.4,1.25), (0.35,0.35), (2.15,1.2), (2.9,1.25), (4.6,1.2), (5.3,0.75), (4.75,0.35)}
+    \node[pt] at \p {};
+  \node[instpt] (r1) at (0.2,1.05) {};
+  \node[instpt] (r2) at (2.7,0.45) {};
+  % the points *
+  \node[pt] (s1) at (0,\ys) {};
+  \node[pt] (s2) at (2.5,\ys) {};
+  \node[rulept] (s3) at (5.0,\ys) {};
+  \foreach \i in {1,2} \node[star, anchor=south] at ([yshift=1pt]s\i.north) {$*$};
+  \node[star, anchor=south, text=acteal] at ([yshift=1pt]s3.north) {$*$};
+  \node[tealtext] at (7.0,\ys) {$\cdots$};
+  % one point of Z_1 n Z_2
+  \begin{scope}[on background layer]
+    \draw[thread] (r1) -- (r2) -- (s3) -- (6.6,\ys);
+  \end{scope}
+  % Y_i: the box X_i together with *
+  \draw[decorate, decoration={brace, amplitude=5pt}, draw=acink]
+    (-1.0,0.0) -- (-1.0,\ys+0.2);
+  \node[anchor=east, align=right] at (-1.2,1.3) {$Y_i=X_i\cup\{*\}$\\$Y_i$ 紧};
+  % what was taken where
+  \draw[decorate, decoration={brace, mirror, amplitude=5pt}, draw=acink]
+    (-0.75,-0.55) -- (3.25,-0.55);
+  \node[anchor=north, font=\footnotesize] at (1.25,-0.75) {有限个坐标：定理 1.1};
+  \draw[decorate, decoration={brace, mirror, amplitude=5pt}, draw=acteal]
+    (4.25,-0.55) -- (7.4,-0.55);
+  \node[anchor=north, font=\footnotesize, text=acteal] at (5.8,-0.75) {其余坐标取 $*$};
+  % notes
+  \node[anchor=south east, font=\footnotesize] at (3.6,1.68) {$y\in Z_1\cap Z_2$};
+  \node[anchor=north west, align=left] at (-3.0,-1.4)
+    {$Z_i=\{y\in\textstyle\prod_{j\in I}Y_j: y(i)\in X_i\}$\\[2pt]
+     对每个有限的 $J\subseteq I$ 都能这样取点，所以 $\bigcap_{i\in J}Z_i\neq\varnothing$\\[2pt]
+     $\bigcap_{i\in I}Z_i=\prod_{i\in I}X_i\neq\varnothing$：由紧性得到};
+\end{tikzpicture}
+\end{document}
