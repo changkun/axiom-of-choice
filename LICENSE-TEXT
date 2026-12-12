@@ -3,11 +3,13 @@ Copyright (c) 2026 Changkun Ou, https://changkun.de
 
 The text of the book (book/, en/, and the landing pages site/index.md and
 site/index.en.md), its figures (figures/src/, figures/data/, figures/svg/,
-figures/pdf/, figures/en/), and the rules of its writing and translation
-(AGENTS.md, docs/) are licensed under the Creative Commons
-Attribution-NonCommercial-ShareAlike 4.0 International License, whose
-legal code follows. The source code is licensed separately under the MIT
-License; see LICENSE.
+figures/pdf/, figures/en/), its animated explainer pages
+(site/animation/zh.html, site/animation/en.html), and the rules of its
+writing and translation (AGENTS.md, docs/) are licensed under the Creative
+Commons Attribution-NonCommercial-ShareAlike 4.0 International License,
+whose legal code follows. The source code is licensed separately under the
+MIT License, and the fonts under site/animation/fonts/ under the SIL Open
+Font License 1.1; see LICENSE.
 
 
 Attribution-NonCommercial-ShareAlike 4.0 International

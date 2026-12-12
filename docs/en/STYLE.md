@@ -149,6 +149,9 @@ same place, in the same paragraph:
   count the Chinese writes in Chinese numerals (三条, 两个) is a word ("three rules"). Years: 1929
   年 is "1929"; 20 世纪 60 年代 is "the 1960s"; 1874 至 1902 is "1874 to 1902". A range the
   Chinese writes with an en dash keeps it (323–336).
+- **Links.** A link keeps its target. A link to a page of the book's own site that both
+  editions have (the animated explainer page) points to the English edition's copy, under
+  `en/`.
 
 ## 6. Formulas and code
 

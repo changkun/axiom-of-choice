@@ -5,10 +5,14 @@ This repository holds two kinds of material under two licenses:
 
 - The text of the book (book/, en/, and the landing pages site/index.md and
   site/index.en.md), its figures (figures/src/, figures/data/,
-  figures/svg/, figures/pdf/, figures/en/), and the rules of its writing
-  and translation (AGENTS.md, docs/): Creative Commons
+  figures/svg/, figures/pdf/, figures/en/), its animated explainer pages
+  (site/animation/zh.html, site/animation/en.html), and the rules of its
+  writing and translation (AGENTS.md, docs/): Creative Commons
   Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0).
   See LICENSE-TEXT.
+- The fonts under site/animation/fonts/ (STIX Two Text, Noto Sans Math) are
+  the work of their authors, under the SIL Open Font License 1.1; the two
+  license files beside them give the copyright notices and the terms.
 - Everything else, including the Lean formalization (lean/), the scripts,
   the tools, the figure build (figures/build.sh, figures/tools/), and the
   configuration and code of the website: the MIT License, below.

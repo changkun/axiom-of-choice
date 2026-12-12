@@ -51,6 +51,7 @@ of notation, the notes on Lean, the chapter dependency diagram, and a reading li
 | `docs/en/` | The rules of the English edition: `STYLE.md`, `FIGURES.md`, the tables of fixed words, titles and term forms, and `GLOSSARY.en.md`, generated from the registers |
 | `tools/en/` | The tools of the English edition: `parity.py` (an English page against its Chinese page), `check_text.py` (the English text), `figures.py` (the English figures), and `titles.py`, `glossary.py`, `app07.py`, which write the generated files |
 | `site/`, `book.config.ts` | The landing pages, the cover, and the configuration of the website |
+| `site/animation/` | The animated explainer pages that Chapters 1 and 6 link to, one for each edition, and the fonts they use; the build writes them to `animation/` and `en/animation/` of the site |
 | `AGENTS.md` | The conventions of the book, in Chinese: the form of a unit, labels, proofs, formalization, figures, history and citations, terms and notation, style, commits |
 | `PROGRESS.md` | One line per unit: finished, and formalized |
 
@@ -99,7 +100,8 @@ python3 scripts/book.py try 6    # the checks on one unit (6 is Chapter 6, 0.5 S
 
 For every unit that `PROGRESS.md` marks as finished, the check verifies the form of the text,
 the numbering and the choice label of every theorem, the figures and their captions, the
-cross-references, the registered terms and notation, that no placeholder is left, and that
+cross-references, the registered terms and notation, that no placeholder is left, that the animated explainer
+pages name no address outside the site, and that
 `book/README.md` is the table of contents; it compiles every figure. For the formalization it
 builds the two libraries, refuses `sorry` and declared axioms under `lean/`, requires that
 `ACStrict` imports nothing outside itself and that every Lean file is part of the build, and asks
@@ -152,7 +154,9 @@ as an issue at https://github.com/changkun/axiom-of-choice/issues, naming the pa
 
 The text of the book (`book/`, `en/`, and the landing pages `site/index.md` and
 `site/index.en.md`), its figures (`figures/src/`, `figures/data/`, `figures/svg/`,
-`figures/pdf/`, `figures/en/`), and the rules of its writing and translation (`AGENTS.md`,
-`docs/`) are under CC BY-NC-SA 4.0 (`LICENSE-TEXT`). Everything else, including the Lean
-formalization, the scripts, the tools, the figure build and the site configuration, is under the
-MIT License (`LICENSE`).
+`figures/pdf/`, `figures/en/`), its animated explainer pages (`site/animation/zh.html`,
+`site/animation/en.html`), and the rules of its writing and translation (`AGENTS.md`, `docs/`)
+are under CC BY-NC-SA 4.0 (`LICENSE-TEXT`). The fonts under `site/animation/fonts/` are under
+the SIL Open Font License 1.1, with their license files beside them. Everything else, including
+the Lean formalization, the scripts, the tools, the figure build and the site configuration, is
+under the MIT License (`LICENSE`).

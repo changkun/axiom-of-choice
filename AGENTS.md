@@ -23,6 +23,7 @@
 | `scripts/` | `check.sh` 检查，`unit.sh` 列出一个单元计划的图和别的单元怎样说到它，`sheet.sh` 图的拼版，`book.py`（`try`、`theorems`、`skim`、`toc`、`done`、`lean`、`leantable`、`pages`） |
 | `en/`、`docs/en/`、`tools/en/`、`figures/en/` | 英文版：页面，规则（英文，从 `docs/en/STYLE.md` 读起），检查和生成的工具，图中文字的英文和编译出的英文图 |
 | `site/`、`book.config.ts` | 网站的首页、封面（`site/cover.ts` 算出封面图，`site/og-zh.png` 是链接预览图，改封面或书名后用 `CHROME=<浏览器> npx bookkit og-image zh` 重新生成，英文版的 `site/og-en.png` 用 `en`）和 bookkit 配置 |
+| `site/animation/` | 动画讲解页：`zh.html` 和 `en.html` 各是一个完整的页面，`fonts/` 是两页共用的字体；构建时写到网站的 `animation/` 和 `en/animation/` |
 | `LICENSE`、`LICENSE-TEXT` | 代码用 MIT 许可；正文、图和规则用 CC BY-NC-SA 4.0 |
 
 中文页面的改动要带到对应的英文页面：改完以后 `python3 tools/en/parity.py 页面名`（例如 `ch06`）不报错误。图中的文字改了，在 `figures/en/strings.tsv` 中写上新文字的英文，再运行 `make figures-en`。
@@ -99,6 +100,7 @@
 - 只用 `figures/src/preamble.tex` 中的颜色。构造图、证明结构图、层级图用 TikZ 手写；关系图和时间线由 `figures/data/` 中的数据生成。
 - 每张图编译成 SVG 和 PDF（`./figures/build.sh 名字`），画完要看渲染结果：标注清晰，没有重叠。`./scripts/sheet.sh 单元号` 把一个单元的图拼成几张 PNG，便于逐张查看。
 - 不用人物肖像和文献扫描件，历史内容用时间线表示。只有存在性证明的对象不画成确定的形状：图画构造的步骤，图注说明图只是示意。
+- 动画讲解页（`site/animation/`）覆盖一部分章节，朱红和青色的含义与它一致。第 1、6 章的引入处给出它的链接，中文版指向中文页，英文版指向英文页；书不依赖动画，只看静态图也能读懂。
 
 ## 历史与引文
 
