@@ -24,7 +24,9 @@
 # terms     a term defined in bold with its English name is registered under
 #           the unit that defines it; no unit uses a term of a later unit
 #           without pointing to that unit.
-# text      no placeholder, no note to self, no mark of an unverified claim.
+# text      no placeholder, no note to self, no mark of an unverified claim; the
+#           animated explainer pages under site/animation/ name no address
+#           outside the site, so they load nothing from elsewhere.
 # toc       book/README.md is the table of contents in reading order.
 # lean      the libraries AC and ACStrict build, with every file under lean/
 #           part of the build; no `sorry` and no declared axiom under lean/;
@@ -53,7 +55,11 @@ check_build() {
 }
 check_refs() { step "refs: every cross-reference resolves"; book refs "a cross-reference does not resolve"; }
 check_terms() { step "terms: registered terms and notation, nothing used before it is defined"; book terms "the registries and the units disagree"; }
-check_text() { step "text: no placeholder, no note to self, no unverified mark"; book text "the text is not clean"; }
+check_text() {
+  step "text: no placeholder, no note to self, no unverified mark"
+  book text "the text is not clean"
+  if grep -nE 'https?:|//[A-Za-z0-9.-]+\.[a-z]{2,}/' site/animation/*.html site/animation/fonts/fonts.css; then fail "an animated explainer page names an address outside the site"; fi
+}
 check_toc() { step "toc: book/README.md"; book toc "the table of contents is out of date"; }
 check_lean() {
   step "lean: the libraries build without sorry or axiom; the declarations the units name exist"
