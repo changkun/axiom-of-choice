@@ -4,7 +4,7 @@
 //   make site      build _site/ from the last commit
 //   make dev       build the working tree and serve it
 
-import { existsSync, readFileSync } from "node:fs";
+import { cpSync, existsSync, readFileSync } from "node:fs";
 import { defineBook } from "bookkit/config.ts";
 
 // The parts of the book with their pages, read from a table of contents: each
@@ -25,6 +25,15 @@ function readToc(file: string, sep: string, dir: string): Toc {
     } else if (link) parts.at(-1)?.pages.add(`${link[1]}.html`);
   }
   return { parts, sep, dir };
+}
+// The animated explainer pages, which the introductions of chapters 1 and 6
+// link to: one page for each edition, written beside the edition's pages as
+// animation/index.html, with the fonts the two share.
+const here = (path: string) => new URL(path, import.meta.url).pathname;
+function animation(ctx: { out: string }): void {
+  cpSync(here("./site/animation/zh.html"), `${ctx.out}/animation/index.html`);
+  cpSync(here("./site/animation/en.html"), `${ctx.out}/en/animation/index.html`);
+  cpSync(here("./site/animation/fonts"), `${ctx.out}/animation/fonts`, { recursive: true });
 }
 const EN_AUTHOR = "Changkun Ou";
 const tocs: Record<string, Toc> = {
@@ -101,7 +110,7 @@ export default defineBook({
   // title laid over it, and the directory of the link-preview image.
   cover: "site/cover.ts",
   assets: "site",
-  hooks: { html: withParts },
+  hooks: { html: withParts, write: animation },
   // The book's own styles: the quotation that opens a part.
   css: ["site/book.css"],
   // A link from a chapter to a file of this repository (the Lean sources under

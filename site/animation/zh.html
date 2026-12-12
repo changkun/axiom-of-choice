@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>选择公理</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts/fonts.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")==="dark"?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
+<style>
+:root{
+  /* layout: one-screen stepper. Graph-paper stage on top, formula + caption + controls below; two columns on wide screens.
+     color rule: vermilion = picked with no rule (needs choice), teal = picked by a rule or formula */
+  --paper:#eef1f5;
+  --card:#f9fafc;
+  --ink:#1a2140;
+  --ink2:#59617d;
+  --ink3:#a3a9bd;
+  --chosen:#d6432a;
+  --rule:#0d8577;
+  --tint:rgba(36,52,110,.06);
+  --grid:rgba(36,52,110,.065);
+  --line:rgba(26,33,64,.14);
+  --c1:#3657c8; --c2:#b9800f; --c3:#8a44b8; --c4:#4c8728;
+  --f-ui:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+  --f-math:"STIX Two Text","STIX Two Math","Cambria Math","Noto Sans Math","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Times New Roman",serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0f1320; --card:#151a2a; --ink:#e4e8f4; --ink2:#98a0bb; --ink3:#545c78;
+    --chosen:#ff6e4e; --rule:#35c6b2; --tint:rgba(150,170,255,.075); --grid:rgba(150,170,255,.06); --line:rgba(228,232,244,.14);
+    --c1:#7f9cff; --c2:#e8b34c; --c3:#c98aee; --c4:#9acb5c;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0f1320; --card:#151a2a; --ink:#e4e8f4; --ink2:#98a0bb; --ink3:#545c78;
+  --chosen:#ff6e4e; --rule:#35c6b2; --tint:rgba(150,170,255,.075); --grid:rgba(150,170,255,.06); --line:rgba(228,232,244,.14);
+  --c1:#7f9cff; --c2:#e8b34c; --c3:#c98aee; --c4:#9acb5c;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden}
+[hidden]{display:none!important}
+body{background:var(--paper);color:var(--ink);font:15px/1.5 var(--f-ui);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.app{height:100%;max-width:1500px;margin:0 auto;padding:10px 14px 12px;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"bar" "stage" "panel";gap:10px}
+.bar .acts{display:flex;gap:8px;flex:none}
+.bar .btn{white-space:nowrap}
+a.btn{text-decoration:none}
+a.brand{color:inherit;text-decoration:none}
+.sheet .acts{display:flex;gap:8px}
+.wide-only{display:none!important}
+@media (min-width:700px){.wide-only{display:inline-flex!important}}
+.brand{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+@media (max-width:440px){.bar .btn{padding:0 10px;font-size:13px;min-height:38px}.brand{font-size:15px}}
+.bar{grid-area:bar;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:600;font-size:16px;display:flex;align-items:center;gap:9px}
+.brand .pt{width:8px;height:8px;border-radius:50%;background:var(--chosen)}
+.stage{grid-area:stage;position:relative;width:100%;height:100%;min-height:0;border:1px solid var(--line);border-radius:12px;background-color:var(--card);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:18px 18px;background-position:-1px -1px;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.panel{grid-area:panel;display:flex;flex-direction:column;gap:10px;min-width:0;min-height:0;overflow:hidden}
+.info{flex:none;height:var(--infoH,auto);min-height:0;overflow:auto;scrollbar-width:none;display:flex;flex-direction:column;gap:10px}
+.info.more{-webkit-mask-image:linear-gradient(to bottom,#000 82%,transparent);mask-image:linear-gradient(to bottom,#000 82%,transparent)}
+.ctrls{flex:none;display:flex;flex-direction:column;gap:10px}
+.info::-webkit-scrollbar,.sheet::-webkit-scrollbar{display:none}
+#play{min-width:96px;justify-content:center}
+.chead{display:flex;align-items:center;gap:14px;min-height:56px}
+.tag{font-weight:600;font-size:28px;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap;min-width:2.4em}
+.tag.sym{font-family:var(--f-math);font-style:italic;font-weight:400;font-size:30px}
+.cnum{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);font-variant-numeric:tabular-nums}
+h1{margin:2px 0 0;font-weight:600;font-size:19px;line-height:1.2;text-wrap:balance}
+.fx{font-family:var(--f-math);font-size:18.5px;line-height:1.5;padding:9px 14px;border-left:3px solid var(--ink);background:var(--tint);border-radius:0 8px 8px 0;overflow-x:auto;min-height:3.3em;display:flex;flex-direction:column;justify-content:center;transition:opacity .35s ease}
+.fx .ln{white-space:normal}
+.fx i{font-style:italic}
+.fx .ch{color:var(--chosen)} .fx .ru{color:var(--rule)}
+.fx .k1{color:var(--c1)} .fx .k2{color:var(--c2)} .fx .k3{color:var(--c3)} .fx .k4{color:var(--c4)}
+.fx sub,.fx sup{font-size:.68em;line-height:0}
+.cap{margin:0;max-width:62ch;font-size:15px;line-height:1.5;transition:opacity .35s ease;text-wrap:pretty}
+.fade{opacity:0}
+.ctrl{display:flex;align-items:center;gap:8px}
+.dots{flex:1;display:flex;gap:2px;justify-content:center;align-items:center;min-width:0}
+.dots button{flex:0 1 24px;min-width:14px;height:36px;padding:0;border:0;background:transparent;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;border-radius:6px}
+.dots button span{width:8px;height:8px;border-radius:50%;background:var(--ink3);transition:transform .15s ease}
+.dots button.done span{background:var(--ink2)}
+.dots button.on span{background:var(--chosen);width:10px;height:10px}
+.dots button:hover span{transform:scale(1.4)}
+.dots button:focus-visible{outline:2px solid var(--chosen);outline-offset:1px}
+.btn{font:500 14px/1 var(--f-ui);padding:0 15px;min-height:42px;border-radius:9px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.btn:hover{background:var(--tint)}
+.btn.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn.primary:hover{opacity:.9;background:var(--ink)}
+.btn:disabled{opacity:.35;cursor:default}
+.btn:focus-visible,.tl button:focus-visible,.sheet button:focus-visible{outline:2px solid var(--chosen);outline-offset:2px}
+.ico{width:11px;height:12px;display:inline-block;position:relative}
+.ico.play{border-left:10px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent;width:0;height:0}
+.ico.pause::before,.ico.pause::after{content:"";position:absolute;top:0;width:3.5px;height:12px;background:currentColor;border-radius:1px}
+.ico.pause::before{left:1px}.ico.pause::after{right:1px}
+.tl{display:flex;gap:3px}
+.tl button{flex:1;height:20px;padding:0;border:0;background:transparent;cursor:pointer;position:relative;border-radius:3px}
+.tl button::after{content:"";position:absolute;left:0;right:0;top:8px;height:4px;border-radius:2px;background:var(--ink3);opacity:.6}
+.tl button.seen::after{background:var(--ink2);opacity:.9}
+.tl button.on::after{background:var(--chosen);opacity:1;top:7px;height:6px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--ink2)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.sw{width:9px;height:9px;border-radius:50%;display:inline-block}
+.sw.ch{background:var(--chosen)} .sw.ru{background:var(--rule)}
+.drawer{position:fixed;inset:0;background:rgba(8,12,26,.45);display:flex;justify-content:flex-end;z-index:20}
+.drawer[hidden]{display:none}
+.sheet{width:min(430px,100%);height:100%;background:var(--paper);overflow:auto;scrollbar-width:none;padding:16px 16px 28px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:14px}
+.sheet header{display:flex;align-items:center;justify-content:space-between}
+.sheet h2{margin:0;font-weight:600;font-size:19px}
+.sheet ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.sheet li button{width:100%;display:grid;grid-template-columns:3.6em 1fr;align-items:baseline;gap:10px;text-align:left;padding:9px 8px;border:0;background:transparent;color:var(--ink);font:15px/1.3 var(--f-ui);border-radius:8px;cursor:pointer}
+.sheet li button:hover,.sheet li button.on{background:var(--tint)}
+.sheet li .t{font-weight:600;font-variant-numeric:tabular-nums}
+.sheet li .t.sym{font-family:var(--f-math);font-style:italic}
+.gloss h3{margin:0 0 6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);font-weight:500}
+.gloss dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px}
+.gloss dt{font-family:var(--f-math);font-size:16px;white-space:nowrap}
+.gloss dd{margin:0;color:var(--ink2)}
+@media (min-width:700px) and (min-aspect-ratio:1/1){
+  .app{grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);grid-template-rows:auto minmax(0,1fr);grid-template-areas:"bar bar" "stage panel";column-gap:26px;row-gap:12px;padding:14px 22px 16px}
+  .panel{justify-content:center}
+}
+@media (min-width:1000px) and (min-height:640px) and (min-aspect-ratio:1/1){
+  .tag{font-size:34px}
+  .tag.sym{font-size:36px}
+  h1{font-size:23px}
+  .fx{font-size:21px}
+  .cap{font-size:16px}
+}
+@media (max-height:760px){.legend{display:none}}
+@media (max-height:540px){
+  .app{gap:8px;padding:8px 12px}
+  .chead{min-height:0;gap:10px}
+  .tag{font-size:22px}.tag.sym{font-size:24px}
+  h1{font-size:16px}
+  .cnum{font-size:10.5px}
+  .fx{font-size:15.5px;min-height:0;padding:6px 10px}
+  .cap{font-size:13.5px}
+  .btn{min-height:36px;padding:0 12px}
+  .tl button{height:14px}
+}
+@media (prefers-reduced-motion: reduce){.fx,.cap{transition:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="bar">
+    <a class="brand" href="../" title="回到本书"><span class="pt" aria-hidden="true"></span>选择公理</a>
+    <div class="acts"><a class="btn wide-only" href="../en/animation/">English</a><button class="btn" id="fsBtn">全屏</button><button class="btn" id="menuBtn" aria-haspopup="dialog" aria-controls="drawer">章节</button></div>
+  </header>
+  <div class="stage" id="stage"><canvas id="cv" role="img" aria-label="动画示意图"></canvas></div>
+  <section class="panel" aria-label="讲解">
+    <div class="info" id="info">
+    <div class="chead">
+      <div class="tag" id="tag">∃f</div>
+      <div><div class="cnum" id="cnum">第 1/15 章</div><h1 id="ctitle">选择公理说了什么</h1></div>
+    </div>
+    <div class="fx" id="fx" aria-live="polite"></div>
+    <p class="cap" id="cap"></p>
+    </div>
+    <div class="ctrls" id="ctrls">
+    <div class="ctrl">
+      <button class="btn" id="prev">上一步</button>
+      <div class="dots" id="dots" role="group" aria-label="步骤"></div>
+      <button class="btn" id="play" aria-pressed="false"><span class="ico play" id="playIco"></span><span id="playTxt">播放</span></button>
+      <button class="btn primary" id="next">下一步</button>
+    </div>
+    <nav class="tl" id="tl" aria-label="跳转到章节"></nav>
+    <div class="legend"><span><i class="sw ch"></i>无规则的选取</span><span><i class="sw ru"></i>由规则或公式给出</span></div>
+    </div>
+  </section>
+</div>
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dtitle" hidden>
+  <div class="sheet">
+    <header><h2 id="dtitle">章节</h2><div class="acts"><a class="btn" href="../en/animation/">English</a><button class="btn" id="closeBtn">关闭</button></div></header>
+    <ol id="clist"></ol>
+    <section class="gloss">
+      <h3>记号</h3>
+      <dl>
+        <dt>AC</dt><dd>选择公理</dd>
+        <dt>ZF</dt><dd>策梅洛-弗兰克尔集合论，不含选择公理</dd>
+        <dt>ZFC</dt><dd>ZF 加上 AC</dd>
+        <dt>AD</dt><dd>决定性公理</dd>
+        <dt><i>T</i> ⊢ φ</dt><dd>由公理 <i>T</i> 可以证明 φ</dd>
+        <dt><i>T</i> ⊬ φ</dt><dd>由 <i>T</i> 不能证明 φ</dd>
+        <dt><i>M</i> ⊨ φ</dt><dd>φ 在模型 <i>M</i> 中成立</dd>
+        <dt>Con(<i>T</i>)</dt><dd>公理 <i>T</i> 不导出矛盾</dd>
+        <dt>ℵ<sub>0</sub></dt><dd>ℕ 的基数；2<sup>ℵ<sub>0</sub></sup> 是 ℝ 的基数</dd>
+        <dt>⊔</dt><dd>两两不交的集合的并</dd>
+        <dt><i class="sw ch"></i></dt><dd>图中：无规则的选取</dd>
+        <dt><i class="sw ru"></i></dt><dd>图中：由规则或公式给出</dd>
+      </dl>
+    </section>
+  </div>
+</div>
+<script>
+window.AC_ZH={
+'every other marking is a choice function too':'任何其他标记方式也都是选择函数',
+'induction on n: the same for every finite n':'对 n 归纳：任意有限的 n 都成立',
+'lines: ':'行数：',
+'f(pair) = left shoe, for every pair at once':'f(每双) = 左鞋，一次决定所有鞋',
+'one formula, x = min A, for every row':'同一个公式 x = min A 适用于每一行',
+'swap the two socks in any pair: nothing observable changes':'交换任意一双里的两只袜子：没有任何可观察的变化',
+'2 · 2 · 2 · 2 ⋯ = 2^{ℵ₀} complete selections':'2 · 2 · 2 · 2 ⋯ = 2^{ℵ₀} 种完整选法',
+'the marked selection is replaced every 1.4 s; none has a name':'标出的选法每 1.4 秒更换一次，没有一种有名字',
+'x ↦ x/2 stays inside (0, 1)':'x ↦ x/2 仍在 (0, 1) 内',
+'one arbitrary pick per step, infinitely many steps':'每步一次任意选择，共无穷多步',
+'next pick from':'下一次从中选取：',
+'each row has infinitely many enumerations; which one?':'每一行都有无穷多种枚举，选哪一种？',
+'one enumeration fixed for every row: infinitely many choices':'每一行固定一种枚举：无穷多次选择',
+'(n, k) ↦ eₙ(k): the diagonal path counts every element':'(n, k) ↦ eₙ(k)：对角线路径数遍每个元素',
+'interval of width 2/n around a; one point picked in each':'a 周围宽为 2/n 的区间，每个区间里选一点',
+'Cantor, countable sets':'康托尔，可数集',
+'Cantor, well-ordering':'康托尔，良序',
+'Peano objects':'皮亚诺提出异议',
+'Levi notices':'列维指出',
+'Zermelo':'策梅洛',
+'finitely many n: provable.  infinitely many n: this step is choice.':'有限个 n：可以证明。无穷多个 n：这一步就是选择。',
+'least element of S':'S 的最小元',
+'S continues forever':'S 无限延续',
+'S = the filled points, a new subset every 1.6 s':'S = 实心点，每 1.6 秒换一个子集',
+'S = the dashed boxes; f(S) = its first element in the order ≺':'S = 虚线框中的元素；f(S) = 它在序 ≺ 下的第一个元素',
+'Hilbert 1900: write down the order explicitly':'希尔伯特 1900：明确写出这个序',
+'candidate arrangements flicker; no formula fixes one':'候选排列不断变换，没有公式能确定其中一个',
+'Heidelberg, August 1904':'1904 年 8 月，海德堡',
+'Bernstein’s formula':'伯恩斯坦的公式',
+'α finite:  holds':'α 有限：成立',
+'α = ω:  fails':'α = ω：不成立',
+'König:  ℝ cannot be well-ordered':'柯尼希：ℝ 不能被良序化',
+'error found the next day; König withdrew the claim in 1905':'错误第二天被发现，柯尼希于 1905 年撤回',
+'remaining: X ∖ {a_β : β < α}':'剩余：X ∖ {a_β : β < α}',
+'nothing left: X is listed in order':'已取完：X 被排成一列',
+'f picks, the pick moves to the next free place in the order':'f 选出一个元素，它被放到序列的下一个空位',
+'the order of selection is a well-order of X':'选取的先后顺序就是 X 的一个良序',
+'a choice function exists':'选择函数存在',
+'every set can be well-ordered':'每个集合都能被良序化',
+'select through the ordinals (Zermelo 1904)':'沿序数逐个选取（策梅洛 1904）',
+'pick the least element: f(S) = min≺ S':'取最小元：f(S) = min≺ S',
+'WO here stands for the well-ordering theorem':'这里 WO 表示良序定理',
+'exists':'存在',
+'Hadamard':'阿达马',
+'given by a law':'由规律给出',
+'Baire · Borel · Lebesgue':'贝尔 · 博雷尔 · 勒贝格',
+'some selection exists':'某种选法存在',
+'no law picks a sock':'没有规律能选出袜子',
+'ℵ₀ formulas':'ℵ₀ 个公式',
+'2^ℵ₀ sequences, almost all unnamed':'2^ℵ₀ 个序列，几乎都没有名字',
+'Hadamard: every row exists':'阿达马：每一行都存在',
+'Baire, Lebesgue: only rows given by a law':'贝尔、勒贝格：只有由规律给出的行存在',
+'⋮  uncountably many classes':'⋮  不可数多个类',
+'one point from every class, the drawn ones and all the others':'每个类中取一点，包括画出的和没画出的',
+'all copies together = [0,1)':'所有副本合起来 = [0,1)',
+'if λ(V) = 0':'若 λ(V) = 0',
+'if λ(V) = m > 0':'若 λ(V) = m > 0',
+'every partial sum is 0':'每个部分和都是 0',
+'sums pass 1 and grow to ∞':'部分和超过 1 并趋于 ∞',
+'either way the total is not 1, so V has no length':'两种情况下总和都不是 1，所以 V 没有长度',
+'Extensionality':'外延公理',
+'Elementary sets':'初等集合公理',
+'Separation':'分离公理',
+'Power set':'幂集公理',
+'Union':'并集公理',
+'Choice':'选择公理',
+'Infinity':'无穷公理',
+'Pairing':'配对公理',
+'Zermelo, Mathematische Annalen, 1908':'策梅洛，《数学年刊》，1908',
+'one output each, fixed by the inputs':'每个只有一个输出，由输入确定',
+'Zermelo 1908':'策梅洛 1908',
+'axioms I to VII':'公理 I 至 VII',
+'Fraenkel, Skolem 1922':'弗兰克尔、斯科伦 1922',
+'remove Choice, add Replacement':'去掉选择，加入替换',
+'open question: does ZF prove AC?':'未解决的问题：ZF 能证明 AC 吗？',
+'each word is a vertex; the word aab⁻¹ is reached by the moves a, a, b⁻¹':'每个字是一个顶点；字 aab⁻¹ 由移动 a, a, b⁻¹ 到达',
+'{e} left over':'{e} 剩余',
+'vermilion: M, one point chosen from each orbit':'红点：M，从每条轨道选出的一个点',
+'{e}M left over':'{e}M 剩余',
+'each disc is all of S² ∖ D':'每个圆盘都是整个 S² ∖ D',
+'V: every subset, at each stage':'V：每个阶段加入所有子集',
+'L: only definable subsets':'L：只加入可定义的子集',
+'thread: a definable well-order of L':'这条线：L 的一个可定义良序',
+'inside L: AC is true':'在 L 中：AC 成立',
+'dashed: an enumeration a₀, a₁, a₂, …; swaps move it, so it is not in N':'虚线：一个枚举 a₀, a₁, a₂, …；置换会改变它，所以它不在 N 中',
+'new reals a₀, a₁, a₂, … (ten drawn)':'新实数 a₀, a₁, a₂, …（画了十个）',
+'A is infinite, yet no a₀, a₁, a₂, … listing exists in N':'A 是无穷集，但 N 中不存在 a₀, a₁, a₂, … 这样的列举',
+'no choice axiom':'不含选择公理',
+'true in L · Gödel 1938':'在 L 中成立 · 哥德尔 1938',
+'true in N · Cohen 1963':'在 N 中成立 · 科恩 1963',
+'consistent if ZF is':'若 ZF 一致，二者都一致',
+'AC is independent of ZF':'AC 独立于 ZF',
+'axioms of ZF: assumed':'ZF 的公理：假设',
+'axioms of ZFC: assumed':'ZFC 的公理：假设',
+'lemma':'引理',
+'theorem':'定理',
+'arrows: derivations (⊢)':'箭头：推导（⊢）',
+'adopted as an axiom':'被采纳为公理',
+'Well-ordering theorem':'良序定理',
+'Zermelo 1904':'策梅洛 1904',
+'Zorn’s lemma':'佐恩引理',
+'Kuratowski 1922, Zorn 1935':'库拉托夫斯基 1922，佐恩 1935',
+'Tychonoff’s theorem':'吉洪诺夫定理',
+'Kelley 1950':'凯利 1950',
+'Every vector space has a basis':'每个向量空间都有基',
+'Blass 1984':'布拉斯 1984',
+'Any two sizes are':'任意两个集合的基数',
+'comparable · Hartogs 1915':'可以比较 · 哈托格斯 1915',
+'Every surjection has':'每个满射',
+'a right inverse':'都有右逆',
+'Dependent choice':'依赖选择',
+'most of analysis':'大部分分析学',
+'Countable choice':'可数选择',
+'ℝ behaves well':'ℝ 性质良好',
+'Ultrafilter lemma':'超滤子引理',
+'logic, topology':'逻辑、拓扑',
+'Hahn–Banach':'哈恩-巴拿赫定理',
+'functional analysis':'泛函分析',
+'⇒ holds; ⇏ the reverse is not provable in ZF':'⇒ 成立；⇏ 反方向在 ZF 中不可证',
+'∏ Aᵢ, any number of factors':'∏ Aᵢ，任意多个因子',
+'with AC':'有选择公理',
+'without AC (consistent with ZF)':'没有选择公理（与 ZF 一致）',
+'a well-order of ℝ':'ℝ 的良序',
+'a set with no length':'没有长度的集合',
+'one ball, two balls':'一个球，两个球',
+'exists, cannot be written':'存在，但写不出来',
+'λ(V) is undefined':'λ(V) 无定义',
+'pieces have no volume':'碎片没有体积',
+'ℝ as ⋃ of countable sets':'ℝ 是可数集的可数并',
+'infinite, no sequence':'无穷，但没有序列',
+'more pieces than points':'块比点还多',
+'Feferman and Levy 1963':'费弗曼、莱维 1963',
+'Cohen 1963':'科恩 1963',
+'one-to-one ✓':'单射 ✓',
+'no way back':'反向不存在',
+'ℝ/ℚ: the classes x + ℚ':'ℝ/ℚ：等价类 x + ℚ',
+'no a₀, a₁, a₂, …':'没有 a₀, a₁, a₂, …',
+'definable: at most ℵ₀':'可定义的：至多 ℵ₀',
+'all selections: 2^ℵ₀ or more':'所有选法：2^ℵ₀ 或更多',
+'AC: these exist, unnamed':'AC：它们存在，但没有名字'
+};
+window.AC_ZHS={
+'statement':{t:'选择公理说了什么',s:[
+ ['从一族集合 X 出发，其中每个集合都非空。图中画了四个，X 也可以有无穷多个。','<i>X</i> = {<i>A</i><sub>1</sub>, <i>A</i><sub>2</sub>, <i>A</i><sub>3</sub>, <i>A</i><sub>4</sub>, …}，&ensp;对每个 <i>A</i> ∈ <i>X</i>，<i>A</i> ≠ ∅'],
+ ['选择函数 f 给 X 中的每个集合 A 指定一个 A 自己的元素。图中标出的点就是一种这样的指定。','<i class="ch">f</i> : <i>X</i> → ⋃<i>X</i>，&ensp;对每个 <i>A</i> ∈ <i>X</i>，<i class="ch">f</i>(<i>A</i>) ∈ <i>A</i>'],
+ ['选择公理（AC）：任何一族非空集合都有选择函数。它只断言某个 f 存在，不说是哪一个，也不给出构造方法。',null],
+ ['等价形式：非空集合的乘积非空。∏Aᵢ 中的一个点是一个序列 (x₁, x₂, …)，其中每个 xᵢ 属于 Aᵢ，与一个选择函数携带的信息相同。罗素把这种形式称为乘法公理。','对所有 <i>i</i> ∈ <i>I</i>，<i>A<sub>i</sub></i> ≠ ∅ &ensp;⇒&ensp; ∏<sub><i>i</i>∈<i>I</i></sub> <i>A<sub>i</sub></i> ≠ ∅']]},
+'finite-choice':{t:'有限次选择是定理',s:[
+ ['集合只有有限个时，普通逻辑就够了。A₁ 非空，所以它有元素，逻辑允许我们给其中一个取名为 x₁。','<i>A</i><sub>1</sub> ≠ ∅ &ensp;⊢&ensp; ∃<i>x</i> (<i>x</i> ∈ <i>A</i><sub>1</sub>)；&ensp;取其中一个，记为 <i class="ch">x</i><sub>1</sub>'],
+ ['对每个集合重复一次。三个集合需要证明中的三步。',null],
+ ['配对公理和并集公理把 f 组装成一个集合。对 n 归纳可知任意有限的 n 都成立，所以有限选择是集合论的定理，不需要额外的公理。',null],
+ ['这个方法到不了无穷多个集合。证明是有限行的列表，每行选一个元素，有限行之后就停了。对无穷集族，f 必须另有来源。','<i>n</i> 个集合 ⇒ <i>n</i> 行证明；&ensp;无穷多个集合 ⇒ 没有这种形式的有限证明']]},
+'with-a-rule':{t:'无穷次选择：有规则',s:[
+ ['罗素的例子（1919）：无穷多双鞋，每双里选一只。左鞋和右鞋不同，所以有规则可用：取左鞋。','<i class="ru">f</i>(第 <i>n</i> 双) = 第 <i>n</i> 双的左鞋，&ensp;<i>n</i> ∈ ℕ'],
+ ['一条规则同时决定所有的鞋。这条规则是一个公式，分离公理直接把它变成一个集合，不涉及任何选择原理。','<i class="ru">f</i> = {(<i>P</i>, <i>s</i>) : <i>P</i> ∈ <i>X</i>，&ensp;<i>s</i> ∈ <i>P</i>，&ensp;<i>s</i> 是左鞋}'],
+ ['自然数的子集也一样。每个非空 A ⊆ ℕ 都有最小元，所以 f(A) = min A 同时对所有子集做出选择，包括无穷子集。','对每个非空 <i>A</i> ⊆ ℕ，&ensp;<i class="ru">f</i>(<i>A</i>) = min <i>A</i>'],
+ ['两种情形里都是公式决定了选哪个，所以分离公理可以直接构造 f。只有当没有公式能决定取哪个元素时，选择才成为问题。',null]]},
+'no-rule':{t:'无穷次选择：无规则',s:[
+ ['现在是无穷多双袜子。同一双里的两只袜子一模一样，没有左右之类的性质能区分它们。','对每个 <i>n</i> ∈ ℕ，&ensp;<i class="ch">f</i>(第 <i>n</i> 双) = ?'],
+ ['交换任意一双里的两只袜子，对整个情形的任何描述都仍然成立。由公式给出的规则在交换前后必须选同一只，因此根本无法做出选择。弗兰克尔（1922）用这种对称性构造了集合论的模型。','σ 交换第 <i>n</i> 双的两只袜子：&ensp;σ(<i>X</i>) = <i>X</i>，&ensp;但对每个选择函数 <i class="ch">f</i>，σ(<i class="ch">f</i>) ≠ <i class="ch">f</i>'],
+ ['手动选择需要对每一双各做一次独立决定。决定方式共有 2 × 2 × 2 × ⋯ 种，没有任何公式能指名其中一种。选择公理断言至少有一种完整的选法作为集合存在。','|{选择函数}| = 2 · 2 · 2 ⋯ = 2<sup>ℵ<sub>0</sub></sup>，&ensp;其中 ℵ<sub>0</sub> = |ℕ|'],
+ ['实数集合也有同样的问题。区间 (0,1) 没有最小元：对其中任意 x，x/2 更小。目前没有已知公式能从每个非空实数集中选出一点。费弗曼（1965）证明了，即使加上选择公理，集合论也无法证明这样的公式存在。','inf (0,1) = 0 ∉ (0,1)；&ensp;<i>x</i> ∈ (0,1) ⇒ <i>x</i>/2 ∈ (0,1) 且 <i>x</i>/2 &lt; <i>x</i>']]},
+'hidden-choices':{t:'隐藏的选择，1874–1902',s:[
+ ['当时常见的论证：X 是无穷集，所以在 X 中取 a₀，再取不同于 a₀ 的 a₁，再取不同于前两者的 a₂，如此继续。每一步都成立，但完成全部步骤需要无穷多次任意选择。','对每个 <i>n</i> ∈ ℕ，&ensp;<i class="ch">a</i><sub><i>n</i>+1</sub> ∈ <i>X</i> ∖ {<i class="ch">a</i><sub>0</sub>, …, <i class="ch">a<sub>n</sub></i>}'],
+ ['康托尔的定理：可数个可数集的并是可数的。每个 Aₙ 都有无穷多种枚举方式，证明开始之前需要对每个 n 固定一个枚举 eₙ。','<i>A<sub>n</sub></i> 可数 ⇔ ∃<i>e</i> : ℕ ↠ <i>A<sub>n</sub></i>；&ensp;证明用到一整个序列 (<i class="ch">e</i><sub>0</sub>, <i class="ch">e</i><sub>1</sub>, <i class="ch">e</i><sub>2</sub>, …)'],
+ ['枚举固定之后，对角线路径列出了每一个元素。这条路径本身是规则。对 eₙ 的无穷多次选择发生在它之前，很容易被忽略。','ℕ × ℕ → ⋃<sub><i>n</i></sub> <i>A<sub>n</sub></i>，&ensp;(<i>n</i>, <i>k</i>) ↦ <i class="ch">e<sub>n</sub></i>(<i>k</i>) &ensp;是满射'],
+ ['分析学里也有同样的步骤。要证明保持序列极限的函数在 a 处连续，先假设它不连续，然后对每个 n 在距 a 小于 1/n 处取一点 xₙ，使 f 在该点的跳跃至少为 ε。',null],
+ ['这些证明都从 ∀n ∃x 过渡到 ∃g ∀n：从每个 n 各有一个见证，变成一个函数同时给出所有见证。皮亚诺在 1890 年反对这种无穷多次任意选择，贝波·列维在 1902 年指出伯恩斯坦的一个证明用到了它。当时还没有人把它作为一条原理提出来。',null]]},
+'well-ordering':{t:'每个集合都能被良序化吗？',s:[
+ ['如果一个序使每个非空子集都有最小元，它就是良序。ℕ 上通常的序就是良序：任取一个子集，它都有第一个元素。','≺ 良序化 <i>X</i> &ensp;⇔&ensp; 每个非空 <i>S</i> ⊆ <i>X</i> 都有 ≺-最小元'],
+ ['ℝ 上通常的序不是良序，因为 (0,1) 没有最小元。康托尔（1883）仍然断言每个集合都能被某种别的序良序化，并称之为思维的基本规律。','∀<i>X</i> ∃≺ (≺ 良序化 <i>X</i>) &ensp;（康托尔的良序原理）'],
+ ['有了良序就立刻有了选择：从每个非空集合中取它在该序下的最小元。所有的任意性都集中在这个序本身。','<i class="ru">f</i>(<i>S</i>) = <i>S</i> 的 <span class="ch">≺</span>-最小元'],
+ ['1900 年希尔伯特把这个问题放进他的第一问题，与连续统假设并列。他要求给出实数的一个具体排列，使每个子集都有第一个元素。至今没有人给出过。','给出 ℝ 上一个明确的 <span class="ch">≺</span>，使每个非空 <i>S</i> ⊆ ℝ 都有 <span class="ch">≺</span>-最小元']]},
+'zermelo-1904':{t:'策梅洛的证明',s:[
+ ['1904 年 8 月，海德堡。尤利乌斯·柯尼希宣称证明了 ℝ 不能被良序化。他把费利克斯·伯恩斯坦博士论文中的一个公式用到了它不成立的情形。策梅洛第二天就找到了错误。','ℵ<sub>α</sub><sup>ℵ<sub>0</sub></sup> = ℵ<sub>α</sub> · 2<sup>ℵ<sub>0</sub></sup> &ensp;对有限的 α 成立；柯尼希在 α = ω 时使用了它'],
+ ['几周后，策梅洛证明了相反的结论：每个集合都能被良序化。固定一个 f，它从 X 的每个非空子集中选出一个元素。取 a₀ = f(X)，再对剩下的部分用 f 取 a₁，依此类推。',null],
+ ['选取不会在 a₀, a₁, a₂, … 之后停止，而是沿超限序数 ω, ω+1, … 继续，直到 X 被取完。按选取的先后排列，就得到 X 的一个良序。',null],
+ ['策梅洛公开地把选择原理列为这个证明唯一的假设，并指出数学家早已毫不犹豫地使用它。这两个命题是等价的。','AC &ensp;⇔&ensp; 每个集合都能被良序化']]},
+'debate-1905':{t:'存在，还是可定义？',s:[
+ ['策梅洛的证明引出了贝尔、博雷尔、阿达马和勒贝格之间的五封通信，于 1905 年发表。分歧在于：没有任何规律描述的函数，算不算存在？','∃<i class="ch">f</i> ∀<i>A</i> ∈ <i>X</i> &ensp;<i class="ch">f</i>(<i>A</i>) ∈ <i>A</i> &ensp;<span style="opacity:.6">对比</span>&ensp; ∃φ ∀<i>A</i> ∈ <i>X</i> ∃!<i>x</i> (<i>x</i> ∈ <i>A</i> ∧ φ(<i>A</i>, <i>x</i>))'],
+ ['这个差距可以数出来。公式是有限长的字符串，所以只有可数多个。无穷 0–1 序列有 2^ℵ₀ 个，给 ℵ₀ 双标了号的袜子做选择正好对应这样的序列。几乎所有序列都没有定义它的公式。','|{公式}| = ℵ<sub>0</sub> &ensp;&lt;&ensp; 2<sup>ℵ<sub>0</sub></sup> = |{无穷 0–1 序列}|'],
+ ['博雷尔反对不可数多次任意选择。贝尔和勒贝格要求有一条规律来确定对象。阿达马回应说，存在与可描述是两个不同的问题。几位批评者在自己早先的工作中也用过这样的选择。','阿达马：存在 ≠ 可定义；&ensp;贝尔、勒贝格：存在需要规律']]},
+'vitali-1905':{t:'没有长度的集合',s:[
+ ['维塔利（1905）。两个实数之差为有理数时称它们等价。每个等价类 x + ℚ 都是可数的，并稠密地分布在 [0,1) 上。等价类有不可数多个，这里画了四个。',null],
+ ['没有公式能从每个类中选出一点。选择公理给出一个集合 V，它恰好包含每个类中的一个点。','对每个 <i>x</i> ∈ ℝ，&ensp;|<i class="ch">V</i> ∩ [<i>x</i>]| = 1'],
+ ['把 V 平移 [0,1) 中的每个有理数 q，超过 1 的部分绕回。这些副本两两不交，共有可数多个，合起来恰好覆盖 [0,1)。这里画了其中八个。',null],
+ ['长度在平移下不变，并且对可数多个两两不交的部分可加。如果 V 的长度是 m，那么 1 = m + m + m + ⋯，结果只能是 0 或 ∞。所以 V 根本没有长度。','1 = λ([0,1)) = Σ<sub><i>q</i></sub> λ(<i class="ch">V</i> ⊕ <i>q</i>) = Σ<sub><i>q</i></sub> <i>m</i> ∈ {0, ∞}，&ensp;λ = 长度']]},
+'axiom-1908':{t:'选择成为公理',s:[
+ ['策梅洛的回应（1908）：把集合论用到的每一条假设都明确列为公理。罗素悖论已经表明，随意构造集合会导致矛盾。选择是第 VI 条公理。','VI：&ensp;<i>T</i> 的元素两两不交，∅ ∉ <i>T</i> &ensp;⇒&ensp; ∃<i class="ch">S</i> ⊆ ⋃<i>T</i> &ensp;∀<i>A</i> ∈ <i>T</i> &ensp;|<i class="ch">S</i> ∩ <i>A</i>| = 1'],
+ ['比较各条公理产生的结果。配对、并集、幂集和分离公理都接收给定的集合，返回一个由公式确定的集合。外延公理保证这个集合唯一。','{<i>a</i>, <i>b</i>}，&ensp;⋃<i>A</i>，&ensp;𝒫(<i>A</i>)，&ensp;{<i>x</i> ∈ <i>A</i> : φ(<i>x</i>)}：&ensp;都由输入唯一确定'],
+ ['选择公理不返回任何特定的集合。它只说选择函数组成的集合非空，没有任何条件能挑出其中一个。这正是选择公理区别于其他公理之处：只有存在，没有定义。','选择：&ensp;<i>X</i> ↦ 某个 <i class="ch">f</i>，&ensp;不由 <i>X</i> 确定'],
+ ['弗兰克尔和斯科伦在 1922 年加入了替换公理。不含选择公理的策梅洛-弗兰克尔集合论称为 ZF，ZFC = ZF + AC 是今天的标准数学基础。ZF 能否证明 AC，当时仍未解决。','ZF = 策梅洛的公理去掉选择、加入替换；&ensp;ZFC = ZF + AC']]},
+'banach-tarski-1924':{t:'一个球变成两个',s:[
+ ['豪斯多夫（1914），然后是巴拿赫和塔斯基（1924）。球面的两个旋转 a 和 b 生成自由群 F₂：不同的既约字给出不同的旋转。按首字母把字分类。',null],
+ ['在 W(a⁻¹) 中每个字的前面乘上 a。开头的 a⁻¹ 被消去，剩下的是所有不以 a 开头的字。再加上 W(a)，就是整个 F₂。',null],
+ ['对 b 做同样的事。四块碎片变成了 F₂ 的两个完整副本，只用到乘以 a 和 b。单个字 e 是剩余的部分。',null],
+ ['在球面上，这些旋转把点分成轨道。选择公理从每条轨道中选一个点，得到集合 M。各块 W·M 是没有体积的零散点集，所以旋转它们能拼出两个完整的球面。对实心球，五块就够了（罗宾逊，1947）。','<i>S</i><sup>2</sup> ∖ <i>D</i> = <span class="k1">W(<i>a</i>)</span><i class="ch">M</i> ⊔ <i>a</i><span class="k2">W(<i>a</i><sup>−1</sup>)</span><i class="ch">M</i> = <span class="k3">W(<i>b</i>)</span><i class="ch">M</i> ⊔ <i>b</i><span class="k4">W(<i>b</i><sup>−1</sup>)</span><i class="ch">M</i><br><span style="font-size:.78em;opacity:.75">D：被某个旋转固定的可数多个点</span>']]},
+'goedel-1938':{t:'哥德尔：选择公理无法被否证',s:[
+ ['集合宇宙 V 是分阶段构造的。每个阶段加入前一阶段的所有子集，阶段贯穿所有序数。',null],
+ ['哥德尔的可构造宇宙 L 增长得更慢。每个阶段只加入能由公式从前一阶段定义出来的子集。',null],
+ ['L 中每个集合都出现在一个确定的阶段，由确定的公式和确定的更早的集合定义。按这些数据给集合排序，就得到整个 L 的一个由公式定义的良序。选择公理在 L 中成立，其中没有任何任意选择。','<i>x</i> <span class="ru">&lt;<sub><i>L</i></sub></span> <i>y</i> ⇔ <i>x</i> 的（阶段，公式，参数）排在前面；&ensp;<i>L</i> ⊨ ZF + AC'],
+ ['L 满足 ZF 的每条公理，也满足选择公理（1938 年宣布，1940 年发表）。所以如果 ZF 是一致的，ZFC 也是一致的：ZF 无法否证 AC。','Con(ZF) ⇒ Con(ZF + AC)，&ensp;因此 ZF ⊬ ¬AC']]},
+'cohen-1963':{t:'科恩：选择公理无法被证明',s:[
+ ['科恩发明了力迫法（1963）。从集合论的一个模型 M 出发，加入 M 无法描述的无穷多个新实数 a₀, a₁, a₂, …，得到一个更大的模型 M[G]。','<i>M</i> ⊂ <i>M</i>[<i>G</i>]，&ensp;<i>G</i> = (<i>a</i><sub>0</sub>, <i>a</i><sub>1</sub>, <i>a</i><sub>2</sub>, …) 在 <i>M</i> 上脱殊'],
+ ['这些新实数可以互换，就像袜子一样。只保留这样的集合：固定某有限多个 aₙ 后，任意置换其余的 aₙ 都不改变它。这样得到的模型 N 包含集合 A = {a₀, a₁, …}，但不包含它的任何枚举。','<i>M</i> ⊆ <i>N</i> ⊆ <i>M</i>[<i>G</i>]，&ensp;<i class="ru">A</i> ∈ <i>N</i>，&ensp;但 <i>N</i> 中没有单射 ℕ → <i class="ru">A</i>'],
+ ['N 满足 ZF，但 A 是一个没有可数无穷子集的无穷实数集，所以 N 中的实数不能被良序化。选择公理在 N 中不成立。如果 ZF 是一致的，ZF 就无法证明 AC。','<i>N</i> ⊨ ZF + ¬AC；&ensp;Con(ZF) ⇒ Con(ZF + ¬AC)，因此 ZF ⊬ AC'],
+ ['结合哥德尔的结果：从 ZF 的公理出发，AC 既不能被证明，也不能被否证。它独立于这些公理。','ZF ⊬ AC &ensp;且&ensp; ZF ⊬ ¬AC']]},
+'axiom-theorem-lemma':{t:'公理、定理还是引理？',s:[
+ ['这些词描述的是命题在演绎系统中的角色。公理是假设的。定理是从公理推导出来的。引理也是定理，主要用作证明另一个定理的步骤。','φ 是 ZF 的定理 &ensp;⇔&ensp; ZF ⊢ φ'],
+ ['AC 不能从 ZF 推导出来，它的否定也不能。这样的命题只能通过假设进入数学。数学选择了假设它，结果就是 ZFC。','ZF ⊬ AC，&ensp;ZF ⊬ ¬AC &ensp;⇒&ensp; AC 只能被采纳为公理，或被拒绝'],
+ ['许多常见的命题在 ZF 上与 AC 等价。佐恩引理是其中之一，所以它和 AC 一样无法证明。叫它引理是历史原因：代数学家把它当作证明中的工具（库拉托夫斯基 1922，佐恩 1935）。','在 ZF 上：&ensp;AC ⇔ 良序定理 ⇔ 佐恩引理 ⇔ 吉洪诺夫定理 ⇔ …'],
+ ['较弱的形式也被分别追踪。依赖选择足以支撑大部分分析学，可数选择更弱，超滤子引理覆盖了逻辑和拓扑中的许多内容。在 ZF 上，这些箭头都不能反过来。','<span style="font-size:.86em">依赖选择：若 ∀<i>x</i> ∃<i>y</i> <i>x R y</i>，则存在序列满足 <i>x</i><sub>0</sub> <i>R x</i><sub>1</sub> <i>R x</i><sub>2</sub> ⋯<br>可数选择：每个可数的非空集合族都有选择函数</span>']]},
+'why-it-feels-strange':{t:'为什么选择公理既显然又奇怪',s:[
+ ['这个命题看起来显然。若 A 和 B 都非空，矩形 A × B 中就有一个点。选择公理对任意多个因子说了同样的话，即使因子有不可数多个。','<i>A</i>, <i>B</i> ≠ ∅ ⇒ <i>A</i> × <i>B</i> ≠ ∅；&ensp;对所有 <i>i</i>，<i>A<sub>i</sub></i> ≠ ∅ ⇒ ∏<i>A<sub>i</sub></i> ≠ ∅'],
+ ['直觉失效的是它的推论：一个没人写得出来的 ℝ 的良序，一个没有长度的集合，一个变成两个的球。它们都只通过某个无法用公式描述的选择函数而存在。','有 AC 时：&ensp;∃ ≺ 良序化 ℝ；&ensp;∃ <i class="ch">V</i> ⊆ [0,1) 没有长度；&ensp;1 个球 → 2 个球'],
+ ['去掉选择公理并不能消除奇怪的现象，只是换了地方。以下每一条都与 ZF 一致：ℝ 是可数个可数集的并（费弗曼和莱维，1963）；存在没有可数无穷子集的无穷集；ℝ 能被分成比它的点还多的块。','没有 AC 时可能成立：&ensp;ℝ = ⋃<sub><i>n</i></sub> <i>A<sub>n</sub></i>，每个 <i>A<sub>n</sub></i> 可数；&ensp;|ℝ| &lt; |ℝ/ℚ|'],
+ ['两者来自同一个根源：一个无穷集族的选法远多于公式能命名的数量。选择公理宣布那些没有名字的选法存在。数学家接受它，是因为它让任意两个基数可以比较，让基和极大对象总是存在，而它造出的奇怪集合从不附带描述。','可定义的选法：至多 ℵ<sub>0</sub> 个 &ensp;≪&ensp; 所有选法：2<sup>ℵ<sub>0</sub></sup> 个或更多']]}
+};
+
+Object.assign(window.AC_ZH,{
+'every set well-ordered':'每个集合都可良序化',
+'Cohen 1963':'科恩 1963',
+'infinite set, no sequence':'有无穷集却没有序列',
+'Feferman–Levy 1963':'费弗曼-莱维 1963',
+'ℝ = countable union':'ℝ 是可数个',
+'of countable sets':'可数集的并',
+'Solovay 1970':'索洛维 1970',
+'every set of reals':'每个实数集',
+'has a length':'都有长度',
+'Determinacy':'决定性',
+'every infinite game':'每个无穷博弈',
+'has a winner':'都有必胜方',
+'d differs from sₙ at place n, for every n: no list contains d':'对每个 n，d 在第 n 位与 sₙ 不同：任何列表都不包含 d',
+'without AC':'没有 AC',
+'any two sizes are comparable':'任意两个基数都可比较',
+'countable unions of countable sets are countable':'可数个可数集的并可数',
+'every vector space has a basis':'每个向量空间都有基',
+'products of nonempty sets are nonempty':'非空集合的乘积非空',
+'every set of reals has a length':'每个实数集都有长度',
+'every infinite game has a winner':'每个无穷博弈都有必胜方',
+'Feferman–Levy':'费弗曼-莱维',
+'Fraenkel, Cohen':'弗兰克尔、科恩',
+'determinacy':'决定性公理',
+'with AC: every size is an aleph':'有 AC：每个基数都是阿列夫',
+'which aleph is |ℝ|? ZFC does not decide':'|ℝ| 是哪个阿列夫？ZFC 无法决定',
+'without AC: sizes can be incomparable':'没有 AC：基数可能无法比较',
+'new reals of Cohen’s model':'科恩模型中的新实数',
+'no one-to-one ℕ → A':'没有单射 ℕ → A',
+'no one-to-one A → ℕ':'没有单射 A → ℕ',
+'n ↦ n + 1 is one-to-one, not onto: room 0 frees up':'n ↦ n + 1 是单射但不是满射：0 号房空了出来',
+'A: every one-to-one g : A → A is onto, so no room frees up':'A：每个单射 g : A → A 都是满射，腾不出空房',
+'with AC: one point per piece':'有 AC：每块选一个点',
+'without AC: |ℝ| < |ℝ/ℚ| is possible':'没有 AC：可能 |ℝ| < |ℝ/ℚ|',
+'choose eₙ for every n (countable choice), then count along the diagonal':'对每个 n 选定 eₙ（可数选择），再沿对角线计数',
+'so ⋃ₙ Aₙ is countable, and ℝ is not such a union':'所以 ⋃ₙ Aₙ 可数，而 ℝ 不是这样的并',
+'each Aₙ countable; no sequence of enumerations':'每个 Aₙ 可数，但不存在枚举组成的序列',
+'each Aₙ has a cover of total length < ε; choosing one for every n is the problem':'每个 Aₙ 都有总长 < ε 的覆盖；问题在于对每个 n 同时选一个',
+'every sequence xₙ → a has f(xₙ) → f(a)':'每个序列 xₙ → a 都满足 f(xₙ) → f(a)',
+'every window around a contains points of B':'a 周围的每个窗口都包含 B 中的点',
+'f = 1 on B':'f = 1（在 B 上）',
+'basis H (needs AC); 1, √2, π are three of its elements':'基 H（需要 AC）；1、√2、π 是其中三个元素',
+'graph of f: dense in the plane':'f 的图像：在平面中稠密',
+'every additive f is x ↦ f(1) · x':'每个可加函数都是 x ↦ f(1) · x',
+'as additive groups':'作为加法群',
+'split the basis H into two halves of the same size':'把基 H 分成大小相同的两半',
+'Blass 1984: every vector space has a basis ⇒ AC':'布拉斯 1984：每个向量空间都有基 ⇒ AC',
+'possible without AC':'没有 AC 时可能',
+'∏_{n} P_n ≠ ∅: one sock from each pair':'∏_{n} P_n ≠ ∅：每双各取一只',
+'every Pₙ has two elements':'每个 Pₙ 都有两个元素',
+'a point of ∏ᵢ Xᵢ: one coordinate in each factor':'∏ᵢ Xᵢ 中的一个点：每个因子取一个坐标',
+'Tychonoff: compact for every index set I':'吉洪诺夫定理：对任意指标集 I 都是紧的',
+'Kelley 1950: this statement implies AC':'凯利 1950：这个命题蕴含 AC',
+'shift':'平移',
+'no L':'不存在 L',
+'Solovay’s model: no Banach limit, (ℓ^∞)* = ℓ¹':'索洛维模型：没有巴拿赫极限，(ℓ^∞)* = ℓ¹',
+'Banach limit L: shift-invariant, extends lim':'巴拿赫极限 L：平移不变，推广了 lim',
+'Cantor set':'康托尔集',
+'any A ⊆ [0, 1]':'任意 A ⊆ [0, 1]',
+'λ(A) is defined':'λ(A) 有定义',
+'a Vitali set':'维塔利集',
+'does not exist':'不存在',
+'an uncountable set A ⊆ ℝ':'一个不可数集 A ⊆ ℝ',
+'contains a copy of the Cantor set, which has the size of ℝ':'它包含康托尔集的一个副本，其基数与 ℝ 相同',
+'in Solovay’s model there is no':'在索洛维的模型中不存在',
+'a basis of ℝ over ℚ':'ℝ 在 ℚ 上的基',
+'a non-principal ultrafilter on ℕ':'ℕ 上的非主超滤子',
+'a Banach–Tarski decomposition':'巴拿赫-塔斯基分解',
+'Shelah 1984: the inaccessible cardinal is needed for measurability':'谢拉 1984：可测性需要不可达基数',
+'this play lands in A: I wins':'这一局落在 A 中：I 赢',
+'this play lands outside A: II wins':'这一局落在 A 之外：II 赢',
+'all strategies in a well-ordered list (needs AC)':'所有策略排成一个良序列表（需要 AC）',
+'σ for I: put a play it allows into the complement; σ for II: into A':'I 的策略 σ：把它允许的一局放进补集；II 的策略 σ：放进 A',
+'teal: a winning strategy for I':'青色：I 的一个必胜策略',
+'assuming infinitely many Woodin cardinals with a measurable above them':'假设存在无穷多个伍丁基数，且其上还有一个可测基数'
+});
+Object.assign(window.AC_ZHS,{
+'two-worlds':{t:'一个理论，多个世界',s:[
+ ['ZF 本身不能决定 AC，所以它有许多模型。有些满足 AC，有些用别的原理代替它。接下来的几章把 ZFC 的世界与这些替代世界逐一比较。','ZF ⊬ AC，&ensp;ZF ⊬ ¬AC &ensp;⇒&ensp; ZF 既有 AC 成立的模型，也有 AC 不成立的模型'],
+ ['有些事实在每个世界中都成立，因为它们的证明不做任意选择。康托尔的对角线论证就是一例：它按规则构造出缺失的序列，所以无论有没有 AC，ℝ 都是不可数的。','<i>d</i>(<i>n</i>) = 1 − <i>s<sub>n</sub></i>(<i>n</i>) ⇒ 对每个 <i>n</i>，<i>d</i> ≠ <i>s<sub>n</sub></i>；&ensp;在 ZF 中：|<i>X</i>| &lt; |𝒫(<i>X</i>)|'],
+ ['先看一个概览。每一行在一个世界中是定理，在另一个世界中不成立。选择哪些公理，决定了这些命题的真假。','有 AC：前四行成立；&ensp;在所列的 ZF 模型中：改为后两行成立']]},
+'sizes':{t:'基数：一条阶梯，还是一团乱麻',s:[
+ ['有 AC 时每个集合都能被良序化，所以每个基数都是一个阿列夫，任意两个基数都可以比较。ℝ 的基数是哪个阿列夫，这是连续统问题，AC 并不回答。','AC ⇔ ∀<i>X</i> ∀<i>Y</i> (|<i>X</i>| ≤ |<i>Y</i>| ∨ |<i>Y</i>| ≤ |<i>X</i>|)&ensp;（哈托格斯 1915）'],
+ ['没有 AC 时，基数只构成偏序。在科恩的模型中，新实数组成的无穷集 A 与 ℕ 无法比较：既没有从 ℕ 到 A 的单射，也没有从 A 到 ℕ 的单射。','没有单射 ℕ → <i>A</i>，&ensp;也没有单射 <i>A</i> → ℕ'],
+ ['希尔伯特旅馆需要一个序列。在 ℕ 中，把每位客人从 n 号房移到 n + 1 号房，就空出了 0 号房。集合 A 是戴德金有限的：A 到自身的每个单射都是满射，所以虽然 A 是无穷集，却永远腾不出空房。','ℕ：<i>n</i> ↦ <i>n</i> + 1 是单射但不是满射；&ensp;<i>A</i>：每个单射 <i>g</i> : <i>A</i> → <i>A</i> 都是满射'],
+ ['有 AC 时，X 的一个划分的块数不超过 X 的点数：从每块中选一个点即可。没有 AC 时这可能不成立：在索洛维的模型中，等价类 x + ℚ 的个数严格多于实数的个数。','AC ⇒ |<i>X</i>/∼| ≤ |<i>X</i>|；&ensp;没有 AC 时可能：|ℝ| &lt; |ℝ/ℚ|']]},
+'countable-unions':{t:'可数并失效的时候',s:[
+ ['有可数选择时，可数个可数集的并是可数的：给每个集合选一个枚举，再沿对角线计数。由于 ℝ 不可数，它不是这样的并。','可数选择 ⇒ 当每个 |<i>A<sub>n</sub></i>| ≤ ℵ<sub>0</sub> 时，|⋃<sub><i>n</i></sub> <i>A<sub>n</sub></i>| ≤ ℵ<sub>0</sub>'],
+ ['费弗曼和莱维（1963）构造了一个 ZF 模型，其中 ℝ 是可数个可数集的并。每个 Aₙ 都有枚举，但不存在由枚举组成的序列，所以对角线论证无法开始。','ℝ = ⋃<sub><i>n</i>∈ℕ</sub> <i>A<sub>n</sub></i>，每个 <i>A<sub>n</sub></i> 可数&ensp;（费弗曼-莱维模型）'],
+ ['测度论在那里失效。每个可数集 Aₙ 的长度都是 0，它们的并 ℝ 却有无穷长度。要证明可数个零测集的并是零测集，需要为每个集合选一个覆盖。','对每个 <i>n</i>，λ(<i>A<sub>n</sub></i>) = 0，&ensp;但 λ(⋃<sub><i>n</i></sub> <i>A<sub>n</sub></i>) = λ(ℝ) = ∞'],
+ ['连续性分裂成两个概念。没有实数集的可数选择时，一个函数可以把每个收敛序列都映成收敛序列，却仍不满足 ε–δ 定义：a 附近的坏点存在，但无法把它们排成序列。','<i>x<sub>n</sub></i> → <i>a</i> ⇒ <i>f</i>(<i>x<sub>n</sub></i>) → <i>f</i>(<i>a</i>)，&ensp;但 ∃ε ∀δ ∃<i>x</i>：|<i>x</i> − <i>a</i>| &lt; δ，|<i>f</i>(<i>x</i>) − <i>f</i>(<i>a</i>)| ≥ ε']]},
+'bases':{t:'基与怪异函数',s:[
+ ['把 ℝ 看作 ℚ 上的向量空间。有 AC 时它有一组基 H（哈梅尔，1905）：每个实数都能唯一地写成 H 中元素的有限有理系数组合。1、√2 和 π 可以是其中的三个元素。','<i>x</i> = <i>q</i><sub>1</sub><i>h</i><sub>1</sub> + ⋯ + <i>q<sub>k</sub>h<sub>k</sub></i>，&ensp;<i>q<sub>i</sub></i> ∈ ℚ，<i>h<sub>i</sub></i> ∈ <i class="ch">H</i>，表示唯一'],
+ ['用 H 定义 f(1) = 1，对其余每个基元素 h 定义 f(h) = 0，再按 ℚ 线性延拓。这个 f 是可加的，却不是 x ↦ cx 的形式，它的图像在平面中稠密。图中的点是 x = a + b√2，此时 f(x) = a。','对所有 <i>x</i>, <i>y</i>，<i class="ch">f</i>(<i>x</i> + <i>y</i>) = <i class="ch">f</i>(<i>x</i>) + <i class="ch">f</i>(<i>y</i>)，&ensp;但 <i class="ch">f</i>(√2) = 0 ≠ √2 · <i class="ch">f</i>(1)'],
+ ['在索洛维的模型中每个实数集都可测，而可测的可加函数一定是 x ↦ cx。所以柯西函数方程只有预期的解，ℝ 在 ℚ 上也没有基。','<i class="ru">f</i>(<i>x</i> + <i>y</i>) = <i class="ru">f</i>(<i>x</i>) + <i class="ru">f</i>(<i>y</i>) ⇒ <i class="ru">f</i>(<i>x</i>) = <i class="ru">f</i>(1) · <i>x</i>；&ensp;ℝ 在 ℚ 上没有基'],
+ ['有了基，加法群 ℝ 和 ℝ² 就同构：二者在 ℚ 上的基都有 2^ℵ₀ 个元素。布拉斯（1984）证明了，所有向量空间都有基这一命题本身就蕴含 AC。','AC ⇒ (ℝ, +) ≅ (ℝ<sup>2</sup>, +)；&ensp;每个向量空间都有基 ⇒ AC&ensp;（布拉斯 1984）']]},
+'products':{t:'乘积、紧性与对偶',s:[
+ ['没有 AC 时，非空集合的乘积可能是空集。在某些 ZF 模型中，有可数多双袜子，却无法从每双中各取一只：这些袜子对的乘积没有任何元素。','有 AC：∏<sub><i>n</i></sub> <i>P<sub>n</sub></i> ≠ ∅；&ensp;没有 AC 时可能：每个 |<i>P<sub>n</sub></i>| = 2，但 ∏<sub><i>n</i></sub> <i>P<sub>n</sub></i> = ∅'],
+ ['吉洪诺夫定理：任意多个紧空间的乘积是紧的。拓扑学和泛函分析的很多内容都依赖它。凯利（1950）证明了它蕴含 AC。','对所有 <i>i</i> ∈ <i>I</i>，<i>X<sub>i</sub></i> 紧 ⇒ ∏<sub><i>i</i></sub> <i>X<sub>i</sub></i> 紧；&ensp;吉洪诺夫定理 ⇔ AC&ensp;（凯利 1950）'],
+ ['由哈恩-巴拿赫定理（只需要 AC 的一个弱形式）可以得到巴拿赫极限：定义在有界序列上的线性泛函，它推广了极限、不受平移影响，并给每个有界序列一个值。平移不变性迫使 L(1, 0, 1, 0, …) = 1/2。','<i class="ch">L</i>(<i>x</i><sub>0</sub>, <i>x</i><sub>1</sub>, …) = <i class="ch">L</i>(<i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>, …)，&ensp;极限存在时 <i class="ch">L</i>(<i>x</i>) = lim <i>x<sub>n</sub></i>，&ensp;<i class="ch">L</i>(1, 0, 1, 0, …) = 1/2'],
+ ['在索洛维的模型中没有巴拿赫极限，ℓ^∞ 的对偶空间就是 ℓ¹（Väth 1998），希尔伯特空间上的每个线性算子都有界（Wright 1973）。泛函分析变得更温和，也失去了其中最大的那些对象。','有 AC：(ℓ<sup>∞</sup>)* ⊋ ℓ<sup>1</sup>；&ensp;在索洛维的模型中：(ℓ<sup>∞</sup>)* = ℓ<sup>1</sup>']]},
+'solovay-1970':{t:'索洛维的世界：每个集合都有长度',s:[
+ ['索洛维（1970）在假设存在不可达基数的前提下，构造了一个满足 ZF 和依赖选择的模型，其中每个实数集都是勒贝格可测的。普通的分析学在那里仍然成立，因为依赖选择提供了它需要的序列。','ZF + 依赖选择 + 每个 <i>A</i> ⊆ ℝ 都勒贝格可测&ensp;（若不可达基数一致，则此理论一致）'],
+ ['在那个模型中不存在维塔利集，球不能被分成两个球，每个不可数的实数集都包含康托尔集的一个副本。所以每个实数集要么可数，要么和 ℝ 一样大。','<i>A</i> ⊆ ℝ 不可数 ⇒ <i>A</i> 包含一个完美集 ⇒ |<i>A</i>| = |ℝ|'],
+ ['代价是：ℝ 没有良序，在 ℚ 上没有基，ℕ 上没有非主超滤子。谢拉（1984）证明了，对可测性而言不可达基数是必需的，对贝尔性质则不需要。','没有 ℝ 的良序，没有 ℝ 在 ℚ 上的基，没有 ℕ 上的非主超滤子']]},
+'determinacy-1962':{t:'决定性：一条竞争的公理',s:[
+ ['固定一个由自然数无穷序列组成的集合 A。两位玩家轮流选自然数，得到一个序列 x。若 x ∈ A 则玩家 I 赢，否则玩家 II 赢。如果有一方有必胜策略，就称这个博弈是确定的。','I 选 <i>x</i><sub>0</sub>, <i>x</i><sub>2</sub>, …；II 选 <i>x</i><sub>1</sub>, <i>x</i><sub>3</sub>, …；&ensp;I 赢 ⇔ (<i>x</i><sub>0</sub>, <i>x</i><sub>1</sub>, …) ∈ <i>A</i>'],
+ ['有 AC 时，Gale 和 Stewart（1953）构造了一个谁都无法必胜的博弈：把 2^ℵ₀ 个策略排成良序，逐个给每个策略指定一局能击败它的对局。这个良序只能由 AC 得到。','AC ⇒ ∃<i>A</i> ⊆ ℕ<sup>ℕ</sup>，使得双方都没有必胜策略&ensp;（Gale–Stewart 1953）'],
+ ['Mycielski 和 Steinhaus（1962）提出了相反的决定性公理（AD）：每个这样的博弈都是确定的。AD 与 AC 矛盾，它使每个实数集都可测，并使 ℵ₁ 成为可测基数。','AD：对每个 <i>A</i> ⊆ ℕ<sup>ℕ</sup>，总有一方有必胜策略；&ensp;AD ⇒ ¬AC'],
+ ['两者可以共存。若存在无穷多个伍丁基数，且其上还有一个可测基数，则宇宙 V 满足 AC，而由实数生成的内模型 L(ℝ) 满足 AD。伍丁还证明了，ZF + AD 一致当且仅当 ZFC 加上无穷多个伍丁基数一致。','V ⊨ ZFC，&ensp;L(ℝ) ⊨ ZF + AD；&ensp;Con(ZF + AD) ⇔ Con(ZFC + 无穷多个伍丁基数)']]}
+});
+</script>
+<script>
+(function(){
+'use strict';
+const LW=400, LH=300;
+const $=s=>document.querySelector(s);
+const cv=$('#cv'), ctx=cv.getContext('2d'), stage=$('#stage');
+const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const LANG=(document.documentElement.lang||'en').startsWith('zh')?'zh':'en';
+const ZH=window.AC_ZH||{},ZHS=window.AC_ZHS||{};
+const tr=s=>(LANG==='zh'&&Object.prototype.hasOwnProperty.call(ZH,s))?ZH[s]:s;
+const UI=LANG==='zh'?{chap:(c,n,s,m)=>`第 ${c}/${n} 章 · 第 ${s}/${m} 步`,play:'播放',pause:'暂停',fs:'全屏',fsx:'退出全屏',jump:(i,t)=>`第 ${i} 章：${t}`,step:(i,n)=>`第 ${i}/${n} 步`}
+  :{chap:(c,n,s,m)=>`Chapter ${c} of ${n} · step ${s} of ${m}`,play:'Play',pause:'Pause',fs:'Full screen',fsx:'Exit full screen',jump:(i,t)=>`Chapter ${i}: ${t}`,step:(i,n)=>`Step ${i} of ${n}`};
+
+/* ---------- math helpers ---------- */
+const clamp=(x,a=0,b=1)=>x<a?a:x>b?b:x;
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const seg=(p,a,b)=>clamp((p-a)/(b-a));
+const E=(p,a=0,b=1)=>ease(seg(p,a,b));
+const lerp=(a,b,t)=>a+(b-a)*t;
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function hsh(a,b){let x=(Math.imul(a|0,374761393)+Math.imul(b|0,668265263))|0;x=Math.imul(x^(x>>>13),1274126177);return((x^(x>>>16))>>>0)/4294967296;}
+const mk=(s,p)=>(i,a=0,b=1)=>s>i?1:(s<i?0:E(p,a,b));
+
+/* ---------- colors from tokens ---------- */
+const C={};
+function readColors(){const cs=getComputedStyle(document.documentElement);['ink','ink2','ink3','paper','card','chosen','rule','c1','c2','c3','c4','tint'].forEach(k=>{C[k]=cs.getPropertyValue('--'+k).trim();});}
+readColors();
+new MutationObserver(readColors).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','class','style']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',readColors);
+
+/* ---------- drawing api ---------- */
+const FM='"STIX Two Text","STIX Two Math","Cambria Math","Noto Sans Math","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Times New Roman",serif';
+const FU='system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif';
+const FD=FU;
+function parseM(s){const out=[];let i=0,buf='';const push=(t,l)=>{if(t)out.push({t,l});};
+  while(i<s.length){const ch=s[i];
+    if((ch==='_'||ch==='^')&&i+1<s.length){push(buf,0);buf='';const l=ch==='_'?1:-1;let j=i+1,t;
+      if(s[j]==='{'){const k=s.indexOf('}',j);t=s.slice(j+1,k);i=k+1;}
+      else{const cp=String.fromCodePoint(s.codePointAt(j));t=cp;i=j+cp.length;}
+      push(t,l);}
+    else{buf+=ch;i++;}}
+  push(buf,0);return out;}
+function tokM(s){const out=[];const re=/[A-Za-zα-ω]+/g;let last=0,m;
+  while((m=re.exec(s))){if(m.index>last)out.push([s.slice(last,m.index),false]);out.push([m[0],m[0].length===1]);last=m.index+m[0].length;}
+  if(last<s.length)out.push([s.slice(last),false]);return out;}
+const G={
+  A:1,
+  with(a,fn){if(a<=0.004)return;const prev=this.A;this.A=prev*a;ctx.save();ctx.globalAlpha=this.A;fn();ctx.restore();this.A=prev;},
+  line(x1,y1,x2,y2,col,w=1.2,dash){ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.strokeStyle=col;ctx.lineWidth=w;ctx.lineCap='round';ctx.setLineDash(dash||[]);ctx.stroke();ctx.setLineDash([]);},
+  circ(x,y,r,fill,stroke,w=1.2){ctx.beginPath();ctx.arc(x,y,Math.max(0,r),0,Math.PI*2);if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=w;ctx.stroke();}},
+  ell(x,y,rx,ry,fill,stroke,w=1.2,dash){ctx.beginPath();ctx.ellipse(x,y,Math.max(0,rx),Math.max(0,ry),0,0,Math.PI*2);if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.setLineDash(dash||[]);ctx.strokeStyle=stroke;ctx.lineWidth=w;ctx.stroke();ctx.setLineDash([]);}},
+  rect(x,y,w,h,r,fill,stroke,lw=1.2,dash){ctx.beginPath();const rr=Math.min(r||0,w/2,h/2);
+    if(rr>0){ctx.moveTo(x+rr,y);ctx.arcTo(x+w,y,x+w,y+h,rr);ctx.arcTo(x+w,y+h,x,y+h,rr);ctx.arcTo(x,y+h,x,y,rr);ctx.arcTo(x,y,x+w,y,rr);ctx.closePath();}else ctx.rect(x,y,w,h);
+    if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.setLineDash(dash||[]);ctx.strokeStyle=stroke;ctx.lineWidth=lw;ctx.stroke();ctx.setLineDash([]);}},
+  head(x,y,ang,col,h){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-h*Math.cos(ang-0.42),y-h*Math.sin(ang-0.42));ctx.lineTo(x-h*Math.cos(ang+0.42),y-h*Math.sin(ang+0.42));ctx.closePath();ctx.fillStyle=col;ctx.fill();},
+  arrow(x1,y1,x2,y2,col,w=1.3,h=6,t=1,dash){if(t<=0)return;const x=lerp(x1,x2,t),y=lerp(y1,y2,t);this.line(x1,y1,x,y,col,w,dash);if(t>=0.98&&h)this.head(x2,y2,Math.atan2(y2-y1,x2-x1),col,h);},
+  curve(x1,y1,cx,cy,x2,y2,col,w=1.2,h=5,t=1,dash){if(t<=0)return;const N=28;ctx.beginPath();for(let i=0;i<=N;i++){const u=Math.min(i/N,t);const x=(1-u)*(1-u)*x1+2*(1-u)*u*cx+u*u*x2,y=(1-u)*(1-u)*y1+2*(1-u)*u*cy+u*u*y2;i?ctx.lineTo(x,y):ctx.moveTo(x,y);if(u>=t)break;}
+    ctx.setLineDash(dash||[]);ctx.strokeStyle=col;ctx.lineWidth=w;ctx.lineCap='round';ctx.stroke();ctx.setLineDash([]);if(t>=0.98&&h)this.head(x2,y2,Math.atan2(y2-cy,x2-cx),col,h);},
+  text(s,x,y,o={}){s=tr(s);ctx.font=`${o.it?'italic ':''}${o.wt||400} ${o.size||11.5}px ${o.f==='d'?FD:FU}`;ctx.fillStyle=o.col||C.ink;ctx.textAlign=o.al||'center';ctx.textBaseline='middle';ctx.fillText(s,x,y);return ctx.measureText(s).width;},
+  layoutM(s,o){s=tr(s);const sz=o.size||13,wt=o.wt||400;const parts=[];let W=0;
+    for(const r of parseM(s)){const z=r.l?sz*0.68:sz;for(const [t,it] of tokM(r.t)){const f=`${(it||o.it)&&!o.up?'italic ':''}${wt} ${z}px ${FM}`;ctx.font=f;const w=ctx.measureText(t).width;parts.push({t,f,w,dy:r.l===1?sz*0.32:r.l===-1?-sz*0.4:0});W+=w;}}
+    return {parts,W};},
+  mw(s,size){return this.layoutM(s,{size}).W;},
+  math(s,x,y,o={}){const {parts,W}=this.layoutM(s,o);let cx=o.al==='left'?x:o.al==='right'?x-W:x-W/2;ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillStyle=o.col||C.ink;
+    for(const q of parts){ctx.font=q.f;ctx.fillText(q.t,cx,y+q.dy);cx+=q.w;}return W;},
+  pill(s,x,y,o={}){const sz=o.size||12;const w=this.mw(s,sz)+(o.pad||16);const h=sz+13;this.rect(x-w/2,y-h/2,w,h,o.r!=null?o.r:h/2,o.fill||C.card,o.stroke===undefined?C.ink2:o.stroke,o.lw||1.2,o.dash);this.math(s,x,y,{size:sz,col:o.col||C.ink,up:o.up});return w;},
+  box(lines,x,y,o={}){lines=lines.map(tr);const sz=o.size||11.5;let w=0;ctx.font=`${o.wt||500} ${sz}px ${FU}`;lines.forEach((l,i)=>{ctx.font=`${i?400:(o.wt||500)} ${i?sz-1.5:sz}px ${FU}`;w=Math.max(w,ctx.measureText(l).width);});w+=o.pad||18;const lh=sz+4;const h=lines.length*lh+10;
+    this.rect(x-w/2,y-h/2,w,h,o.r||8,o.fill||C.card,o.stroke||C.ink2,o.lw||1.2,o.dash);
+    lines.forEach((l,i)=>this.text(l,x,y-h/2+5+lh*(i+0.5),{size:i?sz-1.5:sz,wt:i?400:(o.wt||500),col:i?C.ink2:(o.col||C.ink)}));return {w,h};}
+};
+
+/* ---------- shared shapes ---------- */
+function binPts(seed,n,rx,ry,minD=9){const r=rng(seed);const pts=[];let g=0;while(pts.length<n&&g++<800){const a=r()*Math.PI*2,d=Math.sqrt(r())*0.8;const x=Math.cos(a)*d*rx,y=Math.sin(a)*d*ry;if(pts.every(q=>Math.hypot(q[0]-x,q[1]-y)>minD))pts.push([x,y]);}return pts;}
+function blob(seed,n,cx,cy,rx,ry,minD){const r=rng(seed);const pts=[];let g=0;while(pts.length<n&&g++<4000){const a=r()*Math.PI*2,d=Math.sqrt(r());const x=cx+Math.cos(a)*d*rx,y=cy+Math.sin(a)*d*ry;if(pts.every(q=>Math.hypot(q[0]-x,q[1]-y)>minD))pts.push([x,y]);}return pts;}
+function shoe(x,y,h,left,fill,stroke,fillB,fbA){ctx.save();ctx.translate(x,y);ctx.scale(left?h:-h,h);ctx.beginPath();ctx.moveTo(0,0.5);
+  ctx.bezierCurveTo(-0.17,0.5,-0.2,0.3,-0.18,0.15);ctx.bezierCurveTo(-0.16,0.0,-0.22,-0.2,-0.2,-0.33);ctx.bezierCurveTo(-0.18,-0.5,0.0,-0.53,0.11,-0.48);
+  ctx.bezierCurveTo(0.22,-0.43,0.22,-0.3,0.18,-0.15);ctx.bezierCurveTo(0.13,0.0,0.08,0.1,0.12,0.25);ctx.bezierCurveTo(0.15,0.45,0.1,0.5,0,0.5);ctx.closePath();
+  if(fill){ctx.fillStyle=fill;ctx.fill();}if(fillB&&fbA>0){ctx.globalAlpha*=fbA;ctx.fillStyle=fillB;ctx.fill();ctx.globalAlpha/=fbA;}
+  ctx.lineWidth=1.3/h;ctx.strokeStyle=stroke;ctx.stroke();ctx.restore();}
+function sock(x,y,h,fill,stroke){ctx.save();ctx.translate(x-0.13*h,y);ctx.scale(h,h);ctx.beginPath();ctx.moveTo(-0.16,-0.5);ctx.lineTo(0.12,-0.5);ctx.lineTo(0.12,0.1);
+  ctx.bezierCurveTo(0.12,0.2,0.2,0.24,0.3,0.25);ctx.bezierCurveTo(0.44,0.26,0.46,0.5,0.3,0.5);ctx.lineTo(0.0,0.5);ctx.bezierCurveTo(-0.14,0.5,-0.18,0.35,-0.16,0.2);ctx.closePath();
+  if(fill){ctx.fillStyle=fill;ctx.fill();}ctx.lineWidth=1.3/h;ctx.strokeStyle=stroke;ctx.stroke();ctx.beginPath();ctx.moveTo(-0.16,-0.38);ctx.lineTo(0.12,-0.38);ctx.stroke();ctx.restore();}
+/* infinite row receding to the right: u = position index, sc = scale */
+function row(T,speed,cb){const sh=T*speed,base=Math.floor(sh),fr=sh-base;for(let k=17;k>=-1;k--){const u=k-fr;if(u<-0.8)continue;const sc=Math.pow(0.8,u);const x=360-330*sc;const a=clamp((u+0.8)/0.8)*clamp((17-u)/4);cb(x,sc,k+base,a,u);}}
+/* points 2^-k marching toward 0: (0,1) has no least element */
+function halving(y,lt,a,x0=40,x1=360){const cyc=lt*0.42,c=cyc%12;const al=a*clamp((12-c)/0.8)*(cyc<12?1:clamp(c/0.8));if(al<=0.01)return;
+  G.with(al,()=>{const W=x1-x0;G.line(x0,y,x1+16,y,C.ink2,1.2);
+    if(c<0.2){const xe=x0+W*Math.pow(2,c);G.circ(xe,y,4.5,C.card,C.ink,1.4);G.math('1',xe,y+19,{size:12,col:C.ink2});}
+    const kmin=Math.max(1,Math.ceil(c));
+    for(let k=kmin;k<kmin+18;k++){const x=x0+W*Math.pow(2,c-k),xn=x0+W*Math.pow(2,c-k-1);if(x<x0+1)break;
+      const gap=x-xn;if(gap>6)G.curve(x,y-5,(x+xn)/2,y-6-Math.min(32,gap*0.42),xn+2,y-5,C.rule,1.1,4);
+      G.circ(x,y,2.8,C.ink);if(gap>26)G.math('2^{−'+k+'}',x,y+19,{size:11.5,col:C.ink2});}
+    G.circ(x0,y,4.5,C.card,C.ink,1.4);G.math('0',x0,y+19,{size:12,col:C.ink2});
+    G.math('x ↦ x/2 stays inside (0, 1)',(x0+x1)/2,y-58,{size:13,col:C.rule});});}
+
+/* ================================================================ */
+/* SCENES                                                            */
+/* ================================================================ */
+const SC=[];
+
+/* 1. statement */
+(function(){
+  const bins=[62,152,242,332].map((x,i)=>{const pts=binPts(31+i*13,4+(i%3),26,36);return {x,y:100,pts,c:(i*3+1)%pts.length};});
+  SC.push({id:'statement',tag:'∃f',sym:true,title:'What the axiom says',
+  steps:[
+   {cap:'Start with a collection X of sets, none of them empty. The picture shows four of them; X may contain infinitely many.',
+    fx:'<i>X</i> = {<i>A</i><sub>1</sub>, <i>A</i><sub>2</sub>, <i>A</i><sub>3</sub>, <i>A</i><sub>4</sub>, …}, &ensp;<i>A</i> ≠ ∅ for every <i>A</i> ∈ <i>X</i>'},
+   {cap:'A choice function f assigns to each set A in X one of its own elements. The marked points are one such assignment.',
+    fx:'<i class="ch">f</i> : <i>X</i> → ⋃<i>X</i>, &ensp;<i class="ch">f</i>(<i>A</i>) ∈ <i>A</i> for every <i>A</i> ∈ <i>X</i>'},
+   {cap:'The axiom of choice (AC): every collection of nonempty sets has a choice function. It asserts that some f exists. It does not say which one, and it gives no way to construct it.',
+    fx:'∀<i>X</i> [ ∅ ∉ <i>X</i> ⇒ ∃<i class="ch">f</i> : <i>X</i> → ⋃<i>X</i> &ensp;∀<i>A</i> ∈ <i>X</i> &ensp;<i class="ch">f</i>(<i>A</i>) ∈ <i>A</i> ]',dur:2},
+   {cap:'An equivalent form: a product of nonempty sets is nonempty. A point of ∏Aᵢ is a sequence (x₁, x₂, …) with each xᵢ in Aᵢ, the same data as a choice function. Russell called this form the multiplicative axiom.',
+    fx:'<i>A<sub>i</sub></i> ≠ ∅ for all <i>i</i> ∈ <i>I</i> &ensp;⇒&ensp; ∏<sub><i>i</i>∈<i>I</i></sub> <i>A<sub>i</sub></i> ≠ ∅'}
+  ],
+  draw(s,p,T){const K=mk(s,p);
+    G.with(E(K(0),0,0.4),()=>{G.rect(14,28,372,146,14,null,C.ink3,1,[4,4]);G.math('X',30,43,{size:16,col:C.ink2});});
+    bins.forEach((b,i)=>{const a=K(0,0.1+i*0.12,0.5+i*0.12);G.with(a,()=>{const k=0.7+0.3*a;G.ell(b.x,b.y,32*k,44*k,C.tint,C.ink2,1.2);G.math('A_'+(i+1),b.x,b.y-56,{size:15});b.pts.forEach(q=>G.circ(b.x+q[0]*k,b.y+q[1]*k,2.8,C.ink));});});
+    G.with(K(0,0.6,0.9),()=>G.math('…',374,100,{size:22,col:C.ink2}));
+    if(s<1)return;
+    bins.forEach((b,i)=>{let idx=b.c;if(s===2)idx=(b.c+Math.floor(T*0.9+i*0.53))%b.pts.length;
+      const q=b.pts[idx],px=b.x+q[0],py=b.y+q[1];const a=K(1,0.05+i*0.12,0.5+i*0.12);const ty=224;
+      if(s===2)b.pts.forEach(o=>G.circ(b.x+o[0],b.y+o[1],5.5,null,C.ink3,0.8));
+      G.circ(px,py,6.5*a,null,C.chosen,1.7);
+      G.curve(px,py+7,b.x+20,(py+ty)/2,b.x,ty-8,C.chosen,1.1,5,a,[3,3]);
+      G.circ(lerp(px,b.x,a),lerp(py,ty,a),3.8,C.chosen);
+      G.with(E(a,0.6,1),()=>G.math(s>=3?'x_'+(i+1):'f(A_'+(i+1)+')',b.x,248,{size:13.5,col:C.chosen}));});
+    if(s===2)G.with(E(p,0.2,0.6),()=>G.text('every other marking is a choice function too',200,280,{size:11.5,col:C.ink2}));
+    if(s>=3)G.with(K(3,0.1,0.6),()=>{G.math('(',24,222,{size:30,col:C.ink2});G.math(')',384,222,{size:30,col:C.ink2});[107,197,287].forEach(x=>G.math(',',x,228,{size:18,col:C.ink2}));G.math(', …',360,226,{size:16,col:C.ink2});G.math('∈ ∏_{i} A_i',200,279,{size:16});});
+  }});
+})();
+
+/* 2. finite choice */
+(function(){
+  const bins=[80,200,320].map((x,i)=>({x,y:84,pts:binPts(71+i*5,5,28,34),c:(i*2)%5}));
+  const cache=new Map();const ptsFor=j=>{if(!cache.has(j))cache.set(j,binPts(300+j*7,5,24,30));return cache.get(j);};
+  SC.push({id:'finite-choice',tag:'n',sym:true,title:'Finitely many choices are a theorem',
+  steps:[
+   {cap:'With finitely many sets, ordinary logic is enough. A₁ is nonempty, so it has an element, and logic lets us give one of them a name, x₁.',
+    fx:'<i>A</i><sub>1</sub> ≠ ∅ &ensp;⊢&ensp; ∃<i>x</i> (<i>x</i> ∈ <i>A</i><sub>1</sub>); &ensp;name one <i class="ch">x</i><sub>1</sub>'},
+   {cap:'Repeat once for each set. Three sets take three steps of the proof.',
+    fx:'∃<i class="ch">x</i><sub>1</sub> ∈ <i>A</i><sub>1</sub> &ensp;∃<i class="ch">x</i><sub>2</sub> ∈ <i>A</i><sub>2</sub> &ensp;∃<i class="ch">x</i><sub>3</sub> ∈ <i>A</i><sub>3</sub>',dur:2},
+   {cap:'The pairing and union axioms assemble f as a set. Induction on n gives the same for every finite n, so finite choice is a theorem of set theory and needs no extra axiom.',
+    fx:'<i class="ch">f</i> = {(<i>A</i><sub>1</sub>, <i class="ch">x</i><sub>1</sub>), (<i>A</i><sub>2</sub>, <i class="ch">x</i><sub>2</sub>), (<i>A</i><sub>3</sub>, <i class="ch">x</i><sub>3</sub>)}'},
+   {cap:'This method cannot reach infinitely many sets. A proof is a finite list of lines, so one pick per line stops after finitely many picks. For an infinite family, f has to come from somewhere else.',
+    fx:'<i>n</i> sets ⇒ <i>n</i> lines of proof; &ensp;infinitely many sets ⇒ no finite proof of this form',dur:4}
+  ],
+  draw(s,p,T,lt){const K=mk(s,p);const stat=s<3?1:1-E(p,0,0.3);
+    G.with(stat,()=>{
+      bins.forEach((b,i)=>{G.with(E(K(0),0,0.4),()=>{G.ell(b.x,b.y,34,42,C.tint,C.ink2,1.2);G.math('A_'+(i+1),b.x,b.y-53,{size:15});b.pts.forEach(q=>G.circ(b.x+q[0],b.y+q[1],2.8,C.ink));});
+        const a=i===0?K(0,0.35,0.8):K(1,(i-1)*0.45,(i-1)*0.45+0.45);const q=b.pts[b.c];
+        G.with(a,()=>{G.circ(b.x+q[0],b.y+q[1],6.5*a,null,C.chosen,1.7);G.circ(b.x+q[0],b.y+q[1],3.2,C.chosen);G.math('x_'+(i+1),b.x+q[0]+11,b.y+q[1]-9,{size:13,col:C.chosen,al:'left'});
+          const y=162+i*25;G.math((i+1)+'.',40,y,{size:13,col:C.ink2,al:'left'});G.math('A_'+(i+1)+'  ≠  ∅      ⇒      ∃x_'+(i+1)+'  ∈  A_'+(i+1),66,y,{size:14.5,al:'left'});});});
+      G.with(K(2,0.1,0.6),()=>{G.math('f = {(A_1, x_1), (A_2, x_2), (A_3, x_3)}',200,250,{size:16,col:C.ink});G.text('induction on n: the same for every finite n',200,279,{size:11.5,col:C.ink2});});
+    });
+    if(s!==3)return;
+    G.with(E(p,0.25,0.6),()=>{const cont=3+lt*1.25;const top=Math.floor(cont);
+      for(let j=Math.max(1,top-4);j<=top+1;j++){const x=320+(j-cont)*112;if(x<-40||x>440)continue;const pts=ptsFor(j);
+        G.ell(x,84,30,38,C.tint,C.ink2,1.2);G.math('A_{'+j+'}',x,36,{size:14});pts.forEach(q=>G.circ(x+q[0],84+q[1],2.6,C.ink));
+        const pk=clamp((cont-j)*2.5+0.6);if(pk>0){const q=pts[j%5];G.circ(x+q[0],84+q[1],6.2*pk,null,C.chosen,1.6);G.circ(x+q[0],84+q[1],3,C.chosen);}}
+      for(let j=Math.max(1,top-5);j<=top;j++){const y=262-(cont-j)*24;if(y<146)continue;const al=clamp((y-146)/26);
+        G.with(al,()=>{G.math(j+'.',40,y,{size:13,col:C.ink2,al:'left'});G.math('A_{'+j+'}  ≠  ∅      ⇒      ∃x_{'+j+'}  ∈  A_{'+j+'}',72,y,{size:14,al:'left'});});}
+      G.rect(296,268,92,22,11,C.card,C.ink3,1);G.text(tr('lines: ')+top+', …',342,279,{size:11.5,col:C.ink2});
+      G.math('…',388,84,{size:20,col:C.ink2,al:'right'});});
+  }});
+})();
+
+/* 3. infinite choice with a rule */
+(function(){
+  const NX=n=>36+n*22;
+  const subs=[{n:'A',el:[3,5,8,9,13],inf:false},{n:'B',el:[6,8,10,12,14],inf:true},{n:'C',el:[2,3,5,7,11,13],inf:true},{n:'D',el:[10,11,12,13,14],inf:true},{n:'E',el:[7],inf:false}];
+  SC.push({id:'with-a-rule',tag:'min',sym:true,title:'Infinitely many choices, with a rule',
+  steps:[
+   {cap:'Russell’s example (1919): infinitely many pairs of shoes, and one shoe to be chosen from each pair. Left and right shoes differ, so a rule exists: take the left one.',
+    fx:'<i class="ru">f</i>(pair<sub><i>n</i></sub>) = the left shoe of pair<sub><i>n</i></sub>, &ensp;<i>n</i> ∈ ℕ'},
+   {cap:'One rule decides every pair at the same moment. Because the rule is a formula, the separation axiom turns it into a set directly. No choice principle is involved.',
+    fx:'<i class="ru">f</i> = {(<i>P</i>, <i>s</i>) : <i>P</i> ∈ <i>X</i>, &ensp;<i>s</i> ∈ <i>P</i>, &ensp;<i>s</i> is a left shoe}'},
+   {cap:'The same holds for sets of natural numbers. Every nonempty A ⊆ ℕ has a least element, so f(A) = min A chooses from all of them simultaneously, infinite sets included.',
+    fx:'<i class="ru">f</i>(<i>A</i>) = min <i>A</i> &ensp;for every nonempty <i>A</i> ⊆ ℕ',dur:2},
+   {cap:'In both cases a formula determines the pick, so the separation axiom builds f outright. Choice becomes a problem only when no formula determines which element to take.',
+    fx:'<i class="ru">f</i> = {(<i>A</i>, <i>x</i>) ∈ <i>X</i> × ⋃<i>X</i> : <i>x</i> = min <i>A</i>}'}
+  ],
+  draw(s,p,T){const K=mk(s,p);const sa=(s<2?1:1-E(p,0,0.3))*E(K(0),0,0.4);
+    if(sa>0.01)G.with(sa,()=>{const tl=K(1,0,0.55);
+      row(T,0.2,(x,sc,id,a,u)=>{const h=62*sc;if(h<2.5)return;G.with(a,()=>{shoe(x-0.25*h,150,h,true,C.tint,C.ink,C.rule,tl);shoe(x+0.25*h,150,h,false,C.tint,C.ink);if(u<6&&u>-0.5)G.math(String(id+1),x,150+0.66*h,{size:Math.max(9,12*sc),col:C.ink2});});});
+      G.math('…',386,150,{size:20,col:C.ink2,al:'right'});
+      G.with(K(1,0.25,0.7),()=>G.math('f(pair) = left shoe, for every pair at once',200,252,{size:15,col:C.rule}));});
+    if(s<2)return;
+    G.with(K(2,0.25,0.65),()=>{G.line(26,44,372,44,C.ink2,1.1);for(let n=0;n<=14;n++){G.line(NX(n),40,NX(n),48,C.ink2,1);G.math(String(n),NX(n),32,{size:11.5,col:C.ink2});}G.math('…',386,44,{size:16,col:C.ink2,al:'right'});G.math('ℕ',12,44,{size:15,al:'left'});
+      subs.forEach((S,i)=>{const y=82+i*40;const mn=S.el[0];G.math(S.n,12,y,{size:15,al:'left'});G.line(NX(0)-8,y,NX(14)+8,y,C.ink3,0.8,[2,4]);
+        S.el.forEach(e=>G.circ(NX(e),y,3.4,C.ink));if(S.inf)G.math('…',386,y,{size:16,col:C.ink2,al:'right'});
+        const a=K(2,0.45+i*0.08,0.72+i*0.08);G.with(a,()=>{G.circ(NX(mn),y,4.6,C.rule);G.circ(NX(mn),y,8.5*a,null,C.rule,1.6);G.math('min',NX(mn),y-15,{size:11,col:C.rule,up:true});});});
+      G.with(K(3,0.1,0.7),()=>{ctx.beginPath();subs.forEach((S,i)=>{const x=NX(S.el[0]),y=82+i*40;i?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.strokeStyle=C.rule;ctx.lineWidth=1.4;ctx.setLineDash([3,3]);ctx.stroke();ctx.setLineDash([]);
+        G.math('one formula, x = min A, for every row',200,284,{size:14,col:C.rule});});});
+  }});
+})();
+
+/* 4. no rule */
+(function(){
+  SC.push({id:'no-rule',tag:'?',sym:true,title:'Infinitely many choices, no rule',
+  steps:[
+   {cap:'Now infinitely many pairs of socks. The two socks in a pair are identical. No property such as left or right tells them apart.',
+    fx:'<i class="ch">f</i>(pair<sub><i>n</i></sub>) = ? &ensp;for every <i>n</i> ∈ ℕ'},
+   {cap:'Swap the socks in any pair and every description of the situation stays true. A rule given by a formula would have to pick the same sock before and after the swap, so it cannot pick at all. Fraenkel built models of set theory from this symmetry (1922).',
+    fx:'σ swaps the socks of pair<sub><i>n</i></sub>: &ensp;σ(<i>X</i>) = <i>X</i>, &ensp;σ(<i class="ch">f</i>) ≠ <i class="ch">f</i> for every choice function <i class="ch">f</i>',dur:2.5},
+   {cap:'Choosing by hand takes one independent decision per pair. There are 2 × 2 × 2 × ⋯ ways to decide, and no formula names any one of them. AC asserts that at least one complete selection exists as a set.',
+    fx:'|{choice functions}| = 2 · 2 · 2 ⋯ = 2<sup>ℵ<sub>0</sub></sup>, &ensp;where ℵ<sub>0</sub> = |ℕ|',dur:3},
+   {cap:'Sets of reals have the same problem. The interval (0,1) has no least element: for every x in it, x/2 is smaller. No known formula picks a point from every nonempty set of reals, and Feferman (1965) showed that set theory with AC cannot prove one exists.',
+    fx:'inf (0,1) = 0 ∉ (0,1); &ensp;<i>x</i> ∈ (0,1) ⇒ <i>x</i>/2 ∈ (0,1) and <i>x</i>/2 &lt; <i>x</i>',dur:4}
+  ],
+  draw(s,p,T,lt){const K=mk(s,p);const sa=(s<3?1:1-E(p,0,0.3))*E(K(0),0,0.4);
+    if(sa>0.01)G.with(sa,()=>{const ep=Math.floor(T/1.4);const pk=s===2?E(p,0,0.5):0;const yc=150;
+      let prevX=null;
+      row(T,0.2,(x,sc,id,a,u)=>{const h=50*sc;if(h<2.5)return;G.with(a,()=>{const d=0.3*h;
+        let w=0;if(s===1){const per=2.6,tt=((T+id*0.43)%per)/per;w=tt<0.5?E(tt*2):1-E((tt-0.5)*2);}
+        const xa=x+lerp(-d,d,w),ya=yc-Math.sin(Math.PI*w)*0.32*h,xb=x+lerp(d,-d,w),yb=yc+Math.sin(Math.PI*w)*0.32*h;
+        const pick=hsh(id,ep)<0.5?0:1;
+        sock(xa,ya,h,(s===2&&pick===0&&pk>0)?C.chosen:C.tint,C.ink);sock(xb,yb,h,(s===2&&pick===1&&pk>0)?C.chosen:C.tint,C.ink);
+        if(s===2&&u<9){G.with(pk,()=>{G.math('2',x,yc-0.95*h,{size:Math.max(9,15*sc),col:C.ink});});}
+        if(s===0&&u<7&&u>-0.4)G.math('?',x,yc-0.92*h,{size:Math.max(9,15*sc),col:C.chosen});});
+        if(s===2&&prevX!==null&&u<8)G.with(pk*a,()=>G.math('·',(x+prevX)/2,yc-0.95*h*1.1,{size:Math.max(9,15*sc),col:C.ink2}));prevX=x;});
+      G.math('…',386,yc,{size:20,col:C.ink2,al:'right'});
+      if(s===1)G.with(E(p,0.2,0.6),()=>G.text('swap the two socks in any pair: nothing observable changes',200,256,{size:12,col:C.ink2}));
+      if(s===2)G.with(E(p,0.3,0.8),()=>{G.math('2 · 2 · 2 · 2 ⋯ = 2^{ℵ₀} complete selections',200,256,{size:15});G.text('the marked selection is replaced every 1.4 s; none has a name',200,281,{size:11.5,col:C.ink2});});
+    });
+    if(s===3)halving(176,lt,E(p,0.25,0.6));
+  }});
+})();
+
+/* 5. hidden choices */
+(function(){
+  const cloud=blob(501,34,200,90,160,52,15);const order=(()=>{const r=rng(77);const a=cloud.map((_,i)=>i);for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;})();
+  const g5=(()=>{const r=rng(55);const pts=[];for(let i=0;i<240;i++){const x=40+r()*330;const d=Math.abs(x-205);const wild=r()<0.85*Math.exp(-d/70);const y=wild?140+(r()<0.5?-1:1)*(34+r()*42):140+(x-205)*0.08+(r()-0.5)*14;pts.push([x,y,wild]);}
+    const picks=[];for(let n=1;n<=7;n++){const w=150/n;const off=(r()<0.5?-1:1)*w*(0.35+r()*0.5);const pt=[205+off,140+(r()<0.5?-1:1)*(36+r()*36),true];pts.push(pt);picks.push(pt);}return {pts,picks};})();
+  const diag=[];for(let d=0;d<=4;d++)for(let n=0;n<=d;n++){diag.push([n,d-n]);}
+  SC.push({id:'hidden-choices',tag:'1874',title:'Hidden choices, 1874–1902',
+  steps:[
+   {cap:'A routine argument of the time: X is infinite, so pick a₀ in X, then a₁ different from a₀, then a₂ different from both, and continue. Each step is valid. Completing all of them needs infinitely many arbitrary picks.',
+    fx:'<i class="ch">a</i><sub><i>n</i>+1</sub> ∈ <i>X</i> ∖ {<i class="ch">a</i><sub>0</sub>, …, <i class="ch">a<sub>n</sub></i>} &ensp;for every <i>n</i> ∈ ℕ',dur:6},
+   {cap:'Cantor’s theorem: a countable union of countable sets is countable. Each Aₙ has infinitely many enumerations. The proof needs one fixed enumeration eₙ for every n before it can start.',
+    fx:'<i>A<sub>n</sub></i> countable ⇔ ∃<i>e</i> : ℕ ↠ <i>A<sub>n</sub></i>; &ensp;the proof uses one whole sequence (<i class="ch">e</i><sub>0</sub>, <i class="ch">e</i><sub>1</sub>, <i class="ch">e</i><sub>2</sub>, …)',dur:3.5},
+   {cap:'With the enumerations fixed, the diagonal path lists every element. The path is a rule. The infinitely many choices of eₙ happen before it and are easy to miss.',
+    fx:'ℕ × ℕ → ⋃<sub><i>n</i></sub> <i>A<sub>n</sub></i>, &ensp;(<i>n</i>, <i>k</i>) ↦ <i class="ch">e<sub>n</sub></i>(<i>k</i>) &ensp;is onto',dur:5},
+   {cap:'Analysis made the same move. To show that a function preserving limits of sequences is continuous at a, assume it is not, and for each n pick a point xₙ within 1/n of a where f jumps by at least ε.',
+    fx:'∀<i>n</i> ∃<i class="ch">x<sub>n</sub></i> : |<i class="ch">x<sub>n</sub></i> − <i>a</i>| &lt; 1/<i>n</i>, &ensp;|<i>f</i>(<i class="ch">x<sub>n</sub></i>) − <i>f</i>(<i>a</i>)| ≥ ε &ensp;⇒&ensp; <i class="ch">x<sub>n</sub></i> → <i>a</i>, &ensp;<i>f</i>(<i class="ch">x<sub>n</sub></i>) ↛ <i>f</i>(<i>a</i>)',dur:6},
+   {cap:'All these proofs pass from ∀n ∃x to ∃g ∀n: from one witness for each n to a single function that supplies every witness. Peano objected to such infinitely many arbitrary choices in 1890. Beppo Levi spotted one in a proof by Bernstein in 1902. Nobody had named the principle.',
+    fx:'∀<i>n</i> ∃<i>x</i> (<i>x</i> ∈ <i>A<sub>n</sub></i>) &ensp;⟹&ensp; ∃<i class="ch">g</i> ∀<i>n</i> (<i class="ch">g</i>(<i>n</i>) ∈ <i>A<sub>n</sub></i>)',dur:2.6}
+  ],
+  draw(s,p,T,lt){const fin=E(p,0,0.3);
+    if(s===0)G.with(fin,()=>{const q=lt*1.4;const n=Math.min(9,Math.floor(q));
+      G.ell(200,90,178,66,C.tint,C.ink3,1,[4,4]);G.math('X',30,44,{size:16,col:C.ink2});
+      cloud.forEach((c,i)=>{const k=order.indexOf(i);const t=k<9?clamp(q-k):0;if(k<9&&t>0)return;G.circ(c[0],c[1],2.8,C.ink);});
+      for(let k=0;k<9;k++){const t=clamp(q-k);if(t<=0)continue;const c=cloud[order[k]];const tx=34+k*38,ty=212;const e=E(t,0,0.85);
+        if(e<1)G.with(1-e,()=>G.circ(c[0],c[1],7*(1-e)+2,null,C.chosen,1.4));G.circ(lerp(c[0],tx,e),lerp(c[1],ty,e)-Math.sin(Math.PI*e)*16,3.6,C.chosen);G.with(E(t,0.7,1),()=>G.math('a_'+k,tx,234,{size:13.5,col:C.chosen}));}
+      if(q>9.2)G.with(clamp(q-9.2),()=>G.math('…',378,212,{size:20,col:C.chosen}));
+      const lab=n===0?'X':(n===1?'X ∖ {a_0}':'X ∖ {a_0, …, a_{'+(n-1)+'}}');G.math(tr('next pick from')+'  '+lab,200,174,{size:13,col:C.ink2});
+      G.text('one arbitrary pick per step, infinitely many steps',200,276,{size:11.5,col:C.ink2});});
+    if(s===1||s===2)G.with(fin,()=>{const X=k=>96+k*40,Y=n=>58+n*36;const settled=s===2||lt>2.8;
+      for(let n=0;n<5;n++){G.math('A_'+n,30,Y(n),{size:14});G.line(X(0)-10,Y(n),X(6)+10,Y(n),C.ink3,0.8,[2,4]);G.math('…',382,Y(n),{size:16,col:C.ink2,al:'right'});
+        const ep=settled?-1:Math.floor(lt*2.4);const perm=[0,1,2,3,4,5,6];if(ep>=0){const r=rng(n*31+ep*7+3);for(let i=6;i>0;i--){const j=Math.floor(r()*(i+1));[perm[i],perm[j]]=[perm[j],perm[i]];}}
+        for(let k=0;k<7;k++){G.circ(X(k),Y(n),3.2,C.ink);G.math(String(perm[k]),X(k),Y(n)-12,{size:10.5,col:settled?C.chosen:C.ink3});}
+        if(settled)G.with(s===2?1:clamp((lt-2.8)/0.4),()=>G.math('e_'+n,62,Y(n),{size:13.5,col:C.chosen}));}
+      G.math('⋮',X(3),Y(4)+30,{size:16,col:C.ink2});
+      if(s===1&&!settled)G.text('each row has infinitely many enumerations; which one?',200,282,{size:11.5,col:C.ink2});
+      if(s===1&&settled)G.text('one enumeration fixed for every row: infinitely many choices',200,282,{size:11.5,col:C.chosen});
+      if(s===2){const m=Math.min(diag.length,lt*3.2);ctx.beginPath();for(let i=0;i<Math.floor(m)+1&&i<diag.length;i++){const [n,k]=diag[i];let x=X(k),y=Y(n);if(i===Math.floor(m)&&i>0){const [n0,k0]=diag[i-1];const f=m-Math.floor(m);x=lerp(X(k0),x,f);y=lerp(Y(n0),y,f);}i?ctx.lineTo(x,y):ctx.moveTo(x,y);}
+        ctx.strokeStyle=C.rule;ctx.lineWidth=1.8;ctx.lineJoin='round';ctx.stroke();
+        for(let i=0;i<Math.floor(m)&&i<diag.length;i++){const [n,k]=diag[i];G.circ(X(k),Y(n),5,null,C.rule,1.3);G.math(String(i),X(k)+9,Y(n)+10,{size:9.5,col:C.rule,al:'left'});}
+        G.text('(n, k) ↦ eₙ(k): the diagonal path counts every element',200,282,{size:11.5,col:C.rule});}});
+    if(s===3)G.with(fin,()=>{const m=lt*1.1;G.line(30,240,382,240,C.ink2,1.2);G.line(205,236,205,244,C.ink,1.4);G.math('a',205,256,{size:14});
+      G.line(34,112,380,112,C.ink3,0.9,[4,4]);G.line(34,168,380,168,C.ink3,0.9,[4,4]);G.math('f(a) ± ε',34,100,{size:12,col:C.ink2,al:'left'});
+      g5.pts.forEach(q=>G.circ(q[0],q[1],1.7,C.ink2));G.circ(205,140,3.8,C.ink);G.math('f(a)',212,128,{size:12,al:'left'});
+      for(let n=1;n<=7;n++){const t=clamp(m-(n-1));if(t<=0)break;const w=150/n;const cur=n===Math.min(7,Math.floor(m)+1);
+        G.with(cur?1:0.28,()=>{G.line(205-w,240,205+w,240,C.ink,cur?3:2);G.line(205-w,235,205-w,245,C.ink,1.2);G.line(205+w,235,205+w,245,C.ink,1.2);});
+        const pt=g5.picks[n-1];const e=E(t,0.2,0.8);G.with(e,()=>{G.circ(pt[0],pt[1],5.5,null,C.chosen,1.6);G.circ(pt[0],pt[1],2.6,C.chosen);G.line(pt[0],pt[1]+6,pt[0],236,C.chosen,0.9,[2,3]);G.circ(pt[0],240,3,C.chosen);if(n<=3)G.math('x_'+n,pt[0],272-(n%2)*0,{size:12,col:C.chosen});});}
+      G.text('interval of width 2/n around a; one point picked in each',200,290,{size:11,col:C.ink2});});
+    if(s===4)G.with(fin,()=>{const YX=y=>60+(y-1870)*7.6;G.line(26,58,376,58,C.ink2,1.2);
+      [[1874,'Cantor, countable sets',-1,C.ink],[1883,'Cantor, well-ordering',1,C.ink],[1890,'Peano objects',-1,C.chosen],[1902,'Levi notices',1,C.chosen],[1904,'Zermelo',-1,C.ink]].forEach(([y,l,side,col],i)=>{const x=YX(y);G.with(E(p,i*0.06,i*0.06+0.3),()=>{G.circ(x,58,3.4,col);G.text(y+'  '+tr(l),x,58+side*15,{size:10.5,col,wt:500});});});
+      const y1=132,y2=214,sz=19;const t1=['∀n','∃x','(x ∈ A_n)'],t2=['∃g','∀n','(g(n) ∈ A_n)'];
+      const w1=t1.map(t=>G.mw(t,sz)),w2=t2.map(t=>G.mw(t,sz));const gap=8;const W1=w1.reduce((a,b)=>a+b)+gap*2,W2=w2.reduce((a,b)=>a+b)+gap*2;
+      const xs1=[],xs2=[];let x=200-W1/2;w1.forEach((w,i)=>{xs1.push(x+w/2);x+=w+gap;});x=200-W2/2;w2.forEach((w,i)=>{xs2.push(x+w/2);x+=w+gap;});
+      t1.forEach((t,i)=>G.math(t,xs1[i],y1,{size:sz}));
+      const q=E(p,0.25,0.9);
+      G.with(q,()=>{G.math('⟹',200,(y1+y2)/2,{size:18,col:C.ink2});G.text('finitely many n: provable.  infinitely many n: this step is choice.',200,280,{size:11.5,col:C.ink2});});
+      const mv=[[0,1,-30],[1,0,30],[2,2,0]];mv.forEach(([a,b,bend])=>{const sx=xs1[a],tx=xs2[b];const u=q;const xx=lerp(sx,tx,u),yy=lerp(y1,y2,u)+Math.sin(Math.PI*u)*bend*0.0;const cx=(sx+tx)/2+bend;const px=(1-u)*(1-u)*sx+2*(1-u)*u*cx+u*u*tx;const py=(1-u)*(1-u)*y1+2*(1-u)*u*((y1+y2)/2)+u*u*y2;
+        const txt=u<0.55?t1[a]:t2[b];const col=(b===0&&u>0.5)?C.chosen:(a===2?C.ink:C.ink);G.with(0.25+0.75*u,()=>G.math(txt,px,py,{size:sz,col}));});});
+  }});
+})();
+
+/* 6. well-ordering problem */
+(function(){
+  const NX=n=>40+n*22;
+  const reals=[['−π',-3.1416],['−2',-2],['−1',-1],['−1/2',-0.5],['0',0],['1/2',0.5],['1',1],['√2',1.414],['e',2.718],['π',3.1416]];
+  const order=[7,2,9,4,0,6,1,8,3,5];const RX=v=>200+v*50,SX=j=>34+j*33;
+  SC.push({id:'well-ordering',tag:'1883',title:'Can every set be well-ordered?',
+  steps:[
+   {cap:'An order is a well-order if every nonempty subset has a least element. The usual order on ℕ is one: whatever subset you take, it has a first member.',
+    fx:'≺ well-orders <i>X</i> &ensp;⇔&ensp; every nonempty <i>S</i> ⊆ <i>X</i> has a ≺-least element',dur:4},
+   {cap:'The usual order on ℝ is not one, since (0,1) has no least element. Cantor (1883) still asserted that every set can be well-ordered by some other order, and called this a fundamental law of thought.',
+    fx:'∀<i>X</i> ∃≺ (≺ well-orders <i>X</i>) &ensp;(Cantor’s well-ordering principle)',dur:4},
+   {cap:'A well-order gives choice at once: from each nonempty set take its least element in that order. All the arbitrariness sits in the order itself.',
+    fx:'<i class="ru">f</i>(<i>S</i>) = the <span class="ch">≺</span>-least element of <i>S</i>',dur:3},
+   {cap:'In 1900 Hilbert put this question into his first problem, next to the continuum hypothesis. He asked for an actual arrangement of the real numbers in which every subset has a first element. Nobody has produced one.',
+    fx:'find an explicit <span class="ch">≺</span> on ℝ with: every nonempty <i>S</i> ⊆ ℝ has a <span class="ch">≺</span>-least element',dur:3}
+  ],
+  draw(s,p,T,lt){const fin=E(p,0,0.3);
+    const nat=(y,al,big)=>G.with(al,()=>{const ep=Math.floor(lt/1.6);const r=rng(900+ep);let S=[];for(let n=0;n<15;n++)if(r()<0.3)S.push(n);const tail=r()<0.45;if(tail){const m=4+Math.floor(r()*9);for(let n=m;n<15;n++)if(!S.includes(n))S.push(n);}if(!S.length)S=[1+Math.floor(r()*13)];S.sort((a,b)=>a-b);
+      G.math('ℕ',12,y,{size:16,al:'left'});G.line(NX(0)-10,y,NX(14)+12,y,C.ink3,1);
+      for(let n=0;n<=14;n++){const inS=S.includes(n);G.circ(NX(n),y,big?4:3.2,inS?C.ink:C.card,inS?C.ink:C.ink3,1.1);G.math(String(n),NX(n),y+17,{size:10.5,col:C.ink2});}
+      G.math('…',388,y,{size:14,col:tail?C.ink:C.ink2,al:'right'});if(tail)G.text('S continues forever',384,y+30,{size:10.5,col:C.ink2,al:'right'});
+      const h=E((lt%1.6)/0.45);G.with(h,()=>{G.circ(NX(S[0]),y,9*h,null,C.rule,1.7);G.text('least element of S',NX(S[0]),y-20,{size:11,col:C.rule,wt:500});});});
+    if(s===0)G.with(fin,()=>{nat(130,1,true);G.text('S = the filled points, a new subset every 1.6 s',200,240,{size:11.5,col:C.ink2});});
+    if(s===1)G.with(fin,()=>{nat(64,0.85,false);G.math('ℝ',12,206,{size:16,al:'left'});halving(206,lt,1,40,360);});
+    if(s>=2)G.with(fin,()=>{
+      G.line(30,92,372,92,C.ink2,1.1);G.math('ℝ',12,92,{size:16,al:'left'});
+      reals.forEach(([l,v],i)=>{G.circ(RX(v),92,3,C.ink);G.math(l,RX(v),92+(i%2?17:-16),{size:12,col:C.ink2});});
+      const ep=Math.floor(lt/1.9);
+      if(s===2){
+        order.forEach((ri,j)=>{const a=E(p,0.05+j*0.05,0.4+j*0.05);const [l,v]=reals[ri];const x=lerp(RX(v),SX(j),a),y=lerp(92,196,a)-Math.sin(Math.PI*a)*22;
+          G.circ(x,y,3.4,C.ink);if(a>0.95){G.math(l,SX(j),218,{size:13});}});
+        G.with(E(p,0.6,0.9),()=>{for(let j=0;j<9;j++)G.curve(SX(j)+4,190,SX(j)+16.5,174,SX(j+1)-4,190,C.chosen,1.2,4);G.math('≺',SX(0)-16,178,{size:14,col:C.chosen});G.math('…',388,196,{size:18,col:C.ink2,al:'right'});});
+        G.with(E(p,0.75,1),()=>{const r=rng(40+ep);const S=[];while(S.length<4){const j=Math.floor(r()*10);if(!S.includes(j))S.push(j);}S.sort((a,b)=>a-b);
+          S.forEach(j=>{G.rect(SX(j)-15,186,30,44,7,null,C.ink2,1,[3,3]);const [l,v]=reals[order[j]];G.circ(RX(v),92,7,null,C.ink2,1);});
+          const j0=S[0];G.circ(SX(j0),196,8,null,C.rule,1.8);G.math('f(S)',SX(j0),246,{size:13,col:C.rule});
+          G.text('S = the dashed boxes; f(S) = its first element in the order ≺',200,280,{size:11.5,col:C.ink2});});
+      } else {
+        const r=rng(70+ep);const perm=order.slice();for(let i=9;i>0;i--){const j=Math.floor(r()*(i+1));[perm[i],perm[j]]=[perm[j],perm[i]];}
+        perm.forEach((ri,j)=>{const v=reals[ri][1];G.line(RX(v),96,SX(j),188,C.ink3,0.9,[2,3]);G.circ(SX(j),196,3.4,C.ink);G.math('?',SX(j),218,{size:14,col:C.chosen});});
+        for(let j=0;j<9;j++)G.curve(SX(j)+4,190,SX(j)+16.5,174,SX(j+1)-4,190,C.chosen,1.2,4);G.math('…',388,196,{size:18,col:C.ink2,al:'right'});
+        G.text('Hilbert 1900: write down the order explicitly',200,256,{size:12,col:C.ink,wt:500});G.text('candidate arrangements flicker; no formula fixes one',200,280,{size:11.5,col:C.ink2});}
+    });
+  }});
+})();
+
+/* 7. Zermelo 1904 */
+(function(){
+  const cloud=blob(704,44,200,86,170,56,14);const order=(()=>{const r=rng(99);const a=cloud.map((_,i)=>i);for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;})();
+  const slot=j=>j<22?[26+214*(1-Math.pow(0.86,j)),196]:j<36?[262+100*(1-Math.pow(0.8,j-22)),196]:[60+200*(1-Math.pow(0.8,j-36)),246];
+  const tpick=(s,j)=>s===1?0.4+j*0.62:(j<6?-9:0.3+(j-6)*0.13);
+  function selection(s,lt){const done=[];let nDone=0;
+    G.ell(200,86,186,68,C.tint,C.ink3,1,[4,4]);G.math('X',22,40,{size:16,col:C.ink2});
+    G.line(20,196,250,196,C.ink3,0.8);G.line(258,196,376,196,C.ink3,0.8);G.line(252,188,252,204,C.ink2,1.2);G.math('ω',252,214,{size:13,col:C.ink2});
+    if(s===2){G.line(374,188,374,204,C.ink2,1.2);G.math('ω·2',372,214,{size:12,col:C.ink2,al:'right'});G.line(54,246,270,246,C.ink3,0.8);G.math('ω·2',38,246,{size:12,col:C.ink2});G.math('…',290,246,{size:18,col:C.ink2});}
+    order.forEach((ci,j)=>{const t=(lt-tpick(s,j))/0.55;const c=cloud[ci];if(t<=0||(s===1&&j>5)){G.circ(c[0],c[1],2.8,C.ink);return;}
+      const e=E(clamp(t));const [tx,ty]=slot(j);nDone++;
+      if(e<1)G.circ(c[0],c[1],8*(1-e)+1,null,C.chosen,1.4);
+      G.circ(lerp(c[0],tx,e),lerp(c[1],ty,e)-Math.sin(Math.PI*e)*18,j<22?3.4:2.8,C.chosen);
+      if(e>0.9){if(j<4)G.math('a_'+j,tx,214,{size:12.5,col:C.chosen});if(s===2&&j===22)G.math('a_ω',tx+2,178,{size:12,col:C.chosen});}});
+    return nDone;}
+  SC.push({id:'zermelo-1904',tag:'1904',title:'Zermelo’s proof',
+  steps:[
+   {cap:'Heidelberg, August 1904. Julius König presents a proof that ℝ cannot be well-ordered. It applied a formula from Felix Bernstein’s thesis beyond the cases where it holds. Zermelo found the error the next day.',
+    fx:'ℵ<sub>α</sub><sup>ℵ<sub>0</sub></sup> = ℵ<sub>α</sub> · 2<sup>ℵ<sub>0</sub></sup> &ensp;holds for finite α; König used it at α = ω',dur:2.6},
+   {cap:'Weeks later Zermelo proved the opposite: every set can be well-ordered. Fix f that picks an element from every nonempty subset of X. Take a₀ = f(X), then a₁ = f of what remains, and so on.',
+    fx:'<i class="ch">a</i><sub>α</sub> = <i class="ch">f</i>( <i>X</i> ∖ {<i class="ch">a</i><sub>β</sub> : β &lt; α} )',dur:4.5},
+   {cap:'The selection does not stop after a₀, a₁, a₂, …. It continues through the transfinite ordinals ω, ω+1, … until X is used up. The order of selection is a well-order of X.',
+    fx:'<i class="ch">a</i><sub>β</sub> ≺ <i class="ch">a</i><sub>γ</sub> &ensp;⇔&ensp; β &lt; γ',dur:6.5},
+   {cap:'Zermelo named the choice principle openly as the single assumption of the proof, and noted that mathematicians already used it without hesitation. The two statements are equivalent.',
+    fx:'AC &ensp;⇔&ensp; every set can be well-ordered',dur:2.4}
+  ],
+  draw(s,p,T,lt){const fin=E(p,0,0.3);
+    if(s===0)G.with(fin,()=>{G.text('Heidelberg, August 1904',200,34,{size:12,col:C.ink2,wt:500});
+      G.math('ℵ_α^{ℵ₀}  =  ℵ_α · 2^{ℵ₀}',200,82,{size:22});G.text('Bernstein’s formula',200,112,{size:11.5,col:C.ink2});
+      G.with(E(p,0.15,0.45),()=>{G.pill('α finite:  holds',112,146,{size:12.5,stroke:C.rule,col:C.rule});G.pill('α = ω:  fails',290,146,{size:12.5,stroke:C.ink2});});
+      G.with(E(p,0.35,0.6),()=>{G.math('König:  ℝ cannot be well-ordered',200,206,{size:17});});
+      const st=E(p,0.6,0.9);G.line(76,206,lerp(76,324,st),206,C.chosen,2);
+      G.with(E(p,0.85,1),()=>G.text('error found the next day; König withdrew the claim in 1905',200,250,{size:11.5,col:C.ink2}));});
+    if(s===1||s===2)G.with(fin,()=>{const n=selection(s,lt);
+      if(s===1)G.math(n===0?'a_0 = f(X)':'a_{'+Math.min(n,6)+'} = f( X ∖ {a_0, …, a_{'+(Math.min(n,6)-1)+'}} )',200,166,{size:14,col:C.ink});
+      if(s===2){const left=44-n;G.math(left>0?'remaining: X ∖ {a_β : β < α}':'nothing left: X is listed in order',200,166,{size:13.5,col:left>0?C.ink2:C.rule});}
+      G.text(s===1?'f picks, the pick moves to the next free place in the order':'the order of selection is a well-order of X',200,284,{size:11.5,col:C.ink2});});
+    if(s===3)G.with(fin,()=>{G.box(['AC','a choice function exists'],94,150,{size:13,r:10,pad:22});G.box(['WO','every set can be well-ordered'],300,150,{size:13,r:10,pad:18});
+      G.curve(140,130,192,80,236,128,C.chosen,1.6,7,E(p,0.2,0.6));G.with(E(p,0.4,0.7),()=>G.text('select through the ordinals (Zermelo 1904)',196,62,{size:11.5,col:C.chosen,wt:500}));
+      G.curve(236,172,190,226,140,172,C.rule,1.6,7,E(p,0.45,0.85));G.with(E(p,0.65,0.95),()=>G.text('pick the least element: f(S) = min≺ S',180,250,{size:11.5,col:C.rule,wt:500}));
+      G.with(E(p,0.85,1),()=>G.text('WO here stands for the well-ordering theorem',200,288,{size:11,col:C.ink2}));});
+  }});
+})();
+
+/* 8. debate 1905 */
+(function(){
+  const named=[n=>0,n=>n%2,n=>[2,3,5,7,11,13].includes(n)?1:0];
+  SC.push({id:'debate-1905',tag:'1905',title:'Existence or definition?',
+  steps:[
+   {cap:'Zermelo’s proof provoked five letters among Baire, Borel, Hadamard and Lebesgue, published in 1905. The disagreement: does a function exist when no law describes it?',
+    fx:'∃<i class="ch">f</i> ∀<i>A</i> ∈ <i>X</i> &ensp;<i class="ch">f</i>(<i>A</i>) ∈ <i>A</i> &ensp;<span style="opacity:.6">versus</span>&ensp; ∃φ ∀<i>A</i> ∈ <i>X</i> ∃!<i>x</i> (<i>x</i> ∈ <i>A</i> ∧ φ(<i>A</i>, <i>x</i>))'},
+   {cap:'The gap can be counted. Formulas are finite strings, so there are only countably many. Infinite 0–1 sequences, which encode selections from ℵ₀ labelled pairs, number 2^ℵ₀. Almost none of them has a defining formula.',
+    fx:'|{formulas}| = ℵ<sub>0</sub> &ensp;&lt;&ensp; 2<sup>ℵ<sub>0</sub></sup> = |{infinite 0–1 sequences}|',dur:3},
+   {cap:'Borel rejected uncountably many arbitrary choices. Baire and Lebesgue asked for a law that specifies the object. Hadamard replied that existence and describability are separate questions. Several critics had used such choices in their own earlier work.',
+    fx:'Hadamard: existence ≠ definability; &ensp;Baire, Lebesgue: existence needs a law',dur:4.4}
+  ],
+  draw(s,p,T,lt){const fin=E(p,0,0.3);
+    if(s===0)G.with(fin,()=>{G.rect(12,30,182,236,12,null,C.ink3,1);G.rect(206,30,182,236,12,null,C.ink3,1);
+      G.text('exists',103,52,{size:17,f:'d',wt:600});G.text('Hadamard',103,72,{size:11.5,col:C.ink2});
+      G.text('given by a law',297,52,{size:17,f:'d',wt:600});G.text('Baire · Borel · Lebesgue',297,72,{size:11.5,col:C.ink2});
+      G.math('∃f',103,124,{size:40,col:C.chosen});G.math('φ(A, x)',297,124,{size:30,col:C.rule});
+      const ep=Math.floor(T/1.3);[0,1,2].forEach(k=>{const x1=44+k*50,x2=238+k*50;const pk=hsh(k,ep)<0.5?0:1;
+        sock(x1-8,206,32,pk===0?C.chosen:C.tint,C.ink);sock(x1+12,206,32,pk===1?C.chosen:C.tint,C.ink);
+        sock(x2-8,206,32,C.tint,C.ink);sock(x2+12,206,32,C.tint,C.ink);G.math('?',x2+2,178,{size:15,col:C.rule});});
+      G.text('some selection exists',103,246,{size:11.5,col:C.ink2});G.text('no law picks a sock',297,246,{size:11.5,col:C.ink2});});
+    if(s>=1)G.with(fin,()=>{const Yr=r=>52+r*24;const N=17;
+      let view=0;if(s===2){const ph=(lt%4.4)/4.4;view=ph<0.5?E(ph*2,0.1,0.35):1-E((ph-0.5)*2,0.1,0.35);}
+      for(let i=0;i<7;i++)G.math('φ_{'+(i+1)+'}',36,Yr(i),{size:15,col:C.rule});G.math('⋮',36,Yr(7)+2,{size:16,col:C.rule});
+      for(let r=0;r<9;r++){const y=Yr(r);const isN=r<3;const ep=Math.floor(lt*0.8+r*0.37);
+        const al=isN?1:lerp(1,0.14,view);G.with(al,()=>{for(let n=0;n<N;n++){const bit=isN?named[r](n):(hsh(r*977+ep*13,n)<0.5?1:0);const x=120+n*14;G.rect(x-4.5,y-5.5,9,11,2,bit?(isN?C.rule:C.chosen):C.card,isN?C.rule:C.ink3,1);}
+          G.math('…',372,y,{size:14,col:C.ink2});});}
+      G.math('⋮',240,Yr(9)-2,{size:16,col:C.ink2});
+      named.forEach((_,r)=>G.curve(52,Yr(r),88,Yr(r)-6,112,Yr(r),C.rule,1.2,5));
+      G.text('ℵ₀ formulas',36,282,{size:11.5,col:C.rule,wt:500});G.text('2^ℵ₀ sequences, almost all unnamed',236,282,{size:11.5,col:C.ink2});
+      if(s===2){G.rect(118,4,262,22,11,C.card,C.ink3,1);G.text(view<0.5?'Hadamard: every row exists':'Baire, Lebesgue: only rows given by a law',249,15,{size:11.5,wt:500,col:view<0.5?C.chosen:C.rule});}});
+  }});
+})();
+
+/* 9. Vitali 1905 */
+(function(){
+  const X0=70,XW=300,UX=u=>X0+XW*u;
+  const Q=(()=>{const a=new Set();for(let b=1;b<=11;b++)for(let n=0;n<b;n++)a.add(+(n/b).toFixed(6));return [...a];})();
+  const cls=[['√2 + ℚ',Math.SQRT2%1],['π + ℚ',Math.PI%1],['e + ℚ',Math.E%1],['√5 + ℚ',Math.sqrt(5)%1]];
+  const qstar=[3/7,1/5,5/8,2/9];const reps=cls.map((c,i)=>(c[1]+qstar[i])%1);
+  const extra=(()=>{const r=rng(321);const a=[];for(let i=0;i<64;i++)a.push(r());return a;})();const V=reps.concat(extra);
+  const KC=()=>[C.c1,C.c2,C.c3,C.c4];
+  SC.push({id:'vitali-1905',tag:'1905',title:'A set with no length',
+  steps:[
+   {cap:'Vitali (1905). Call two reals equivalent when their difference is rational. Each class x + ℚ is countable and spread densely across [0,1). There are uncountably many classes; four are drawn.',
+    fx:'<i>x</i> ∼ <i>y</i> ⇔ <i>x</i> − <i>y</i> ∈ ℚ; &ensp;[<i>x</i>] = (<i>x</i> + ℚ) ∩ [0,1)'},
+   {cap:'No formula picks a point from each class. AC gives a set V that contains exactly one point of every class.',
+    fx:'|<i class="ch">V</i> ∩ [<i>x</i>]| = 1 &ensp;for every <i>x</i> ∈ ℝ',dur:2.4},
+   {cap:'Shift V by each rational q in [0,1), wrapping around at 1. The copies are disjoint, there are countably many, and together they fill [0,1) exactly. Eight of them are drawn.',
+    fx:'[0,1) = ⨆<sub><i>q</i> ∈ ℚ∩[0,1)</sub> (<i class="ch">V</i> ⊕ <i>q</i>), &ensp;<i class="ch">V</i> ⊕ <i>q</i> = {(<i>v</i> + <i>q</i>) mod 1 : <i>v</i> ∈ <i class="ch">V</i>}',dur:3},
+   {cap:'Length is unchanged by shifts and adds up over countably many disjoint pieces. If V had length m, then 1 = m + m + m + ⋯, which is 0 or ∞. So V has no length at all.',
+    fx:'1 = λ([0,1)) = Σ<sub><i>q</i></sub> λ(<i class="ch">V</i> ⊕ <i>q</i>) = Σ<sub><i>q</i></sub> <i>m</i> ∈ {0, ∞}, &ensp;λ = length',dur:5}
+  ],
+  draw(s,p,T,lt){const K=mk(s,p);const kc=KC();
+    if(s<=1){const yR=i=>58+i*34;
+      cls.forEach(([lab,x],i)=>{const y=yR(i);G.with(K(0,i*0.12,0.4+i*0.12),()=>{G.line(X0,y,X0+XW,y,C.ink3,1);G.math(lab,8,y,{size:13,al:'left',col:kc[i]});Q.forEach(q=>G.circ(UX((x+q)%1),y,2.1,kc[i]));});});
+      G.with(K(0,0.5,0.9),()=>{G.line(X0,22,X0,198,C.ink3,0.8,[2,3]);G.line(X0+XW,22,X0+XW,198,C.ink3,0.8,[2,3]);G.math('0',X0,14,{size:12,col:C.ink2});G.math('1',X0+XW,14,{size:12,col:C.ink2});G.math('⋮  uncountably many classes',8,yR(4)-2,{size:12,col:C.ink2,al:'left'});});
+      if(s===1){const yV=246;G.with(E(p,0.4,0.7),()=>{G.line(X0,yV,X0+XW,yV,C.ink2,1.2);G.math('V',30,yV,{size:16,col:C.chosen});});
+        reps.forEach((u,i)=>{const a=E(p,0.05+i*0.08,0.5+i*0.08);const y=yR(i);G.circ(UX(u),y,6.5*Math.min(1,a*2),null,C.chosen,1.6);G.circ(UX(u),lerp(y,yV,a),3.2,C.chosen);});
+        G.with(E(p,0.6,1),()=>{extra.forEach(u=>G.circ(UX(u),yV,2,C.chosen));G.text('one point from every class, the drawn ones and all the others',200,282,{size:11.5,col:C.ink2});});}
+    }
+    if(s===2){const yR=j=>34+j*25;
+      for(let j=0;j<8;j++){const a=E(p,j*0.07,j*0.07+0.4);if(a<=0)continue;const y=yR(j);G.with(Math.min(1,a*1.5),()=>{G.line(X0,y,X0+XW,y,C.ink3,0.9);G.math(j?'V ⊕ '+j+'/8':'V',8,y,{size:12.5,al:'left',col:C.chosen});
+        V.forEach(u=>G.circ(UX((u+a*j/8)%1),y,1.9,C.chosen));});}
+      G.with(E(p,0.75,1),()=>{const y=272;G.line(X0,y,X0+XW,y,C.ink2,1.2);G.math('⨆',30,y,{size:16,col:C.ink});for(let j=0;j<8;j++)V.forEach(u=>G.circ(UX((u+j/8)%1),y,1.5,C.chosen));G.math('all copies together = [0,1)',X0+XW,y-14,{size:12,col:C.ink2,al:'right'});});}
+    if(s===3){const fin=E(p,0,0.3);G.with(fin,()=>{const base=236,one=136;
+      [[30,'if λ(V) = 0',0],[214,'if λ(V) = m > 0',0.2]].forEach(([x0,lab,m],c)=>{G.line(x0,base,x0+160,base,C.ink2,1.2);G.line(x0,one,x0+160,one,C.ink,1,[4,4]);G.math('1',x0-8,one,{size:13,al:'right'});G.math('0',x0-8,base,{size:12,col:C.ink2,al:'right'});
+        G.text(lab,x0+80,22,{size:12,wt:500});const nB=Math.min(11,lt*2.4);
+        for(let n=1;n<=Math.floor(nB);n++){const h=Math.min(n*m*100,206);const x=x0+4+(n-1)*14;G.rect(x,base-h-1.5,10,h+1.5,1.5,c?C.chosen:C.ink2,null);}
+        G.text(c?'sums pass 1 and grow to ∞':'every partial sum is 0',x0+80,258,{size:11,col:C.ink2});
+        if(c&&nB>9)G.math('→ ∞',x0+160,40,{size:15,col:C.chosen,al:'right'});
+        G.math('Σ m',x0+80,48,{size:14,col:C.ink2});});
+      G.text('either way the total is not 1, so V has no length',200,286,{size:12,wt:500,col:C.ink});});}
+  }});
+})();
+
+/* 10. axiom 1908 */
+(function(){
+  const ax=[['I','Extensionality','A = B ⇔ ∀x (x ∈ A ⇔ x ∈ B)'],['II','Elementary sets','∅, {a}, {a, b}'],['III','Separation','{x ∈ A : φ(x)}'],['IV','Power set','𝒫(A)'],['V','Union','⋃A'],['VI','Choice','∃S ⊆ ⋃T  ∀A ∈ T  |S ∩ A| = 1'],['VII','Infinity','∅ ∈ Z,  a ∈ Z ⇒ {a} ∈ Z']];
+  const mach=[['a, b','Pairing','{a, b}'],['A','Union','⋃A'],['A','Power set','𝒫(A)'],['A, φ','Separation','{x ∈ A : φ(x)}']];
+  SC.push({id:'axiom-1908',tag:'1908',title:'Choice becomes an axiom',
+  steps:[
+   {cap:'Zermelo’s answer (1908): list every assumption of set theory as an explicit axiom. Russell’s paradox had shown that forming sets freely leads to contradiction. Choice is Axiom VI.',
+    fx:'VI: &ensp;<i>T</i> pairwise disjoint, ∅ ∉ <i>T</i> &ensp;⇒&ensp; ∃<i class="ch">S</i> ⊆ ⋃<i>T</i> &ensp;∀<i>A</i> ∈ <i>T</i> &ensp;|<i class="ch">S</i> ∩ <i>A</i>| = 1',dur:2.2},
+   {cap:'Compare what the axioms produce. Pairing, union, power set and separation each take given sets and return one set, fixed by a formula. Extensionality makes that set unique.',
+    fx:'{<i>a</i>, <i>b</i>}, &ensp;⋃<i>A</i>, &ensp;𝒫(<i>A</i>), &ensp;{<i>x</i> ∈ <i>A</i> : φ(<i>x</i>)}: &ensp;each determined by its inputs',dur:2.2},
+   {cap:'Choice returns no particular set. It says the collection of choice functions is nonempty, with no condition that singles one out. This is what sets AC apart from the other axioms: existence without a definition.',
+    fx:'Choice: &ensp;<i>X</i> ↦ some <i class="ch">f</i>, &ensp;not determined by <i>X</i>',dur:2.2},
+   {cap:'Fraenkel and Skolem added the replacement axiom in 1922. Zermelo–Fraenkel set theory without choice is called ZF, and ZFC = ZF + AC is today’s standard foundation. Whether ZF could prove AC was still open.',
+    fx:'ZF = Zermelo’s axioms without Choice, plus Replacement; &ensp;ZFC = ZF + AC'}
+  ],
+  draw(s,p,T,lt){const fin=E(p,0,0.3);
+    if(s===0)G.with(fin,()=>{ax.forEach(([n,name,nt],i)=>{const y=40+i*35;const isC=i===5;G.with(E(p,i*0.07,i*0.07+0.35),()=>{
+        G.rect(10,y-15,380,30,8,isC?C.card:null,isC?C.chosen:C.line,isC?1.6:1);G.text(n,32,y,{size:15,f:'d',wt:600,col:isC?C.chosen:C.ink});G.text(name,52,y,{size:12.5,wt:500,al:'left',col:isC?C.chosen:C.ink});G.math(nt,382,y,{size:13,al:'right'});});});
+      G.text('Zermelo, Mathematische Annalen, 1908',200,290,{size:11.5,col:C.ink2});});
+    if(s===1||s===2)G.with(fin,()=>{const dim=s===2?0.35:1;
+      mach.forEach(([i,nm,o],k)=>{const y=40+k*44;G.with(dim*(s===1?E(p,k*0.1,k*0.1+0.4):1),()=>{G.math(i,44,y,{size:14});G.arrow(70,y,112,y,C.ink2,1.2,5);G.rect(116,y-14,110,28,6,C.card,C.ink2,1.2);G.text(nm,171,y,{size:12.5,wt:500});G.arrow(230,y,262,y,C.ink2,1.2,5);G.pill(o,328,y,{size:13,stroke:C.rule,col:C.rule,up:true});});});
+      G.with(dim,()=>G.text('one output each, fixed by the inputs',200,212,{size:11.5,col:C.rule}));
+      if(s===2){const y=258;G.with(E(p,0.1,0.5),()=>{G.math('X',44,y,{size:15});G.arrow(70,y,112,y,C.ink2,1.2,5);G.rect(116,y-14,110,28,6,C.card,C.chosen,1.6);G.text('Choice',171,y,{size:12.5,wt:600,col:C.chosen});G.arrow(230,y,262,y,C.ink2,1.2,5);
+        for(let k=0;k<7;k++){const a=k*0.9+T*0.5;const x=318+Math.cos(a)*44+Math.sin(a*1.7)*6,yy=y+Math.sin(a*1.3)*16-2;G.with(0.25+0.2*Math.sin(T*2+k),()=>G.pill('f',x,yy,{size:12,stroke:C.chosen,col:C.chosen}));}
+        G.math('?',318,y,{size:20,col:C.chosen});});}});
+    if(s===3)G.with(fin,()=>{const st=[[40,['Zermelo 1908','axioms I to VII']],[132,['ZF','Fraenkel, Skolem 1922']],[236,['ZFC','= ZF + AC']]];
+      st.forEach(([y,l],i)=>{G.with(E(p,i*0.25,i*0.25+0.3),()=>G.box(l,200,y,{size:14,r:9,pad:30,stroke:i===2?C.chosen:C.ink2,col:i===2?C.chosen:C.ink}));});
+      G.with(E(p,0.2,0.45),()=>{G.arrow(200,62,200,108,C.ink2,1.3,6);G.text('remove Choice, add Replacement',212,86,{size:11.5,col:C.ink2,al:'left'});});
+      G.with(E(p,0.45,0.7),()=>{G.arrow(200,154,200,212,C.chosen,1.3,6);G.math('+ AC',212,184,{size:14,col:C.chosen,al:'left'});});
+      G.with(E(p,0.75,1),()=>G.text('open question: does ZF prove AC?',200,286,{size:12,wt:500,col:C.ink2}));});
+  }});
+})();
+
+/* 11. Banach–Tarski 1924 */
+(function(){
+  const DIRS=[[1,0],[-1,0],[0,-1],[0,1]],OPP=[1,0,3,2];
+  function treePath(x,y,L,depth,excl){if(depth<=0)return;for(let d=0;d<4;d++){if(d===excl)continue;const nx=x+DIRS[d][0]*L,ny=y+DIRS[d][1]*L;ctx.moveTo(x,y);ctx.lineTo(nx,ny);treePath(nx,ny,L/2,depth-1,OPP[d]);}}
+  function piece(st,d,col){ctx.beginPath();treePath(st.rx,st.ry,st.l,5,OPP[d]);ctx.strokeStyle=col;ctx.lineWidth=1.25;ctx.lineCap='round';ctx.stroke();if(st.stem>0.01)G.with(st.stem,()=>G.line(st.sx,st.sy,st.rx,st.ry,col,1.8));G.circ(st.rx,st.ry,2.6,col);}
+  const lay=(c,L,d)=>({sx:c[0],sy:c[1],rx:c[0]+DIRS[d][0]*L,ry:c[1]+DIRS[d][1]*L,l:L/2,stem:1});
+  const sh=(c,L)=>({sx:c[0],sy:c[1],rx:c[0],ry:c[1],l:L,stem:0});
+  const mix=(a,b,t)=>{const o={};for(const k in a)o[k]=lerp(a[k],b[k],t);return o;};
+  const c0=[200,140],L0=58,c1=[108,146],c2=[292,146],L1=42;
+  const S0=[0,1,2,3].map(d=>lay(c0,L0,d)),S1=[lay(c1,L1,0),lay(c1,L1,1),lay(c2,L1,2),lay(c2,L1,3)],A1=sh(c1,L1),B2=sh(c2,L1);
+  const dust=(()=>{const r=rng(1234);const a=[];for(let i=0;i<520;i++){const g=r()*Math.PI*2,q=Math.sqrt(r());const g2=r()*Math.PI*2,q2=Math.sqrt(r());a.push({x:Math.cos(g)*q,y:Math.sin(g)*q,t:Math.floor(r()*4),nx:Math.cos(g2)*q2,ny:Math.sin(g2)*q2});}return a;})();
+  const Mp=[[-0.5,-0.3],[0.2,0.55],[0.6,-0.1],[-0.1,0.1],[-0.45,0.5],[0.35,-0.6]];
+  const KC=()=>[C.c1,C.c2,C.c3,C.c4];
+  SC.push({id:'banach-tarski-1924',tag:'1924',title:'One ball becomes two',
+  steps:[
+   {cap:'Hausdorff (1914), then Banach and Tarski (1924). Two rotations a and b of the sphere generate a free group F₂: different reduced words give different rotations. Sort the words by their first letter.',
+    fx:'F<sub>2</sub> = {<i>e</i>} ⊔ <span class="k1">W(<i>a</i>)</span> ⊔ <span class="k2">W(<i>a</i><sup>−1</sup>)</span> ⊔ <span class="k3">W(<i>b</i>)</span> ⊔ <span class="k4">W(<i>b</i><sup>−1</sup>)</span>',dur:1.8},
+   {cap:'Put a in front of every word in W(a⁻¹). The leading a⁻¹ cancels, which leaves every word that does not start with a. Together with W(a), that is all of F₂.',
+    fx:'<i>a</i> · <span class="k2">W(<i>a</i><sup>−1</sup>)</span> = F<sub>2</sub> ∖ <span class="k1">W(<i>a</i>)</span> &ensp;⇒&ensp; F<sub>2</sub> = <span class="k1">W(<i>a</i>)</span> ⊔ <i>a</i> · <span class="k2">W(<i>a</i><sup>−1</sup>)</span>',dur:3.2},
+   {cap:'The same works with b. Four of the pieces have become two complete copies of F₂, using only multiplication by a and b. The single word e is left over.',
+    fx:'F<sub>2</sub> = <span class="k3">W(<i>b</i>)</span> ⊔ <i>b</i> · <span class="k4">W(<i>b</i><sup>−1</sup>)</span>',dur:2.4},
+   {cap:'On the sphere, the rotations sort points into orbits. AC picks one point from each orbit, giving a set M. The pieces W·M are scattered sets with no volume, so rotating them can rebuild two full spheres. For the solid ball, five pieces suffice (Robinson, 1947).',
+    fx:'<i>S</i><sup>2</sup> ∖ <i>D</i> = <span class="k1">W(<i>a</i>)</span><i class="ch">M</i> ⊔ <i>a</i><span class="k2">W(<i>a</i><sup>−1</sup>)</span><i class="ch">M</i> = <span class="k3">W(<i>b</i>)</span><i class="ch">M</i> ⊔ <i>b</i><span class="k4">W(<i>b</i><sup>−1</sup>)</span><i class="ch">M</i><br><span style="font-size:.78em;opacity:.75">D: the countably many points fixed by some rotation</span>',dur:3.4}
+  ],
+  draw(s,p,T){const kc=KC();
+    const ta=s<3?1:1-E(p,0,0.25);
+    if(ta>0.01)G.with(ta,()=>{let st;let eP=[200,140];
+      if(s===0)st=S0.slice();else{const qa=s===1?E(p,0,0.42):1;st=S0.map((x,i)=>mix(x,S1[i],qa));eP=[200,lerp(140,270,qa)];const qb=s===1?E(p,0.5,1):1;st[1]=mix(st[1],A1,qb);const qc=s===2?E(p,0.1,0.75):(s>2?1:0);st[3]=mix(st[3],B2,qc);}
+      [0,2,1,3].forEach(d=>piece(st[d],d,kc[d]));
+      G.circ(eP[0],eP[1],3.8,C.ink);G.math('e',eP[0]+8,eP[1]-8,{size:13,al:'left'});
+      if(s===0){G.with(E(p,0.3,0.8),()=>{G.math('a',c0[0]+L0/2,c0[1]-10,{size:13,col:kc[0]});G.math('a^{−1}',c0[0]-L0/2,c0[1]-10,{size:13,col:kc[1]});G.math('b',c0[0]+9,c0[1]-L0/2,{size:13,col:kc[2],al:'left'});G.math('b^{−1}',c0[0]+9,c0[1]+L0/2,{size:13,col:kc[3],al:'left'});
+        const lg=[['W(a)',0],['W(a^{−1})',1],['W(b)',2],['W(b^{−1})',3]];lg.forEach(([l,d],i)=>{const x=58+i*96;G.rect(x-30,279,9,9,2,kc[d],null);G.math(l,x-17,284,{size:12.5,al:'left',col:kc[d]});});
+        G.text('each word is a vertex; the word aab⁻¹ is reached by the moves a, a, b⁻¹',200,18,{size:11,col:C.ink2});});}
+      if(s>=1){G.with(s===1?E(p,0.8,1):1,()=>{G.math('W(a) ⊔ a·W(a^{−1}) = F_2',c1[0],22,{size:12.5});});
+        if(s>=2)G.with(s===2?E(p,0.6,0.9):1,()=>G.math('W(b) ⊔ b·W(b^{−1}) = F_2',c2[0],22,{size:12.5}));
+        G.with(s===1?E(p,0.3,0.5):1,()=>G.text('{e} left over',eP[0]+12,eP[1]+14,{size:11,col:C.ink2,al:'left'}));}
+    });
+    if(s===3){const a1=E(p,0.22,0.45),a2=E(p,0.55,1);const cx=200,cy=140,R=82,cL=[106,140],cR=[294,140],r2=76;
+      G.with(a1,()=>{G.with(1-a2,()=>{G.circ(cx,cy,R,C.tint,C.ink2,1.2);G.text('S² ∖ D',cx,cy+R+16,{size:12,col:C.ink2});});
+        G.with(a2,()=>{G.circ(cL[0],cL[1],r2,C.tint,C.ink2,1.2);G.circ(cR[0],cR[1],r2,C.tint,C.ink2,1.2);});
+        dust.forEach(o=>{const sx=cx+o.x*R,sy=cy+o.y*R;const c=o.t<2?cL:cR;const moved=o.t===1||o.t===3;const tx=c[0]+(moved?o.nx:o.x)*r2*0.97,ty=c[1]+(moved?o.ny:o.y)*r2*0.97;G.circ(lerp(sx,tx,a2),lerp(sy,ty,a2),1.6,kc[o.t]);});
+        Mp.forEach(([x,y],i)=>{const sx=cx+x*R,sy=cy+y*R,tx=150+i*15,ty=262;const px=lerp(sx,tx,a2),py=lerp(sy,ty,a2);G.circ(px,py,3.2,C.chosen);G.circ(px,py,6,null,C.chosen,1.2);});
+        G.with(1-a2,()=>G.text('vermilion: M, one point chosen from each orbit',200,276,{size:11.5,col:C.chosen}));
+        G.with(a2,()=>{G.math('W(a)M ⊔ aW(a^{−1})M',cL[0],18,{size:12});G.math('W(b)M ⊔ bW(b^{−1})M',cR[0],18,{size:12});G.text('{e}M left over',244,262,{size:11,col:C.ink2,al:'left'});G.text('each disc is all of S² ∖ D',200,290,{size:11.5,col:C.ink2});});});}
+  }});
+})();
+
+/* 12. Gödel 1938 */
+(function(){
+  const AP=[200,280],TOP=40,hv=y=>(AP[1]-y)*0.62,hl=y=>(AP[1]-y)*0.22;
+  const lv=[[272,'V_0'],[258,'V_1'],[242,'V_2'],[224,'V_3'],[156,'V_ω'],[132,'V_{ω+1}']];
+  const Ls=[266,250,232,212,190,166,140,112,82,56];
+  const Ld=(()=>{const a=[];Ls.forEach((y,r)=>{const n=1+Math.min(r,5);const w=hl(y)*0.8;for(let i=0;i<n;i++)a.push([n===1?200:200-w+2*w*i/(n-1),y]);});return a;})();
+  SC.push({id:'goedel-1938',tag:'1938',title:'Gödel: AC cannot be refuted',
+  steps:[
+   {cap:'The universe of sets V is built in stages. Each stage adds every subset of the previous stage, and the stages run through all the ordinals.',
+    fx:'<i>V</i><sub>0</sub> = ∅, &ensp;<i>V</i><sub>α+1</sub> = 𝒫(<i>V</i><sub>α</sub>), &ensp;<i>V</i><sub>λ</sub> = ⋃<sub>β&lt;λ</sub> <i>V</i><sub>β</sub>',dur:2.2},
+   {cap:'Gödel’s constructible universe L grows more slowly. Each stage adds only the subsets that some formula defines from the previous stage.',
+    fx:'<i>L</i><sub>0</sub> = ∅, &ensp;<i>L</i><sub>α+1</sub> = Def(<i>L</i><sub>α</sub>), &ensp;<i>L</i> = ⋃<sub>α</sub> <i>L</i><sub>α</sub>',dur:2},
+   {cap:'Every set in L appears at a definite stage, from a definite formula and definite earlier sets. Ordering sets by those data gives a well-order of all of L that a formula defines. AC holds in L with no arbitrary choice.',
+    fx:'<i>x</i> <span class="ru">&lt;<sub><i>L</i></sub></span> <i>y</i> ⇔ (stage, formula, parameters) of <i>x</i> come first; &ensp;<i>L</i> ⊨ ZF + AC',dur:4},
+   {cap:'L satisfies every axiom of ZF together with AC (announced 1938, published 1940). So if ZF is consistent, ZFC is consistent too: ZF cannot disprove AC.',
+    fx:'Con(ZF) ⇒ Con(ZF + AC), &ensp;so ZF ⊬ ¬AC'}
+  ],
+  draw(s,p,T,lt){const K=mk(s,p);const h=lerp(AP[1],TOP,K(0,0,0.9));
+    ctx.beginPath();ctx.moveTo(AP[0],AP[1]);ctx.lineTo(200-hv(h),h);ctx.lineTo(200+hv(h),h);ctx.closePath();ctx.fillStyle=C.tint;ctx.fill();G.line(AP[0],AP[1],200-hv(h),h,C.ink2,1.3);G.line(AP[0],AP[1],200+hv(h),h,C.ink2,1.3);
+    lv.forEach(([y,l])=>{if(y<h)return;G.line(200-hv(y),y,200+hv(y),y,C.ink3,0.9);G.math(l,200-hv(y)-6,y,{size:12,al:'right',col:C.ink2});});
+    if(h<200)G.math('⋮',200-hv(190)-14,192,{size:13,col:C.ink2});
+    G.with(K(0,0.8,1),()=>{G.math('V',200+hv(TOP)-4,TOP-12,{size:18,al:'right'});G.text('V: every subset, at each stage',392,226,{size:11,col:C.ink2,al:'right'});});
+    if(s>=1){const hL=lerp(AP[1],TOP,K(1,0,0.9));G.with(1,()=>{ctx.beginPath();ctx.moveTo(AP[0],AP[1]);ctx.lineTo(200-hl(hL),hL);ctx.lineTo(200+hl(hL),hL);ctx.closePath();G.with(0.14,()=>{ctx.fillStyle=C.rule;ctx.fill();});
+      G.line(AP[0],AP[1],200-hl(hL),hL,C.rule,1.6);G.line(AP[0],AP[1],200+hl(hL),hL,C.rule,1.6);
+      G.with(K(1,0.7,1),()=>{G.math('L',200,TOP-12,{size:18,col:C.rule});G.text('L: only definable subsets',392,244,{size:11,col:C.rule,al:'right',wt:500});});});}
+    if(s>=2){const m=s===2?lt*4.5:999;Ld.forEach(([x,y],i)=>G.circ(x,y,2.6,C.rule));ctx.beginPath();const n=Math.min(Ld.length-1,m);for(let i=0;i<=Math.floor(n);i++){const [x,y]=Ld[i];i?ctx.lineTo(x,y):ctx.moveTo(x,y);}
+      if(Math.floor(n)<Ld.length-1){const i=Math.floor(n),f=n-i;ctx.lineTo(lerp(Ld[i][0],Ld[i+1][0],f),lerp(Ld[i][1],Ld[i+1][1],f));}ctx.strokeStyle=C.rule;ctx.lineWidth=1.3;ctx.lineJoin='round';ctx.stroke();
+      G.with(K(2,0.3,0.7),()=>G.text('thread: a definable well-order of L',392,262,{size:11,col:C.rule,al:'right',wt:500}));}
+    if(s===3)G.with(E(p,0.1,0.6),()=>{G.rect(6,236,140,48,9,C.card,C.rule,1.4);G.text('inside L: AC is true',76,252,{size:12,wt:600,col:C.rule});G.text('Con(ZF) ⇒ Con(ZFC)',76,270,{size:11.5,col:C.ink});});
+  }});
+})();
+
+/* 13. Cohen 1963 */
+(function(){
+  const cx=200,cy=150,N=10,ring=[118,80];const slotP=k=>{const a=-Math.PI/2+k*2*Math.PI/N;return [cx+Math.cos(a)*ring[0],cy+Math.sin(a)*ring[1]];};
+  function permAt(lt){const per=1.9;const ep=Math.floor(lt/per);const pos=[...Array(N).keys()];let cur=null;
+    for(let e=0;e<=ep;e++){const r=rng(500+e);const i=Math.floor(r()*N);let j=Math.floor(r()*(N-1));if(j>=i)j++;if(e<ep){[pos[i],pos[j]]=[pos[j],pos[i]];}else cur=[i,j,E(clamp((lt-e*per)/1.1))];}
+    return {pos,cur};}
+  function apos(n,P){const {pos,cur}=P;let a=slotP(pos[n]);if(cur&&(n===cur[0]||n===cur[1])){const o=n===cur[0]?cur[1]:cur[0];const b=slotP(pos[o]);a=[lerp(a[0],b[0],cur[2]),lerp(a[1],b[1],cur[2])];}return a;}
+  SC.push({id:'cohen-1963',tag:'1963',title:'Cohen: AC cannot be proved',
+  steps:[
+   {cap:'Cohen invented forcing (1963). Start with a model M of set theory and add infinitely many new reals a₀, a₁, a₂, … that M cannot describe. The result is a larger model M[G].',
+    fx:'<i>M</i> ⊂ <i>M</i>[<i>G</i>], &ensp;<i>G</i> = (<i>a</i><sub>0</sub>, <i>a</i><sub>1</sub>, <i>a</i><sub>2</sub>, …) generic over <i>M</i>',dur:2.4},
+   {cap:'The new reals are interchangeable, like the socks. Keep only the sets that stay fixed when the aₙ are permuted, apart from finitely many of them. This model N contains the set A = {a₀, a₁, …} but no enumeration of it.',
+    fx:'<i>M</i> ⊆ <i>N</i> ⊆ <i>M</i>[<i>G</i>], &ensp;<i class="ru">A</i> ∈ <i>N</i>, &ensp;no injection ℕ → <i class="ru">A</i> lies in <i>N</i>',dur:5},
+   {cap:'N satisfies ZF, but A is an infinite set of reals with no countably infinite subset, so the reals of N cannot be well-ordered. AC fails in N. If ZF is consistent, ZF cannot prove AC.',
+    fx:'<i>N</i> ⊨ ZF + ¬AC; &ensp;Con(ZF) ⇒ Con(ZF + ¬AC), &ensp;so ZF ⊬ AC',dur:2.4},
+   {cap:'Together with Gödel’s result: from the axioms of ZF, AC can be neither proved nor disproved. It is independent of them.',
+    fx:'ZF ⊬ AC &ensp;and&ensp; ZF ⊬ ¬AC'}
+  ],
+  draw(s,p,T,lt){const K=mk(s,p);
+    if(s<=2){const g=K(0,0,0.5);G.ell(cx,cy,64,42,C.tint,C.ink2,1.3);G.math('M',cx,cy,{size:18});
+      G.with(g,()=>{G.ell(cx,cy,lerp(64,178,g),lerp(42,124,g),null,C.ink2,1.3);G.math('M[G]',cx+150,cy-112,{size:14,al:'left'});});
+      if(s>=1)G.with(K(1,0,0.4),()=>{G.ell(cx,cy,150,104,null,C.rule,1.4,[5,4]);G.math('N',cx-150,cy-96,{size:15,col:C.rule,al:'right'});});
+      const P=s===1?permAt(lt):{pos:[...Array(N).keys()],cur:null};
+      if(s>=1)G.with(K(1,0.2,0.6),()=>{G.ell(cx,cy,ring[0],ring[1],null,C.rule,1.6);G.math('A',cx-ring[0]-8,cy,{size:15,col:C.rule,al:'right'});});
+      if(s===1){const al=E(p,0.3,0.6);G.with(al*0.9,()=>{ctx.beginPath();for(let n=0;n<N;n++){const [x,y]=apos(n,P);n?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.strokeStyle=C.chosen;ctx.lineWidth=1.4;ctx.setLineDash([4,3]);ctx.stroke();ctx.setLineDash([]);});
+        G.with(al,()=>G.text('dashed: an enumeration a₀, a₁, a₂, …; swaps move it, so it is not in N',200,290,{size:11,col:C.chosen}));}
+      for(let n=0;n<N;n++){const a=K(0,0.3+n*0.05,0.5+n*0.05);if(a<=0)continue;const [x,y]=apos(n,P);G.with(a,()=>{G.circ(x,y,4,C.ink);const ox=(x-cx)/ring[0]*16,oy=(y-cy)/ring[1]*13;G.math('a_'+n,x+ox,y+oy,{size:12});});}
+      if(s===0)G.with(E(p,0.7,1),()=>G.text('new reals a₀, a₁, a₂, … (ten drawn)',200,290,{size:11.5,col:C.ink2}));
+      if(s===2)G.with(E(p,0.2,0.6),()=>{G.rect(108,268,184,26,13,C.card,C.ink2,1.2);G.math('N ⊨ ZF + ¬AC',200,281,{size:14});G.text('A is infinite, yet no a₀, a₁, a₂, … listing exists in N',200,18,{size:11,col:C.ink2});});}
+    if(s===3)G.with(E(p,0,0.3),()=>{G.box(['ZF','no choice axiom'],200,54,{size:15,r:9,pad:30});
+      G.box(['ZF + AC','true in L · Gödel 1938'],100,206,{size:14,r:9,pad:22,stroke:C.rule,col:C.rule});G.box(['ZF + ¬AC','true in N · Cohen 1963'],300,206,{size:14,r:9,pad:22,stroke:C.chosen,col:C.chosen});
+      G.arrow(178,76,118,180,C.rule,1.4,6,E(p,0.2,0.55));G.arrow(222,76,282,180,C.chosen,1.4,6,E(p,0.35,0.7));
+      G.with(E(p,0.6,0.9),()=>{G.text('consistent if ZF is',200,146,{size:11,col:C.ink2});G.text('AC is independent of ZF',200,272,{size:13,wt:600});});});
+  }});
+})();
+
+/* 14. axiom, theorem, lemma */
+(function(){
+  const sy=['=','{a,b}','⋃','𝒫','{x:φ}','F[A]','ω','∈-min'];
+  const layout=n=>{const w=n===8?42:37,g=n===8?6:4;const tot=n*w+(n-1)*g;const x0=(400-tot)/2;return {w,xs:[...Array(n).keys()].map(i=>x0+i*(w+g)+w/2)};};
+  const nodes=[[70,140,'lemma'],[180,140,'lemma'],[110,222,'theorem'],[236,222,'theorem']];
+  const edges=[[0,0],[1,0],[4,0],[2,1],[3,1],[6,1],[5,3]];const nEdges=[[0,2],[1,2],[1,3]];
+  const eq=[[200,44,['Well-ordering theorem','Zermelo 1904']],[322,96,['Zorn’s lemma','Kuratowski 1922, Zorn 1935']],[322,206,['Tychonoff’s theorem','Kelley 1950']],[200,258,['Every vector space has a basis','Blass 1984']],[78,206,['Any two sizes are','comparable · Hartogs 1915']],[78,96,['Every surjection has','a right inverse']]];
+  SC.push({id:'axiom-theorem-lemma',tag:'⊢',sym:true,title:'Axiom, theorem or lemma?',
+  steps:[
+   {cap:'These words name roles in a deductive system. An axiom is assumed. A theorem is derived from the axioms. A lemma is a theorem proved mainly as a step toward another theorem.',
+    fx:'φ is a theorem of ZF &ensp;⇔&ensp; ZF ⊢ φ',dur:2.2},
+   {cap:'AC cannot be derived from ZF, and neither can its negation. A statement like that enters mathematics only by being assumed. Mathematics assumed it, and the result is ZFC.',
+    fx:'ZF ⊬ AC, &ensp;ZF ⊬ ¬AC &ensp;⇒&ensp; AC can only be adopted as an axiom, or rejected',dur:3.2},
+   {cap:'Many familiar statements are equivalent to AC over ZF. Zorn’s lemma is one, so it is exactly as unprovable as AC. The name lemma is historical: algebraists used it as a tool inside proofs.',
+    fx:'over ZF: &ensp;AC ⇔ well-ordering theorem ⇔ Zorn’s lemma ⇔ Tychonoff’s theorem ⇔ …',dur:2.6},
+   {cap:'Weaker forms are tracked as well. Dependent choice suffices for most of analysis; countable choice is weaker still; the ultrafilter lemma covers much of logic and topology. None of the arrows reverses over ZF.',
+    fx:'<span style="font-size:.86em">Dependent choice: if ∀<i>x</i> ∃<i>y</i> <i>x R y</i>, then some sequence has <i>x</i><sub>0</sub> <i>R x</i><sub>1</sub> <i>R x</i><sub>2</sub> ⋯<br>Countable choice: every countable family of nonempty sets has a choice function</span>',dur:2.4}
+  ],
+  draw(s,p,T,lt){const fin=E(p,0,0.3);
+    if(s<=1){const rise=s===1?E(p,0.55,1):0;const L8=layout(8),L9=layout(9);const bw=lerp(L8.w,L9.w,rise);const bx=i=>lerp(L8.xs[i],L9.xs[i],rise);const ry=48;
+      G.text(rise>0.5?'axioms of ZFC: assumed':'axioms of ZF: assumed',200,18,{size:11.5,col:C.ink2,wt:500});
+      sy.forEach((t,i)=>{G.rect(bx(i)-bw/2,ry-15,bw,30,6,C.card,C.ink2,1.2);G.math(t,bx(i),ry,{size:11.5});});
+      const ea=s===0?E(p,0.2,0.7):1;
+      G.with(ea,()=>{edges.forEach(([b,n])=>{const [x,y]=nodes[n];G.arrow(bx(b),ry+16,x,y-13,C.ink3,1,5);});nEdges.forEach(([a,b])=>{G.arrow(nodes[a][0],nodes[a][1]+13,nodes[b][0],nodes[b][1]-13,C.ink2,1.2,5);});
+        nodes.forEach(([x,y,l])=>G.pill(l,x,y,{size:12,up:true,stroke:l==='theorem'?C.ink:C.ink2,lw:l==='theorem'?1.6:1.2}));
+        G.text('arrows: derivations (⊢)',110,280,{size:11,col:C.ink2});});
+      if(s===1){const ap=E(p,0,0.3),tr=E(p,0.08,0.4);const ax=lerp(340,L9.xs[8],rise),ayy=lerp(176,ry,rise);
+        G.with(ap*(1-rise),()=>{[[3,0.7],[5,0.62],[7,0.7]].forEach(([b,f])=>{const x1=L8.xs[b],y1=ry+16,x2=340,y2=160;G.line(x1,y1,lerp(x1,x2,f*tr),lerp(y1,y2,f*tr),C.chosen,1.1,[3,4]);});
+          G.math('ZF ⊬ AC',340,214,{size:13,col:C.chosen});G.math('ZF ⊬ ¬AC',340,236,{size:13,col:C.chosen});});
+        G.with(ap,()=>{G.rect(ax-bw/2-(1-rise)*8,ayy-15,bw+(1-rise)*16,30,6,C.card,C.chosen,1.8);G.math('AC',ax,ayy,{size:12.5,col:C.chosen,up:true});});
+        G.with(E(p,0.85,1),()=>G.text('adopted as an axiom',L9.xs[8]-12,ry+28,{size:11,col:C.chosen,al:'right'}));}}
+    if(s===2)G.with(fin,()=>{const c=[200,152];eq.forEach(([x,y,l],i)=>{const a=E(p,0.1+i*0.08,0.45+i*0.08);G.with(a,()=>{G.line(c[0],c[1],lerp(c[0],x,a),lerp(c[1],y,a),C.ink2,1.2);const mx=(c[0]+x)/2,my=(c[1]+y)/2;G.circ(mx,my,9,C.card);G.math('⇔',mx,my,{size:13,col:C.ink});});});
+      eq.forEach(([x,y,l],i)=>{G.with(E(p,0.3+i*0.08,0.6+i*0.08),()=>G.box(l,x,y,{size:11,r:7,pad:14}));});
+      G.circ(c[0],c[1],22,C.card,C.chosen,2);G.math('AC',c[0],c[1],{size:15,col:C.chosen,up:true});});
+    if(s===3)G.with(fin,()=>{G.circ(200,44,20,C.card,C.chosen,2);G.math('AC',200,44,{size:14,col:C.chosen,up:true});
+      const nd=[[110,140,['Dependent choice','most of analysis']],[110,236,['Countable choice','ℝ behaves well']],[290,140,['Ultrafilter lemma','logic, topology']],[290,236,['Hahn–Banach','functional analysis']]];
+      const ed=[[[200,44],0],[0,1],[[200,44],2],[2,3]];
+      ed.forEach(([a,b],i)=>{const A=Array.isArray(a)?a:nd[a];const B=nd[b];const t=E(p,0.15+i*0.12,0.45+i*0.12);G.arrow(A[0]+(Array.isArray(a)?0:0),A[1]+(Array.isArray(a)?22:16),B[0],B[1]-17,C.ink,1.4,6,t);
+        G.with(E(p,0.7,1),()=>{const mx=(A[0]+B[0])/2+(B[0]<200?-22:22),my=(A[1]+B[1])/2+6;G.math('⇏',mx,my,{size:13,col:C.ink2});});});
+      nd.forEach(([x,y,l],i)=>G.with(E(p,0.25+i*0.1,0.5+i*0.1),()=>G.box(l,x,y,{size:11.5,r:7,pad:16})));
+      G.with(E(p,0.7,1),()=>G.text('⇒ holds; ⇏ the reverse is not provable in ZF',200,288,{size:11,col:C.ink2}));});
+  }});
+})();
+
+/* ===== WORLDS WITH AND WITHOUT AC ===== */
+function mark(x,y,ok,col){ctx.save();ctx.strokeStyle=col;ctx.lineWidth=1.9;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();if(ok){ctx.moveTo(x-5,y);ctx.lineTo(x-1.5,y+4);ctx.lineTo(x+6,y-5);}else{ctx.moveTo(x-4.5,y-4.5);ctx.lineTo(x+4.5,y+4.5);ctx.moveTo(x+4.5,y-4.5);ctx.lineTo(x-4.5,y+4.5);}ctx.stroke();ctx.restore();}
+function qpt(x1,y1,cx,cy,x2,y2,u){return [(1-u)*(1-u)*x1+2*(1-u)*u*cx+u*u*x2,(1-u)*(1-u)*y1+2*(1-u)*u*cy+u*u*y2];}
+
+/* W1. one theory, many worlds */
+(function(){
+  const nodes=[[96,54,['ZFC','every set well-ordered'],1,0.5],[304,54,['Cohen 1963','infinite set, no sequence'],0,0.5],[330,152,['Feferman–Levy','ℝ = countable union','of countable sets'],0,0.36],[70,152,['Solovay 1970','every set of reals','has a length'],0,0.36],[200,252,['Determinacy','every infinite game','has a winner'],0,0.5]];
+  const bits=(()=>{const r=rng(61);return [...Array(6)].map(()=>[...Array(8)].map(()=>r()<0.5?1:0));})();
+  const rows=[['any two sizes are comparable',1,'Cohen 1963'],['countable unions of countable sets are countable',1,'Feferman–Levy'],['every vector space has a basis',1,'Solovay 1970'],['products of nonempty sets are nonempty',1,'Fraenkel, Cohen'],['every set of reals has a length',0,'Solovay 1970'],['every infinite game has a winner',0,'determinacy']];
+  SC.push({id:'two-worlds',tag:'ZF',title:'One theory, many worlds',
+  steps:[
+   {cap:'ZF alone does not decide AC, so it has many models. Some satisfy AC; others replace it with different principles. The next chapters compare the ZFC world with these alternatives.',
+    fx:'ZF ⊬ AC, &ensp;ZF ⊬ ¬AC &ensp;⇒&ensp; ZF has models where AC holds and models where it fails',dur:2.4},
+   {cap:'Some facts hold in every one of these worlds, because their proofs make no arbitrary choices. Cantor’s diagonal argument is one: it builds the missing sequence by a rule, so ℝ is uncountable with or without AC.',
+    fx:'<i>d</i>(<i>n</i>) = 1 − <i>s<sub>n</sub></i>(<i>n</i>) ⇒ <i>d</i> ≠ <i>s<sub>n</sub></i> for every <i>n</i>; &ensp;in ZF: |<i>X</i>| &lt; |𝒫(<i>X</i>)|',dur:5},
+   {cap:'A preview. Each row is a theorem in one world and fails in another. Choosing the axioms decides which of these statements are true.',
+    fx:'with AC: the first four rows hold; &ensp;in the listed models of ZF: the last two hold instead',dur:2.4}
+  ],
+  draw(s,p,T,lt){const fin=E(p,0,0.3);
+    if(s===0)G.with(fin,()=>{nodes.forEach(([x,y,l,ac,f],i)=>{const t=E(p,0.1+i*0.08,0.4+i*0.08);G.line(200,150,lerp(200,x,t),lerp(150,y,t),ac?C.chosen:C.ink3,1.3);
+        G.with(E(p,0.55,0.85),()=>{const mx=lerp(200,x,f),my=lerp(150,y,f);G.rect(mx-19,my-9,38,18,9,C.card,null);G.math(ac?'+ AC':'+ ¬AC',mx,my,{size:11.5,col:ac?C.chosen:C.ink2});});});
+      nodes.forEach(([x,y,l,ac],i)=>G.with(E(p,0.3+i*0.08,0.6+i*0.08),()=>G.box(l,x,y,{size:11.5,r:8,pad:16,stroke:ac?C.chosen:C.ink2,col:ac?C.chosen:C.ink})));
+      G.box(['ZF'],200,150,{size:16,r:9,pad:26,lw:1.6});});
+    if(s===1)G.with(fin,()=>{const X=c=>110+c*24,Y=r=>40+r*26;const m=lt*1.4;
+      bits.forEach((row,r)=>{G.math('s_'+r,78,Y(r),{size:14});row.forEach((b,c)=>{const on=r===c&&m>r;G.rect(X(c)-9,Y(r)-10,18,20,3,on?C.card:null,on?C.rule:C.line,on?1.6:1);G.math(String(b),X(c),Y(r),{size:13,col:on?C.rule:C.ink});});G.math('…',X(8),Y(r),{size:14,col:C.ink2});});
+      G.math('⋮',X(3),Y(6)-2,{size:14,col:C.ink2});const yd=Y(7)+8;G.math('d',78,yd,{size:15,col:C.rule});
+      for(let c=0;c<6;c++){if(m<=c+0.5)continue;G.curve(X(c),Y(c)+11,X(c)+10,(Y(c)+yd)/2,X(c),yd-11,C.rule,0.9,4,1,[2,3]);G.rect(X(c)-9,yd-10,18,20,3,C.card,C.rule,1.6);G.math(String(1-bits[c][c]),X(c),yd,{size:13,col:C.rule});}
+      G.with(clamp(m-6),()=>{G.math('…',X(8),yd,{size:14,col:C.rule});G.text('d differs from sₙ at place n, for every n: no list contains d',200,280,{size:11.5,col:C.rule});});});
+    if(s===2)G.with(fin,()=>{G.text('with AC',300,26,{size:11.5,wt:600,col:C.chosen});G.text('without AC',362,26,{size:11.5,wt:600});
+      rows.forEach(([t,ac,model],i)=>{const y=60+i*38;G.with(E(p,0.1+i*0.1,0.4+i*0.1),()=>{G.line(8,y+20,392,y+20,C.line,1);G.text(t,8,y,{size:11.5,al:'left'});mark(300,y,ac===1,ac===1?C.ink:C.ink2);mark(362,y,ac===0,ac===0?C.ink:C.ink2);G.text(model,362,y+12,{size:9,col:C.ink2});});});});
+  }});
+})();
+
+/* W2. sizes */
+(function(){
+  const AX=[64,140,206,262,308],AL=['ℵ_0','ℵ_1','ℵ_2','ℵ_3','ℵ_4'];
+  const rDust=binPts(212,14,40,22,7),aDust=binPts(213,12,46,32,9),hotelA=binPts(214,8,140,32,24),gperm=[3,0,6,1,7,2,5,4];
+  const part=(()=>{const r=rng(215);const seeds=[];for(let i=0;i<5;i++){const a=i*Math.PI*2/5+r()*0.6,d=0.25+r()*0.45;seeds.push([110+Math.cos(a)*d*88,150+Math.sin(a)*d*80]);}
+    const pts=[];for(let i=0;i<160;i++){const a=r()*Math.PI*2,d=Math.sqrt(r())*0.96;const x=110+Math.cos(a)*d*92,y=150+Math.sin(a)*d*84;let best=0,bd=1e9;seeds.forEach((q,k)=>{const dd=(q[0]-x)**2+(q[1]-y)**2;if(dd<bd){bd=dd;best=k;}});pts.push([x,y,best]);}
+    const reps=seeds.map((sd,k)=>{let b=null,bd=1e9;pts.forEach(q=>{if(q[2]!==k)return;const dd=(q[0]-sd[0])**2+(q[1]-sd[1])**2;if(dd<bd){bd=dd;b=q;}});return b;});return {pts,reps};})();
+  SC.push({id:'sizes',tag:'|X|',sym:true,title:'Sizes: a ladder or a tangle',
+  steps:[
+   {cap:'With AC every set can be well-ordered, so every size is an aleph, and any two sizes are comparable. Which aleph is the size of ℝ is the continuum problem, which AC leaves open.',
+    fx:'AC ⇔ ∀<i>X</i> ∀<i>Y</i> (|<i>X</i>| ≤ |<i>Y</i>| ∨ |<i>Y</i>| ≤ |<i>X</i>|) &ensp;(Hartogs 1915)',dur:2.4},
+   {cap:'Without AC sizes are only partially ordered. In Cohen’s model the infinite set A of new reals and ℕ are incomparable: there is no one-to-one map from ℕ into A, and none from A into ℕ.',
+    fx:'no one-to-one ℕ → <i>A</i>, &ensp;no one-to-one <i>A</i> → ℕ',dur:2.4},
+   {cap:'Hilbert’s hotel needs a sequence. In ℕ, moving every guest from room n to room n + 1 frees room 0. The set A is Dedekind-finite: every one-to-one map from A to itself is onto, so no room can be freed, although A is infinite.',
+    fx:'ℕ: <i>n</i> ↦ <i>n</i> + 1 is one-to-one, not onto; &ensp;<i>A</i>: every one-to-one <i>g</i> : <i>A</i> → <i>A</i> is onto',dur:3.2},
+   {cap:'With AC a partition of X has at most as many pieces as X has points: choose one point from each piece. Without AC this can fail: in Solovay’s model the classes x + ℚ are strictly more numerous than the reals.',
+    fx:'AC ⇒ |<i>X</i>/∼| ≤ |<i>X</i>|; &ensp;possible without AC: |ℝ| &lt; |ℝ/ℚ|',dur:2.4}
+  ],
+  draw(s,p,T,lt){const fin=E(p,0,0.3);const kc=[C.c1,C.c2,C.c3,C.c4,C.ink2];
+    if(s===0)G.with(fin,()=>{G.text('with AC: every size is an aleph',200,20,{size:12,wt:600,col:C.chosen});
+      G.line(26,196,386,196,C.ink2,1.3);AX.forEach((x,i)=>{G.circ(x,196,3.6,C.ink);G.math(AL[i],x,216,{size:14});if(i<4)G.math('<',(x+AX[i+1])/2,216,{size:13,col:C.ink2});});G.math('…',350,216,{size:15,col:C.ink2});
+      G.ell(64,84,40,22,C.tint,C.ink2,1.1);for(let i=0;i<5;i++)G.circ(40+i*12,84,2.6,C.ink);G.math('ℕ',64,50,{size:15});G.arrow(64,108,64,186,C.ink2,1.2,6,E(p,0.2,0.5),[3,3]);
+      G.ell(236,84,50,28,C.tint,C.ink2,1.1);rDust.forEach(d=>G.circ(236+d[0],84+d[1],2.2,C.ink));G.math('ℝ',236,44,{size:15});
+      const k=1+Math.floor(T/1.8)%3;const tx=AX[k];G.with(E(p,0.4,0.7),()=>{G.curve(236,114,(236+tx)/2+30,150,tx,186,C.ink2,1.2,6,1,[3,3]);G.math('2^{ℵ₀} = ℵ_{?}',290,148,{size:13,col:C.ink2,al:'left'});});
+      G.text('which aleph is |ℝ|? ZFC does not decide',200,254,{size:11.5,col:C.ink2});G.text('any two sizes are comparable',200,278,{size:12,wt:500});});
+    if(s===1)G.with(fin,()=>{G.text('without AC: sizes can be incomparable',200,20,{size:12,wt:600});
+      G.ell(90,150,62,44,C.tint,C.ink2,1.1);for(let i=0;i<6;i++)G.circ(52+i*13,150,2.6,C.ink);G.math('…',134,150,{size:13,col:C.ink2});G.math('ℕ',90,94,{size:16});
+      G.ell(310,150,62,44,C.tint,C.ink2,1.1);aDust.forEach(d=>G.circ(310+d[0],150+d[1],2.4,C.ink));G.math('A',310,94,{size:16});G.text('new reals of Cohen’s model',310,208,{size:10.5,col:C.ink2});
+      const t1=E(p,0.2,0.6),t2=E(p,0.45,0.85);
+      G.curve(152,126,200,80,248,126,C.ink2,1.4,0,t1*0.6,[4,3]);if(t1>0.95){const q=qpt(152,126,200,80,248,126,0.6);mark(q[0],q[1],false,C.ink);G.text('no one-to-one ℕ → A',200,58,{size:11.5,col:C.ink});}
+      G.curve(248,174,200,220,152,174,C.ink2,1.4,0,t2*0.6,[4,3]);if(t2>0.95){const q=qpt(248,174,200,220,152,174,0.6);mark(q[0],q[1],false,C.ink);G.text('no one-to-one A → ℕ',200,240,{size:11.5,col:C.ink});}});
+    if(s===2)G.with(fin,()=>{const per=3.2,ph=(lt%per)/per,sh=E(ph,0.15,0.55),ng=E(ph,0.6,0.9);const RX=k=>42+k*38;
+      G.math('ℕ',14,86,{size:16});for(let k=0;k<9;k++){G.rect(RX(k)-15,70,30,32,4,C.card,C.ink2,1.1);G.math(String(k),RX(k),116,{size:10.5,col:C.ink2});}G.math('…',390,86,{size:15,col:C.ink2,al:'right'});
+      for(let k=0;k<9;k++){const x=RX(k)+38*sh;if(x<376)G.circ(x,86,5,C.ink);}G.with(ng,()=>G.circ(lerp(4,RX(0),ng),86,5,C.rule));
+      G.text('n ↦ n + 1 is one-to-one, not onto: room 0 frees up',200,140,{size:11.5,col:C.rule});
+      const cx=200,cy=214;G.ell(cx,cy,158,44,C.tint,C.ink2,1.1);G.math('A',26,cy-34,{size:16});
+      const a=E((lt%4)/4,0.05,0.6);hotelA.forEach((q,i)=>{const t=hotelA[gperm[i]];G.curve(cx+q[0],cy+q[1],(2*cx+q[0]+t[0])/2,(2*cy+q[1]+t[1])/2-22,cx+t[0],cy+t[1],C.ink3,1.1,5,a);});
+      hotelA.forEach(q=>G.circ(cx+q[0],cy+q[1],4,C.ink));
+      G.text('A: every one-to-one g : A → A is onto, so no room frees up',200,282,{size:11.5,col:C.ink2});});
+    if(s===3)G.with(fin,()=>{G.ell(110,150,96,88,null,C.ink2,1.2);part.pts.forEach(q=>G.circ(q[0],q[1],2.1,kc[q[2]]));G.math('X',20,70,{size:16});
+      part.reps.forEach((r,k)=>{if(!r)return;const ly=60+k*32,lx=258;const t=E(p,0.15+k*0.1,0.45+k*0.1);G.with(t,()=>{G.circ(r[0],r[1],5.5,null,C.chosen,1.6);G.line(lx-8,ly,lerp(lx-8,r[0]+6,t),lerp(ly,r[1],t),C.chosen,1,[3,3]);G.math('P_'+(k+1),lx,ly,{size:14,col:kc[k],al:'left'});});});
+      G.with(E(p,0.7,1),()=>{G.math('|X/∼| ≤ |X|',330,232,{size:15});G.text('with AC: one point per piece',330,252,{size:10.5,col:C.chosen});G.text('without AC: |ℝ| < |ℝ/ℚ| is possible',290,282,{size:11,col:C.ink2});});});
+  }});
+})();
+
+/* W3. countable unions */
+(function(){
+  const rowsD=[...Array(6)].map((_,r)=>{const g=rng(300+r);return [...Array(24)].map(()=>40+g()*330);});
+  const B=(()=>{const r=rng(333);const a=[];for(let i=0;i<56;i++){const u=r();const d=150*u*u*u+2;a.push(200+(r()<0.5?-d:d));}return a;})();
+  const seqX=[...Array(9)].map((_,n)=>200+130*Math.pow(-0.62,n));
+  SC.push({id:'countable-unions',tag:'ℵ₀',sym:true,title:'When countable unions break',
+  steps:[
+   {cap:'With countable choice, a countable union of countable sets is countable: choose an enumeration of each set, then follow the diagonal. Since ℝ is uncountable, it is not such a union.',
+    fx:'countable choice ⇒ |⋃<sub><i>n</i></sub> <i>A<sub>n</sub></i>| ≤ ℵ<sub>0</sub> when every |<i>A<sub>n</sub></i>| ≤ ℵ<sub>0</sub>',dur:4.5},
+   {cap:'Feferman and Levy (1963) built a model of ZF in which ℝ is a countable union of countable sets. Each Aₙ has an enumeration, but no sequence of enumerations exists, so the diagonal argument cannot start.',
+    fx:'ℝ = ⋃<sub><i>n</i>∈ℕ</sub> <i>A<sub>n</sub></i>, every <i>A<sub>n</sub></i> countable &ensp;(Feferman–Levy model)',dur:5.5},
+   {cap:'Measure theory breaks there. Each countable Aₙ has length 0, yet their union ℝ has infinite length. Proving that a countable union of null sets is null requires choosing a cover for each set.',
+    fx:'λ(<i>A<sub>n</sub></i>) = 0 for every <i>n</i>, &ensp;λ(⋃<sub><i>n</i></sub> <i>A<sub>n</sub></i>) = λ(ℝ) = ∞',dur:3},
+   {cap:'Continuity splits in two. Without countable choice for sets of reals, a function can send every convergent sequence to a convergent one and still fail the ε–δ definition: the bad points near a exist, but no sequence of them can be formed.',
+    fx:'<i>x<sub>n</sub></i> → <i>a</i> ⇒ <i>f</i>(<i>x<sub>n</sub></i>) → <i>f</i>(<i>a</i>), &ensp;yet ∃ε ∀δ ∃<i>x</i>: |<i>x</i> − <i>a</i>| &lt; δ, |<i>f</i>(<i>x</i>) − <i>f</i>(<i>a</i>)| ≥ ε',dur:5}
+  ],
+  draw(s,p,T,lt){const fin=E(p,0,0.3);
+    if(s===0)G.with(fin,()=>{const X=k=>104+k*38,Y=n=>46+n*34;
+      for(let n=0;n<5;n++){G.math('A_'+n,24,Y(n),{size:14});G.math('e_'+n,62,Y(n),{size:13,col:C.chosen});G.line(X(0)-10,Y(n),X(6)+10,Y(n),C.ink3,0.8,[2,4]);for(let k=0;k<7;k++){G.circ(X(k),Y(n),3.2,C.ink);G.math(String(k),X(k),Y(n)-12,{size:10,col:C.chosen});}G.math('…',390,Y(n),{size:15,col:C.ink2,al:'right'});}
+      const D=[];for(let d=0;d<=4;d++)for(let n=0;n<=d;n++)D.push([n,d-n]);const m=Math.min(D.length-0.001,lt*3);
+      ctx.beginPath();for(let i=0;i<=Math.floor(m);i++){const [n,k]=D[i];let x=X(k),y=Y(n);if(i===Math.floor(m)&&i>0){const [n0,k0]=D[i-1];const f=m-i;x=lerp(X(k0),x,f);y=lerp(Y(n0),y,f);}i?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.strokeStyle=C.rule;ctx.lineWidth=1.8;ctx.lineJoin='round';ctx.stroke();
+      for(let i=0;i<Math.floor(m);i++){const [n,k]=D[i];G.circ(X(k),Y(n),5,null,C.rule,1.3);}
+      G.text('choose eₙ for every n (countable choice), then count along the diagonal',200,232,{size:11.5,col:C.ink2});
+      G.text('so ⋃ₙ Aₙ is countable, and ℝ is not such a union',200,258,{size:12,wt:500});});
+    if(s===1)G.with(fin,()=>{const yR=r=>40+r*30,yL=250;const q=lt*1.1;
+      G.line(30,yL,380,yL,C.ink2,1.3);G.math('ℝ',14,yL,{size:16});
+      rowsD.forEach((xs,r)=>{const t=E(clamp(q-r));const y=lerp(yR(r),yL,t);if(t<1){G.math('A_'+r,14,y,{size:13});G.math('e_'+r+' ?',44,y,{size:11.5,col:C.ink2});}xs.forEach(x=>G.circ(x,y,2,C.ink));});
+      G.with(clamp(q-6),()=>{G.math('⋃_{n} A_n = ℝ',300,214,{size:16});G.text('each Aₙ countable; no sequence of enumerations',200,282,{size:11.5,col:C.ink2});});});
+    if(s===2)G.with(fin,()=>{const yR=r=>44+r*34;const w=Math.max(0.6,5*Math.pow(0.55,(lt*0.9)%5));const sx=x=>40+(x-40)*0.76;
+      G.text('each Aₙ has a cover of total length < ε; choosing one for every n is the problem',200,16,{size:10.5,col:C.ink2});
+      rowsD.slice(0,5).forEach((xs,r)=>{const y=yR(r);G.math('A_'+r,14,y,{size:13});xs.forEach(x=>{G.line(sx(x)-w,y,sx(x)+w,y,C.rule,3);G.circ(sx(x),y,1.6,C.ink);});G.math('λ(A_'+r+') = 0',390,y,{size:12.5,col:C.rule,al:'right'});});
+      const yL=226;G.line(30,yL,380,yL,C.ink2,1.3);G.math('ℝ = ⋃_{n} A_n',14,yL-15,{size:12.5,al:'left'});G.math('λ(ℝ) = ∞',390,yL-15,{size:12.5,al:'right'});
+      G.with(E(p,0.4,0.8),()=>G.math('0 + 0 + 0 + ⋯ = 0  ≠  ∞',200,266,{size:16}));});
+    if(s===3)G.with(fin,()=>{const yA=240,y0=200,y1=118;G.line(26,yA,384,yA,C.ink2,1.2);G.line(200,yA-5,200,yA+5,C.ink,1.4);G.math('a',200,yA+15,{size:14});
+      G.line(26,y0,384,y0,C.ink,1.3);G.math('f = 0',30,y0-12,{size:12,col:C.ink2,al:'left'});
+      B.forEach(x=>G.circ(x,y1,2.2,C.chosen));G.math('f = 1 on B',30,y1-16,{size:12,col:C.chosen,al:'left'});G.circ(200,y0,3.8,C.ink);
+      const w=130*Math.pow(0.55,(lt*0.8)%6);G.line(200-w,yA,200+w,yA,C.chosen,3);G.line(200-w,96,200-w,yA,C.chosen,0.8,[2,3]);G.line(200+w,96,200+w,yA,C.chosen,0.8,[2,3]);
+      B.forEach(x=>{if(Math.abs(x-200)<w)G.circ(x,y1,4.6,null,C.chosen,1.1);});
+      const m=Math.min(9,lt*1.6);for(let n=0;n<Math.floor(m);n++){const x=seqX[n];G.circ(x,y0,3.3,C.rule);if(n<3)G.math('x_'+n,x,y0+14,{size:11.5,col:C.rule});}
+      G.text('every sequence xₙ → a has f(xₙ) → f(a)',290,264,{size:11,col:C.rule});G.text('every window around a contains points of B',290,284,{size:11,col:C.chosen});});
+  }});
+})();
+
+/* W4. bases */
+(function(){
+  const V=v=>40+v*72,S2=Math.SQRT2;
+  const pts=(()=>{const seen=new Set();const a=[];for(let q=1;q<=5;q++)for(let i=-2*q;i<=2*q;i++)for(let j=-3*q;j<=3*q;j++){const A=i/q,Bc=j/q;const x=A+Bc*S2;if(Math.abs(x)>3.4||Math.abs(A)>2.4)continue;const key=x.toFixed(5)+','+A.toFixed(5);if(seen.has(key))continue;seen.add(key);a.push([x,A,q]);}return a;})();
+  const Hl=[...Array(10)].map((_,i)=>[30+i*14+((i*37)%5),i%2]);
+  SC.push({id:'bases',tag:'ℚ',sym:true,title:'Bases and wild functions',
+  steps:[
+   {cap:'View ℝ as a vector space over ℚ. With AC it has a basis H (Hamel, 1905): every real is a unique finite combination of elements of H with rational coefficients. 1, √2 and π can be three of its elements.',
+    fx:'<i>x</i> = <i>q</i><sub>1</sub><i>h</i><sub>1</sub> + ⋯ + <i>q<sub>k</sub>h<sub>k</sub></i>, &ensp;<i>q<sub>i</sub></i> ∈ ℚ, <i>h<sub>i</sub></i> ∈ <i class="ch">H</i>, uniquely',dur:3.6},
+   {cap:'Use H to set f(1) = 1 and f(h) = 0 for every other basis element, then extend linearly over ℚ. This f is additive but not of the form x ↦ cx, and its graph is dense in the plane. The plotted points are x = a + b√2, where f(x) = a.',
+    fx:'<i class="ch">f</i>(<i>x</i> + <i>y</i>) = <i class="ch">f</i>(<i>x</i>) + <i class="ch">f</i>(<i>y</i>) for all <i>x</i>, <i>y</i>, &ensp;but <i class="ch">f</i>(√2) = 0 ≠ √2 · <i class="ch">f</i>(1)',dur:4.5},
+   {cap:'In Solovay’s model every set of reals is measurable, and a measurable additive function is x ↦ cx. So Cauchy’s equation has only the expected solutions, and ℝ has no basis over ℚ.',
+    fx:'<i class="ru">f</i>(<i>x</i> + <i>y</i>) = <i class="ru">f</i>(<i>x</i>) + <i class="ru">f</i>(<i>y</i>) ⇒ <i class="ru">f</i>(<i>x</i>) = <i class="ru">f</i>(1) · <i>x</i>; &ensp;ℝ has no basis over ℚ',dur:2.6},
+   {cap:'With a basis, the additive groups ℝ and ℝ² are isomorphic: both have bases of size 2^ℵ₀ over ℚ. Blass (1984) showed that bases for all vector spaces already imply AC.',
+    fx:'AC ⇒ (ℝ, +) ≅ (ℝ<sup>2</sup>, +); &ensp;every vector space has a basis ⇒ AC &ensp;(Blass 1984)',dur:2.6}
+  ],
+  draw(s,p,T,lt){const fin=E(p,0,0.3);
+    if(s===0)G.with(fin,()=>{const y=236;G.line(30,y,384,y,C.ink2,1.2);[[0,'0'],[1,'1'],[S2,'√2'],[Math.PI,'π']].forEach(([v,l],i)=>{G.circ(V(v),y,3,C.ink);G.math(l,V(v),y+(i===2?32:18),{size:13,col:i?C.chosen:C.ink2});if(i)G.circ(V(v),y,7,null,C.chosen,1.5);});
+      G.math('x = 3/2 · 1 + 2 · √2 − 1/3 · π',200,30,{size:15});G.text('basis H (needs AC); 1, √2, π are three of its elements',200,58,{size:11.5,col:C.chosen});
+      const segs=[[0,1.5,196,'3/2 · 1'],[1.5,1.5+2*S2,164,'2 · √2'],[1.5+2*S2,1.5+2*S2-Math.PI/3,132,'−1/3 · π']];
+      segs.forEach(([a,b,yy,l],i)=>{const t=E(p,0.1+i*0.25,0.35+i*0.25);if(t<=0)return;G.line(V(a),yy+12,V(a),yy-6,C.ink3,0.8,[2,2]);G.arrow(V(a),yy,V(b),yy,C.ink,1.6,7,t);G.with(t,()=>G.math(l,(V(a)+V(b))/2,yy-12,{size:12.5}));});
+      const xv=1.5+2*S2-Math.PI/3;G.with(E(p,0.85,1),()=>{G.line(V(xv),132,V(xv),y,C.ink,1,[3,3]);G.circ(V(xv),y,4,C.ink);G.math('x',V(xv)+8,y-12,{size:14,al:'left'});});});
+    if(s===1||s===2)G.with(fin,()=>{const X=x=>200+x*54,Y=v=>150-v*54;G.line(20,150,380,150,C.ink3,1);G.line(200,18,200,282,C.ink3,1);
+      G.line(X(-2.6),Y(-2.6),X(2.6),Y(2.6),C.ink2,1,[4,4]);G.math('y = x',X(2.25)+8,Y(2.25)+8,{size:12,col:C.ink2,al:'left'});
+      const qmax=s===1?1+lt*1.1:6;const c=s===2?E(p,0.15,0.85):0;
+      pts.forEach(([x,a,q])=>{if(q>qmax)return;const yv=lerp(a,x,c);const py=Y(yv);if(py<12||py>288)return;G.circ(X(x),py,1.5,c>0.5?C.rule:C.chosen);});
+      G.rect(10,8,190,22,11,C.card,null);G.text(s===1?'graph of f: dense in the plane':'every additive f is x ↦ f(1) · x',18,19,{size:11.5,wt:500,al:'left',col:s===1?C.chosen:C.rule});});
+    if(s===3)G.with(fin,()=>{G.line(24,150,176,150,C.ink2,1.3);G.math('ℝ',24,128,{size:16});const cx=305,cy=150;G.line(232,cy,378,cy,C.ink2,1.2);G.line(cx,80,cx,222,C.ink2,1.2);G.math('ℝ²',376,86,{size:16,al:'right'});
+      G.math('≅',204,150,{size:24});G.text('as additive groups',204,176,{size:10.5,col:C.ink2});
+      const t=E(p,0.2,0.8);Hl.forEach(([x0,side],i)=>{const k=Math.floor(i/2);const tx=side?cx:240+k*26+(k>=2?8:0),ty=side?205-k*26-(k>=2?8:0):cy;const x=lerp(x0,tx,t),y=lerp(150,ty,t)-Math.sin(Math.PI*t)*30;G.circ(x,y,3.6,side?C.c3:C.c1);});
+      G.text('split the basis H into two halves of the same size',200,40,{size:11.5,col:C.ink2});
+      G.text('Blass 1984: every vector space has a basis ⇒ AC',200,272,{size:12,wt:500});});
+  }});
+})();
+
+/* W5. products, compactness, duals */
+(function(){
+  SC.push({id:'products',tag:'∏',sym:true,title:'Products, compactness and duals',
+  steps:[
+   {cap:'Without AC a product of nonempty sets can be empty. In some models of ZF there are countably many pairs of socks with no way to take one from each: the product of the pairs has no element.',
+    fx:'with AC: ∏<sub><i>n</i></sub> <i>P<sub>n</sub></i> ≠ ∅; &ensp;possible without AC: |<i>P<sub>n</sub></i>| = 2 for all <i>n</i>, yet ∏<sub><i>n</i></sub> <i>P<sub>n</sub></i> = ∅',dur:5.2},
+   {cap:'Tychonoff’s theorem: any product of compact spaces is compact. Much of topology and functional analysis rests on it. Kelley (1950) showed it implies AC.',
+    fx:'<i>X<sub>i</sub></i> compact for all <i>i</i> ∈ <i>I</i> ⇒ ∏<sub><i>i</i></sub> <i>X<sub>i</sub></i> compact; &ensp;Tychonoff ⇔ AC &ensp;(Kelley 1950)',dur:2.4},
+   {cap:'From the Hahn–Banach theorem, which needs a weak form of AC, come Banach limits: linear functionals on bounded sequences that extend the limit, ignore shifts, and give every bounded sequence a value. Shift invariance forces L(1, 0, 1, 0, …) = 1/2.',
+    fx:'<i class="ch">L</i>(<i>x</i><sub>0</sub>, <i>x</i><sub>1</sub>, …) = <i class="ch">L</i>(<i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>, …), &ensp;<i class="ch">L</i>(<i>x</i>) = lim <i>x<sub>n</sub></i> when it exists, &ensp;<i class="ch">L</i>(1, 0, 1, 0, …) = 1/2',dur:2.4},
+   {cap:'In Solovay’s model there are no Banach limits, the dual of ℓ^∞ is just ℓ¹ (Väth 1998), and every linear operator on a Hilbert space is bounded (Wright 1973). Functional analysis is tamer and loses its largest objects.',
+    fx:'with AC: (ℓ<sup>∞</sup>)* ⊋ ℓ<sup>1</sup>; &ensp;in Solovay’s model: (ℓ<sup>∞</sup>)* = ℓ<sup>1</sup>',dur:2.4}
+  ],
+  draw(s,p,T,lt){const fin=E(p,0,0.3);
+    if(s===0)G.with(fin,()=>{const ph=(lt%5.2)/5.2;const v=ph<0.5?E(ph*2,0.05,0.2):1-E((ph-0.5)*2,0.05,0.2);
+      row(T,0.2,(x,sc,id,a)=>{const h=46*sc;if(h<2.5)return;G.with(a*(1-0.35*v),()=>{const d=0.3*h;const pk=hsh(id,7)<0.5?0:1;sock(x-d,140,h,(pk===0&&v<0.5)?C.chosen:C.tint,C.ink);sock(x+d,140,h,(pk===1&&v<0.5)?C.chosen:C.tint,C.ink);});});
+      G.math('…',386,140,{size:20,col:C.ink2,al:'right'});
+      G.with(1-v,()=>{G.text('with AC',200,34,{size:12.5,wt:600,col:C.chosen});G.math('∏_{n} P_n ≠ ∅: one sock from each pair',200,236,{size:15,col:C.chosen});});
+      G.with(v,()=>{G.text('possible without AC',200,34,{size:12.5,wt:600});G.math('∏_{n} P_n = ∅',200,236,{size:20});G.text('every Pₙ has two elements',200,264,{size:11.5,col:C.ink2});});});
+    if(s===1)G.with(fin,()=>{for(let k=0;k<13;k++){const x=36+k*26;G.line(x,62,x,202,C.ink2,1.4);G.line(x-4,62,x+4,62,C.ink2,1.2);G.line(x-4,202,x+4,202,C.ink2,1.2);const y=62+140*(0.5+0.42*Math.sin(T*0.8+k*0.9));G.circ(x,y,4,C.ink);if(k<4)G.math('X_'+(k+1),x,218,{size:12});}
+      G.math('…',388,132,{size:18,col:C.ink2,al:'right'});G.text('a point of ∏ᵢ Xᵢ: one coordinate in each factor',200,34,{size:11.5,col:C.ink2});
+      G.with(E(p,0.3,0.7),()=>{G.text('Tychonoff: compact for every index set I',200,250,{size:12,wt:500});G.text('Kelley 1950: this statement implies AC',200,272,{size:11.5,col:C.chosen});});});
+    if(s>=2)G.with(fin,()=>{const bar=(y,f,col)=>{G.line(30,y,300,y,C.ink3,1);for(let n=0;n<12;n++){const v=f(n);const x=40+n*22;if(v>0)G.rect(x-6,y-48*v,12,48*v,1.5,col,null);}G.math('…',318,y-8,{size:14,col:C.ink2});};
+      const off=s===3?E(p,0.2,0.7):0;
+      bar(84,n=>1/(n+1),C.rule);G.math('L = lim = 0',390,64,{size:13,col:C.rule,al:'right'});
+      bar(170,n=>n%2?0:1,C.ink);bar(256,n=>n%2?1:0,C.ink);G.curve(14,182,2,213,14,244,C.ink2,1.1,5);G.text('shift',20,213,{size:10.5,col:C.ink2,al:'left'});
+      G.with(1-off,()=>{G.math('L = 1/2',390,150,{size:14,col:C.chosen,al:'right'});G.math('L = 1/2',390,236,{size:14,col:C.chosen,al:'right'});});
+      G.with(off,()=>{G.math('no L',390,150,{size:14,col:C.ink2,al:'right'});G.math('no L',390,236,{size:14,col:C.ink2,al:'right'});G.text('Solovay’s model: no Banach limit, (ℓ^∞)* = ℓ¹',200,288,{size:11.5,wt:500});});
+      if(s===2)G.text('Banach limit L: shift-invariant, extends lim',200,288,{size:11.5,col:C.ink2});});
+  }});
+})();
+
+/* W6. Solovay's world */
+(function(){
+  const qd=(()=>{const a=new Set();for(let b=1;b<=13;b++)for(let n=0;n<=b;n++)a.add(n/b);return [...a];})();
+  const cant=lv=>{let sg=[[0,1]];for(let i=0;i<lv;i++){const nx=[];sg.forEach(([a,b])=>{const t=(b-a)/3;nx.push([a,a+t],[b-t,b]);});sg=nx;}return sg;};
+  const randA=(()=>{const r=rng(901);return [...Array(70)].map(()=>r());})();const dustA=(()=>{const r=rng(902);return [...Array(90)].map(()=>{const a=r()*Math.PI*2,d=Math.sqrt(r());return [200+Math.cos(a)*d*160,72+Math.sin(a)*d*26];});})();
+  const U=u=>40+u*250;
+  SC.push({id:'solovay-1970',tag:'1970',title:'Solovay’s world: every set has a length',
+  steps:[
+   {cap:'Solovay (1970), assuming an inaccessible cardinal, built a model of ZF with dependent choice in which every set of reals is Lebesgue measurable. Ordinary analysis still works there, because dependent choice supplies the sequences it uses.',
+    fx:'ZF + dependent choice + every <i>A</i> ⊆ ℝ is Lebesgue measurable &ensp;(consistent if an inaccessible cardinal is)',dur:2.6},
+   {cap:'In that model no Vitali set exists, no ball splits into two, and every uncountable set of reals contains a copy of the Cantor set. So every set of reals is countable or as large as ℝ.',
+    fx:'<i>A</i> ⊆ ℝ uncountable ⇒ <i>A</i> contains a perfect set ⇒ |<i>A</i>| = |ℝ|',dur:5},
+   {cap:'The cost: ℝ has no well-order, no basis over ℚ, and ℕ has no non-principal ultrafilter. Shelah (1984) showed the inaccessible cardinal is needed for measurability but not for the Baire property.',
+    fx:'no well-order of ℝ, no basis of ℝ over ℚ, no non-principal ultrafilter on ℕ',dur:2.4}
+  ],
+  draw(s,p,T,lt){const fin=E(p,0,0.3);
+    if(s===0)G.with(fin,()=>{const rows=[['[0, 1/2] ∪ [3/4, 1]','λ = 3/4'],['ℚ ∩ [0, 1]','λ = 0'],['Cantor set','λ = 0'],['any A ⊆ [0, 1]','λ(A) is defined']];
+      rows.forEach(([l,m],i)=>{const y=52+i*50;G.with(E(p,0.1+i*0.12,0.4+i*0.12),()=>{G.line(U(0),y,U(1),y,C.ink3,1);G.text(l,U(0),y-16,{size:11,col:C.ink2,al:'left'});
+        if(i===0){G.line(U(0),y,U(0.5),y,C.rule,4);G.line(U(0.75),y,U(1),y,C.rule,4);}
+        if(i===1)qd.forEach(u=>G.circ(U(u),y,1.6,C.rule));if(i===2)cant(5).forEach(([a,b])=>G.line(U(a),y,U(b)+0.5,y,C.rule,4));if(i===3)randA.forEach(u=>G.circ(U(u),y,1.6,C.rule));
+        G.math(m,390,y,{size:13,col:C.rule,al:'right'});});});
+      G.with(E(p,0.6,0.9),()=>{const y=256;G.text('a Vitali set',U(0),y-16,{size:11,col:C.ink2,al:'left'});G.line(U(0),y,U(1),y,C.ink3,1,[3,3]);G.text('does not exist',390,y,{size:12,col:C.ink2,al:'right'});});});
+    if(s===1)G.with(fin,()=>{G.ell(200,72,172,36,C.tint,C.ink2,1.1);dustA.forEach(([x,y])=>G.circ(x,y,1.7,C.ink));G.text('an uncountable set A ⊆ ℝ',200,24,{size:11.5,col:C.ink2});
+      const m=Math.min(6,lt*1.3);const X=u=>60+u*280;for(let lv=0;lv<6;lv++){const t=clamp(m-lv);if(t<=0)break;const y=130+lv*20;G.with(t,()=>cant(lv).forEach(([a,b])=>G.line(X(a),y,X(b)+0.5,y,C.rule,4)));}
+      G.curve(354,98,378,170,350,232,C.ink2,1.1,5,E(p,0.3,0.7),[3,3]);
+      G.text('contains a copy of the Cantor set, which has the size of ℝ',200,262,{size:11.5,col:C.rule});G.math('|A| = |ℝ|',200,284,{size:14});});
+    if(s===2)G.with(fin,()=>{const items=['a well-order of ℝ','a basis of ℝ over ℚ','a non-principal ultrafilter on ℕ','a Vitali set','a Banach–Tarski decomposition'];G.text('in Solovay’s model there is no',200,24,{size:12,wt:600});
+      items.forEach((t,i)=>{const y=62+i*38;G.with(E(p,0.1+i*0.1,0.4+i*0.1),()=>{mark(78,y,false,C.chosen);G.text(t,98,y,{size:13,al:'left'});});});
+      G.with(E(p,0.7,1),()=>G.text('Shelah 1984: the inaccessible cardinal is needed for measurability',200,276,{size:11,col:C.ink2}));});
+  }});
+})();
+
+/* W7. determinacy */
+(function(){
+  const tree=(()=>{const nodes=[];const lv=[34,96,158,220,282];function add(d,x0,x1){const id=nodes.length;nodes.push({d,x:(x0+x1)/2,y:lv[d],ch:[]});if(d<4){const w=(x1-x0)/3;for(let k=0;k<3;k++)nodes[id].ch.push(add(d+1,x0+k*w,x0+(k+1)*w));}return id;}add(0,40,392);return nodes;})();
+  const strat=(()=>{const inS=new Set([0]);const st=[0];while(st.length){const id=st.pop();const nd=tree[id];if(!nd.ch.length)continue;if(nd.d%2===0){const c=nd.ch[Math.floor(hsh(id,3)*3)];inS.add(c);st.push(c);}else nd.ch.forEach(c=>{inS.add(c);st.push(c);});}return inS;})();
+  SC.push({id:'determinacy-1962',tag:'1962',title:'Determinacy, a rival axiom',
+  steps:[
+   {cap:'Fix a set A of infinite sequences of natural numbers. Two players alternate choosing numbers, building a sequence x. Player I wins if x ∈ A, player II otherwise. The game is determined if one player has a winning strategy.',
+    fx:'I plays <i>x</i><sub>0</sub>, <i>x</i><sub>2</sub>, …; II plays <i>x</i><sub>1</sub>, <i>x</i><sub>3</sub>, …; &ensp;I wins ⇔ (<i>x</i><sub>0</sub>, <i>x</i><sub>1</sub>, …) ∈ <i>A</i>',dur:7.5},
+   {cap:'With AC, Gale and Stewart (1953) built a game nobody can win: well-order the 2^ℵ₀ strategies and, one at a time, give each a play that defeats it. The well-order exists only by AC.',
+    fx:'AC ⇒ ∃<i>A</i> ⊆ ℕ<sup>ℕ</sup> such that neither player has a winning strategy &ensp;(Gale–Stewart 1953)',dur:6.5},
+   {cap:'Mycielski and Steinhaus (1962) proposed the axiom of determinacy (AD): every such game is determined. AD contradicts AC, makes every set of reals measurable, and makes ℵ₁ a measurable cardinal.',
+    fx:'AD: for every <i>A</i> ⊆ ℕ<sup>ℕ</sup> one player has a winning strategy; &ensp;AD ⇒ ¬AC',dur:2.6},
+   {cap:'The two can coexist. With infinitely many Woodin cardinals and a measurable cardinal above them, the universe satisfies AC while its inner model L(ℝ), built from the reals, satisfies AD. Woodin also showed ZF + AD is consistent exactly when ZFC with infinitely many Woodin cardinals is.',
+    fx:'V ⊨ ZFC, &ensp;L(ℝ) ⊨ ZF + AD; &ensp;Con(ZF + AD) ⇔ Con(ZFC + infinitely many Woodin cardinals)',dur:2.6}
+  ],
+  draw(s,p,T,lt){const fin=E(p,0,0.3);
+    if(s===0)G.with(fin,()=>{const cyc=Math.floor(lt/9),tt=lt%9;const r=rng(70+cyc);const xs=[...Array(10)].map(()=>Math.floor(r()*10));const win=r()<0.5;const n=Math.min(10,Math.floor(tt*1.5)+1);
+      G.math('I',16,96,{size:15,col:C.c1});G.math('II',16,164,{size:15,col:C.c3});
+      ctx.beginPath();for(let k=0;k<n;k++){const x=46+k*34,y=k%2?164:96;k?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.strokeStyle=C.ink3;ctx.lineWidth=1.2;ctx.stroke();
+      for(let k=0;k<n;k++){const x=46+k*34,y=k%2?164:96;const col=k%2?C.c3:C.c1;G.circ(x,y,12,C.card,col,1.5);G.math(String(xs[k]),x,y,{size:13,col});G.math('x_'+k,x,y+(k%2?23:-23),{size:10.5,col:C.ink2});}
+      if(n>=10){G.math('…',392,130,{size:18,col:C.ink2,al:'right'});G.with(clamp((tt-6.6)/0.5),()=>G.text(win?'this play lands in A: I wins':'this play lands outside A: II wins',200,232,{size:12.5,wt:600,col:win?C.c1:C.c3}));}
+      G.math('x = (x_0, x_1, x_2, …) ∈ ℕ^{ℕ}',200,270,{size:13,col:C.ink2});});
+    if(s===1)G.with(fin,()=>{const m=lt*1.2;G.text('all strategies in a well-ordered list (needs AC)',200,16,{size:11.5,col:C.chosen});
+      G.rect(292,56,96,60,9,C.card,C.c1,1.4);G.math('A',340,86,{size:16,col:C.c1});G.rect(292,176,96,60,9,C.card,C.c3,1.4);G.math('ℕ^{ℕ} ∖ A',340,206,{size:14,col:C.c3});
+      for(let i=0;i<7;i++){const y=44+i*30;const forI=i%2===0;G.math('σ_'+i,44,y,{size:14,col:forI?C.c1:C.c3});if(i<6)G.curve(26,y+4,16,y+15,26,y+26,C.chosen,1,4);
+        const t=clamp(m-i);if(t<=0)continue;ctx.beginPath();for(let k=0;k<9;k++){const x=72+k*18,yy=y+(k%2?5:-5);k?ctx.lineTo(x,yy):ctx.moveTo(x,yy);}G.with(t,()=>{ctx.strokeStyle=forI?C.c3:C.c1;ctx.lineWidth=1.4;ctx.stroke();});
+        const ty=(forI?206:86)+(i-3)*4;G.curve(232,y,266,(y+ty)/2,290,ty,forI?C.c3:C.c1,1.1,5,E(t,0.5,1));}
+      G.math('⋮',44,258,{size:15,col:C.ink2});G.text('σ for I: put a play it allows into the complement; σ for II: into A',200,286,{size:10.5,col:C.ink2});});
+    if(s===2)G.with(fin,()=>{const t=E(p,0.2,0.9);tree.forEach(nd=>nd.ch.forEach(c=>{const cn=tree[c];G.line(nd.x,nd.y,cn.x,cn.y,C.ink3,0.8);}));
+      tree.forEach(nd=>nd.ch.forEach(c=>{if(!strat.has(c))return;const cn=tree[c];const a=clamp(t*4-nd.d);if(a<=0)return;G.line(nd.x,nd.y,lerp(nd.x,cn.x,a),lerp(nd.y,cn.y,a),C.rule,2);}));
+      tree.forEach((nd,i)=>G.circ(nd.x,nd.y,nd.d===4?1.6:2.8,strat.has(i)&&clamp(t*4-nd.d+1)>0?C.rule:C.ink3));
+      [['I',96,C.c1],['II',158,C.c3],['I',220,C.c1],['II',282,C.c3]].forEach(([l,y,col])=>G.math(l,14,y,{size:13,col}));
+      G.text('teal: a winning strategy for I',290,16,{size:11.5,col:C.rule,wt:500});});
+    if(s===3)G.with(fin,()=>{const AP=[200,282],hv=y=>(AP[1]-y)*0.62,top=40;ctx.beginPath();ctx.moveTo(AP[0],AP[1]);ctx.lineTo(200-hv(top),top);ctx.lineTo(200+hv(top),top);ctx.closePath();ctx.fillStyle=C.tint;ctx.fill();G.line(AP[0],AP[1],200-hv(top),top,C.ink2,1.3);G.line(AP[0],AP[1],200+hv(top),top,C.ink2,1.3);
+      const yb=262,wb=hv(yb)*0.85,g=E(p,0.15,0.7),yt=lerp(yb,top,g),wt=lerp(wb,hv(top)*0.36,g);
+      ctx.beginPath();ctx.moveTo(200-wb,yb);ctx.lineTo(200-wt,yt);ctx.lineTo(200+wt,yt);ctx.lineTo(200+wb,yb);ctx.closePath();G.with(0.16,()=>{ctx.fillStyle=C.c3;ctx.fill();});ctx.strokeStyle=C.c3;ctx.lineWidth=1.5;ctx.stroke();
+      G.line(200-wb-2,yb,200+wb+2,yb,C.c3,3);G.math('ℝ',200+wb+8,yb,{size:13,col:C.c3,al:'left'});
+      G.with(E(p,0.6,0.9),()=>{G.math('L(ℝ) ⊨ ZF + AD',200,124,{size:15,col:C.c3});G.math('V ⊨ ZFC',200+hv(70)-10,70,{size:15,al:'right'});});
+      G.text('assuming infinitely many Woodin cardinals with a measurable above them',200,16,{size:10.5,col:C.ink2});});
+  }});
+})();
+
+
+/* 15. why strange */
+(function(){
+  const cloudP=blob(808,26,200,154,50,52,9);
+  const sel=(()=>{const r=rng(5);const a=[];for(let i=0;i<420;i++){const g=r()*Math.PI*2,q=Math.sqrt(r());a.push([200+Math.cos(g)*q*118,152+Math.sin(g)*q*96,r()]);}return a;})();
+  SC.push({id:'why-it-feels-strange',tag:'?!',sym:true,title:'Why AC feels obvious and strange',
+  steps:[
+   {cap:'The statement looks obvious. If A and B are nonempty, the rectangle A × B has a point. AC says the same for any number of factors, even uncountably many.',
+    fx:'<i>A</i>, <i>B</i> ≠ ∅ ⇒ <i>A</i> × <i>B</i> ≠ ∅; &ensp;<i>A<sub>i</sub></i> ≠ ∅ for all <i>i</i> ⇒ ∏<i>A<sub>i</sub></i> ≠ ∅'},
+   {cap:'The consequences are where intuition fails: a well-order of ℝ that nobody can write down, a set with no length, a ball that becomes two balls. Each exists only through a choice function that no formula describes.',
+    fx:'with AC: &ensp;∃ ≺ well-ordering ℝ; &ensp;∃ <i class="ch">V</i> ⊆ [0,1) with no length; &ensp;1 ball → 2 balls',dur:3},
+   {cap:'Dropping AC moves the strangeness rather than removing it. Each of these is consistent with ZF: ℝ is a countable union of countable sets (Feferman and Levy, 1963); some infinite set has no countably infinite subset; ℝ splits into more pieces than it has points.',
+    fx:'without AC, possible: &ensp;ℝ = ⋃<sub><i>n</i></sub> <i>A<sub>n</sub></i> with every <i>A<sub>n</sub></i> countable; &ensp;|ℝ| &lt; |ℝ/ℚ|',dur:3},
+   {cap:'Both come from one source: an infinite family has far more selections than formulas can name. AC declares the unnamed ones to exist. Mathematicians accept it because sizes become comparable and bases and maximal objects always exist, while the strange sets it creates never come with a description.',
+    fx:'definable selections: at most ℵ<sub>0</sub> &ensp;≪&ensp; all selections: 2<sup>ℵ<sub>0</sub></sup> or more',dur:2.4}
+  ],
+  draw(s,p,T,lt){const fin=E(p,0,0.3);
+    if(s===0)G.with(fin,()=>{const ox=46,oy=232,AX=i=>ox+28+i*28,BY=j=>oy-26-j*28;
+      G.line(ox,oy,ox+168,oy,C.ink2,1.2);G.line(ox,oy,ox,oy-140,C.ink2,1.2);G.math('A',ox+176,oy,{size:15,al:'left'});G.math('B',ox,oy-152,{size:15});
+      for(let i=0;i<5;i++){G.circ(AX(i),oy,3,C.ink);for(let j=0;j<4;j++)G.circ(AX(i),BY(j),1.8,C.ink3);}for(let j=0;j<4;j++)G.circ(ox,BY(j),3,C.ink);
+      const a=E(p,0.3,0.7);G.with(a,()=>{G.line(AX(3),oy,AX(3),BY(2),C.chosen,1,[3,3]);G.line(ox,BY(2),AX(3),BY(2),C.chosen,1,[3,3]);G.circ(AX(3),BY(2),4.2,C.chosen);G.math('(a, b)',AX(3)+8,BY(2)-12,{size:13,col:C.chosen,al:'left'});});
+      G.text('A × B',ox+84,30,{size:13,wt:600});
+      const bx=[262,316,370];G.with(E(p,0.4,0.8),()=>{G.text('∏ Aᵢ, any number of factors',316,30,{size:12,wt:600});bx.forEach((x,i)=>{G.ell(x,130,20,30,C.tint,C.ink2,1.1);G.math('A_'+(i+1),x,88,{size:13});const pts=binPts(40+i,4,16,24,7);pts.forEach(q=>G.circ(x+q[0],130+q[1],2.2,C.ink));G.circ(x+pts[1][0],130+pts[1][1],5,null,C.chosen,1.5);});
+        G.math('(x_1, x_2, x_3, …)',316,206,{size:14,col:C.chosen});G.math('⋯',316,172,{size:16,col:C.ink2});});});
+    if(s===1||s===2)G.with(fin,()=>{const cxs=[70,200,330];const ti=s===1?['a well-order of ℝ','a set with no length','one ball, two balls']:['ℝ as ⋃ of countable sets','infinite, no sequence','more pieces than points'];
+      const no=s===1?['exists, cannot be written','λ(V) is undefined','pieces have no volume']:['Feferman and Levy 1963','Cohen 1963','|ℝ| < |ℝ/ℚ|'];
+      cxs.forEach((x,i)=>{G.rect(x-62,40,124,226,10,null,C.line,1);G.text(ti[i],x,58,{size:11,wt:600});G.text(no[i],x,250,{size:10.5,col:C.ink2});});
+      G.text(s===1?'with AC':'without AC (consistent with ZF)',200,18,{size:12,wt:600,col:s===1?C.chosen:C.ink});
+      if(s===1){const pts=[18,30,46,60,78,95,112];const ord=[3,0,5,2,6,1,4];G.line(14,160,126,160,C.ink2,1.1);pts.forEach(x=>G.circ(x+4,160,2.6,C.ink));
+        const m=lt*2.2;for(let k=0;k<6;k++){const t=clamp(m-k);if(t<=0)break;const a=pts[ord[k]]+4,b=pts[ord[k+1]]+4;G.curve(a,156,(a+b)/2,156-12-Math.abs(a-b)*0.5*(k%2?1:0.6)-(k%2?0:0),b,156,C.chosen,1.2,4,t);}G.math('≺ ?',70,110,{size:15,col:C.chosen});
+        const r=rng(9);G.line(142,160,258,160,C.ink2,1.1);for(let i=0;i<46;i++)G.circ(142+r()*116,160,1.7,C.chosen);G.line(142,128,258,128,C.ink3,1,[3,3]);G.math('λ = ?',200,112,{size:14,col:C.ink});
+        const sp=E(((lt*0.5)%2)/1.2);G.circ(lerp(330,302,sp),160,lerp(34,26,sp),C.tint,C.ink2,1.2);G.with(sp,()=>G.circ(lerp(330,358,sp),160,26,C.tint,C.ink2,1.2));}
+      else{for(let n=0;n<5;n++){const y=92+n*26;G.math('A_'+n,22,y,{size:11.5});for(let k=0;k<6;k++)G.circ(42+k*14,y,2.2,C.ink);G.math('…',124,y,{size:12,col:C.ink2,al:'right'});}G.math('⋮',70,226,{size:14,col:C.ink2});
+        cloudP.forEach(([x,y])=>G.circ(x,y+6,2.2,C.ink));const m=(lt*1.4)%4;for(let k=0;k<3;k++){const t=clamp(m-k);if(t<=0)break;const a=cloudP[k*5],b=cloudP[k*5+5];G.with(1-clamp(m-3),()=>G.arrow(a[0],a[1]+6,b[0],b[1]+6,C.chosen,1.2,5,t,[3,3]));}G.math('no a₀, a₁, a₂, …',200,226,{size:12,col:C.chosen});
+        G.box(['ℝ'],298,120,{size:14,r:8,pad:22});G.box(['ℝ/ℚ'],362,120,{size:14,r:8,pad:16});G.curve(310,104,330,86,348,104,C.rule,1.3,5);G.text('one-to-one ✓',330,78,{size:10,col:C.rule});
+        G.curve(348,138,330,160,310,138,C.ink3,1.2,5,1,[3,3]);G.text('no way back',330,174,{size:10,col:C.ink2});G.math('ℝ/ℚ: the classes x + ℚ',330,206,{size:10.5,col:C.ink2});}});
+    if(s===3)G.with(fin,()=>{G.ell(200,152,128,104,null,C.ink2,1.2);const ep=Math.floor(T*1.6);sel.forEach(([x,y,r],i)=>{const on=hsh(i,ep)<0.55;G.circ(x,y,1.7,on?C.chosen:C.ink3);});
+      G.circ(132,104,28,C.card,C.rule,1.6);for(let k=0;k<5;k++)G.circ(122+(k%3)*10,96+Math.floor(k/3)*14,2.4,C.rule);
+      G.text('definable: at most ℵ₀',132,64,{size:11.5,col:C.rule,wt:600});G.text('all selections: 2^ℵ₀ or more',200,272,{size:12,wt:600});G.text('AC: these exist, unnamed',300,46,{size:11.5,col:C.chosen,wt:600});});
+  }});
+})();
+
+/* ================================================================ */
+/* ENGINE + UI                                                       */
+/* ================================================================ */
+if(LANG==='zh')SC.forEach(sc=>{const z=ZHS[sc.id];if(!z)return;sc.title=z.t;z.s.forEach((st,i)=>{if(!sc.steps[i])return;if(st[0])sc.steps[i].cap=st[0];if(st[1])sc.steps[i].fx=st[1];});});
+let ci=0,si=0,stepStart=performance.now(),playing=false;const t0=performance.now();const seen=new Set();
+let dpr=1,scl=1,ox=0,oy=0;
+function resize(){const r=stage.getBoundingClientRect();dpr=Math.min(window.devicePixelRatio||1,2.5);cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);scl=Math.min(r.width/LW,r.height/LH);ox=(r.width-LW*scl)/2;oy=(r.height-LH*scl)/2;}
+new ResizeObserver(resize).observe(stage);resize();
+function render(c,s,p,T,lt){ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);ctx.setTransform(dpr*scl,0,0,dpr*scl,dpr*ox,dpr*oy);G.A=1;ctx.globalAlpha=1;SC[c].draw(s,p,T,lt);}
+const words=t=>LANG==='zh'?t.length/2.5:t.split(/\s+/).length;
+function waitFor(c,s){const st=SC[c].steps[s];return (st.dur||1.6)+2+words(st.cap)*0.27;}
+function frame(now){const sc=SC[ci],st=sc.steps[si];const el=(now-stepStart)/1000;const dur=st.dur||1.6;
+  const p=REDUCED?1:clamp(el/dur);const T=REDUCED?0:(now-t0)/1000;const lt=REDUCED?40:el;
+  if(!frozen){try{render(ci,si,p,T,lt);}catch(e){console.error(e);}}
+  if(playing&&el>waitFor(ci,si))next(true);
+  requestAnimationFrame(frame);}
+let frozen=false;
+window.acRender=(c,s,p,T,lt)=>{frozen=true;render(c,s,p,T,lt);};
+window.acCount=()=>SC.map(x=>x.steps.length);
+
+const tagEl=$('#tag'),cnum=$('#cnum'),ctitle=$('#ctitle'),fx=$('#fx'),cap=$('#cap'),dots=$('#dots'),tl=$('#tl'),prevB=$('#prev'),nextB=$('#next'),playB=$('#play');
+SC.forEach((sc,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',UI.jump(i+1,sc.title));b.title=sc.title;b.addEventListener('click',()=>go(i,0));tl.appendChild(b);
+  const li=document.createElement('li');const bb=document.createElement('button');bb.type='button';bb.innerHTML=`<span class="t${sc.sym?' sym':''}">${sc.tag}</span><span>${sc.title}</span>`;bb.addEventListener('click',()=>{go(i,0);closeDrawer();});li.appendChild(bb);$('#clist').appendChild(li);});
+const info=$('#info'),ctrls=$('#ctrls'),appEl=$('.app'),panel=$('.panel');let meas=null;
+const twoCol=()=>matchMedia('(min-width:700px) and (min-aspect-ratio:1/1)').matches;
+function measureInfo(){const w=info.clientWidth;if(!w)return;
+  if(!meas){meas=info.cloneNode(true);meas.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));meas.removeAttribute('id');meas.setAttribute('aria-hidden','true');document.body.appendChild(meas);}
+  Object.assign(meas.style,{position:'absolute',left:'-10000px',top:'0',visibility:'hidden',height:'auto',overflow:'visible',width:w+'px'});meas.classList.remove('more');
+  const mt=meas.querySelector('.tag'),mn=meas.querySelector('.cnum'),mh=meas.querySelector('h1'),mf=meas.querySelector('.fx'),mc=meas.querySelector('.cap');mf.classList.remove('fade');mc.classList.remove('fade');
+  let H=0;SC.forEach((sc,c)=>{mt.textContent=sc.tag;mt.className='tag'+(sc.sym?' sym':'');mh.textContent=sc.title;mn.textContent=UI.chap(c+1,SC.length,1,sc.steps.length);
+    sc.steps.forEach(st=>{mf.innerHTML=st.fx.split('<br>').map(l=>`<div class="ln">${l}</div>`).join('');mc.textContent=st.cap;H=Math.max(H,meas.scrollHeight);});});
+  const cap=twoCol()?panel.clientHeight-ctrls.offsetHeight-10:Math.round(appEl.clientHeight*0.44);
+  document.documentElement.style.setProperty('--infoH',Math.max(80,Math.min(Math.ceil(H)+2,cap))+'px');checkMore();}
+function checkMore(){info.classList.toggle('more',info.scrollHeight>info.clientHeight+2);}
+let mq=0;new ResizeObserver(()=>{cancelAnimationFrame(mq);mq=requestAnimationFrame(measureInfo);}).observe(appEl);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(measureInfo);
+function updateUI(){const sc=SC[ci],st=sc.steps[si];seen.add(ci);
+  tagEl.textContent=sc.tag;tagEl.className='tag'+(sc.sym?' sym':'');cnum.textContent=UI.chap(ci+1,SC.length,si+1,sc.steps.length);ctitle.textContent=sc.title;
+  fx.classList.add('fade');cap.classList.add('fade');
+  requestAnimationFrame(()=>{fx.innerHTML=st.fx.split('<br>').map(l=>`<div class="ln">${l}</div>`).join('');cap.textContent=st.cap;fx.classList.remove('fade');cap.classList.remove('fade');info.scrollTop=0;checkMore();});
+  cv.setAttribute('aria-label',sc.title+'. '+st.cap);
+  dots.innerHTML=sc.steps.map((_,i)=>`<button type="button" data-i="${i}" class="${i===si?'on':i<si?'done':''}" aria-label="${UI.step(i+1,sc.steps.length)}"${i===si?' aria-current="step"':''}><span></span></button>`).join('');
+  [...tl.children].forEach((b,i)=>{b.className=i===ci?'on':(seen.has(i)?'seen':'');});
+  [...$('#clist').querySelectorAll('button')].forEach((b,i)=>b.classList.toggle('on',i===ci));
+  prevB.disabled=ci===0&&si===0;const last=ci===SC.length-1&&si===sc.steps.length-1;nextB.disabled=last;if(last&&playing)setPlay(false);}
+function go(c,s,fromHash){ci=clamp(c|0,0,SC.length-1);si=clamp(s|0,0,SC[ci].steps.length-1);stepStart=performance.now();updateUI();
+  if(!fromHash){try{const h='#'+SC[ci].id;if(location.hash!==h)history.replaceState(null,'',h);}catch(e){}}}
+function next(auto){const sc=SC[ci];if(si<sc.steps.length-1)go(ci,si+1);else if(ci<SC.length-1)go(ci+1,0);else if(auto)setPlay(false);}
+function prev(){if(si>0)go(ci,si-1);else if(ci>0)go(ci-1,SC[ci-1].steps.length-1);}
+function setPlay(v){playing=v;playB.setAttribute('aria-pressed',String(v));$('#playIco').className='ico '+(v?'pause':'play');$('#playTxt').textContent=v?UI.pause:UI.play;if(v)stepStart=performance.now();}
+prevB.addEventListener('click',()=>prev());
+dots.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)go(ci,+b.dataset.i);});nextB.addEventListener('click',()=>next());playB.addEventListener('click',()=>setPlay(!playing));
+document.addEventListener('keydown',e=>{if(!$('#drawer').hidden){if(e.key==='Escape')closeDrawer();return;}if(e.target.closest&&e.target.closest('button')&&(e.key===' '||e.key==='Enter'))return;
+  if(e.key==='ArrowRight'){next();e.preventDefault();}else if(e.key==='ArrowLeft'){prev();e.preventDefault();}else if(e.key===' '){setPlay(!playing);e.preventDefault();}else if((e.key==='f'||e.key==='F')&&!fsBtn.hidden){toggleFS();}else if(/^[1-9]$/.test(e.key)&&+e.key<=SC[ci].steps.length){go(ci,+e.key-1);}});
+let sx=null,sy0=null;stage.addEventListener('pointerdown',e=>{sx=e.clientX;sy0=e.clientY;});stage.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx,dy=e.clientY-sy0;sx=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.3){dx<0?next():prev();}else if(Math.abs(dx)<6&&Math.abs(dy)<6){stepStart=performance.now();}});
+const drawer=$('#drawer');function openDrawer(){drawer.hidden=false;$('#closeBtn').focus();}function closeDrawer(){drawer.hidden=true;$('#menuBtn').focus();}
+$('#menuBtn').addEventListener('click',openDrawer);
+const fsBtn=$('#fsBtn');const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
+if(!(document.fullscreenEnabled||document.webkitFullscreenEnabled))fsBtn.hidden=true;
+async function toggleFS(){try{if(fsEl()){await (document.exitFullscreen||document.webkitExitFullscreen).call(document);}else{const el=document.documentElement;await (el.requestFullscreen||el.webkitRequestFullscreen).call(el);}}catch(e){fsBtn.hidden=true;}}
+fsBtn.addEventListener('click',toggleFS);
+['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,()=>{fsBtn.textContent=fsEl()?UI.fsx:UI.fs;}));$('#closeBtn').addEventListener('click',closeDrawer);drawer.addEventListener('click',e=>{if(e.target===drawer)closeDrawer();});
+window.addEventListener('hashchange',()=>{const i=SC.findIndex(x=>x.id===location.hash.slice(1));if(i>=0&&i!==ci)go(i,0,true);});
+function start(data){let c=0,s=0;const i=SC.findIndex(x=>x.id===location.hash.slice(1));if(i>=0)c=i;else if(data&&Number.isInteger(data.ci)){c=data.ci;s=data.si||0;}go(c,s,true);setPlay(!REDUCED);measureInfo();requestAnimationFrame(frame);}
+start({});
+})();
+</script>
+</body>
+</html>
