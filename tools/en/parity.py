@@ -17,7 +17,8 @@ sequences must match block for block. For each pair it reports
     than the fixed English of FORMS;
   - in a paragraph, list item, table row, quotation, caption or title: a formula, a
     cross-reference (Chapter 6, Section 0.3, Theorem 6.2, Part 4, appendix "..."), a code span
-    or a link target that only one side has; a title of a work in italics, a phrase in
+    or a link target that only one side has (a link to a page of the book's own site may
+    point to the English edition's copy of it, under en/); a title of a work in italics, a phrase in
     quotation marks or a name in Latin letters that the Chinese has and the English lacks;
     a run-in label other than the fixed one; a term the Chinese defines in bold that is not
     bold in the English;
@@ -48,6 +49,13 @@ TERMS = {t['zh']: t['en'] for t in terms()}
 APP = {zh: en for f, (zh, en) in titles().items() if f.startswith('app')}
 THEOREMLIKE = {'theorem', 'lemma', 'proposition', 'corollary'}
 NUM = re.compile(r'(?<![\w.])\d+(?:\.\d+)*(?![\w])')
+SITE = 'https://changkun.de/axiom-of-choice/'
+
+
+def same_page(target):
+    """A link to a page of the book's site as the Chinese edition writes it: the
+    English edition's pages are under en/ there."""
+    return SITE + target[len(SITE) + 3:] if target.startswith(SITE + 'en/') else target
 
 
 def snippet(b):
@@ -158,7 +166,7 @@ def inline(pg, where, zh, en):
     for c in sorted(ec - zc - {c for c in code_spans(zh)}):
         if not any(CJK.search(z) for z in code_spans(zh)):
             pg.err(where, f'code span only in the English: `{c}`')
-    zl, el = set(links(zh)), set(links(en))
+    zl, el = set(links(zh)), {same_page(t) for t in links(en)}
     for t in sorted(zl ^ el):
         pg.err(where, f'link target only in the {"Chinese" if t in zl else "English"}: {t}')
     ep = prose(en)
