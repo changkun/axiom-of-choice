@@ -88,7 +88,7 @@ function withParts(html: string, _page: unknown, ed: { lang: string }): string {
 }
 
 export default defineBook({
-  bookkit: "5a3ba6cc8661939f4bcc44c06aa2d14dc835a69b",
+  bookkit: "fb610fd0327f8f466c40090c6735b09a188c29e6",
   lang: "zh",
   title: "选择公理",
   subtitle: "等价命题、推论与独立性",
@@ -119,6 +119,8 @@ export default defineBook({
   // The figures are placed into the page as markup, so the theme reaches them,
   // and each opens large with pan and zoom.
   images: { inline: true, captions: true, zoom: true },
+  // A comma, a full stop or a parenthesis stays on the line of the formula it touches.
+  math: { mark: 24 },
   // The book states one axiom in a block of its own.
   callouts: { axiom: { label: "Axiom" } },
   i18n: { zh: { callout: { axiom: "公理" } } },
