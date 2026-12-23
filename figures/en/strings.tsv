@@ -319,7 +319,7 @@ ch04-axioms	最小的归纳集	the smallest inductive set
 ch04-axioms	选择	\footnotesize choice
 ch04-axioms	四个选择函数，写成 $(f(1),f(2),f(3))$	four choice functions, written $(f(1),f(2),f(3))$
 ch04-axioms	公理只说至少有一个，不说是哪一个	the axiom says only that there is at least one, not which one
-ch04-axioms	输出由输入唯一确定	uniquely determined by input
+ch04-axioms	输出由输入唯一确定	determined by the input
 ch04-axioms	输出没有规则，不由输入确定	output without a rule, not determined by the input
 ch04-replacement	替换模式给出的集合 $X$	set $X$ given by the replacement schema
 ch04-replacement	取幂集	take the power set
@@ -513,10 +513,10 @@ ch11-dimensions	有：Sierpiński–\\Mazurkiewicz 集	yes: Sierpiński–\\Mazu
 ch11-dimensions	有：球	yes: the ball
 ch11-dimensions	内部非空的\\有界集合	bounded set with\\nonempty interior
 ch11-dimensions	没有悖论分解	no paradoxical\\decomposition
-ch11-dimensions	有悖论分解\\（定理 11.5）	paradoxical decomposition\\(Theorem 11.5)
+ch11-dimensions	有悖论分解\\（定理 11.5）	has one\\(Theorem 11.5)
 ch11-dimensions	全体有界子集上\\等距不变的测度	isometry-invariant\\measure on all\\bounded subsets
 ch11-dimensions	存在（定理 11.8）	exists (Theorem 11.8)
-ch11-dimensions	不存在（Hausdorff）	does not exist (Hausdorff)
+ch11-dimensions	不存在（Hausdorff）	does not exist\\(Hausdorff)
 ch11-dimensions	不用选择公理：定理 11.6，Sierpiński–Mazurkiewicz 集。证明中用到超滤子引理：第一行，定理 11.8，定理 11.5。	without the axiom of choice: Theorem 11.6, the Sierpiński–Mazurkiewicz set. The proofs use the ultrafilter lemma: the first row, Theorem 11.8, Theorem 11.5.
 ch11-free-tree	除 $W(a)$ 外的全部	everything\\except $W(a)$
 ch11-free-tree	四块：$W(a)$、$W(a^{-1})$、$W(b)$、$W(b^{-1})$	four pieces: $W(a)$, $W(a^{-1})$, $W(b)$, $W(b^{-1})$
@@ -688,8 +688,8 @@ ch19-table	Solovay\\模型	Solovay\\model
 ch19-table	Shelah 的\\Baire 性质\\模型	Shelah's\\Baire\\property\\model
 ch19-table	Gitik\\模型	Gitik\\model
 ch19-table	所需的相容性假设	\scriptsize required consistency assumption
-ch19-table	不可达\\基数	\scriptsize inaccessible\\cardinal
-ch19-table	一真类\\强紧基数	\scriptsize proper class\\of strongly\\compacts
+ch19-table	不可达\\基数	\scriptsize inaccessible\\\scriptsize cardinal
+ch19-table	一真类\\强紧基数	\scriptsize proper class\\\scriptsize of strongly\\\scriptsize compacts
 ch19-table	依赖选择公理	\scriptsize axiom of dependent choice
 ch19-table	超滤子引理	\scriptsize ultrafilter lemma
 ch19-table	$\mathbb{R}$ 可以良序化	\scriptsize $\mathbb{R}$ is well-orderable
@@ -812,9 +812,9 @@ ch25-hierarchy	$\mathbf{V}=\mathbf{L}$ 时实数的良序	well-order of the real
 ch25-regularity	三条都成立	all three hold
 ch25-regularity	可测，有 Baire 性质	\scriptsize\begin{tabular}{@{}c@{}}measurable,\\[-1.5pt]Baire property\end{tabular}
 ch25-regularity	完全集性质不能判定	\scriptsize\begin{tabular}{@{}c@{}}perfect set property\\[-1.5pt]undecided\end{tabular}
-ch25-regularity	有不可数而不含\\完全集的集合	\footnotesize uncountable set with\\no perfect subset
+ch25-regularity	有不可数而不含\\完全集的集合	\footnotesize uncountable set with\\\footnotesize no perfect subset
 ch25-regularity	不能判定	undecided
-ch25-regularity	有不可测、没有\\Baire 性质的 $\boldsymbol{\Delta}^1_2$ 集	\footnotesize a nonmeasurable\\$\boldsymbol{\Delta}^1_2$ set without\\the Baire property
+ch25-regularity	有不可测、没有\\Baire 性质的 $\boldsymbol{\Delta}^1_2$ 集	\footnotesize a nonmeasurable\\\footnotesize$\boldsymbol{\Delta}^1_2$ set without\\\footnotesize the Baire property
 ch25-regularity	Borel 集，解析集	Borel sets, analytic sets
 ch25-regularity	余解析集	coanalytic sets
 ch25-regularity	第二层和更高层\\的射影集	projective sets of the second\\and higher levels
@@ -973,7 +973,7 @@ ch32-two-stage	现在	now
 ch32-two-stage	以后	later
 ch32-two-stage	终对象 $1$	terminal object $1$
 ch32-two-stage	子对象分类子 $\Omega$	subobject classifier $\Omega$
-ch32-two-stage	$1$：现在已成立\\$\tfrac12$：现在不成立，以后成立\\$0$：以后也不成立	$1$: holds already now\\$\tfrac12$: does not hold now, holds later\\$0$: does not hold later either
+ch32-two-stage	$1$：现在已成立\\[2pt]$\tfrac12$：现在不成立，以后成立\\[4pt]$0$：以后也不成立	$1$: holds already now\\[2pt]$\tfrac12$: does not hold now, holds later\\[4pt]$0$: does not hold later either
 ch33-kelley	空间 $Y=X_0\cup\{*\}$	space $Y=X_0\cup\{*\}$
 ch33-kelley	开集排成的链	chain of open sets
 ch33-kelley	$x,y,z$ 合成\\locale 的一个点	$x,y,z$ merge into\\one point of the locale
@@ -1004,12 +1004,12 @@ ch35-sqrt2	存在无理数 $a$、$b$，使 $a^b$ 是有理数	there are irration
 ch35-sqrt2	由排中律，两支中有一支成立；论证不说是哪一支	by the law of excluded middle one of the branches holds;\\the argument does not say which
 ch36-avoid	对任意对象的问法	asked of arbitrary objects
 ch36-avoid	加上条件的问法	asked with a condition added
-ch36-avoid	每个可加函数都形如 $cx$ 吗？\\{\footnotesize 选择公理下不是；有的模型中是	\footnotesize is every additive function\\[-1pt]of the form $cx$?\\[-1pt]{\scriptsize not under the axiom of choice;}\\[-1pt]{\scriptsize yes in some models
-ch36-avoid	在某个区间上有上界的\\可加函数都形如 $cx$\\{\footnotesize ZF，命题 8.4	\footnotesize an additive function bounded above\\on some interval is of the form $cx$\\{\scriptsize ZF, Proposition 8.4
-ch36-avoid	每个含单位元、$1\neq0$ 的\\交换环都有极大理想\\{\footnotesize 与选择公理等价，定理 6.9	\footnotesize every commutative ring with unit\\and $1\neq0$ has a maximal ideal\\{\scriptsize equivalent to the axiom of choice,}\\{\scriptsize Theorem 6.9
-ch36-avoid	可数的含单位元、$1\neq0$ 的\\交换环都有极大理想\\{\footnotesize ZF，定理 8.18	\footnotesize every countable commutative ring\\with unit and $1\neq0$\\has a maximal ideal\\{\scriptsize ZF, Theorem 8.18
-ch36-avoid	子空间上的泛函能保范扩张\\{\footnotesize 超滤子引理够用，依赖选择不够	\footnotesize functionals on subspaces extend\\preserving the norm\\{\scriptsize the ultrafilter lemma suffices,}\\{\scriptsize dependent choice does not
-ch36-avoid	可分赋范空间中，子空间上的\\泛函能保范扩张\\{\footnotesize ZF，命题 9.2	\footnotesize in a separable normed space,\\functionals on subspaces extend\\preserving the norm\\{\scriptsize ZF, Proposition 9.2
+ch36-avoid	每个可加函数都形如 $cx$ 吗？\\{\footnotesize 选择公理下不是；有的模型中是	\footnotesize is every additive function\\[-1pt]\footnotesize of the form $cx$?\\[-1pt]{\scriptsize not under the axiom of choice;}\\[-1pt]{\scriptsize yes in some models
+ch36-avoid	在某个区间上有上界的\\可加函数都形如 $cx$\\{\footnotesize ZF，命题 8.4	\footnotesize an additive function bounded above\\\footnotesize on some interval is of the form $cx$\\{\scriptsize ZF, Proposition 8.4
+ch36-avoid	每个含单位元、$1\neq0$ 的\\交换环都有极大理想\\{\footnotesize 与选择公理等价，定理 6.9	\footnotesize every commutative ring with unit\\\footnotesize and $1\neq0$ has a maximal ideal\\{\scriptsize equivalent to the axiom of choice,}\\{\scriptsize Theorem 6.9
+ch36-avoid	可数的含单位元、$1\neq0$ 的\\交换环都有极大理想\\{\footnotesize ZF，定理 8.18	\footnotesize every countable commutative ring\\\footnotesize with unit and $1\neq0$\\\footnotesize has a maximal ideal\\{\scriptsize ZF, Theorem 8.18
+ch36-avoid	子空间上的泛函能保范扩张\\{\footnotesize 超滤子引理够用，依赖选择不够	\footnotesize functionals on subspaces extend\\\footnotesize preserving the norm\\{\scriptsize the ultrafilter lemma suffices,}\\{\scriptsize dependent choice does not
+ch36-avoid	可分赋范空间中，子空间上的\\泛函能保范扩张\\{\footnotesize ZF，命题 9.2	\footnotesize in a separable normed space,\\\footnotesize functionals on subspaces extend\\\footnotesize preserving the norm\\{\scriptsize ZF, Proposition 9.2
 ch36-avoid	1/有界, 2/可数, 3/可分	1/boundedness, 2/countability, 3/separability
 ch36-avoid	加上\lab	\shortstack{add\\\lab}
 ch36-two-reasons	公理所谈论的对象的图景\\{\footnotesize 例：集合沿累积层级一层一层形成	a picture of the objects the axiom speaks of\\{\footnotesize example: sets formed level by level along the cumulative hierarchy
@@ -1060,7 +1060,7 @@ ch39-fork	%⏎    {\bfseries 第一种取舍：ZFC}\\[2pt]⏎    关于任意结
 ch39-fork	%⏎    {\bfseries 第二种取舍}\\[2pt]⏎    每个实数集都可测，都有 Baire 性质\\⏎    和完全集性质；形式 (b) 中以自然数\\⏎    为招的每个无穷博弈都有一方必胜；\\⏎    可加函数都是线性的\\[3pt]⏎    {\color{acmute}代价：选择公理、超滤子引理、\\⏎    Hahn--Banach 定理都不成立}	%⏎    {\bfseries second option}\\[2pt]⏎    \footnotesize every set of reals is measurable and has the Baire property and the perfect set property; in form (b), one player has a winning strategy in every infinite game with natural numbers as moves;⏎    additive functions are linear\\[3pt]⏎    {\color{acmute}cost: the axiom of choice, the ultrafilter lemma, and the Hahn--Banach theorem fail}
 ch39-fork	加选择公理	add the axiom of choice
 ch39-fork	加上实数集都有\\正则性质的假设\\或决定性公理	add: regularity of all sets of reals,\\or the axiom of determinacy
-ch39-fork	互相\\矛盾	contradict\\each other
+ch39-fork	互相\\矛盾	\scriptsize contradict\\\scriptsize each other
 ch39-table	命题	statement
 ch39-table	ZF 加\\依赖选择公理	ZF plus\\the axiom of\\dependent choice
 ch39-table	第一种取舍\\ZFC	first option\\ZFC
@@ -1081,7 +1081,7 @@ ch39-table	每个实数集都有 Baire 性质	\footnotesize every set of reals h
 ch39-table	从 $\mathbb{R}$ 到 $\mathbb{R}$ 的可加函数都连续	\footnotesize additive functions from $\mathbb{R}$ to $\mathbb{R}$ are continuous
 ch39-table	连续统假设	\footnotesize continuum hypothesis
 ch39-table	两种取舍一致的命题，以及 ZFC 的相容性	statements on which the two options agree, and the consistency of ZFC
-ch39-table	每个可数的含单位元、$1\neq0$ 的交换环\\都有极大理想	\footnotesize every countable commutative ring\\with unit and $1\neq0$ has a maximal ideal
+ch39-table	每个可数的含单位元、$1\neq0$ 的交换环\\都有极大理想	\footnotesize every countable commutative ring\\\footnotesize with unit and $1\neq0$ has a maximal ideal
 ch39-table	完备度量空间的 Baire 纲定理	\footnotesize Baire's theorem for complete metric spaces
 ch39-table	ZFC 证明的每个算术句子	\footnotesize every arithmetical sentence ZFC proves
 ch39-table	ZFC 相容	\footnotesize ZFC is consistent
@@ -1159,7 +1159,7 @@ ch44-compression	$x$ 前面的点按编号 $e_x(0),e_x(1),\dots$ 排成一列	th
 ch44-compression	Bob 写出 $x$ 和这一段的全部点	Bob writes $x$ and all points of this segment
 ch44-overview	可测性\\（44.1 节、44.2 节）	measurability\\(Sections 44.1, 44.2)
 ch44-overview	EMX 可学习性\\（44.3 节）	EMX learnability\\(Section 44.3)
-ch44-overview	形式化数学库\\（44.4 节）	libraries of\\formalized mathematics\\(Section 44.4)
+ch44-overview	形式化数学库\\（44.4 节）	formalized libraries\\(Section 44.4)
 ch44-overview	偏好聚合\\（44.5 节）	preference aggregation\\(Section 44.5)
 ch44-overview	去掉可测性条件的反例：$\mathbb{R}\approx\omega_1$ 或 Martin 公理（命题 44.2）	counterexample without measurability: $\mathbb{R}\approx\omega_1$ or Martin's axiom (Proposition 44.2)
 ch44-overview	$[[0,1]]^{<\omega}$ 能否 EMX 学会：等价于 $2^{\aleph_0}<\aleph_\omega$，ZF 相容时独立于 ZFC（定理 44.2，推论 44.1）	whether $[[0,1]]^{<\omega}$ is EMX-learnable: equivalent to $2^{\aleph_0}<\aleph_\omega$, independent of ZFC if ZF is consistent (Theorem 44.2, Corollary 44.1)
@@ -1202,7 +1202,7 @@ ch46-holism	%⏎    (P1) 应当对恰好那些对最好的科学理论不可缺�
 ch46-ladder	关于有限计算的算术句子	arithmetical sentences about finite computations
 ch46-ladder	Peano 算术 $\mathrm{PA}$	Peano arithmetic $\mathrm{PA}$
 ch46-ladder	系统 W	system W
-ch46-ladder	二阶算术 $\mathrm{Z}_2$	second-order arithmetic $\mathrm{Z}_2$
+ch46-ladder	二阶算术 $\mathrm{Z}_2$	\footnotesize second-order arithmetic $\mathrm{Z}_2$
 ch46-ladder	ZF 加依赖选择公理	ZF plus the axiom\\of dependent choice
 ch46-ladder	ZFC：再加选择公理	ZFC: adding the\\axiom of choice
 ch46-ladder	越往上越强	stronger further up
