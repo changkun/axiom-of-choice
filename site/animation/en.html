@@ -70,7 +70,7 @@ a.brand{color:inherit;text-decoration:none}
 .tag.sym{font-family:var(--f-math);font-style:italic;font-weight:400;font-size:30px}
 .cnum{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);font-variant-numeric:tabular-nums}
 h1{margin:2px 0 0;font-weight:600;font-size:19px;line-height:1.2;text-wrap:balance}
-.fx{font-family:var(--f-math);font-size:18.5px;line-height:1.5;padding:9px 14px;border-left:3px solid var(--ink);background:var(--tint);border-radius:0 8px 8px 0;overflow-x:auto;min-height:3.3em;display:flex;flex-direction:column;justify-content:center;transition:opacity .35s ease}
+.fx{font-family:var(--f-math);font-size:18.5px;line-height:1.5;padding:9px 14px;background:var(--tint);border-radius:8px;overflow-x:auto;min-height:3.3em;display:flex;flex-direction:column;justify-content:center;transition:opacity .35s ease}
 .fx .ln{white-space:normal}
 .fx i{font-style:italic}
 .fx .ch{color:var(--chosen)} .fx .ru{color:var(--rule)}
@@ -662,7 +662,7 @@ const SC=[];
    {cap:'Choice returns no particular set. It says the collection of choice functions is nonempty, with no condition that singles one out. This is what sets AC apart from the other axioms: existence without a definition.',
     fx:'Choice: &ensp;<i>X</i> ↦ some <i class="ch">f</i>, &ensp;not determined by <i>X</i>',dur:2.2},
    {cap:'Fraenkel and Skolem added the replacement axiom in 1922. Zermelo–Fraenkel set theory without choice is called ZF, and ZFC = ZF + AC is today’s standard foundation. Whether ZF could prove AC was still open.',
-    fx:'ZF = Zermelo’s axioms without Choice, plus Replacement; &ensp;ZFC = ZF + AC'}
+    fx:'ZF = Zermelo’s axioms without Choice, plus Replacement and Regularity; &ensp;ZFC = ZF + AC'}
   ],
   draw(s,p,T,lt){const fin=E(p,0,0.3);
     if(s===0)G.with(fin,()=>{ax.forEach(([n,name,nt],i)=>{const y=40+i*35;const isC=i===5;G.with(E(p,i*0.07,i*0.07+0.35),()=>{
@@ -676,7 +676,7 @@ const SC=[];
         G.math('?',318,y,{size:20,col:C.chosen});});}});
     if(s===3)G.with(fin,()=>{const st=[[40,['Zermelo 1908','axioms I to VII']],[132,['ZF','Fraenkel, Skolem 1922']],[236,['ZFC','= ZF + AC']]];
       st.forEach(([y,l],i)=>{G.with(E(p,i*0.25,i*0.25+0.3),()=>G.box(l,200,y,{size:14,r:9,pad:30,stroke:i===2?C.chosen:C.ink2,col:i===2?C.chosen:C.ink}));});
-      G.with(E(p,0.2,0.45),()=>{G.arrow(200,62,200,108,C.ink2,1.3,6);G.text('remove Choice, add Replacement',212,86,{size:11.5,col:C.ink2,al:'left'});});
+      G.with(E(p,0.2,0.45),()=>{G.arrow(200,62,200,108,C.ink2,1.3,6);G.text('remove Choice,',212,79,{size:11.5,col:C.ink2,al:'left'});G.text('add Replacement and Regularity',212,94,{size:11.5,col:C.ink2,al:'left'});});
       G.with(E(p,0.45,0.7),()=>{G.arrow(200,154,200,212,C.chosen,1.3,6);G.math('+ AC',212,184,{size:14,col:C.chosen,al:'left'});});
       G.with(E(p,0.75,1),()=>G.text('open question: does ZF prove AC?',200,286,{size:12,wt:500,col:C.ink2}));});
   }});
