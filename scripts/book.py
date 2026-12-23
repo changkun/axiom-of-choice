@@ -44,7 +44,7 @@ KINDWORD = {"theorem": "定理", "lemma": "引理", "proposition": "命题", "co
             "definition": "定义", "example": "例", "exercise": "习题"}
 BLOCK = re.compile(r":::\s*\{\.(\w+)(.*)\}\s*$")
 FIGSRC = re.compile(r"\.\./figures/svg/([A-Za-z0-9_-]+)\.svg")
-IDEA = "**证明思路。**"
+IDEA = "**证明思路**。"
 FORBIDDEN = ("待核实", "TODO", "FIXME", "TBD", "待画", "待填", "待补", "待写", "（待", "<!--")
 
 
@@ -441,6 +441,11 @@ def check_text(units, done):
                     errs.append(f"book/{u['file']}.md:{i + 1}: `{w}` must not remain in the text")
             if "—" in line or "―" in line:
                 errs.append(f"book/{u['file']}.md:{i + 1}: em dash")
+            # CommonMark leaves `**` in the text when it closes after a full-width
+            # mark and a character follows: write **标签**。正文
+            seg = re.sub(r"`[^`]*`|\$[^$]*\$", "x", line).split("**")
+            if any(re.search(r"[。：；，！？、）”]$", s) and re.match(r"\w", after) for s, after in zip(seg[1::2], seg[2::2])):
+                errs.append(f"book/{u['file']}.md:{i + 1}: a bold that does not close; put the mark after the `**`")
     print("no placeholder, no note to self, no unverified mark" if not errs else f"{len(errs)} lines to clean")
     return errs
 

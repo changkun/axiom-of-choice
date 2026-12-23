@@ -180,16 +180,16 @@ def inline(pg, where, zh, en):
         stem = w[:-2] if len(w) >= 7 else w  # Diophantus, Diophantine
         if not re.search(r'(?<![\w])' + re.escape(stem), ep):
             pg.err(where, f'the name or word "{w}" of the Chinese is not in the English')
-    m = re.match(r'\s*(?:[-*+]\s+|\d+\.\s+)?\*\*([^*\n]+)。\*\*', zh)
+    m = re.match(r'\s*(?:[-*+]\s+|\d+\.\s+)?\*\*([^*\n]+)\*\*。', zh)
     if m:
         want = F['runin'].get(m.group(1))
         alt = [w for w in (want, F['runin-lean'].get(m.group(1))) if w]
         if want and not any(re.match(r'\s*(?:[-*+]\s+|\d+\.\s+)?\*\*' + re.escape(w) + r'\.\*\*', en) for w in alt):
             pg.err(where, f'the run-in label is **{want}.** (FORMS)')
         elif not want and not re.match(r'\s*(?:[-*+]\s+|\d+\.\s+)?\*\*[^*]+\*\*', en):
-            pg.err(where, f'the Chinese opens with the run-in label **{m.group(1)}。**; the English opens with none')
+            pg.err(where, f'the Chinese opens with the run-in label **{m.group(1)}**。; the English opens with none')
         elif not want:
-            pg.note(where, f'run-in label **{m.group(1)}。** is not in FORMS')
+            pg.note(where, f'run-in label **{m.group(1)}**。 is not in FORMS')
     bold = [b.lower() for b in re.findall(r'\*\*([^*\n]+)\*\*', en)]
     for zt, gloss in re.findall(r'\*\*([^*\n]+)\*\*（([A-Za-zÀ-ɏα-ωΑ-Ω][^）]*)）', zh):
         name = TERMS.get(zt, re.split(r'[，,；]', gloss)[0]).lower()

@@ -63,7 +63,7 @@ $(\mathbb{Z},+)$ 是阿贝尔群，偶数组成它的子群。$x\mapsto -x$ 是�
 2. 设 $G$ 是群，$g\colon X\to G$。恰有一个同态 $h$ 从这个群到 $G$，使每个 $x\in X$ 满足 $h(x)=g(x)$，这里 $x$ 看作只有一个字母的约化字。
 :::
 
-**证明思路。**第 1 条的前半对字的长度归纳。难点在于两次消去共用一个字母的情形，例如 $aa^{-1}a$ 中消去前两个或后两个字母，结果都是 $a$。有了前半，$(uv)w$ 和 $u(vw)$ 都是连写 $uvw$ 消去的结果，所以乘法满足结合律。$x_1\cdots x_n$ 的逆元是把字母倒序、各自换成反向得到的字。第 2 条中，$h$ 把约化字中的 $x$ 换成 $g(x)$，把 $x^{-1}$ 换成 $g(x)^{-1}$，再在 $G$ 中相乘。字是有限序列，消去是有限步的操作，证明不用选择公理。完整证明见文献注记。
+**证明思路**。第 1 条的前半对字的长度归纳。难点在于两次消去共用一个字母的情形，例如 $aa^{-1}a$ 中消去前两个或后两个字母，结果都是 $a$。有了前半，$(uv)w$ 和 $u(vw)$ 都是连写 $uvw$ 消去的结果，所以乘法满足结合律。$x_1\cdots x_n$ 的逆元是把字母倒序、各自换成反向得到的字。第 2 条中，$h$ 把约化字中的 $x$ 换成 $g(x)$，把 $x^{-1}$ 换成 $g(x)^{-1}$，再在 $G$ 中相乘。字是有限序列，消去是有限步的操作，证明不用选择公理。完整证明见文献注记。
 
 这个群称为 $X$ 上的**自由群**（free group），记作 $F_X$。$X=\{a,b\}$ 时，$(ab)(b^{-1}a)=aa$；$ab$ 与 $ba$ 是不同的约化字，所以 $F_X$ 不是阿贝尔群。在定理 0.6.2 第 2 条中取 $G=(\mathbb{Z},+)$、$g(a)=1$、$g(b)=0$，得到一个同态 $h$，它把每个约化字送到其中 $a$ 的个数减去 $a^{-1}$ 的个数。第 11 章用这个群的分解证明 Hausdorff 悖论和 Banach–Tarski 定理，第 8 章讨论自由群的子群。
 
@@ -225,7 +225,7 @@ $\mathcal{P}(X)$ 是 σ-代数。取 $a\in X$，在 $a\in E$ 时令 $\mu(E)=1$�
 3. $E$ 是 Lebesgue 可测集时，$E+x$ 也是，并且 $m(E+x)=m(E)$。
 :::
 
-**证明思路。**第 1 条：给定 $(A_n)_{n\in\mathbb{N}}$ 和 $\varepsilon>0$，对每个 $n$ 取一列覆盖 $A_n$ 的半开区间，总长不超过 $m^*(A_n)+\varepsilon 2^{-n-1}$。再用 $\mathbb{N}\times\mathbb{N}$ 到 $\mathbb{N}$ 的双射（例 0.5.2）把可数多列排成一列。选择用在取区间序列的时候：对每个 $n$ 都有这样的区间序列，却没有规则指定取哪一列。这是第 7 章的可数选择公理。第 2 条是 Carathéodory 的方法。只用外测度的三条性质就能证明两件事：满足 Lebesgue 可测集定义中那个等式的集合组成 σ-代数，并且 $m^*$ 在其上可数可加。再验证每个半直线 $\{y:y<c\}$ 可测。由此每个开集可测，因为开集是两端为有理数的可数多个开区间的并。这一部分不再用选择。第 3 条由定理 0.6.6 第 2 条得到。完整证明见文献注记。
+**证明思路**。第 1 条：给定 $(A_n)_{n\in\mathbb{N}}$ 和 $\varepsilon>0$，对每个 $n$ 取一列覆盖 $A_n$ 的半开区间，总长不超过 $m^*(A_n)+\varepsilon 2^{-n-1}$。再用 $\mathbb{N}\times\mathbb{N}$ 到 $\mathbb{N}$ 的双射（例 0.5.2）把可数多列排成一列。选择用在取区间序列的时候：对每个 $n$ 都有这样的区间序列，却没有规则指定取哪一列。这是第 7 章的可数选择公理。第 2 条是 Carathéodory 的方法。只用外测度的三条性质就能证明两件事：满足 Lebesgue 可测集定义中那个等式的集合组成 σ-代数，并且 $m^*$ 在其上可数可加。再验证每个半直线 $\{y:y<c\}$ 可测。由此每个开集可测，因为开集是两端为有理数的可数多个开区间的并。这一部分不再用选择。第 3 条由定理 0.6.6 第 2 条得到。完整证明见文献注记。
 
 没有可数选择时，这个定理可以不成立。第 19 章给出 ZF 的一个模型，其中 $\mathbb{R}$ 是一列可数集 $(A_n)_{n\in\mathbb{N}}$ 的并集。在这个模型中，令 $B_n=A_n\setminus\bigcup_{k<n}A_k$。它们两两不相交，都是可数集，并集是 $\mathbb{R}$。由定理 0.6.6，它们的外测度都是 $0$，都是 Lebesgue 可测集。如果 $m$ 可数可加，就有 $m(\mathbb{R})=0$，与 $m^*([0,1))=1$ 矛盾。同样，每个 $A_n$ 是贫集，而由定理 0.6.5，$\mathbb{R}$ 不是贫集。所以在这个模型中，可数多个贫集的并集不一定是贫集。有可数选择公理时，它一定是贫集：为每个贫集取一列无处稠密的集合，再把它们全部排成一列。假设 ZF 相容，下面两条都不能在 ZF 中证明：$m$ 可数可加；可数多个贫集的并集是贫集。第 10 章用选择公理构造 Lebesgue 不可测集。
 
@@ -282,7 +282,7 @@ $\mathcal{P}(X)$ 是 σ-代数。取 $a\in X$，在 $a\in E$ 时令 $\mu(E)=1$�
 
 本节的八个定理都有 Lean 的形式化证明，都在建立在 Mathlib 上的库 `AC` 中，按主题分在 `lean/AC/Sec06/` 下的四个文件里。写法与第 6 章相同：集合写成类型，子集写成 `Set α`。域、向量空间、群、交换环与理想、度量空间、赋范空间用 Mathlib 的 `Field`、`Module`、`Group`、`CommRing` 与 `Ideal`、`MetricSpace`、`NormedSpace`。它们与本节的定义一致。可计算性与算术层级一段没有编号的定理，没有 Lean 声明。
 
-**命题怎样写。** 定理 0.6.1 的基与第 6 章一样，是线性无关（`LinearIndepOn K id B`）并且张成 $V$（`Submodule.span K B = ⊤`）的子集。定理 0.6.2 的字是列表 `List (X × Bool)`，$(x,1)$、$(x,-1)$ 写成 `(x, true)`、`(x, false)`。Mathlib 的 `FreeGroup.Red` 是反复消去，`FreeGroup.IsReduced` 说字中没有相邻的 $xx^{-1}$ 或 $x^{-1}x$。第 1 条的两个主要声明如下，`u.1` 是约化字 `u` 这个列表，`++` 是连写：
+**命题怎样写**。定理 0.6.1 的基与第 6 章一样，是线性无关（`LinearIndepOn K id B`）并且张成 $V$（`Submodule.span K B = ⊤`）的子集。定理 0.6.2 的字是列表 `List (X × Bool)`，$(x,1)$、$(x,-1)$ 写成 `(x, true)`、`(x, false)`。Mathlib 的 `FreeGroup.Red` 是反复消去，`FreeGroup.IsReduced` 说字中没有相邻的 $xx^{-1}$ 或 $x^{-1}x$。第 1 条的两个主要声明如下，`u.1` 是约化字 `u` 这个列表，`++` 是连写：
 
 ```lean
 theorem exists_unique_reduced {X : Type u} (L : List (X × Bool)) :
@@ -308,9 +308,9 @@ noncomputable def lebesgueOuter (A : Set ℝ) : ℝ≥0∞ :=
 
 Lebesgue 可测集、外测度、σ-代数和测度是 `IsLebesgueMeasurable`、`IsOuterMeasure`、`IsSigmaAlgebra`、`IsMeasureOn`，逐条照正文。测度写成定义在全体子集上的函数，它在 σ-代数以外的值不起作用。Borel 集写作 `MeasurableSet[borel ℝ] E`，`borel ℝ` 是包含全部开集的最小 σ-代数。$A+x$ 写成像集 `(· + x) '' A`。可数是 Mathlib 的 `Set.Countable`，即有到 $\mathbb{N}$ 的单射，由定理 0.5.5 与定义 0.5.3 一致。
 
-**哪些证明沿用正文。** 定理 0.6.1、0.6.3、0.6.4、0.6.6、0.6.7、0.6.8 沿用正文的论证。定理 0.6.1 在张成 $V$ 的子集中取元素个数最小的一个。定理 0.6.8 与正文一样先把 $c$ 换成 $\max(c,0)$，使半径 $r/(c+1)$ 为正。定理 0.6.6 第 3 条和定理 0.6.7 第 1 条中的 $\varepsilon 2^{-n-1}$ 换成和小于 $\varepsilon$ 的一列正数（`ENNReal.exists_pos_sum_of_countable`）。定理 0.6.6 第 4 条的 $\ge$，正文略去了验证，这里用 Mathlib 的 Lebesgue 测度 `volume`。`MeasureTheory.measure_iUnion_le` 说，可数个集合的并集的测度不超过各个集合的测度之和。由它和 `Real.volume_Icc`、`Real.volume_Ico`，每列覆盖的总长不小于 $b-a$。定理 0.6.7 第 2 条的 Carathéodory 方法引用 Mathlib 对一般外测度的 `MeasureTheory.OuterMeasure.isCaratheodory_iUnion` 和 `MeasureTheory.OuterMeasure.f_iUnion`。半直线可测照正文验证，再由 `borel_eq_generateFrom_Iio` 得到 Borel 集可测。定理 0.6.2 引用 `FreeGroup.Red.church_rosser` 和 `FreeGroup.lift`，定理 0.6.5 引用 `dense_iInter_of_isOpen_nat`。Mathlib 中另有 `exists_linearIndependent`（不要求有限）、`Ideal.IsMaximal.isPrime`、`isCompact_Icc` 和 `SemilinearMapClass.bound_of_continuous`。
+**哪些证明沿用正文**。定理 0.6.1、0.6.3、0.6.4、0.6.6、0.6.7、0.6.8 沿用正文的论证。定理 0.6.1 在张成 $V$ 的子集中取元素个数最小的一个。定理 0.6.8 与正文一样先把 $c$ 换成 $\max(c,0)$，使半径 $r/(c+1)$ 为正。定理 0.6.6 第 3 条和定理 0.6.7 第 1 条中的 $\varepsilon 2^{-n-1}$ 换成和小于 $\varepsilon$ 的一列正数（`ENNReal.exists_pos_sum_of_countable`）。定理 0.6.6 第 4 条的 $\ge$，正文略去了验证，这里用 Mathlib 的 Lebesgue 测度 `volume`。`MeasureTheory.measure_iUnion_le` 说，可数个集合的并集的测度不超过各个集合的测度之和。由它和 `Real.volume_Icc`、`Real.volume_Ico`，每列覆盖的总长不小于 $b-a$。定理 0.6.7 第 2 条的 Carathéodory 方法引用 Mathlib 对一般外测度的 `MeasureTheory.OuterMeasure.isCaratheodory_iUnion` 和 `MeasureTheory.OuterMeasure.f_iUnion`。半直线可测照正文验证，再由 `borel_eq_generateFrom_Iio` 得到 Borel 集可测。定理 0.6.2 引用 `FreeGroup.Red.church_rosser` 和 `FreeGroup.lift`，定理 0.6.5 引用 `dense_iInter_of_isOpen_nat`。Mathlib 中另有 `exists_linearIndependent`（不要求有限）、`Ideal.IsMaximal.isPrime`、`isCompact_Icc` 和 `SemilinearMapClass.bound_of_continuous`。
 
-**选择与公理报告。** 报告的读法，以及以选择原理为假设的行怎样读，见第 1 章的"Lean 形式化"一节。下表各行的报告都含 `Classical.choice`，它来自 Mathlib，不说明定理是否需要选择公理。定理 0.6.7 的标注是〔可数选择〕，第 1、2 条以最低一层类型上的可数选择公理为假设：
+**选择与公理报告**。报告的读法，以及以选择原理为假设的行怎样读，见第 1 章的"Lean 形式化"一节。下表各行的报告都含 `Classical.choice`，它来自 Mathlib，不说明定理是否需要选择公理。定理 0.6.7 的标注是〔可数选择〕，第 1、2 条以最低一层类型上的可数选择公理为假设：
 
 ```lean
 theorem isOuterMeasure_lebesgueOuter (hCC : CountableChoice.{0}) :

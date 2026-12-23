@@ -184,7 +184,7 @@ same place, in the same paragraph:
   arrows. The
   first and last columns do not wrap and the table must fit the column of a wide screen, so
   the cells stay this short.
-- The run-in label **证明。** of a section on formalization introduces a paragraph about which
+- The run-in label **证明**。 of a section on formalization introduces a paragraph about which
   proofs follow the text, not a proof: it is **Proofs.** there (FORMS, kind `runin-lean`).
 - "尚无 Lean 形式化证明" in prose is "no formal proof in Lean yet"; 形式化 (the activity) is
   "formalization", 形式化证明 "formal proof".
@@ -239,7 +239,7 @@ Chinese. Keep the paragraph and write what the English reader needs. Decided cas
 | Where | In English |
 | --- | --- |
 | `site/index.md`: 与选择公理等价的命题另加"等价"二字 | "also carries the word "equivalent"" |
-| `ch18`: the run-in label **"脱殊"这个词。** | **The word "generic".**; the paragraph says that the chapter's terms "generic" and "forcing" come from Cohen's two words |
+| `ch18`: the run-in label **"脱殊"这个词**。 | **The word "generic".**; the paragraph says that the chapter's terms "generic" and "forcing" come from Cohen's two words |
 | `app07`, the Chinese–English glossary | not translated: `tools/en/app07.py` writes an English glossary from the register (English name, place of definition), since the English edition shows no Chinese |
 
 ## 12. Checks

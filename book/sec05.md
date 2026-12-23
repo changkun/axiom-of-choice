@@ -235,7 +235,7 @@ Gödel 在 1938 年宣布、随后两年发表了证明：假设 ZFC 相容，$\
 
 本节的九个定理都有 Lean 的形式化证明。Cantor 定理和 Cantor–Bernstein 定理在只依赖 Lean 核心的库 `ACStrict` 中，其余七个在建立在 Mathlib 上的库 `AC` 中。
 
-**命题怎样写。** 在 `AC` 中，集合写成类型。`X ≃ Y` 是从 `X` 到 `Y` 的双射连同它的逆函数，`X ↪ Y` 是从 `X` 到 `Y` 的单射。`Nonempty (X ≃ Y)` 说这样的双射存在，即 $X\approx Y$，`Nonempty (X ↪ Y)` 即 $|X|\le|Y|$。自然数 $n=\{0,\dots,n-1\}$ 写成 `Fin n`，$S(n)$ 写成 `Fin (n + 1)`。Mathlib 的 `Finite X` 定义为 `X` 与某个 `Fin n` 等势，这正是定义 0.5.2，无穷集写成 `¬ Finite X`。Mathlib 的 `Countable` 定义为存在到 `ℕ` 的单射，这是定理 0.5.5 中的一种说法，所以定义 0.5.3 另外写成 `AC.Sec05.IsCountable X`，即 `Finite X ∨ Nonempty (X ≃ ℕ)`。定理 0.5.5 中的 $X=\varnothing$ 写成 `IsEmpty X`。定理 0.5.1 第 3 条中的 $X\subseteq Y$ 和定理 0.5.6 中的各个 $A_n$ 都是同一个类型 `α` 的子集，`⋃ n, A n` 是它们的并。单射族是一个函数 `f`，`f n` 是从 $A_n$ 到 `ℕ` 的单射：
+**命题怎样写**。在 `AC` 中，集合写成类型。`X ≃ Y` 是从 `X` 到 `Y` 的双射连同它的逆函数，`X ↪ Y` 是从 `X` 到 `Y` 的单射。`Nonempty (X ≃ Y)` 说这样的双射存在，即 $X\approx Y$，`Nonempty (X ↪ Y)` 即 $|X|\le|Y|$。自然数 $n=\{0,\dots,n-1\}$ 写成 `Fin n`，$S(n)$ 写成 `Fin (n + 1)`。Mathlib 的 `Finite X` 定义为 `X` 与某个 `Fin n` 等势，这正是定义 0.5.2，无穷集写成 `¬ Finite X`。Mathlib 的 `Countable` 定义为存在到 `ℕ` 的单射，这是定理 0.5.5 中的一种说法，所以定义 0.5.3 另外写成 `AC.Sec05.IsCountable X`，即 `Finite X ∨ Nonempty (X ≃ ℕ)`。定理 0.5.5 中的 $X=\varnothing$ 写成 `IsEmpty X`。定理 0.5.1 第 3 条中的 $X\subseteq Y$ 和定理 0.5.6 中的各个 $A_n$ 都是同一个类型 `α` 的子集，`⋃ n, A n` 是它们的并。单射族是一个函数 `f`，`f n` 是从 $A_n$ 到 `ℕ` 的单射：
 
 ```lean
 theorem isCountable_iUnion {α : Type u} (A : ℕ → Set α) (f : ∀ n, A n → ℕ)
@@ -244,9 +244,9 @@ theorem isCountable_iUnion {α : Type u} (A : ℕ → Set α) (f : ∀ n, A n �
 
 定义 0.5.4 是 `AC.Sec05.ContinuumHypothesis`，其中的 `X` 取在最低一层 `Type` 中。$|X|\le|\mathbb{R}|$ 的集合都与 $\mathbb{R}$ 的子集等势，所以这样写不损失什么。
 
-**哪些证明沿用正文。** 定理 0.5.1、0.5.2、0.5.3、0.5.5、0.5.6 沿用正文的论证。抽屉原理对 $n$ 归纳。归纳步在被 $f$ 送到 $n$ 的那个 $j$ 处改取值 $f(S(n))$，其余与 $f$ 相同。这就是正文的 $f\circ\tau$。定理 0.5.3 归纳步中的 $f\cup\{(n,x)\}$ 是 Mathlib 的 `Fin.Embedding.snoc`。定理 0.5.6 用例 0.5.2 的 $J$，`AC.Sec05.J_injective` 照例中的比较证明它是单射，$k(x)$ 由 `Nat.find` 取最小的下标。定理 0.5.4 引用 Mathlib 的 `Nat.Subtype.orderIsoOfNat`，它的构造与正文相同：第 $0$ 项是最小元，下一项是比前一项大的元素中最小的一个。定理 0.5.9 引用 Mathlib 的 `Cardinal.mk_real`。由它和 `Cardinal.two_power_aleph0` 得到 $\mathbb{R}$ 的基数（第 5 章）等于 $2^{\aleph_0}$，再由 `Cardinal.mk_set` 化为 $\mathbb{R}\approx\mathcal{P}(\mathbb{N})$。$\{0,1\}^{\mathbb{N}}$ 写成 `ℕ → Fin 2`。$\mathbb{R}$ 不可数照正文由此推出：否则由定理 0.5.5，有从 $\mathbb{N}$ 到 $\mathcal{P}(\mathbb{N})$ 的满射，与 Mathlib 的 Cantor 定理 `Function.cantor_surjective` 矛盾。Mathlib 的实数是有理数的 Cauchy 序列（第 0.6 节）的等价类，不是定义 0.4.3 的分割，所以 $|\mathbb{R}|\le|\mathcal{P}(\mathbb{N})|$ 这一半经过有理数列。Mathlib 在这里为每个实数从它的等价类中取一个代表序列（`Cardinal.mk_quotient_le`）。这是对无穷多个等价类的选取，正文的证明没有这一步。反方向的单射把 0-1 序列 $u$ 送到 $\sum_n u(n)3^{-n}$，与 $s_A$ 是同一个三进制的想法。
+**哪些证明沿用正文**。定理 0.5.1、0.5.2、0.5.3、0.5.5、0.5.6 沿用正文的论证。抽屉原理对 $n$ 归纳。归纳步在被 $f$ 送到 $n$ 的那个 $j$ 处改取值 $f(S(n))$，其余与 $f$ 相同。这就是正文的 $f\circ\tau$。定理 0.5.3 归纳步中的 $f\cup\{(n,x)\}$ 是 Mathlib 的 `Fin.Embedding.snoc`。定理 0.5.6 用例 0.5.2 的 $J$，`AC.Sec05.J_injective` 照例中的比较证明它是单射，$k(x)$ 由 `Nat.find` 取最小的下标。定理 0.5.4 引用 Mathlib 的 `Nat.Subtype.orderIsoOfNat`，它的构造与正文相同：第 $0$ 项是最小元，下一项是比前一项大的元素中最小的一个。定理 0.5.9 引用 Mathlib 的 `Cardinal.mk_real`。由它和 `Cardinal.two_power_aleph0` 得到 $\mathbb{R}$ 的基数（第 5 章）等于 $2^{\aleph_0}$，再由 `Cardinal.mk_set` 化为 $\mathbb{R}\approx\mathcal{P}(\mathbb{N})$。$\{0,1\}^{\mathbb{N}}$ 写成 `ℕ → Fin 2`。$\mathbb{R}$ 不可数照正文由此推出：否则由定理 0.5.5，有从 $\mathbb{N}$ 到 $\mathcal{P}(\mathbb{N})$ 的满射，与 Mathlib 的 Cantor 定理 `Function.cantor_surjective` 矛盾。Mathlib 的实数是有理数的 Cauchy 序列（第 0.6 节）的等价类，不是定义 0.4.3 的分割，所以 $|\mathbb{R}|\le|\mathcal{P}(\mathbb{N})|$ 这一半经过有理数列。Mathlib 在这里为每个实数从它的等价类中取一个代表序列（`Cardinal.mk_quotient_le`）。这是对无穷多个等价类的选取，正文的证明没有这一步。反方向的单射把 0-1 序列 $u$ 送到 $\sum_n u(n)3^{-n}$，与 $s_A$ 是同一个三进制的想法。
 
-**严格检查的两个定理。** 在 `ACStrict` 中，`X`、`Y` 仍是类型，它们的子集写成谓词。幂集 $\mathcal{P}(X)$ 写成谓词的类型 `X → Prop`，$\{x\}$ 是 `fun y => y = x`。函数写成图像，与第 1 章相同：`F x S` 读作 $f(x)=S$，`IsGraph F` 说对每个 `x` 恰有一个 `S` 使 `F x S` 成立。`ACStrict.IsInjection F` 说图像 `F` 是单射，`ACStrict.IsBijection F` 说它是双射。两边的类型可以在不同的层。定理 0.5.7 第 1 条的陈述和报告如下。对角线集合是 `fun x => ∀ S, F x S → ¬ S x`，证明不用排中律（第 30 章）。
+**严格检查的两个定理**。在 `ACStrict` 中，`X`、`Y` 仍是类型，它们的子集写成谓词。幂集 $\mathcal{P}(X)$ 写成谓词的类型 `X → Prop`，$\{x\}$ 是 `fun y => y = x`。函数写成图像，与第 1 章相同：`F x S` 读作 $f(x)=S$，`IsGraph F` 说对每个 `x` 恰有一个 `S` 使 `F x S` 成立。`ACStrict.IsInjection F` 说图像 `F` 是单射，`ACStrict.IsBijection F` 说它是双射。两边的类型可以在不同的层。定理 0.5.7 第 1 条的陈述和报告如下。对角线集合是 `fun x => ∀ S, F x S → ¬ S x`，证明不用排中律（第 30 章）。
 
 ```lean
 theorem cantor (X : Type u) :
@@ -264,7 +264,7 @@ theorem cantor_bernstein (em : ∀ p : Prop, p ∨ ¬p) {X : Type u} {Y : Type v
     ∃ H : X → Y → Prop, IsBijection H
 ```
 
-**公理报告。** 公理报告列出一个证明直接或间接用到的 Lean 的公理，读法见第 1 章的"Lean 形式化"一节。三个严格检查的声明不依赖任何公理，所以它们的证明没有用 Lean 内置的选择公理 `Classical.choice`。`AC` 中定理 0.5.1 和 0.5.2 的报告也没有它，至多含与外延性有关的 `propext` 和 `Quot.sound`。其余各行的报告含 `Classical.choice`，因为证明所引的 Mathlib 定理和所用的自动推理大多经过它。有几步还直接用它。例如定理 0.5.5 中由单射造满射时，`Function.invFun` 用它取原像，而正文的原像是唯一的。这些报告不检查定理在 ZF 中可证。例如定理 0.5.3 的 Lean 证明照正文对 $n$ 归纳，没有经过从 $\mathbb{N}$ 到 $X$ 的单射。这一点要读证明本身才能看出，报告说明不了。标注〔ZF〕以正文的证明为准。
+**公理报告**。公理报告列出一个证明直接或间接用到的 Lean 的公理，读法见第 1 章的"Lean 形式化"一节。三个严格检查的声明不依赖任何公理，所以它们的证明没有用 Lean 内置的选择公理 `Classical.choice`。`AC` 中定理 0.5.1 和 0.5.2 的报告也没有它，至多含与外延性有关的 `propext` 和 `Quot.sound`。其余各行的报告含 `Classical.choice`，因为证明所引的 Mathlib 定理和所用的自动推理大多经过它。有几步还直接用它。例如定理 0.5.5 中由单射造满射时，`Function.invFun` 用它取原像，而正文的原像是唯一的。这些报告不检查定理在 ZF 中可证。例如定理 0.5.3 的 Lean 证明照正文对 $n$ 归纳，没有经过从 $\mathbb{N}$ 到 $X$ 的单射。这一点要读证明本身才能看出，报告说明不了。标注〔ZF〕以正文的证明为准。
 
 | 正文 | Lean 声明 | 文件 | 公理报告 |
 | --- | --- | --- | --- |
