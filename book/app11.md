@@ -142,6 +142,7 @@
 - **入门。** P. Koellner, "The Continuum Hypothesis", *Stanford Encyclopedia of Philosophy*（2013 年首次发表）。Gödel 和 Cohen 的独立性结果，以及此后对连续统假设能否判定的几种看法，包括脱殊多宇宙。引用：第 0.5 节，第 21、37 章。
 - **进阶。** P. Koellner, "Independence and Large Cardinals", *Stanford Encyclopedia of Philosophy*（2010 年首次发表）。独立性现象和大基数作为相容性强度的刻度。引用：第 36、37 章。
 - **进阶。** J. D. Hamkins, "The set-theoretic multiverse"（arXiv:1108.4223v1）。多宇宙观：集合论有许多同样合法的宇宙；Section 7 讨论对选择公理不成立的模型应作何看法。引用：第 37 章。
+- **进阶。** J. D. Hamkins, "Nonlinearity and illfoundedness in the hierarchy of large cardinal consistency strength"（arXiv:2208.07445）。反对"自然的理论按相容性强度排成一列"的说法，给出不可比较的例子。引用：第 37 章。
 - **进阶。** M. Colyvan, "Indispensability Arguments in the Philosophy of Mathematics", *Stanford Encyclopedia of Philosophy*（1998 年首次发表，2023 年 3 月 6 日实质修订）。Quine 和 Putnam 的不可或缺性论证及其批评。引用：第 46 章。
 
 ## 应用

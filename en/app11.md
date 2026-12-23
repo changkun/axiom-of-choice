@@ -142,6 +142,7 @@ The primary sources below are short, and the bibliographic notes of the chapters
 - **Introductory.** P. Koellner, "The Continuum Hypothesis", *Stanford Encyclopedia of Philosophy* (first published 2013). The independence results of Gödel and Cohen, and the several views since then on whether the continuum hypothesis can be decided, among them the generic multiverse. Cited in: Section 0.5, Chapters 21 and 37.
 - **Advanced.** P. Koellner, "Independence and Large Cardinals", *Stanford Encyclopedia of Philosophy* (first published 2010). The phenomenon of independence, and large cardinals as a scale of consistency strength. Cited in: Chapters 36 and 37.
 - **Advanced.** J. D. Hamkins, "The set-theoretic multiverse" (arXiv:1108.4223v1). The multiverse view: set theory has many universes, all equally legitimate; Section 7 discusses how models in which the axiom of choice fails should be regarded. Cited in: Chapter 37.
+- **Advanced.** J. D. Hamkins, "Nonlinearity and illfoundedness in the hierarchy of large cardinal consistency strength" (arXiv:2208.07445). Argues against the view that natural theories line up by consistency strength, and gives incomparable examples. Cited in: Chapter 37.
 - **Advanced.** M. Colyvan, "Indispensability Arguments in the Philosophy of Mathematics", *Stanford Encyclopedia of Philosophy* (first published 1998, substantive revision March 6, 2023). The indispensability argument of Quine and Putnam and the criticisms of it. Cited in: Chapter 46.
 
 ## Applications

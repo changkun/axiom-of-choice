@@ -1006,8 +1006,8 @@ ch36-avoid	对任意对象的问法	asked of arbitrary objects
 ch36-avoid	加上条件的问法	asked with a condition added
 ch36-avoid	每个可加函数都形如 $cx$ 吗？\\{\footnotesize 选择公理下不是；有的模型中是	\footnotesize is every additive function\\[-1pt]\footnotesize of the form $cx$?\\[-1pt]{\scriptsize not under the axiom of choice;}\\[-1pt]{\scriptsize yes in some models
 ch36-avoid	在某个区间上有上界的\\可加函数都形如 $cx$\\{\footnotesize ZF，命题 8.4	\footnotesize an additive function bounded above\\\footnotesize on some interval is of the form $cx$\\{\scriptsize ZF, Proposition 8.4
-ch36-avoid	每个含单位元、$1\neq0$ 的\\交换环都有极大理想\\{\footnotesize 与选择公理等价，定理 6.9	\footnotesize every commutative ring with unit\\\footnotesize and $1\neq0$ has a maximal ideal\\{\scriptsize equivalent to the axiom of choice,}\\{\scriptsize Theorem 6.9
-ch36-avoid	可数的含单位元、$1\neq0$ 的\\交换环都有极大理想\\{\footnotesize ZF，定理 8.18	\footnotesize every countable commutative ring\\\footnotesize with unit and $1\neq0$\\\footnotesize has a maximal ideal\\{\scriptsize ZF, Theorem 8.18
+ch36-avoid	每个含单位元、$1\neq0$ 的\\交换环都有极大理想\\{\footnotesize 与选择公理等价，定理 6.9	\footnotesize every commutative ring with identity\\\footnotesize and $1\neq0$ has a maximal ideal\\{\scriptsize equivalent to the axiom of choice,}\\{\scriptsize Theorem 6.9
+ch36-avoid	可数的含单位元、$1\neq0$ 的\\交换环都有极大理想\\{\footnotesize ZF，定理 8.18	\footnotesize every countable commutative ring\\\footnotesize with identity and $1\neq0$\\\footnotesize has a maximal ideal\\{\scriptsize ZF, Theorem 8.18
 ch36-avoid	子空间上的泛函能保范扩张\\{\footnotesize 超滤子引理够用，依赖选择不够	\footnotesize functionals on subspaces extend\\\footnotesize preserving the norm\\{\scriptsize the ultrafilter lemma suffices,}\\{\scriptsize dependent choice does not
 ch36-avoid	可分赋范空间中，子空间上的\\泛函能保范扩张\\{\footnotesize ZF，命题 9.2	\footnotesize in a separable normed space,\\\footnotesize functionals on subspaces extend\\\footnotesize preserving the norm\\{\scriptsize ZF, Proposition 9.2
 ch36-avoid	1/有界, 2/可数, 3/可分	1/boundedness, 2/countability, 3/separability
@@ -1056,7 +1056,7 @@ ch38-squares	自然数	natural numbers
 ch38-squares	0 到 25\\的数	numbers\\0 to 25
 ch38-squares	平方数越来越稀疏：\\$0$ 到 $25$ 中只有 $6$ 个	the squares thin out:\\only $6$ from $0$ to $25$
 ch39-fork	%⏎    {\bfseries 共同的出发点：ZF 加依赖选择公理}\\[2pt]⏎    可分空间上的分析（第 22 章）\\⏎    Borel 集与解析集的正则性质（第 25 章）\\⏎    可数的环和域：极大理想、代数闭包（第 8 章）	%⏎    {\bfseries common starting point: ZF plus the axiom of dependent choice}\\[2pt]⏎    \footnotesize analysis on separable spaces (Chapter 22)\\⏎    regularity of Borel and analytic sets (Chapter 25)\\⏎    countable rings and fields: maximal ideals, algebraic closures (Chapter 8)
-ch39-fork	%⏎    {\bfseries 第一种取舍：ZFC}\\[2pt]⏎    关于任意结构的一般定理：\\⏎    每个向量空间都有基，每个含单位元、\\⏎    $1\neq0$ 的交换环都有极大理想，\\⏎    Tychonoff 定理，Hahn--Banach 定理，\\⏎    非主超滤子\\[3pt]⏎    {\color{acmute}代价：不可测集，没有 Baire 性质\\⏎    的集合，球的悖论分解}	%⏎    {\bfseries first option: ZFC}\\[2pt]⏎    \footnotesize general theorems about arbitrary structures:⏎    every vector space has a basis, every commutative ring with unit and $1\neq0$ has a maximal ideal,⏎    Tychonoff's theorem, the Hahn--Banach theorem,⏎    nonprincipal ultrafilters\\[3pt]⏎    {\color{acmute}cost: nonmeasurable sets, sets without the Baire property, a paradoxical decomposition of the ball}
+ch39-fork	%⏎    {\bfseries 第一种取舍：ZFC}\\[2pt]⏎    关于任意结构的一般定理：\\⏎    每个向量空间都有基，每个含单位元、\\⏎    $1\neq0$ 的交换环都有极大理想，\\⏎    Tychonoff 定理，Hahn--Banach 定理，\\⏎    非主超滤子\\[3pt]⏎    {\color{acmute}代价：不可测集，没有 Baire 性质\\⏎    的集合，球的悖论分解}	%⏎    {\bfseries first option: ZFC}\\[2pt]⏎    \footnotesize general theorems about arbitrary structures:⏎    every vector space has a basis, every commutative ring with identity and $1\neq0$ has a maximal ideal,⏎    Tychonoff's theorem, the Hahn--Banach theorem,⏎    nonprincipal ultrafilters\\[3pt]⏎    {\color{acmute}cost: nonmeasurable sets, sets without the Baire property, a paradoxical decomposition of the ball}
 ch39-fork	%⏎    {\bfseries 第二种取舍}\\[2pt]⏎    每个实数集都可测，都有 Baire 性质\\⏎    和完全集性质；形式 (b) 中以自然数\\⏎    为招的每个无穷博弈都有一方必胜；\\⏎    可加函数都是线性的\\[3pt]⏎    {\color{acmute}代价：选择公理、超滤子引理、\\⏎    Hahn--Banach 定理都不成立}	%⏎    {\bfseries second option}\\[2pt]⏎    \footnotesize every set of reals is measurable and has the Baire property and the perfect set property; in form (b), one player has a winning strategy in every infinite game with natural numbers as moves;⏎    additive functions are linear\\[3pt]⏎    {\color{acmute}cost: the axiom of choice, the ultrafilter lemma, and the Hahn--Banach theorem fail}
 ch39-fork	加选择公理	add the axiom of choice
 ch39-fork	加上实数集都有\\正则性质的假设\\或决定性公理	add: regularity of all sets of reals,\\or the axiom of determinacy
@@ -1081,7 +1081,7 @@ ch39-table	每个实数集都有 Baire 性质	\footnotesize every set of reals h
 ch39-table	从 $\mathbb{R}$ 到 $\mathbb{R}$ 的可加函数都连续	\footnotesize additive functions from $\mathbb{R}$ to $\mathbb{R}$ are continuous
 ch39-table	连续统假设	\footnotesize continuum hypothesis
 ch39-table	两种取舍一致的命题，以及 ZFC 的相容性	statements on which the two options agree, and the consistency of ZFC
-ch39-table	每个可数的含单位元、$1\neq0$ 的交换环\\都有极大理想	\footnotesize every countable commutative ring\\\footnotesize with unit and $1\neq0$ has a maximal ideal
+ch39-table	每个可数的含单位元、$1\neq0$ 的交换环\\都有极大理想	\footnotesize every countable commutative ring\\\footnotesize with identity and $1\neq0$ has a maximal ideal
 ch39-table	完备度量空间的 Baire 纲定理	\footnotesize Baire's theorem for complete metric spaces
 ch39-table	ZFC 证明的每个算术句子	\footnotesize every arithmetical sentence ZFC proves
 ch39-table	ZFC 相容	\footnotesize ZFC is consistent
