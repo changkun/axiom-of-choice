@@ -28,7 +28,7 @@
     \pgfmathsetmacro{\fr}{\k*\al-floor(\k*\al)}
     \pgfmathsetmacro{\ang}{90-360*\fr}
     \pgfmathtruncatemacro{\col}{mod(\k+2,2)==0 ? 1 : 2}
-    \pgfmathsetmacro{\rr}{\R+0.24+0.22*(\k==3)+0.08*(\k==5)}
+    \pgfmathsetmacro{\rr}{\R+0.24+0.22*(\k==3)+0.08*(\k==5)+0.26*(\k==-1)+0.08*(\k==7)}
     \node[anchor=\ang+180, inner sep=2pt] at (\ang:\rr) {$\lab$\,（$\col$）};
   }
   \node[anchor=south west, inner sep=2pt, xshift=-3pt, redtext] at (90:{\R+0.18}) {$x$\,{\color{acink}（$1$）}};
