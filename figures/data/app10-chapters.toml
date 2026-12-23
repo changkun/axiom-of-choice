@@ -8,7 +8,7 @@
 kind = "relgraph"
 
 [graph]
-nodesep = 0.22
+nodesep = 0.35
 ranksep = 0.5
 legend = false
 
