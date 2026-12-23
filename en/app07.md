@@ -1,15 +1,14 @@
 # Appendix 7: Glossary of Terms
 
-Every term of this book is defined in one place: it is printed in bold where it is defined.
-This glossary lists all 616 of them by their English names, each with the place of its
-definition. "Section 0.3" means Section 0.3 of Part 0; "Chapter 7" means Chapter 7. The
-definition is there, and every earlier mention of the term points to that place.
+Each term of this book is defined in one place and is printed in bold there. This glossary
+lists all 616 terms by their English names, each with the place of its definition. Section 0.3
+is in Part 0. Where a term is mentioned before its definition, the text points to that place.
 
-The names are sorted word by word, with no difference between capital and small letters, and
-with diacritics and apostrophes left out of the order: Kőnig's lemma is under K, Łoś's theorem
-under L. The parts of a name joined by a hyphen or a dash count as separate words. The few names
-that begin with a Greek letter come first. Symbols such as $\aleph_0$ and $\mathbf{L}$ are not
-listed here; see the appendix "Table of Notation".
+The names are sorted word by word. Capital and small letters count as the same, and accents and
+apostrophes are ignored: Kőnig's lemma is under K, Łoś's theorem under L. The parts of a name
+joined by a hyphen or a dash count as separate words. The few names that begin with a Greek
+letter come first. Symbols such as $\aleph_0$ and $\mathbf{L}$ are in the appendix
+"Table of Notation".
 
 ## Greek letters
 
