@@ -540,8 +540,8 @@ ch11-sm-set	常数项至少是 $1$：$T[E]$	constant term at least $1$: $T[E]$
 ch11-sm-set	常数项是 $0$：$R[E]$	constant term $0$: $R[E]$
 ch12-cofinite	\footnotesize\color{acmute}有限集，不属于 $\mathcal{U}$	\footnotesize\color{acmute}finite set, not in $\mathcal{U}$
 ch12-cofinite	\footnotesize\color{acteal}余有限集，属于 $\mathcal{U}$	\footnotesize\color{acteal}cofinite set, in $\mathcal{U}$
-ch12-cofinite	偶数集 $E$	even numbers $E$
-ch12-cofinite	奇数集 $O$	odd numbers $O$
+ch12-cofinite	偶数集 $E$	evens $E$
+ch12-cofinite	奇数集 $O$	odds $O$
 ch12-cofinite	$E$ 与 $O$ 恰有一个属于 $\mathcal{U}$，是哪一个没有规则决定	exactly one of $E$ and $O$ is in $\mathcal{U}$; no rule decides which
 ch12-derivative	比值 $2a+dx$，与 $2a$ 无穷接近\\灰线的斜率是 $2a$	quotient $2a+dx$, infinitely close to $2a$\\the gray line has slope $2a$
 ch12-filters	包含 $\{1,2\}$ 的子集\\组成滤子	the subsets containing $\{1,2\}$\\form a filter
@@ -1228,7 +1228,7 @@ sec01-two-models	每个点前面都还有点	every point has a point before it
 sec01-two-models	$\sigma_{\min}$ 不成立	$\sigma_{\min}$ does not hold
 sec02-regularity	$\varnothing$ 没有从框内\\指来的箭头\\$\varnothing$ 是要求的元素	no arrow comes to $\varnothing$\\from inside the frame\\$\varnothing$ is the required element
 sec02-regularity	每个点都有从框内\\指来的箭头\\正则公理不成立	every point gets an arrow\\from inside the frame\\the axiom of regularity\\does not hold
-sec02-successors	箭头表示前者属于后者	an arrow means the former belongs to the latter
+sec02-successors	箭头从元素指向包含它的集合	an arrow goes from an element to a set that contains it
 sec04-cuts	小于 $1$ 的有理数	rationals less than $1$
 sec04-cuts	$1$ 不在其中	$1$ is not in it
 sec04-cuts	负数和平方小于 $2$ 的有理数	negative or with square $<2$
