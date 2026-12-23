@@ -88,7 +88,7 @@ function withParts(html: string, _page: unknown, ed: { lang: string }): string {
 }
 
 export default defineBook({
-  bookkit: "5ea40835fd5f7c1f9a897cf8b4d6fc819e7222ee",
+  bookkit: "5a3ba6cc8661939f4bcc44c06aa2d14dc835a69b",
   lang: "zh",
   title: "选择公理",
   subtitle: "等价命题、推论与独立性",
