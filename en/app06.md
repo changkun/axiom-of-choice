@@ -536,7 +536,7 @@ Shelah proved that the inaccessible cardinal Solovay used cannot be removed if e
 | 2010 | In *Suitable Extender Models I* Woodin proposed the HOD dichotomy theorem and the HOD conjecture | 23 |
 | 2010 | Dzhafarov and Mummert studied countable forms of several maximality statements equivalent to the axiom of choice | 28 |
 | 2010 | From this year on Holmes claimed to have a proof of the consistency of New Foundations | 34 |
-| 2010 | Escardó and Oliva published a paper on choice functions and bar recursion | 43 |
+| 2010 | Escardó and Oliva published a paper on selection functions and bar recursion | 43 |
 | 2010 | Valiant received the Turing Award; PAC learning was among the work it honored | 44 |
 | 2011 | Brattka and Gherardi studied the order structure of Weihrauch reductions and classified choice principles | 28 |
 | 2011 | In a preprint Hamkins, Linetsky, and Reitz proved that there are models of ZFC in which every object is definable | 35 |

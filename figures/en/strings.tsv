@@ -1119,7 +1119,7 @@ ch41-flip	第 $n$ 号猜 $1$，\ 猜对	prisoner $n$ guesses $1$,\ right
 ch41-flip	第 $n$ 号猜 $1$，\ 猜错	prisoner $n$ guesses $1$,\ wrong
 ch41-flip	灰色的格子是第 $n$ 号看得见的部分，两行完全相同，所以他两次猜的颜色相同	the gray cells are what prisoner $n$ sees; the two rows agree there,\\so he guesses the same color both times
 ch41-rotations	从 $0$ 起顺时针量出弧长 $x$	arc length $x$ measured clockwise from $0$
-ch41-rotations	$q$ 取遍 $0$ 与 $1$ 之间的有理数时，各副本两两不相交，合起来是整个圆周	as $q$ ranges over the rationals between $0$ and $1$, the copies\\are pairwise disjoint and together make up the whole circle
+ch41-rotations	$q$ 取遍 $[0,1)$ 中的有理数时，各副本两两不相交，合起来是整个圆周	as $q$ ranges over the rationals in $[0,1)$, the copies\\are pairwise disjoint and together make up the whole circle
 ch42-condorcet	选民 \i	voter \i
 ch42-condorcet	从优\\到劣	best\\to worst
 ch42-condorcet	箭头从多数认为较优的选项指向较劣的选项	each arrow points from the option\\the majority prefers to the other

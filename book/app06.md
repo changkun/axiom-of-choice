@@ -536,7 +536,7 @@ Shelah 证明，要让每个实数集都可测，Solovay 所用的不可达基�
 | 2010 | Woodin 在 *Suitable Extender Models I* 中提出 HOD 二分定理和 HOD 猜想 | 23 |
 | 2010 | Dzhafarov 和 Mummert 研究选择公理几个极大性等价命题的可数形式 | 28 |
 | 2010 | Holmes 从这一年起声称有新基础系统相容性的证明 | 34 |
-| 2010 | Escardó 和 Oliva 发表关于选择函数和 bar 递归的文章 | 43 |
+| 2010 | Escardó 和 Oliva 发表关于 selection function 和 bar 递归的文章 | 43 |
 | 2010 | Valiant 获得 Turing 奖，获奖的工作中有 PAC 学习 | 44 |
 | 2011 | Brattka 和 Gherardi 研究 Weihrauch 归约的序结构，对选择原理作分类 | 28 |
 | 2011 | Hamkins、Linetsky 和 Reitz 在预印本中证明每个对象都可定义的 ZFC 模型存在 | 35 |
