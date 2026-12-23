@@ -655,9 +655,10 @@ def toc_text(units):
 
 def write_pages(units, done):
     """The website publishes the finished units: write them, in reading order,
-    into the `pages` key of book.config.ts."""
+    into the `pages` key of book.config.ts. The changelog, which is not a unit,
+    comes last."""
     cfg = ROOT / "book.config.ts"
-    files = ", ".join(f'"{u["file"]}.md"' for u in units if done.get(u["id"]))
+    files = ", ".join([f'"{u["file"]}.md"' for u in units if done.get(u["id"])] + ['"changelog.md"'])
     text, n = re.subn(r"^  pages: \[.*\],$", f"  pages: [{files}],", cfg.read_text(), flags=re.M)
     if n != 1:
         sys.exit("book.config.ts has no single `pages: [...]` line")

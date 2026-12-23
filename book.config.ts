@@ -69,13 +69,15 @@ function withParts(html: string, _page: unknown, ed: { lang: string }): string {
     .replace(/(<h1 id="top">(?:第 [\d.]+ [章节]|第[零一二三四五六七八九]部分|附录[一二三四五六七八九十]+))(?=[^ <])/, "$1 ")
     .replace(/<ol class="nav-list nav-front">(.*?)<\/ol>/s, (_, list: string) => {
       const lis = items(list);
-      return `<ol class="nav-list nav-front">${lis.filter((li) => !partOf(li, toc) && !openerOf(li, toc)).join("")}</ol>` + byPart(lis, toc).map(({ part, lis, opener }) => {
+      // Outside the parts: the landing page opens the sidebar, the changelog closes it.
+      const outside = lis.filter((li) => !partOf(li, toc) && !openerOf(li, toc)), last = outside.filter((li) => hrefOf(li, toc) === "changelog.html");
+      return `<ol class="nav-list nav-front">${outside.filter((li) => !last.includes(li)).join("")}</ol>` + byPart(lis, toc).map(({ part, lis, opener }) => {
         const name = `${part.name}${part.title && `${toc.sep}${part.title}`}`;
         const head = opener
           ? `<a class="nav-part-link" href="@@ROOT@@${toc.dir}${part.opener}"${current(opener) ? ` aria-current="page"` : ""}>${name}</a>`
           : `<span class="nav-part-link">${name}</span>`;
         return `<details class="nav-part"${current(opener) || lis.some(current) ? " open" : ""}><summary>${head}</summary><ol class="nav-list">${lis.join("")}</ol></details>`;
-      }).join("");
+      }).join("") + (last.length ? `<ol class="nav-list nav-back">${last.join("")}</ol>` : "");
     })
     .replace(/(<nav class="book-toc"[^>]*>)<section class="bt-part"><ol>(.*?)<\/ol><\/section>/s, (_, open: string, list: string) =>
       open + byPart(items(list), toc).map(({ part, lis, opener }) => {
@@ -88,7 +90,7 @@ function withParts(html: string, _page: unknown, ed: { lang: string }): string {
 }
 
 export default defineBook({
-  bookkit: "fb610fd0327f8f466c40090c6735b09a188c29e6",
+  bookkit: "9ad028e08c7d82760858d69e752e47dc8e9f3622",
   lang: "zh",
   title: "选择公理",
   subtitle: "等价命题、推论与独立性",
@@ -104,7 +106,7 @@ export default defineBook({
     en: { content: "en", home: "site/index.en.md", title: "The Axiom of Choice", subtitle: "Equivalents, Consequences, and Independence", author: EN_AUTHOR },
   },
   checks: { translated: false },
-  pages: ["part0.md", "sec01.md", "sec02.md", "sec03.md", "sec04.md", "sec05.md", "sec06.md", "part1.md", "ch01.md", "ch02.md", "ch03.md", "ch04.md", "part2.md", "ch05.md", "ch06.md", "ch07.md", "part3.md", "ch08.md", "ch09.md", "ch10.md", "ch11.md", "ch12.md", "ch13.md", "ch14.md", "part4.md", "ch15.md", "ch16.md", "ch17.md", "ch18.md", "ch19.md", "part5.md", "ch20.md", "ch21.md", "ch22.md", "ch23.md", "ch24.md", "ch25.md", "ch26.md", "part6.md", "ch27.md", "ch28.md", "ch29.md", "part7.md", "ch30.md", "ch31.md", "ch32.md", "ch33.md", "ch34.md", "part8.md", "ch35.md", "ch36.md", "ch37.md", "ch38.md", "ch39.md", "part9.md", "ch40.md", "ch41.md", "ch42.md", "ch43.md", "ch44.md", "ch45.md", "ch46.md", "app01.md", "app02.md", "app03.md", "app04.md", "app05.md", "app06.md", "app07.md", "app08.md", "app09.md", "app10.md", "app11.md"],
+  pages: ["part0.md", "sec01.md", "sec02.md", "sec03.md", "sec04.md", "sec05.md", "sec06.md", "part1.md", "ch01.md", "ch02.md", "ch03.md", "ch04.md", "part2.md", "ch05.md", "ch06.md", "ch07.md", "part3.md", "ch08.md", "ch09.md", "ch10.md", "ch11.md", "ch12.md", "ch13.md", "ch14.md", "part4.md", "ch15.md", "ch16.md", "ch17.md", "ch18.md", "ch19.md", "part5.md", "ch20.md", "ch21.md", "ch22.md", "ch23.md", "ch24.md", "ch25.md", "ch26.md", "part6.md", "ch27.md", "ch28.md", "ch29.md", "part7.md", "ch30.md", "ch31.md", "ch32.md", "ch33.md", "ch34.md", "part8.md", "ch35.md", "ch36.md", "ch37.md", "ch38.md", "ch39.md", "part9.md", "ch40.md", "ch41.md", "ch42.md", "ch43.md", "ch44.md", "ch45.md", "ch46.md", "app01.md", "app02.md", "app03.md", "app04.md", "app05.md", "app06.md", "app07.md", "app08.md", "app09.md", "app10.md", "app11.md", "changelog.md"],
   home: "site/index.md",
   // The cover art (assets/cover-art.svg), which the landing page shows with the
   // title laid over it, and the directory of the link-preview image.
