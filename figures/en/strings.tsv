@@ -702,7 +702,7 @@ ch19-table	每个实数集都 Lebesgue 可测	\scriptsize all $A\subseteq\mathbb
 ch19-table	每个实数集都有 Baire 性质	\scriptsize every $A\subseteq\mathbb{R}$ has Baire property
 ch19-table	存在 Vitali 集	\scriptsize a Vitali set exists
 ch19-table	Lebesgue 测度可数可加	\scriptsize Lebesgue measure $\sigma$-additive
-ch19-table	$\checkmark$ 成立，$\times$ 不成立，空白表示本章所引的来源和前面各章的结论都没有给出答案。第二行的 ZF 指只需假设 ZF 相容。	$\checkmark$ holds, $\times$ does not hold; a blank means that neither the sources cited in this chapter nor the results of earlier chapters give an answer. ZF in the second row means that only the consistency of ZF is assumed.
+ch19-table	$\checkmark$ 成立，$\times$ 不成立，空白表示本章所引的来源和本书各章的结论都没有给出答案。第二行的 ZF 指只需假设 ZF 相容。	$\checkmark$ holds, $\times$ does not hold; a blank means that neither the sources cited in this chapter nor the results of the chapters of this book give an answer. ZF in the second row means that only the consistency of ZF is assumed.
 ch20-blocks	$\mathcal{P}(\mathbb{N}\times\mathbb{N})$：$\mathbb{N}$ 上的全部二元关系	$\mathcal{P}(\mathbb{N}\times\mathbb{N})$: all binary relations on $\mathbb{N}$
 ch20-blocks	不是良序关系	not well-order relations
 ch20-blocks	每个单独成一块	each one a block of its own

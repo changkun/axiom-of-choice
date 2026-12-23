@@ -18,7 +18,7 @@
   \pgfmathsetmacro{\W}{\lw+5*\cw}
   % ---------- header ----------
   \def\yh{1.35}   % header height above the first rule
-  \def\ya{0.86}   % height of the assumption row
+  \def\ya{1.05}   % height of the assumption row
   \foreach \j/\t in {1/{基本\\Cohen\\模型},2/{Feferman–\\Lévy\\模型},3/{Solovay\\模型},4/{Shelah 的\\Baire 性质\\模型},5/{Gitik\\模型}}
     \node[head] at ({\lw+(\j-0.5)*\cw}, {\ya+\yh/2}) {\t};
   % assumption row
@@ -79,6 +79,6 @@
   \N{12}{2} \Y{12}{3} \Y{12}{4}
   % ---------- legend ----------
   \node[note, anchor=north west, text width=\W cm] at (0, {-\nr*\rh-0.12})
-    {$\checkmark$ 成立，$\times$ 不成立，空白表示本章所引的来源和前面各章的结论都没有给出答案。第二行的 ZF 指只需假设 ZF 相容。};
+    {$\checkmark$ 成立，$\times$ 不成立，空白表示本章所引的来源和本书各章的结论都没有给出答案。第二行的 ZF 指只需假设 ZF 相容。};
 \end{tikzpicture}
 \end{document}
