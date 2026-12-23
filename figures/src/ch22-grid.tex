@@ -20,7 +20,7 @@
   \node[head, anchor=west] at (0,0) {命题};
   \node[head, anchor=west] at (\cA-0.6,0) {可分的空间};
   \node[head, anchor=west] at (\cB-0.6,0) {任意的空间};
-  \draw[acmute] (0,-0.42) -- (\cB+1.55,-0.42);
+  \draw[acmute] (0,-0.42) -- (\cB+2.4,-0.42);
   % one row: #1 = row number, #2 = statement
   \newcommand{\stmt}[2]{\node[stmt] at (0,{-#1*\h}) {#2};}
   \newcommand{\yes}[3]{% #1 row, #2 column centre, #3 principle
@@ -45,9 +45,9 @@
   \na{6}{\cA}                \nope{6}{\cB}
   \stmt{7}{无穷维 Banach 空间上\\有不连续的线性泛函}
   \nope{7}{\cA}              \nope{7}{\cB}
-  \draw[acmute] (0,{-7.65*\h}) -- (\cB+1.55,{-7.65*\h});
+  \draw[acmute] (0,{-7.8*\h}) -- (\cB+2.4,{-7.8*\h});
   % legend
-  \begin{scope}[yshift={-7.65*\h cm-0.45cm}]
+  \begin{scope}[yshift={-7.8*\h cm-0.45cm}]
     \node[ok] at (0.15,0) {};
     \node[note, anchor=west] at (0.35,0) {依赖选择公理下成立，文字是证明所用的选择原理};
     \node[no] at (0.15,-0.48) {};

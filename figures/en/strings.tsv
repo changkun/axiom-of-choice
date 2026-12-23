@@ -754,7 +754,7 @@ ch21-vertical-line	无理数	irrationals
 ch22-grid	命题	statement
 ch22-grid	可分的空间	\shortstack[l]{separable\\spaces}
 ch22-grid	任意的空间	\shortstack[l]{arbitrary\\spaces}
-ch22-grid	推不出	not proved
+ch22-grid	推不出	not provable
 ch22-grid	Baire 纲定理	Baire category theorem
 ch22-grid	依赖选择	dependent choice
 ch22-grid	一致有界原理	uniform boundedness principle
@@ -767,7 +767,7 @@ ch22-grid	无穷维 Banach 空间上\\有不连续的线性泛函	every infinite
 ch22-grid	依赖选择公理下成立，文字是证明所用的选择原理	holds under the axiom of dependent choice; the word names the choice principle the proof uses
 ch22-grid	依赖选择公理推不出，在 Solovay 模型中不成立	the axiom of dependent choice does not prove it; it fails in the Solovay model
 ch22-grid	不适用：Banach 极限只涉及不可分的 $\ell^\infty$	does not apply: a Banach limit concerns only the nonseparable $\ell^\infty$
-ch22-nested	$a_n$：与 $C_n$ 的距离小于 $2^{-n}$ 的格点中编号最小的一个	$a_n$: the grid point of least index at distance less than $2^{-n}$ from $C_n$
+ch22-nested	$a_n$：与 $C_n$ 的距离小于 $2^{-n}$ 的格点中编号最小的一个	$a_n$: the least-index grid point within $2^{-n}$ of $C_n$
 ch23-critical	序数	ordinals
 ch23-critical	临界点	critical point
 ch23-ladder	存在不可达基数	\shortstack[l]{an inaccessible\\cardinal exists}
