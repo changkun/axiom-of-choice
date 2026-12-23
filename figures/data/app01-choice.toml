@@ -93,6 +93,11 @@ to = "GCH"
 proof = "idea"
 
 [[edge]]
+from = "VL"
+to = "VHOD"
+proof = "idea"
+
+[[edge]]
 from = "GCH"
 to = "AC"
 proof = "full"

@@ -964,6 +964,13 @@ over = "ZF"
 label = "定理 16.6"
 proof = "idea"
 
+[[implication]]
+from = "VL"
+to = "VHOD"
+over = "ZF"
+label = "定理 23.12"
+proof = "idea"
+
 [[principle]]
 id = "FFES"
 name = '小范畴之间完全、忠实、本质满的函子有拟逆'
