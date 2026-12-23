@@ -1161,7 +1161,7 @@ ch44-overview	可测性\\（44.1 节、44.2 节）	measurability\\(Sections 44.1
 ch44-overview	EMX 可学习性\\（44.3 节）	EMX learnability\\(Section 44.3)
 ch44-overview	形式化数学库\\（44.4 节）	formalized libraries\\(Section 44.4)
 ch44-overview	偏好聚合\\（44.5 节）	preference aggregation\\(Section 44.5)
-ch44-overview	去掉可测性条件的反例：$\mathbb{R}\approx\omega_1$ 或 Martin 公理（命题 44.2）	counterexample without measurability: $\mathbb{R}\approx\omega_1$ or Martin's axiom (Proposition 44.2)
+ch44-overview	去掉可测性条件的反例：$\mathbb{R}\approx\omega_1$ 或 Martin 公理（命题 44.2）	counterexample without the measurability condition: $\mathbb{R}\approx\omega_1$ or Martin's axiom (Proposition 44.2)
 ch44-overview	$[[0,1]]^{<\omega}$ 能否 EMX 学会：等价于 $2^{\aleph_0}<\aleph_\omega$，ZF 相容时独立于 ZFC（定理 44.2，推论 44.1）	whether $[[0,1]]^{<\omega}$ is EMX-learnable: equivalent to $2^{\aleph_0}<\aleph_\omega$, independent of ZFC if ZF is consistent (Theorem 44.2, Corollary 44.1)
 ch44-overview	set.mm、mathlib：选择公理和排中律是默认的基础	set.mm, mathlib: the axiom of choice and the law of excluded middle are the default foundation
 ch44-overview	无穷多个参与者：非主超滤子，超滤子引理（第 42 章）	infinitely many participants: nonprincipal ultrafilters, ultrafilter lemma (Chapter 42)
