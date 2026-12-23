@@ -101,8 +101,8 @@ app01-ultrafilter	存在\\Banach 极限	there is a\\Banach limit
 app01-ultrafilter	定理 9.4	Theorem 9.4
 app01-ultrafilter	$\mathbb{N}$ 上存在在有限集上\\取 0 的有限可加概率测度	there is a finitely additive\\probability measure on $\mathbb{N}$\\that is $0$ on finite sets
 app01-ultrafilter	定义 41.2	Definition 41.2
-app02-table	选择公理成立	axiom of choice holds
-app02-table	选择公理不成立	axiom of choice fails
+app02-table	选择公理成立	choice holds
+app02-table	选择公理不成立	choice fails
 app02-table	可构造\\宇宙 $\mathbf{L}$	construc-\\tible\\universe $\mathbf{L}$
 app02-table	加入\\$\aleph_2$ 个\\Cohen\\实数	adding\\$\aleph_2$\\Cohen\\reals
 app02-table	基本\\Cohen\\模型	basic\\Cohen\\model
@@ -112,7 +112,7 @@ app02-table	Solovay\\模型	Solovay\\model
 app02-table	Gitik\\模型	Gitik\\model
 app02-table	所需的假设	\scriptsize required assumption
 app02-table	不可达	inacc.
-app02-table	强紧	s.\ compact
+app02-table	强紧	\scriptsize s.\ compact
 app02-table	选择原理	choice principles
 app02-table	选择公理	\scriptsize axiom of choice
 app02-table	依赖选择公理	\scriptsize axiom of dependent choice
@@ -120,7 +120,7 @@ app02-table	可数选择公理	\scriptsize axiom of countable choice
 app02-table	超滤子引理	\scriptsize ultrafilter lemma
 app02-table	线序原理	\scriptsize ordering principle
 app02-table	二元集的选择公理	\scriptsize choice for two-element sets
-app02-table	可数多个可数集的并集可数	\scriptsize $A_n$ countable $\Rightarrow$ $\bigcup_n A_n$ countable
+app02-table	可数多个可数集的并集可数	\scriptsize $A_n$ countable: $\bigcup_n A_n$ countable
 app02-table	实数与基数	reals and cardinals
 app02-table	$\mathbb{R}$ 可以良序化	\scriptsize $\mathbb{R}$ is well-orderable
 app02-table	$\mathbb{R}$ 是可数多个可数集的并集	\scriptsize $\mathbb{R}=\bigcup_n A_n$, each $A_n$ countable
