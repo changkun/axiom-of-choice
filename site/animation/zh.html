@@ -230,7 +230,7 @@ window.AC_ZH={
 'α finite:  holds':'α 有限：成立',
 'α = ω:  fails':'α = ω：不成立',
 'König:  ℝ cannot be well-ordered':'柯尼希：ℝ 不能被良序化',
-'error found the next day; König withdrew the claim in 1905':'错误第二天被发现，柯尼希于 1905 年撤回',
+'error soon found; König withdrew the claim in 1905':'错误不久被发现，柯尼希于 1905 年撤回',
 'remaining: X ∖ {a_β : β < α}':'剩余：X ∖ {a_β : β < α}',
 'nothing left: X is listed in order':'已取完：X 被排成一列',
 'f picks, the pick moves to the next free place in the order':'f 选出一个元素，它被放到序列的下一个空位',
@@ -372,7 +372,7 @@ window.AC_ZHS={
  ['有了良序就立刻有了选择：从每个非空集合中取它在该序下的最小元。所有的任意性都集中在这个序本身。','<i class="ru">f</i>(<i>S</i>) = <i>S</i> 的 <span class="ch">≺</span>-最小元'],
  ['1900 年希尔伯特把这个问题放进他的第一问题，与连续统假设并列。他要求给出实数的一个具体排列，使每个子集都有第一个元素。至今没有人给出过。','给出 ℝ 上一个明确的 <span class="ch">≺</span>，使每个非空 <i>S</i> ⊆ ℝ 都有 <span class="ch">≺</span>-最小元']]},
 'zermelo-1904':{t:'策梅洛的证明',s:[
- ['1904 年 8 月，海德堡。尤利乌斯·柯尼希宣称证明了 ℝ 不能被良序化。他把费利克斯·伯恩斯坦博士论文中的一个公式用到了它不成立的情形。策梅洛第二天就找到了错误。','ℵ<sub>α</sub><sup>ℵ<sub>0</sub></sup> = ℵ<sub>α</sub> · 2<sup>ℵ<sub>0</sub></sup> &ensp;对有限的 α 成立；柯尼希在 α = ω 时使用了它'],
+ ['1904 年 8 月，海德堡。尤利乌斯·柯尼希宣称证明了 ℝ 不能被良序化。他把费利克斯·伯恩斯坦博士论文中的一个公式用到了它不成立的情形。这个错误不久就被发现。','ℵ<sub>α</sub><sup>ℵ<sub>0</sub></sup> = ℵ<sub>α</sub> · 2<sup>ℵ<sub>0</sub></sup> &ensp;对有限的 α 成立；柯尼希在 α = ω 时使用了它'],
  ['几周后，策梅洛证明了相反的结论：每个集合都能被良序化。固定一个 f，它从 X 的每个非空子集中选出一个元素。取 a₀ = f(X)，再对剩下的部分用 f 取 a₁，依此类推。',null],
  ['选取不会在 a₀, a₁, a₂, … 之后停止，而是沿超限序数 ω, ω+1, … 继续，直到 X 被取完。按选取的先后排列，就得到 X 的一个良序。',null],
  ['策梅洛公开地把选择原理列为这个证明唯一的假设，并指出数学家早已毫不犹豫地使用它。这两个命题是等价的。','AC &ensp;⇔&ensp; 每个集合都能被良序化']]},
@@ -879,7 +879,7 @@ const SC=[];
     return nDone;}
   SC.push({id:'zermelo-1904',tag:'1904',title:'Zermelo’s proof',
   steps:[
-   {cap:'Heidelberg, August 1904. Julius König presents a proof that ℝ cannot be well-ordered. It applied a formula from Felix Bernstein’s thesis beyond the cases where it holds. Zermelo found the error the next day.',
+   {cap:'Heidelberg, August 1904. Julius König presents a proof that ℝ cannot be well-ordered. It applied a formula from Felix Bernstein’s thesis beyond the cases where it holds. The error was found soon afterwards.',
     fx:'ℵ<sub>α</sub><sup>ℵ<sub>0</sub></sup> = ℵ<sub>α</sub> · 2<sup>ℵ<sub>0</sub></sup> &ensp;holds for finite α; König used it at α = ω',dur:2.6},
    {cap:'Weeks later Zermelo proved the opposite: every set can be well-ordered. Fix f that picks an element from every nonempty subset of X. Take a₀ = f(X), then a₁ = f of what remains, and so on.',
     fx:'<i class="ch">a</i><sub>α</sub> = <i class="ch">f</i>( <i>X</i> ∖ {<i class="ch">a</i><sub>β</sub> : β &lt; α} )',dur:4.5},
@@ -894,7 +894,7 @@ const SC=[];
       G.with(E(p,0.15,0.45),()=>{G.pill('α finite:  holds',112,146,{size:12.5,stroke:C.rule,col:C.rule});G.pill('α = ω:  fails',290,146,{size:12.5,stroke:C.ink2});});
       G.with(E(p,0.35,0.6),()=>{G.math('König:  ℝ cannot be well-ordered',200,206,{size:17});});
       const st=E(p,0.6,0.9);G.line(76,206,lerp(76,324,st),206,C.chosen,2);
-      G.with(E(p,0.85,1),()=>G.text('error found the next day; König withdrew the claim in 1905',200,250,{size:11.5,col:C.ink2}));});
+      G.with(E(p,0.85,1),()=>G.text('error soon found; König withdrew the claim in 1905',200,250,{size:11.5,col:C.ink2}));});
     if(s===1||s===2)G.with(fin,()=>{const n=selection(s,lt);
       if(s===1)G.math(n===0?'a_0 = f(X)':'a_{'+Math.min(n,6)+'} = f( X ∖ {a_0, …, a_{'+(Math.min(n,6)-1)+'}} )',200,166,{size:14,col:C.ink});
       if(s===2){const left=44-n;G.math(left>0?'remaining: X ∖ {a_β : β < α}':'nothing left: X is listed in order',200,166,{size:13.5,col:left>0?C.ink2:C.rule});}

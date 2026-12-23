@@ -546,7 +546,7 @@ const SC=[];
     return nDone;}
   SC.push({id:'zermelo-1904',tag:'1904',title:'Zermelo’s proof',
   steps:[
-   {cap:'Heidelberg, August 1904. Julius König presents a proof that ℝ cannot be well-ordered. It applied a formula from Felix Bernstein’s thesis beyond the cases where it holds. Zermelo found the error the next day.',
+   {cap:'Heidelberg, August 1904. Julius König presents a proof that ℝ cannot be well-ordered. It applied a formula from Felix Bernstein’s thesis beyond the cases where it holds. The error was found soon afterwards.',
     fx:'ℵ<sub>α</sub><sup>ℵ<sub>0</sub></sup> = ℵ<sub>α</sub> · 2<sup>ℵ<sub>0</sub></sup> &ensp;holds for finite α; König used it at α = ω',dur:2.6},
    {cap:'Weeks later Zermelo proved the opposite: every set can be well-ordered. Fix f that picks an element from every nonempty subset of X. Take a₀ = f(X), then a₁ = f of what remains, and so on.',
     fx:'<i class="ch">a</i><sub>α</sub> = <i class="ch">f</i>( <i>X</i> ∖ {<i class="ch">a</i><sub>β</sub> : β &lt; α} )',dur:4.5},
@@ -561,7 +561,7 @@ const SC=[];
       G.with(E(p,0.15,0.45),()=>{G.pill('α finite:  holds',112,146,{size:12.5,stroke:C.rule,col:C.rule});G.pill('α = ω:  fails',290,146,{size:12.5,stroke:C.ink2});});
       G.with(E(p,0.35,0.6),()=>{G.math('König:  ℝ cannot be well-ordered',200,206,{size:17});});
       const st=E(p,0.6,0.9);G.line(76,206,lerp(76,324,st),206,C.chosen,2);
-      G.with(E(p,0.85,1),()=>G.text('error found the next day; König withdrew the claim in 1905',200,250,{size:11.5,col:C.ink2}));});
+      G.with(E(p,0.85,1),()=>G.text('error soon found; König withdrew the claim in 1905',200,250,{size:11.5,col:C.ink2}));});
     if(s===1||s===2)G.with(fin,()=>{const n=selection(s,lt);
       if(s===1)G.math(n===0?'a_0 = f(X)':'a_{'+Math.min(n,6)+'} = f( X ∖ {a_0, …, a_{'+(Math.min(n,6)-1)+'}} )',200,166,{size:14,col:C.ink});
       if(s===2){const left=44-n;G.math(left>0?'remaining: X ∖ {a_β : β < α}':'nothing left: X is listed in order',200,166,{size:13.5,col:left>0?C.ink2:C.rule});}
