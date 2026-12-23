@@ -2,12 +2,13 @@
 
 Equivalents, Consequences, and Independence
 
-A book about one question: where the axiom of choice does work in mathematics, where it does
-not, and why. It proves which statements are equivalent to the axiom, follows the theorems of
-algebra, analysis, topology and logic that depend on it, and explains how its independence from
-the other axioms of set theory is shown. The title of every theorem names the choice principle
-its proof needs, and a Lean 4 formalization accompanies the theorems: proofs where the libraries
-allow them, statements where they do not.
+The axiom of choice says that, given any collection of nonempty sets, one element can be chosen
+from each of them at once. This book asks where mathematics needs the axiom, where it does not,
+and why. It proves which statements are equivalent to the axiom and follows the theorems of
+algebra, analysis, topology, and logic that depend on it. It also explains how the axiom is shown
+to be independent of the other axioms of set theory. The title of every theorem names the choice
+principle its proof needs. A Lean 4 formalization accompanies the theorems, with proofs where the
+libraries allow them and statements where they do not.
 
 The book is written in Chinese and has an English edition translated from it. Both are published
 at https://changkun.de/axiom-of-choice/, the English edition under
@@ -31,9 +32,10 @@ chapters; eleven appendices follow.
 | 8 | Questions in the philosophy of mathematics | Chapters 35 to 39 |
 | 9 | Connections with other disciplines | Chapters 40 to 46 |
 
-The appendices hold the implication diagrams, a table of models, the choice principles that
-common theorems need, common misconceptions, open problems, a chronology, the glossary, the table
-of notation, the notes on Lean, the chapter dependency diagram, and a reading list.
+The first five appendices hold the implication diagrams, a table of models, the choice principles
+that common theorems need, common misconceptions, and open problems. The other six are a
+chronology, the glossary, the table of notation, the notes on Lean, the chapter dependency
+diagram, and a reading list.
 
 ## Layout
 
@@ -57,20 +59,28 @@ of notation, the notes on Lean, the chapter dependency diagram, and a reading li
 
 ## Reading the formalization
 
-Each section and chapter has a section "Lean formalization" with a table that gives every
-theorem, lemma, proposition and corollary one of three forms: proved, by a `theorem` that Lean
-checks; stated only, by a `def ... : Prop` that writes the statement down without asserting it,
-where the proof needs more than the libraries provide; or a mathematical statement only, without
-a Lean declaration, where the libraries lack the definitions the statement needs (provability in
-ZF, models of set theory, forcing). No `sorry` and no declared `axiom` occur under `lean/`.
-Mathlib uses Lean's built-in axiom of choice throughout, so in `AC` an axiom report that contains
+Each section and chapter has a section "Lean formalization". Its table gives every theorem,
+lemma, proposition, and corollary one of three forms:
+
+- Proved: a `theorem` that Lean checks.
+- Stated only: a `def ... : Prop` that writes the statement down without asserting it. The proof
+  needs more than the libraries provide.
+- A mathematical statement only, without a Lean declaration. The libraries lack the definitions
+  the statement needs (provability in ZF, models of set theory, forcing).
+
+No `sorry` and no declared `axiom` occur under `lean/`.
+
+Lean can report the axioms a proof depends on; its built-in axiom of choice appears there as
+`Classical.choice`. Mathlib uses that axiom throughout, so in `AC` a report that contains
 `Classical.choice` says nothing about whether a theorem needs choice. `ACStrict` takes excluded
-middle as a hypothesis and fixes the axiom report of each of its theorems with `#guard_msgs`; a
-report without `Classical.choice` shows that the proof does not use Lean's axiom of choice, which
-is strong evidence, not a formal proof, that the theorem is provable in ZF. The section "Lean
-formalization" of Chapter 1 explains how to read the statements and the reports, and the
-appendix "Notes on Lean" (Appendix 9) explains how the code is organized, which versions it
-uses, and how to see the axioms a proof depends on.
+middle as a hypothesis and fixes the axiom report of each of its theorems with `#guard_msgs`.
+There, a report without `Classical.choice` shows that the proof does not use Lean's axiom of
+choice. This is strong evidence that the theorem is provable in ZF, though it is no formal proof
+of that.
+
+The section "Lean formalization" of Chapter 1 explains how to read the statements and the
+reports. The appendix "Notes on Lean" (Appendix 9) explains how the code is organized, which
+versions it uses, and how to see the axioms a proof depends on.
 
 ## Building the Lean code
 
@@ -98,20 +108,29 @@ python3 scripts/book.py try 6    # the checks on one unit (6 is Chapter 6, 0.5 S
                                  # for a section or chapter this asks Lean too: build the libraries first
 ```
 
-For every unit that `PROGRESS.md` marks as finished, the check verifies the form of the text,
-the numbering and the choice label of every theorem, the figures and their captions, the
-cross-references, the registered terms and notation, that no placeholder is left, that the animated explainer
-pages name no address outside the site, and that
-`book/README.md` is the table of contents; it compiles every figure. For the formalization it
-builds the two libraries, refuses `sorry` and declared axioms under `lean/`, requires that
-`ACStrict` imports nothing outside itself and that every Lean file is part of the build, and asks
-Lean whether each declaration a table names exists and depends on the axioms the table gives;
-the table of counts in the appendix on Lean must agree with the tables of the units
-(`python3 scripts/book.py leantable` brings it up to date).
+For every unit that `PROGRESS.md` marks as finished, the check verifies:
 
-The Lean check needs a git checkout (it lists the Lean files with git); the checks need Python
-3.11 or later, `tectonic`, `pdftocairo` from Poppler, Graphviz, and Lean through elan. Run `lake exe cache get` in `lean/`
-before the first check, so that Mathlib is not compiled locally.
+- the form of the text, and that no placeholder is left;
+- the numbering and the choice label of every theorem;
+- the figures and their captions, the cross-references, and the registered terms and notation.
+
+It also compiles every figure, and checks that `book/README.md` is the table of contents and that
+the animated explainer pages name no address outside the site.
+
+For the formalization, the check does the following:
+
+- It builds the two libraries, and refuses `sorry` and declared axioms under `lean/`.
+- It requires that `ACStrict` imports nothing outside itself and that every Lean file is part of
+  the build.
+- It asks Lean whether each declaration a table names exists and depends on the axioms the table
+  gives.
+- It compares the table of counts in the appendix on Lean with the tables of the units
+  (`python3 scripts/book.py leantable` brings the table of counts up to date).
+
+The checks need Python 3.11 or later, `tectonic`, `pdftocairo` from Poppler, Graphviz, and Lean
+through elan. The Lean check also needs a git checkout, because it lists the Lean files with git.
+Run `lake exe cache get` in `lean/` before the first check, so that Mathlib is not compiled
+locally.
 
 The English edition has checks of its own:
 
@@ -142,21 +161,24 @@ make sitecheck    # load every page in a browser, sweep the widths, test the fix
 ```
 
 `make sitecheck` loads the pages in a headless Chromium: the one Playwright caches, or the one
-`CHROME` names. `make deploy` checks the last commit, builds the site from it and checks the site, pushes the
-commit to `main` on GitHub, and publishes the site.
+`CHROME` names. `make deploy` checks the last commit, builds the site from it, and checks the
+site. It then pushes the commit to `main` on GitHub and publishes the site.
 
 ## Errors
 
-Errors in the mathematics, the history, the citations, the English or the code can be reported
+Errors in the mathematics, the history, the citations, the English, or the code can be reported
 as an issue at https://github.com/changkun/axiom-of-choice/issues, naming the page and the place.
 
 ## License
 
-The text of the book (`book/`, `en/`, and the landing pages `site/index.md` and
-`site/index.en.md`), its figures (`figures/src/`, `figures/data/`, `figures/svg/`,
-`figures/pdf/`, `figures/en/`), its animated explainer pages (`site/animation/zh.html`,
-`site/animation/en.html`), and the rules of its writing and translation (`AGENTS.md`, `docs/`)
-are under CC BY-NC-SA 4.0 (`LICENSE-TEXT`). The fonts under `site/animation/fonts/` are under
-the SIL Open Font License 1.1, with their license files beside them. Everything else, including
-the Lean formalization, the scripts, the tools, the figure build and the site configuration, is
-under the MIT License (`LICENSE`).
+These are under CC BY-NC-SA 4.0 (`LICENSE-TEXT`):
+
+- the text of the book: `book/`, `en/`, and the landing pages `site/index.md` and
+  `site/index.en.md`;
+- its figures: `figures/src/`, `figures/data/`, `figures/svg/`, `figures/pdf/`, `figures/en/`;
+- its animated explainer pages: `site/animation/zh.html`, `site/animation/en.html`;
+- the rules of its writing and translation: `AGENTS.md`, `docs/`.
+
+The fonts under `site/animation/fonts/` are under the SIL Open Font License 1.1, with their
+license files beside them. Everything else, including the Lean formalization, the scripts, the
+tools, the figure build, and the site configuration, is under the MIT License (`LICENSE`).
