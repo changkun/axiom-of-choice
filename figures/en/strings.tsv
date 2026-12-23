@@ -1082,7 +1082,7 @@ ch39-table	从 $\mathbb{R}$ 到 $\mathbb{R}$ 的可加函数都连续	\footnotes
 ch39-table	连续统假设	\footnotesize continuum hypothesis
 ch39-table	两种取舍一致的命题，以及 ZFC 的相容性	statements on which the two options agree, and the consistency of ZFC
 ch39-table	每个可数的含单位元、$1\neq0$ 的交换环\\都有极大理想	\footnotesize every countable commutative ring\\with unit and $1\neq0$ has a maximal ideal
-ch39-table	完备度量空间的 Baire 纲定理	\footnotesize Baire category theorem for complete\\metric spaces
+ch39-table	完备度量空间的 Baire 纲定理	\footnotesize Baire's theorem for complete metric spaces
 ch39-table	ZFC 证明的每个算术句子	\footnotesize every arithmetical sentence ZFC proves
 ch39-table	ZFC 相容	\footnotesize ZFC is consistent
 ch39-table	相容的充分条件	\footnotesize sufficient condition for consistency
@@ -1095,7 +1095,7 @@ ch40-layers	实验记录：有限多次测量，有限位小数	experimental rec
 ch40-layers	算术命题：ZFC 证明的，ZF 都能证明（第 27 章）	arithmetical statements:\\what ZFC proves, ZF proves (Chapter 27)
 ch40-layers	可分空间中的计算：ZF，至多依赖选择公理（40.1 节、40.2 节）	computations in separable spaces: ZF,\\at most dependent choice (Sections 40.1, 40.2)
 ch40-layers	不可分空间的一般理论：全部扇区、一般的基、一般的表示\\ 需要选择公理（40.3 节）	general theory of nonseparable spaces: all sectors,\\general bases, general representations;\\ needs the axiom of choice (Section 40.3)
-ch40-layers	Pitowsky 的自旋 1/2 函数：还需要 CH 一类的公理（40.4 节）	Pitowsky's spin 1/2 functions:\\also need axioms like CH (Section 40.4)
+ch40-layers	Pitowsky 的自旋 1/2 函数：还需要 CH 一类的公理（40.4 节）	Pitowsky's spin-1/2 functions:\\also need axioms like CH (Section 40.4)
 ch40-layers	物理预测\\经过的层	layers that physical\\predictions pass through
 ch40-number-operator	例 40.1 的状态：$c_n=2^{-(n+1)/2}$	state of Example 40.1: $c_n=2^{-(n+1)/2}$
 ch40-number-operator	第 $n$ 项是 $\frac{1}{n+1}$ 的序列	the sequence with $n$-th term $\frac{1}{n+1}$
