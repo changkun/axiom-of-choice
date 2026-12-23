@@ -199,6 +199,7 @@ def formulas(s):
 
     def norm(f):
         f = re.sub(r'\\(?:text|textrm|mbox|textit|textbf)\s*\{[^{}]*\}', r'\\text{}', f)
+        f = f.replace(r'\text{}\allowbreak\text{}', r'\text{}')  # words with a place to break a line
         return re.sub(r'\s+', '', CJK.sub('', f))
 
     def take(m):
