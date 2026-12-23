@@ -27,8 +27,8 @@
     \draw[rule, ->, line width=0.9pt] (6.4:\r+0.22) arc[start angle=6.4, end angle=\b, radius=\r+0.22];
   }
   % the names of the rings, drawn after the arcs so that no line crosses them
-  \foreach \r/\l in {1.0/{$V$}, 1.75/{$V\oplus\tfrac14$}, 2.5/{$V\oplus\tfrac12$}, 3.25/{$V\oplus\tfrac34$}} {
-    \node[lab] at (232:\r) {\l};
+  \foreach \r/\t/\l in {1.0/232/{$V$}, 1.75/212/{$V\oplus\tfrac14$}, 2.5/232/{$V\oplus\tfrac12$}, 3.25/232/{$V\oplus\tfrac34$}} {
+    \node[lab] at (\t:\r) {\l};
   }
   % the mark 0 at the top
   \draw[acink, line width=0.9pt] (0,0.75) -- (0,3.55);

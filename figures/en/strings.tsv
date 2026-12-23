@@ -518,7 +518,7 @@ ch11-dimensions	全体有界子集上\\等距不变的测度	isometry-invariant\
 ch11-dimensions	存在（定理 11.8）	exists (Theorem 11.8)
 ch11-dimensions	不存在（Hausdorff）	does not exist\\(Hausdorff)
 ch11-dimensions	不用选择公理：定理 11.6，Sierpiński–Mazurkiewicz 集。证明中用到超滤子引理：第一行，定理 11.8，定理 11.5。	without the axiom of choice: Theorem 11.6, the Sierpiński–Mazurkiewicz set. The proofs use the ultrafilter lemma: the first row, Theorem 11.8, Theorem 11.5.
-ch11-free-tree	除 $W(a)$ 外的全部	everything\\except $W(a)$
+ch11-free-tree	除 $W(a)$\\外的全部	everything\\except $W(a)$
 ch11-free-tree	四块：$W(a)$、$W(a^{-1})$、$W(b)$、$W(b^{-1})$	four pieces: $W(a)$, $W(a^{-1})$, $W(b)$, $W(b^{-1})$
 ch11-free-tree	左乘 $a$ 之后：$F_2=W(a)\cup aW(a^{-1})$	after left multiplication by $a$: $F_2=W(a)\cup aW(a^{-1})$
 ch11-free-tree	左乘 $a$，$W(a^{-1})$ 变成 $aW(a^{-1})$	\shortstack{left multiplication by $a$:\\$W(a^{-1})$ becomes $aW(a^{-1})$}
@@ -924,7 +924,7 @@ ch29-plane	虚部	\shortstack{imaginary\\part}
 ch29-plane	$\zeta$ 在这三点为 $0$	$\zeta$ is $0$ at these three points
 ch29-plane	$\operatorname{Re}s>1$\\$\zeta$ 的级数绝对收敛	$\operatorname{Re}s>1$\\the series of $\zeta$\\converges absolutely
 ch29-plane	$\operatorname{Re}s>0$：$\eta$ 的交错级数收敛	$\operatorname{Re}s>0$: the alternating series of $\eta$ converges
-ch29-plane	实部为 $\tfrac12$\\的直线	the line with\\real part $\tfrac12$
+ch29-plane	实部为 $\tfrac12$\\[2pt]的直线	the line with\\[2pt]real part $\tfrac12$
 ch29-plane	带形\\$0<\operatorname{Re}s<1$	strip\\$0<\operatorname{Re}s<1$
 ch30-proof	(1) $A=\{x\in 2: x=0\vee\varphi\}$，$B=\{x\in 2: x=1\vee\varphi\}$；$0\in A$，$1\in B$	(1) $A=\{x\in 2: x=0\vee\varphi\}$, $B=\{x\in 2: x=1\vee\varphi\}$; $0\in A$, $1\in B$
 ch30-proof	(2) $X=\{A,B\}$，它的元素都非空	(2) $X=\{A,B\}$, whose elements are all nonempty

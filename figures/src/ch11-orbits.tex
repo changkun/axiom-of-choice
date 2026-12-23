@@ -20,7 +20,7 @@
   dpt/.style={cross out, draw=acmute, line width=0.9pt, inner sep=2pt, minimum size=5pt},
   act/.style={draw=acmute, line width=0.45pt, ->, >={Stealth[length=3pt]}, shorten <=2pt, shorten >=2pt},
   lab/.style={font=\small, inner sep=1pt},
-  tiny/.style={font=\scriptsize, text=acmute, inner sep=0.5pt},
+  tiny/.style={font=\scriptsize, text=acmute, inner sep=2pt},
 ]
 % ---------- left: the sphere ----------
 \draw[line width=0.8pt] (0,0) circle (2.2);
@@ -43,7 +43,7 @@
 \node[pt] (p21) at (1.6,0.25) {};
 \node[pt] (p22) at (0.55,0.25) {};
 \node[pt] (p23) at (1.25,-0.85) {};
-\draw[act] (m2) -- node[tiny, below right] {$\sigma$} (p21);
+\draw[act] (m2) -- node[tiny, above left, inner sep=0.5pt] {$\sigma$} (p21);
 \draw[act] (p22) -- node[tiny, above] {$\tau$} (m2);
 \draw[act] (m2) -- node[tiny, right] {$\tau$} (p23);
 % orbit 3
@@ -52,7 +52,7 @@
 \node[pt] (p32) at (0.15,-1.45) {};
 \node[pt] (p33) at (-0.25,-0.55) {};
 \draw[act] (p31) -- node[tiny, above] {$\sigma$} (m3);
-\draw[act] (m3) -- node[tiny, below] {$\tau$} (p32);
+\draw[act] (m3) -- node[tiny, below left] {$\tau$} (p32);
 \draw[act] (m3) -- node[tiny, right] {$\sigma$} (p33);
 % the representatives
 \node[redtext, anchor=west] (M) at (2.6,0.55) {$M$};

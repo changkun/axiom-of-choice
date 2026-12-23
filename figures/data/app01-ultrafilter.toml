@@ -7,7 +7,7 @@
 kind = "relgraph"
 
 [graph]
-nodesep = 0.15   # cm between neighbouring nodes of a rank
+nodesep = 0.45   # cm between neighbouring nodes of a rank
 ranksep = 0.7    # cm between ranks
 
 [legend]
