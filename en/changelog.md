@@ -2,6 +2,13 @@
 
 What changed in each update, the latest first.
 
+## December 24, 2026
+
+This update corrects what the book says about the state of the Riemann hypothesis. The theorems of Chapter 29 are unchanged.
+
+- **Corrected:** The introduction of Chapter 29 called the Riemann hypothesis a famous unsolved problem. It now says that a proof, written in Lean and checked by programs, was made public in November 2026.
+- **New:** The historical notes of Chapter 29 describe this proof and its state as of December 2026: it has not been published in a journal. They also explain that the proof does not by itself show that ZFC proves the Riemann hypothesis, because the type theory of Lean is stronger than ZFC. The chronology in Appendix 6 has one more entry.
+
 ## December 23, 2026
 
 This update corrects statements and proofs in most chapters. The entries follow the order of the book, and the text of every page is easier to read.
