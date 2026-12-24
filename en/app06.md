@@ -2,7 +2,7 @@
 
 The easiest way to sort a family's old photographs is to lay them out in a row by year. The photographs were kept in different albums. Only once they lie side by side can one see which events happened in the same year, which came first, and which came later. The historical notes of this book are likewise scattered over the chapters, and each chapter tells only of the people and events connected with its own content. Take the year 1924. Tarski proved that seven statements about cardinals are all equivalent to the axiom of choice (Chapter 6). Banach and Tarski proved the theorem on paradoxical decompositions (Chapter 11). Sierpiński obtained a special set of real numbers from the continuum hypothesis (Chapter 14). The three events are told in three chapters. This appendix takes from the chapters the events with exact years and arranges them by year into a chronology. It begins in 1874, when Cantor proved that the real numbers cannot be put in one-to-one correspondence with the natural numbers, and ends in 2026.
 
-The chronology has 504 entries, divided by period into six tables. Figure A6.1 takes 23 of these events and draws the main line of the axiom of choice itself. Figure A6.2 divides the content of this book into six threads, takes six events from each, and draws them on six parallel vertical lines. It shows in which decades the events of each thread fall.
+The chronology has 505 entries, divided by period into six tables. Figure A6.1 takes 23 of these events and draws the main line of the axiom of choice itself. Figure A6.2 divides the content of this book into six threads, takes six events from each, and draws them on six parallel vertical lines. It shows in which decades the events of each thread fall.
 
 ## How to read the chronology
 
@@ -576,6 +576,7 @@ Shelah proved that the inaccessible cardinal Solovay used cannot be removed if e
 | 2024 | Miyamoto and Moser treated the complexity of epsilon elimination with the equality sign | 45 |
 | 2025 | Adkisson and Ben-Neria gave a new model in which all uncountable cardinals are singular | 19 |
 | 2025 | Eldredge's preprint proved that when the hats are decided by independent coins, a measurable guessing scheme almost surely makes infinitely many people guess right and infinitely many guess wrong | 41 |
+| 2026 | Alpöge made public a proof of the Riemann hypothesis, found, according to the author, together with the artificial intelligence model Claude; the proof is written in Lean and was checked by programs, and as of December 2026 it had not been published in a journal | 29 |
 | 2026 | Fatalini and Serafin constructed a model in which the axiom of dependent choice holds and there is a social welfare order satisfying anonymity and the strong form of the Pareto condition, yet there is no nonprincipal ultrafilter on $\mathbb{N}$ | 42 |
 | 2026 | Greinecker and Nielsen gave a counterexample showing that the proof of Theorem 1 in Zame's paper of 2007 misapplies the subadditivity of inner measure; his other theorems are not affected | 42 |
 
